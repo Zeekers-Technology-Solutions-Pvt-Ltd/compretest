@@ -1,0 +1,1023 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Bridge variables — several pages (TakeQuiz, Result, Results, LiveQuiz,
+ * Account, QuestionText, and the admin/* pages) were written against an
+ * older var(--x) design system before this file's Tailwind space/accent/glow
+ * theme existed. Rather than rewrite every inline style, we map the old
+ * variable names onto the real palette so those pages render on-theme.
+ */
+:root {
+  --bg: #050609;
+  --bg2: #0a0d16;
+  --bg3: rgba(255, 255, 255, 0.04);
+  --card: rgba(255, 255, 255, 0.055);
+  --card2: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.10);
+  --border2: rgba(255, 255, 255, 0.20);
+
+  --text: rgba(255, 255, 255, 0.90);
+  --text2: rgba(255, 255, 255, 0.60);
+  --text3: rgba(255, 255, 255, 0.40);
+
+  --accent: #3fc6f5;
+  --accent2: #6ef7c8;
+  --accent-dim: rgba(63, 198, 245, 0.10);
+
+  --blue: #5fdcff;
+  --purple: #8b7cff;
+  --yellow: #fbbf24;
+  --red: #f87171;
+  --red-dim: rgba(248, 113, 113, 0.10);
+
+  --font-head: 'Open Sans', system-ui, sans-serif;
+  --radius: 1.25rem;
+  --radius-sm: 0.75rem;
+  --transition: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme="midnight"] {
+  --bg: #030712;
+  --bg2: #0f172a;
+  --bg3: rgba(255, 255, 255, 0.05);
+  --card: rgba(255, 255, 255, 0.06);
+  --card2: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.12);
+  --border2: rgba(255, 255, 255, 0.22);
+  --text: rgba(255, 255, 255, 0.92);
+  --text2: rgba(255, 255, 255, 0.66);
+  --text3: rgba(255, 255, 255, 0.42);
+  --accent: #38bdf8;
+  --accent2: #22c55e;
+  --accent-dim: rgba(56, 189, 248, 0.12);
+}
+
+:root[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg2: #eef2ff;
+  --bg3: rgba(15, 23, 42, 0.05);
+  --card: rgba(255, 255, 255, 0.92);
+  --card2: rgba(255, 255, 255, 0.98);
+  --border: rgba(15, 23, 42, 0.10);
+  --border2: rgba(15, 23, 42, 0.16);
+  --text: rgba(15, 23, 42, 0.94);
+  --text2: rgba(15, 23, 42, 0.68);
+  --text3: rgba(15, 23, 42, 0.50);
+  --accent: #2563eb;
+  --accent2: #0f766e;
+  --accent-dim: rgba(37, 99, 235, 0.10);
+  --blue: #2563eb;
+  --purple: #7c3aed;
+  --yellow: #d97706;
+  --red: #dc2626;
+  --red-dim: rgba(220, 38, 38, 0.08);
+}
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+
+  html {
+    /* Bumps every rem-based Tailwind text size (text-sm, text-base,
+       text-lg, etc.) up proportionally across the whole app, instead of
+       editing every component's font-size class individually. */
+    font-size: 17.5px;
+  }
+
+  body {
+    @apply bg-space-950 text-white/90 font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 900px 600px at 12% -5%, rgba(139,124,255,0.20), transparent 55%),
+      radial-gradient(ellipse 800px 700px at 90% 10%, rgba(63,198,245,0.16), transparent 55%),
+      radial-gradient(ellipse 900px 700px at 50% 110%, rgba(255,124,214,0.10), transparent 55%),
+      linear-gradient(180deg, #06070c 0%, #090b13 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+  :root[data-theme="light"] body {
+    @apply text-slate-900;
+    background-image:
+      radial-gradient(ellipse 900px 600px at 12% -5%, rgba(96,165,250,0.14), transparent 55%),
+      radial-gradient(ellipse 800px 700px at 90% 10%, rgba(34,197,94,0.06), transparent 55%),
+      linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+  }
+
+  :root[data-theme="light"] ::selection {
+    @apply bg-blue-500/20 text-slate-900;
+  }
+
+  ::selection {
+    @apply bg-accent-500/30 text-white;
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.12);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); background-clip: padding-box; }
+}
+
+@layer components {
+  /* Core glass surface */
+  .glass {
+    @apply bg-white/[0.055] backdrop-blur-2xl border border-white/10 shadow-glass shadow-inner-glass;
+  }
+  .glass-panel {
+    @apply glass rounded-4xl;
+  }
+  .glass-hover {
+    @apply transition-all duration-300 ease-out hover:bg-white/[0.09] hover:border-white/20 hover:-translate-y-1 hover:shadow-glass-lg;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium
+           transition-all duration-200 ease-out active:scale-[0.96]
+           disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap;
+  }
+  .btn-primary {
+    @apply btn text-space-950 font-semibold shadow-glow
+           bg-gradient-to-b from-accent-300 to-accent-500 hover:brightness-110 hover:shadow-glow;
+  }
+  .btn-ghost {
+    @apply btn bg-white/[0.04] border border-white/10 text-white/80 hover:bg-white/[0.09] hover:text-white;
+  }
+  .btn-danger {
+    @apply btn bg-rose-500/15 border border-rose-400/30 text-rose-300 hover:bg-rose-500/25;
+  }
+  .btn-sm { @apply px-3.5 py-1.5 text-xs; }
+  .btn-lg { @apply px-6 py-3.5 text-base; }
+  .btn-icon { @apply px-2.5 py-2.5 aspect-square; }
+
+  :root[data-theme="light"] .glass,
+  :root[data-theme="light"] .glass-panel,
+  :root[data-theme="light"] .card {
+    @apply bg-white/80 border-slate-200/80 shadow-[0_12px_30px_rgba(15,23,42,0.06)];
+    backdrop-filter: blur(18px);
+  }
+  :root[data-theme="light"] .glass-hover {
+    @apply hover:bg-white hover:border-slate-300 hover:shadow-[0_14px_36px_rgba(15,23,42,0.08)];
+  }
+  :root[data-theme="light"] .btn-ghost {
+    @apply bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900;
+  }
+  :root[data-theme="light"] .btn-primary {
+    @apply text-white bg-gradient-to-b from-blue-500 to-blue-600 shadow-[0_10px_24px_rgba(37,99,235,0.20)];
+  }
+  :root[data-theme="light"] .btn-danger {
+    @apply bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100;
+  }
+  :root[data-theme="light"] .input {
+    @apply bg-white border-slate-200 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-blue-400 focus:ring-blue-500/10;
+  }
+  :root[data-theme="light"] .input-label {
+    @apply text-slate-500;
+  }
+  :root[data-theme="light"] .badge-gray,
+  :root[data-theme="light"] .tag {
+    @apply bg-slate-100 border-slate-200 text-slate-600;
+  }
+  /* DiffBadge (difficulty pill shown on TakeQuiz/PublicTakeQuiz headers) --
+     badge-easy/medium/hard/blue only had dark-theme pastel-on-dark colors
+     (emerald-300/amber-300/rose-300/accent-300 text on a ~10% tint bg),
+     which wash out to near-invisible on the light background. */
+  :root[data-theme="light"] .badge-easy {
+    @apply bg-emerald-50 text-emerald-700 border-emerald-200;
+  }
+  :root[data-theme="light"] .badge-medium {
+    @apply bg-amber-50 text-amber-700 border-amber-200;
+  }
+  :root[data-theme="light"] .badge-hard {
+    @apply bg-rose-50 text-rose-700 border-rose-200;
+  }
+  :root[data-theme="light"] .badge-blue {
+    @apply bg-blue-50 text-blue-700 border-blue-200;
+  }
+  :root[data-theme="light"] .page-title,
+  :root[data-theme="light"] .stat-value,
+  :root[data-theme="light"] .auth-logo {
+    @apply text-slate-900;
+  }
+  :root[data-theme="light"] .auth-subtitle,
+  :root[data-theme="light"] .auth-switch,
+  :root[data-theme="light"] .stat-label,
+  :root[data-theme="light"] .text-white\/30,
+  :root[data-theme="light"] .text-white\/35 {
+    color: rgb(51 65 85 / 0.52) !important;
+  }
+  :root[data-theme="light"] .page-sub,
+  :root[data-theme="light"] .stat-sub,
+  :root[data-theme="light"] .text-white\/40,
+  :root[data-theme="light"] .text-white\/45,
+  :root[data-theme="light"] .text-white\/50,
+  :root[data-theme="light"] .text-white\/60,
+  :root[data-theme="light"] .text-white\/70,
+  :root[data-theme="light"] .text-white\/75,
+  :root[data-theme="light"] .text-white\/80 {
+    color: rgb(51 65 85 / 0.72) !important;
+  }
+  :root[data-theme="light"] .text-white\/20 {
+    color: rgb(51 65 85 / 0.52) !important;
+  }
+  :root[data-theme="light"] .text-white,
+  :root[data-theme="light"] .text-white\/85,
+  :root[data-theme="light"] .text-white\/90 {
+    color: rgb(15 23 42 / 0.94) !important;
+  }
+
+  /* Sidebar's active-nav-item pill relies on a raw bg-white/[0.09]
+     highlight to stand out against the dark glass-panel -- at 9% white
+     opacity that's imperceptible once the panel itself turns light
+     (bg-white/80), so the current page never visibly highlights in the
+     sidebar on light theme. */
+  :root[data-theme="light"] .bg-white\/\[0\.09\] {
+    background: rgba(37, 99, 235, 0.08) !important;
+  }
+
+  /* TakeQuiz/PublicTakeQuiz use bare Tailwind palette colors (not the
+     --text/--accent variables) for the score %, pass/fail line, question
+     review status labels, the tab-switch/integrity-risk badges, and the
+     per-question year tag. Those "300/400" shades are tuned to pop against
+     a near-black background and read as pale, low-contrast (accent-300/400
+     is close to invisible) once the background flips to near-white. */
+  :root[data-theme="light"] .text-accent-300,
+  :root[data-theme="light"] .text-accent-400 {
+    color: #2563eb !important;
+  }
+  :root[data-theme="light"] .text-rose-300,
+  :root[data-theme="light"] .text-rose-400 {
+    color: #be123c !important;
+  }
+  :root[data-theme="light"] .text-amber-300,
+  :root[data-theme="light"] .text-amber-400 {
+    color: #b45309 !important;
+  }
+  :root[data-theme="light"] .text-emerald-300 {
+    color: #047857 !important;
+  }
+
+  /* CodeQuestion's syntax-highlighted <pre> (QuestionText.jsx) keeps a
+     fixed dark bg-slate-950 background in BOTH themes -- like a code
+     editor, not a themed card -- so its text-emerald-300 must stay the
+     original bright light-on-dark green. The generic .text-emerald-300
+     darken above would otherwise turn code text dark-green-on-black,
+     unreadable, whenever a quiz question includes a code snippet. Higher
+     specificity (tag+class) wins over the plain-class rule above. */
+  :root[data-theme="light"] pre.text-emerald-300 {
+    color: #6ee7b7 !important;
+  }
+
+  /* Assertion/Reason question format (QuestionText.jsx AssertionReason) --
+     the "(R)" reason label uses glow-violet with no light variant, sitting
+     at a marginal-contrast light purple against the light card. */
+  :root[data-theme="light"] .text-glow-violet {
+    color: #6d28d9 !important;
+  }
+
+  /* QuizPermissions.jsx (the "Ready to start?" screen shown right after
+     hitting Start/Resume Test) was built as a standalone hardcoded-dark
+     card -- bg-[#101116]/90 -- with no light-theme variant at all. Every
+     text-white/NN override above assumes it's sitting on a light card;
+     against this permanently-black card it went the other way (dark text
+     on black = invisible) once light theme is active. Giving the card
+     itself a light surface here is what makes those overrides correct
+     again for this component. */
+  :root[data-theme="light"] .permissions-card {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+  }
+  /* The "Camera active/waiting" chip sits on a fixed bg-black/60 pill
+     (deliberately dark so it reads over live camera video) -- even with
+     the card above now light, this chip itself stays dark, so its
+     text-white/70 must NOT follow the generic light-theme darkening or
+     it becomes dark-on-dark again. Kept light regardless of theme. */
+  :root[data-theme="light"] .camera-status-pill-text {
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+
+  /* Every other neutral (non-colored, non-camera) surface in
+     QuizPermissions.jsx was built with raw dark-mode-only bracket-opacity
+     white utilities (bg-white/[0.04], border-white/[0.08], etc.) that
+     have no light-theme override anywhere else in this file -- on the
+     light background they sit at 2-9% white opacity, which reads as
+     essentially invisible (no visible card, no visible border, no
+     visible status-row background) instead of just "a bit low contrast".
+     Scoped to .permissions-card so this doesn't touch the very common
+     bare border-white/10 usage elsewhere in the app. The three
+     deliberately-dark camera-preview surfaces (bg-black/20, the
+     bg-[#07080a] video frame, bg-black/60 status pill) are intentionally
+     left alone -- same reasoning as .camera-status-pill-text above, they
+     read fine dark-on-light since they're framing live video, not text. */
+  :root[data-theme="light"] .permissions-card .border-white\/10,
+  :root[data-theme="light"] .permissions-card .border-white\/\[0\.07\],
+  :root[data-theme="light"] .permissions-card .border-white\/\[0\.08\],
+  :root[data-theme="light"] .permissions-card .border-white\/20 {
+    border-color: rgba(15, 23, 42, 0.14) !important;
+  }
+  :root[data-theme="light"] .permissions-card .bg-white\/\[0\.02\],
+  :root[data-theme="light"] .permissions-card .bg-white\/\[0\.025\],
+  :root[data-theme="light"] .permissions-card .bg-white\/\[0\.04\],
+  :root[data-theme="light"] .permissions-card .bg-white\/\[0\.05\],
+  :root[data-theme="light"] .permissions-card .bg-white\/\[0\.06\],
+  :root[data-theme="light"] .permissions-card .bg-white\/\[0\.07\] {
+    background: rgba(15, 23, 42, 0.045) !important;
+  }
+  :root[data-theme="light"] .permissions-card .hover\:bg-white\/\[0\.09\]:hover,
+  :root[data-theme="light"] .permissions-card .hover\:bg-white\/\[0\.1\]:hover,
+  :root[data-theme="light"] .permissions-card .hover\:bg-white\/\[0\.11\]:hover {
+    background: rgba(15, 23, 42, 0.08) !important;
+  }
+  :root[data-theme="light"] .permissions-card .bg-white\/30 {
+    background: rgba(15, 23, 42, 0.35) !important;
+  }
+
+  :root[data-theme="light"] .table-wrap {
+    @apply bg-white/80 border border-slate-200 rounded-3xl;
+  }
+  :root[data-theme="light"] .table-wrap thead th {
+    @apply text-slate-500 border-b border-slate-200 bg-slate-50/80;
+  }
+  :root[data-theme="light"] .table-wrap tbody td {
+    @apply text-slate-700 border-b border-slate-100;
+  }
+  :root[data-theme="light"] .table-wrap tbody tr:hover {
+    @apply bg-slate-50;
+  }
+
+  :root[data-theme="light"] .auth-card,
+  :root[data-theme="light"] .modal,
+  :root[data-theme="light"] .modal-content,
+  :root[data-theme="light"] .toast {
+    @apply bg-white/90 border-slate-200 text-slate-900 shadow-[0_18px_40px_rgba(15,23,42,0.08)];
+  }
+  :root[data-theme="light"] .toast-success {
+    @apply bg-emerald-50 border-emerald-200 text-emerald-700;
+  }
+  :root[data-theme="light"] .toast-error {
+    @apply bg-rose-50 border-rose-200 text-rose-700;
+  }
+  :root[data-theme="light"] .toast-info {
+    @apply bg-blue-50 border-blue-200 text-blue-700;
+  }
+  :root[data-theme="light"] .sidebar,
+  :root[data-theme="light"] aside {
+    @apply bg-white/85 border-slate-200;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  }
+  :root[data-theme="light"] nav.bottom-nav,
+  :root[data-theme="light"] #bottom-nav,
+  :root[data-theme="light"] header {
+    @apply bg-white/90 border-slate-200 text-slate-700;
+  }
+  /* MobileHeader's admin burger button, theme-toggle chip, and profile
+     avatar circle (.mobile-header-chip) all use dark-theme-only
+     bg-white/5 + border-white/10 -- once the header itself goes light via
+     the rule above, that 5%/10% white becomes practically invisible
+     against the near-white bar, so the burger button reads as "not
+     showing" even though its icon (covered by the generic text-white/80
+     darken rule elsewhere in this file) is still there with no visible
+     button chrome around it. */
+  :root[data-theme="light"] .mobile-header-chip {
+    background: rgba(15, 23, 42, 0.05);
+    border-color: rgba(15, 23, 42, 0.14);
+  }
+  :root[data-theme="light"] .mobile-header-chip:hover {
+    background: rgba(15, 23, 42, 0.09);
+  }
+  :root[data-theme="light"] .q-dot {
+    @apply bg-slate-200 border-slate-300 text-slate-700;
+  }
+  :root[data-theme="light"] .q-dot.current {
+    @apply bg-blue-500 text-white border-blue-500;
+  }
+  :root[data-theme="light"] .q-dot.answered {
+    @apply bg-emerald-500 text-white border-emerald-500;
+  }
+  :root[data-theme="light"] .q-dot.bookmarked {
+    @apply bg-amber-100 text-amber-700 border-amber-200;
+  }
+
+  /* Quiz option buttons (.option-btn / .option-key, defined further down)
+     use bg-white/[x%] and border-white/x arbitrary-value classes for their
+     surface -- those exact class strings aren't Tailwind-generated
+     utilities in the override list above, so on the light theme they sat
+     at near-zero opacity white-on-white: no visible border, no visible
+     background, just bare text ("blank paragraph" with no border). Same
+     issue for the correct/wrong review states, whose text-emerald-200/
+     text-rose-200 are too pale to read on a light card. */
+  :root[data-theme="light"] .option-btn {
+    background: rgba(15, 23, 42, 0.035);
+    border-color: rgba(15, 23, 42, 0.14);
+  }
+  :root[data-theme="light"] .option-btn:hover {
+    background: rgba(15, 23, 42, 0.06);
+    border-color: rgba(15, 23, 42, 0.22);
+  }
+  :root[data-theme="light"] .option-btn.selected {
+    background: rgba(37, 99, 235, 0.08);
+    border-color: rgba(37, 99, 235, 0.5);
+  }
+  :root[data-theme="light"] .option-btn.correct {
+    background: rgba(16, 185, 129, 0.10);
+    border-color: rgba(16, 185, 129, 0.35);
+    color: rgb(4 120 87);
+  }
+  :root[data-theme="light"] .option-btn.wrong {
+    background: rgba(244, 63, 94, 0.08);
+    border-color: rgba(244, 63, 94, 0.30);
+    color: rgb(190 18 60);
+  }
+  :root[data-theme="light"] .option-key {
+    background: rgba(15, 23, 42, 0.08);
+    color: rgba(51, 65, 85, 0.75);
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-2.5
+           text-sm text-white placeholder-white/30 outline-none
+           transition-all duration-200
+           focus:border-accent-400/50 focus:bg-white/[0.07] focus:ring-4 focus:ring-accent-400/10;
+  }
+  .input-label {
+    @apply text-xs font-medium text-white/50 tracking-wide uppercase mb-1.5 block;
+  }
+  .input-group { @apply flex flex-col; }
+
+  /* Custom select — shared across filters and editors. It deliberately uses
+     theme variables, so it remains readable in both dark and light modes. */
+  .custom-select-trigger { min-height: 2.75rem; }
+  .custom-select-menu {
+    max-height: 16rem;
+    border: 1px solid var(--border2);
+    background: color-mix(in srgb, var(--bg2) 88%, transparent);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(20px);
+  }
+  .custom-select-option {
+    @apply block w-full px-4 py-2.5 text-left text-sm transition-colors;
+    color: var(--text2);
+  }
+  .custom-select-option:hover { background: var(--bg3); color: var(--text); }
+  .custom-select-option.is-selected { background: var(--accent-dim); color: var(--accent); font-weight: 600; }
+  :root[data-theme="light"] .custom-select-menu {
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.14);
+  }
+
+  /* Compact icon toggle keeps theme selection visible without a form field. */
+  .theme-toggle {
+    @apply flex items-center gap-1 rounded-2xl p-1;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+  }
+  .theme-toggle button {
+    @apply flex flex-1 items-center justify-center rounded-xl py-2 text-sm transition-all duration-200;
+    color: var(--text3);
+  }
+  .theme-toggle button:hover { color: var(--text); background: color-mix(in srgb, var(--card2) 76%, transparent); }
+  .theme-toggle button.is-active {
+    color: var(--accent);
+    background: var(--card2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  }
+  :root[data-theme="light"] .theme-toggle button.is-active { box-shadow: 0 4px 12px rgba(15, 23, 42, 0.10); }
+
+  /* Question builder */
+  .question-editor { @apply flex flex-col gap-4; }
+  .question-editor-header {
+    @apply flex items-start justify-between gap-4 rounded-2xl px-4 py-3;
+    background: linear-gradient(135deg, var(--accent-dim), transparent 70%);
+    border: 1px solid var(--border);
+  }
+  .question-editor-kicker { @apply block text-[0.65rem] font-semibold uppercase tracking-[0.16em]; color: var(--accent); }
+  .question-editor-header h3 { @apply mt-1 font-head text-lg font-bold; color: var(--text); }
+  .question-type-chip {
+    @apply shrink-0 rounded-full px-3 py-1.5 text-xs font-medium;
+    color: var(--accent); background: var(--accent-dim); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .question-editor-section {
+    @apply rounded-2xl p-4;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: color-mix(in srgb, var(--card) 72%, transparent);
+    border: 1px solid var(--border);
+  }
+  .question-editor-section-title { @apply flex flex-col gap-0.5; }
+  .question-editor-section-title span { @apply text-sm font-semibold; color: var(--text); }
+  .question-editor-section-title small { @apply text-xs; color: var(--text3); }
+  .question-editor-grid { @apply grid gap-3; }
+  .question-editor-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .question-editor-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .question-editor-check { @apply flex items-center gap-2 text-sm; color: var(--text2); }
+  .question-editor-check input { accent-color: var(--accent); }
+  .question-editor-actions { @apply flex justify-end gap-3 pt-1; }
+  .question-options { @apply flex flex-col gap-2; }
+  .question-option-row {
+    @apply flex items-center gap-2 rounded-2xl p-2;
+    background: color-mix(in srgb, var(--bg3) 80%, transparent);
+    border: 1px solid var(--border);
+  }
+  .question-option-row .input { min-width: 0; }
+  .sidebar-nav-icon { @apply flex h-5 w-5 shrink-0 items-center justify-center; }
+  .sidebar-nav-icon svg { @apply h-[1.05rem] w-[1.05rem]; }
+  .bottom-nav-icon { @apply flex h-5 w-5 items-center justify-center; }
+  .bottom-nav-icon svg { @apply h-[1.05rem] w-[1.05rem]; }
+  :root[data-theme="light"] .question-editor-section { background: rgba(248, 250, 252, 0.78); }
+  @media (max-width: 640px) {
+    .question-editor-grid-3, .question-editor-grid-2 { grid-template-columns: 1fr; }
+    .question-editor-header { align-items: flex-start; flex-direction: column; }
+    .question-editor-actions { flex-direction: column-reverse; }
+    .question-editor-actions .btn { width: 100%; }
+  }
+
+  /* Badges / tags */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wider border;
+  }
+  .badge-easy   { @apply badge bg-emerald-400/10 text-emerald-300 border-emerald-400/25; }
+  .badge-medium { @apply badge bg-amber-400/10 text-amber-300 border-amber-400/25; }
+  .badge-hard   { @apply badge bg-rose-400/10 text-rose-300 border-rose-400/25; }
+  .badge-blue   { @apply badge bg-accent-400/10 text-accent-300 border-accent-400/25; }
+  .badge-gray   { @apply badge bg-white/5 text-white/40 border-white/10; }
+
+  .tag {
+    @apply inline-flex items-center rounded-full bg-white/[0.05] border border-white/10 px-2.5 py-1 text-[0.7rem] text-white/60;
+  }
+
+  /* Live pulse dot */
+  .live-dot {
+    @apply relative inline-block w-2 h-2 rounded-full bg-accent-400;
+  }
+  .live-dot::after {
+    content: '';
+    @apply absolute inset-0 rounded-full bg-accent-400 animate-ping;
+  }
+
+  /* Spinner */
+  .spinner {
+    @apply w-6 h-6 rounded-full border-2 border-white/15 border-t-accent-400 animate-spin;
+  }
+  .spinner-sm { @apply w-4 h-4 border-[1.5px]; }
+
+  /* Toasts */
+  .toast-container {
+    @apply fixed top-[4.5rem] right-4 left-4 z-[100] flex flex-col gap-2 items-end pointer-events-none md:left-auto md:top-4;
+  }
+  .toast {
+    @apply glass rounded-2xl px-4 py-3 text-sm font-medium text-white/90 w-full md:w-auto md:max-w-xs pointer-events-auto;
+    animation: fadeUp 0.3s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .toast-success { @apply border-emerald-400/30 bg-emerald-400/10; }
+  .toast-error { @apply border-rose-400/30 bg-rose-400/10; }
+  .toast-info { @apply border-accent-400/30; }
+
+  /* Page layout */
+  .page-wrap {
+    @apply max-w-6xl mx-auto flex flex-col gap-6 md:gap-8;
+  }
+  .page-header { @apply flex flex-col gap-1; }
+  .page-title { @apply font-head font-extrabold text-2xl md:text-3xl text-white tracking-tight; }
+  .page-sub { @apply text-sm text-white/40; }
+
+  .stats-grid { @apply grid grid-cols-1 sm:grid-cols-3 gap-4; }
+  .stat-card { @apply glass-panel p-5 flex flex-col gap-1; }
+  .stat-label { @apply text-xs uppercase tracking-wide text-white/40 font-medium; }
+  .stat-value { @apply font-head font-extrabold text-3xl text-white; }
+  .stat-sub { @apply text-xs text-white/30; }
+
+  .quiz-grid { @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4; }
+
+  /* Auth pages */
+  .auth-page { @apply relative min-h-screen flex items-center justify-center p-4 overflow-hidden; }
+  .auth-bg {
+    @apply absolute inset-0 -z-10;
+    background-image:
+      radial-gradient(ellipse 700px 500px at 20% 20%, rgba(139,124,255,0.25), transparent 55%),
+      radial-gradient(ellipse 700px 500px at 80% 80%, rgba(63,198,245,0.20), transparent 55%);
+  }
+  .auth-card { @apply glass-panel w-full max-w-md p-8 shadow-glass-lg; }
+  .auth-logo { @apply font-head font-extrabold text-2xl text-white text-center; }
+  .auth-logo span { @apply text-accent-400; }
+  .auth-subtitle { @apply text-sm text-white/40 text-center mt-1.5 mb-7; }
+  .auth-error { @apply bg-rose-500/10 border border-rose-400/25 text-rose-300 text-sm rounded-2xl px-4 py-2.5 mb-4; }
+  .auth-switch { @apply text-sm text-white/40 text-center mt-6; }
+  .auth-switch a { @apply text-accent-400 font-medium hover:text-accent-300; }
+
+  /* Fade-up stagger utility */
+  .fade-up    { animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) both; }
+  .fade-up-1  { animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) 0.08s both; }
+  .fade-up-2  { animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) 0.16s both; }
+  .fade-up-3  { animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) 0.24s both; }
+
+  /* ── Legacy-page bridge components ─────────────────────────────────── */
+
+  /* Generic panel — used with inline padding/border overrides throughout
+     TakeQuiz/Result/Results/LiveQuiz/Account/admin pages */
+  .card {
+    @apply glass-panel p-6;
+  }
+
+  /* Countdown / time-remaining pill */
+  .timer {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5
+           text-sm font-semibold bg-white/[0.05] border border-white/10 text-white/70;
+  }
+  .timer.warning {
+    @apply text-amber-300 border-amber-400/30 bg-amber-400/10;
+  }
+  .timer.danger {
+    @apply text-rose-300 border-rose-400/30 bg-rose-400/10 animate-pulse;
+  }
+
+  /* Progress bar (quiz question progress) */
+  .progress-bar {
+    @apply h-1.5 w-full rounded-full bg-white/10 overflow-hidden;
+  }
+  .progress-fill {
+    @apply h-full rounded-full bg-gradient-to-r from-accent-400 to-accent-600 transition-all duration-300 ease-out;
+  }
+
+  /* Quiz option buttons (A/B/C/D choices) */
+  .option-btn {
+    @apply w-full flex items-center gap-3 rounded-2xl px-4 py-3 text-sm text-left
+           bg-white/[0.03] border border-white/10 text-white/80
+           transition-all duration-200 ease-out cursor-pointer
+           hover:bg-white/[0.06] hover:border-white/20
+           disabled:cursor-default disabled:hover:bg-white/[0.03] disabled:hover:border-white/10;
+  }
+  .option-btn.selected {
+    @apply border-accent-400/60 bg-accent-400/10 text-white;
+  }
+  .option-btn.correct {
+    @apply border-emerald-400/40 bg-emerald-400/10 text-emerald-200;
+  }
+  .option-btn.wrong {
+    @apply border-rose-400/40 bg-rose-400/10 text-rose-200;
+  }
+  .option-key {
+    @apply flex items-center justify-center w-7 h-7 rounded-lg shrink-0
+           bg-white/10 font-head font-bold text-xs text-white/60;
+  }
+  .option-btn.selected .option-key {
+    @apply bg-accent-400 text-space-950;
+  }
+  .option-btn.correct .option-key {
+    @apply bg-emerald-400 text-space-950;
+  }
+  .option-btn.wrong .option-key {
+    @apply bg-rose-400 text-space-950;
+  }
+
+  /* Question navigator dots (TakeQuiz sidebar) */
+  .q-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
+    gap: 0.4rem;
+  }
+  .q-dot {
+    @apply aspect-square rounded-lg flex items-center justify-center text-xs font-semibold
+           bg-white/[0.04] border border-white/10 text-white/40 cursor-pointer
+           transition-all duration-150 hover:bg-white/[0.08] hover:text-white/70;
+  }
+  .q-dot.current {
+    @apply border-accent-400/60 bg-accent-400/15 text-accent-300;
+  }
+  .q-dot.answered {
+    @apply border-emerald-400/30 bg-emerald-400/10 text-emerald-300;
+  }
+  /* Bookmarked: amber ring so it stays visible on top of current/answered. */
+  .q-dot.bookmarked {
+    @apply text-amber-300;
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.75);
+  }
+  /* Result-review jump grid: right / wrong / partial at a glance. */
+  .q-dot.is-wrong {
+    @apply border-rose-400/40 bg-rose-400/10 text-rose-300;
+  }
+  .q-dot.is-partial {
+    @apply border-amber-400/40 bg-amber-400/10 text-amber-300;
+  }
+  :root[data-theme="light"] .q-dot.is-wrong {
+    @apply bg-rose-100 text-rose-700 border-rose-200;
+  }
+  :root[data-theme="light"] .q-dot.is-partial {
+    @apply bg-amber-100 text-amber-700 border-amber-200;
+  }
+  .q-dot:disabled { cursor: not-allowed; }
+  .q-dot:focus-visible {
+    outline: 2px solid #3fc6f5;
+    outline-offset: 2px;
+  }
+  /* Filter chip (result review). Tailwind-only so it doesn't depend on
+     theme variables this stylesheet may not define. */
+  .chip {
+    @apply inline-flex items-center shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold
+           bg-white/[0.05] border border-white/10 text-white/60 transition-all duration-200
+           hover:text-white/90 hover:border-white/20;
+  }
+  .chip.is-active {
+    @apply bg-accent-400/15 border-accent-400/50 text-accent-300;
+  }
+  :root[data-theme="light"] .chip {
+    @apply bg-white border-slate-200 text-slate-600;
+  }
+  :root[data-theme="light"] .chip.is-active {
+    @apply bg-blue-50 border-blue-300 text-blue-700;
+  }
+
+  /* Score ring (Result page hero) */
+  .score-ring {
+    @apply flex flex-col items-center justify-center rounded-full;
+    width: 9rem;
+    height: 9rem;
+    border-width: 4px;
+    border-style: solid;
+  }
+  .score-num {
+    @apply font-head font-extrabold text-3xl;
+  }
+  .score-label {
+    @apply text-xs uppercase tracking-wide text-white/40 mt-1;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-t border-white/10 my-4;
+  }
+
+  /* ── Quiz fullscreen mode ───────────────────────────────────────── */
+  /* Body gets .quiz-active while TakeQuiz is ready & fullscreen is live.
+     We hide the desktop Sidebar and the bottom <nav> so only the quiz
+     content is visible, and collapse the main left padding.
+
+     Scoped to .app-sidebar (not the bare `aside` tag) on purpose: the
+     admin mobile drawer in MobileHeader.jsx is ALSO an <aside>, and if
+     TakeQuiz's cleanup effect (removing 'quiz-active' from <body> on
+     unmount) is ever skipped -- a hard navigation away mid-quiz, a
+     crash, some browser back/forward edge case -- this class can be
+     left stuck on <body> long after the student has left the quiz page
+     entirely. A bare `aside` selector with !important would then keep
+     silently hiding that admin drawer (or anyone else's <aside>) on
+     every other page for the rest of the session, with no visible cause
+     -- exactly the "data is there, click registers, but nothing renders,
+     not even a forced background color" symptom this was fixed for. */
+  body.quiz-active .app-sidebar {
+    display: none !important;
+  }
+  body.quiz-active #bottom-nav {
+    display: none !important;
+  }
+  body.quiz-active main {
+    padding-left: 1rem !important;
+    padding-top: 1rem !important;
+    padding-right: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  /* Table wrapper + table styling (Results, AdminUsers, AdminQuizzes) */
+  .table-wrap {
+    @apply overflow-x-auto;
+  }
+  .table-wrap table {
+    @apply w-full text-sm border-collapse;
+  }
+  .table-wrap thead th {
+    @apply text-left text-xs uppercase tracking-wide text-white/40 font-medium
+           px-4 py-3 border-b border-white/10 whitespace-nowrap;
+  }
+  .table-wrap tbody td {
+    @apply px-4 py-3 border-b border-white/5 text-white/80 align-middle;
+  }
+  .table-wrap tbody tr {
+    @apply transition-colors duration-150;
+  }
+  .table-wrap tbody tr:hover {
+    @apply bg-white/[0.03];
+  }
+
+  /* ── Rich-text question editor (QuestionEditor + RichTextEditor) ──── */
+  .rich-text-body[contenteditable]:empty:before {
+    content: attr(data-placeholder);
+    color: var(--text3);
+    pointer-events: none;
+  }
+  .rich-text-body {
+    line-height: 1.6;
+  }
+  .rich-text-body table, .question-body-rendered table {
+    border-collapse: collapse;
+  }
+  .rich-text-body img, .question-body-rendered img {
+    max-width: 100%;
+    border-radius: 8px;
+  }
+  .question-body-rendered ul, .question-body-rendered ol {
+    padding-left: 1.4rem;
+  }
+
+  /* Admin question-list rows are dense — cap inline body images to a
+     thumbnail instead of the full-width render used in the editor preview
+     and the student-facing quiz. */
+  .question-list-body img {
+    max-width: 220px;
+    max-height: 160px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* Selected image + resize toolbar inside RichTextEditor (image resize UI) */
+  .rich-text-body img.rte-img-selected {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .rte-image-toolbar {
+    @apply flex items-center gap-1 rounded-xl p-1;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  }
+  .rte-image-toolbar button {
+    @apply rounded-lg px-2 py-1 text-xs font-medium;
+    color: var(--text2);
+    background: transparent;
+    border: 1px solid transparent;
+  }
+  .rte-image-toolbar button:hover {
+    color: var(--text);
+    background: var(--card2);
+  }
+  .rte-image-toolbar button.is-active {
+    color: var(--accent);
+    background: var(--accent-dim);
+    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+
+  /* Collapsible "Feedback & explanation" disclosure in QuestionEditor */
+  .question-editor-collapsible > summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text2);
+    padding: 0.5rem 0;
+    user-select: none;
+  }
+  .question-editor-collapsible > summary::-webkit-details-marker { display: none; }
+  .question-editor-collapsible > summary:before {
+    content: '▸';
+    display: inline-block;
+    transition: transform 0.15s ease;
+    color: var(--text3);
+  }
+  .question-editor-collapsible[open] > summary:before {
+    transform: rotate(90deg);
+  }
+
+  /* Draggable rows (matching editor left/right items) */
+  .drag-row {
+    cursor: grab;
+  }
+  .drag-row.dragging {
+    opacity: 0.4;
+  }
+  .drag-row.drag-over {
+    outline: 2px dashed var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .drag-handle {
+    color: var(--text3);
+    cursor: grab;
+    padding: 0 0.25rem;
+    user-select: none;
+  }
+  /* Sidebar nav — scrolls independently of the fixed header/footer so on
+     short/laptop viewports the account block + theme toggle never get
+     clipped with no way to reach them (the whole <aside> is pinned
+     between top-4/bottom-4 with no overflow handling otherwise). Thin,
+     mostly-invisible scrollbar that only shows on hover/scroll. */
+  .sidebar-nav-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  }
+  .sidebar-nav-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+  .sidebar-nav-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .sidebar-nav-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+  }
+  .sidebar-nav-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  /* AI Chat page (AdminAiChat.jsx) three-panel layout -- conversation
+     list / chat / live question review. The three columns only make
+     sense once there's enough width to show them side-by-side -- below
+     that (this page had no mobile handling at all, unlike the rest of
+     the app) a hardcoded `220px 1fr 1fr` grid squeezed a 220px sidebar
+     plus two more panels into a ~375px phone screen, crushing every
+     column to an unreadable sliver. Below md (768px) the panels now
+     stack full-width instead, each with its own reasonable height
+     (rather than all three inheriting the desktop 70vh, which stacked
+     would run the page to ~180vh of scroll) and its own internal
+     scroll. md: restores the original side-by-side 70vh layout. */
+  .ai-chat-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+    align-items: start;
+  }
+  .ai-chat-grid > .ai-chat-conversations {
+    height: auto;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  .ai-chat-grid > .ai-chat-chat {
+    height: 65vh;
+    overflow: hidden;
+  }
+  .ai-chat-grid > .ai-chat-questions {
+    height: 55vh;
+    overflow: hidden;
+  }
+  @media (min-width: 768px) {
+    .ai-chat-grid {
+      grid-template-columns: 220px 1fr 1fr;
+      height: 70vh;
+    }
+    .ai-chat-grid > .ai-chat-conversations,
+    .ai-chat-grid > .ai-chat-chat,
+    .ai-chat-grid > .ai-chat-questions {
+      height: 100%;
+      max-height: none;
+    }
+  }
+
+  /* AI Question Generator page (AdminAiQuestions.jsx) -- three more
+     hardcoded desktop-only grids on the same page, none of which had a
+     mobile fallback:
+      - .ai-q-toprow: Course / Difficulty / Assessment type selects, was
+        `2fr 1fr 1fr` in one row -- three selects crushed into a phone
+        screen, each too narrow to read its own label or value.
+      - .ai-q-rule-row: the Unit/Topic/Tag/CO/K-Level/Questions/Marks/delete
+        allocation row -- was an 8-column grid (`1fr 1fr 0.9fr 0.7fr 0.7fr
+        0.55fr 0.55fr auto`), by far the worst offender: 8 fields sharing a
+        375px-wide screen is unusable at any font size.
+      - .ai-q-publish-grid: the Publish-as-Quiz modal's start/end date
+        pair, `1fr 1fr` -- two datetime inputs are already tight on a
+        narrow phone/modal width.
+     All three stack to a single column below sm (640px) and restore
+     their original desktop column layout at sm and up. .ai-q-rule-row
+     uses sm rather than md since it's inside a page that already has a
+     lot of horizontal padding to spare well before 768px, and stacking
+     it any longer than necessary makes the allocation table needlessly
+     tall to scroll through. */
+  .ai-q-toprow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-bottom: 0.875rem;
+  }
+  .ai-q-rule-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    align-items: end;
+    padding: 0.75rem;
+  }
+  .ai-q-publish-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  @media (min-width: 640px) {
+    .ai-q-toprow {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+    .ai-q-rule-row {
+      grid-template-columns: 1fr 1fr 0.9fr 0.7fr 0.7fr 0.55fr 0.55fr auto;
+    }
+    .ai-q-publish-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}

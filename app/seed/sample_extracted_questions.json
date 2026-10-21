@@ -1,0 +1,112 @@
+{
+  "_comment": "Sample ExtractedQuestionsResponse payload — matches app/schemas/paper_extraction.py exactly. Use this to seed/test paper_ingestion.py, paper_persistence.py, or as a mocked _call_gemini_sync return value in tests (see app/tests/test_paper_extraction.py). allowed_subjects=['Physics','Chemistry','Biology','Mathematics'], allowed_chapters=['Laws of Motion','Thermodynamics','Genetics','Organic Chemistry','Coordinate Geometry'] for this sample to validate cleanly against validate_against_allowed().",
+  "questions": [
+    {
+      "question_number": 1,
+      "question_text": "A body of mass 2 kg moves under a constant net force of 4 N starting from rest. What is true about its acceleration?",
+      "options": [
+        {"key": "A", "text": "It is zero"},
+        {"key": "B", "text": "It is constant at 2 m/s^2"},
+        {"key": "C", "text": "It increases with time"},
+        {"key": "D", "text": "It cannot be determined"}
+      ],
+      "subject": "Physics",
+      "chapter": "Laws of Motion",
+      "difficulty": "easy",
+      "confidence_score": 0.94,
+      "needs_review": false,
+      "has_diagram": false,
+      "source_page_start": 3,
+      "source_page_end": 3
+    },
+    {
+      "question_number": 2,
+      "question_text": "An ideal gas undergoes an isothermal expansion. Which of the following remains constant during the process?",
+      "options": [
+        {"key": "A", "text": "Pressure"},
+        {"key": "B", "text": "Volume"},
+        {"key": "C", "text": "Temperature"},
+        {"key": "D", "text": "Internal energy of a real gas"}
+      ],
+      "subject": "Physics",
+      "chapter": "Thermodynamics",
+      "difficulty": "medium",
+      "confidence_score": 0.88,
+      "needs_review": false,
+      "has_diagram": false,
+      "source_page_start": 4,
+      "source_page_end": 4
+    },
+    {
+      "question_number": 3,
+      "question_text": "Match List-I (functional group) with List-II (general formula):\nList-I\n(i) Alcohol\n(ii) Aldehyde\n(iii) Carboxylic acid\nList-II\n(P) -CHO\n(Q) -COOH\n(R) -OH",
+      "options": [
+        {"key": "A", "text": "(i)-R, (ii)-P, (iii)-Q"},
+        {"key": "B", "text": "(i)-P, (ii)-Q, (iii)-R"},
+        {"key": "C", "text": "(i)-Q, (ii)-R, (iii)-P"},
+        {"key": "D", "text": "(i)-R, (ii)-Q, (iii)-P"}
+      ],
+      "subject": "Chemistry",
+      "chapter": "Organic Chemistry",
+      "difficulty": "medium",
+      "confidence_score": 0.81,
+      "needs_review": false,
+      "has_diagram": false,
+      "source_page_start": 6,
+      "source_page_end": 6
+    },
+    {
+      "question_number": 4,
+      "question_text": "In a dihybrid cross between two heterozygous pea plants (RrYy x RrYy), what is the expected phenotypic ratio in the F1 generation?",
+      "options": [
+        {"key": "A", "text": "1:1:1:1"},
+        {"key": "B", "text": "3:1"},
+        {"key": "C", "text": "9:3:3:1"},
+        {"key": "D", "text": "1:2:1"}
+      ],
+      "subject": "Biology",
+      "chapter": "Genetics",
+      "difficulty": "medium",
+      "confidence_score": 0.9,
+      "needs_review": false,
+      "has_diagram": false,
+      "source_page_start": 9,
+      "source_page_end": 9
+    },
+    {
+      "question_number": 5,
+      "question_text": "Find the distance between the point (3, 4) and the line 3x + 4y - 10 = 0.",
+      "options": [
+        {"key": "A", "text": "1"},
+        {"key": "B", "text": "3"},
+        {"key": "C", "text": "5"},
+        {"key": "D", "text": "15"}
+      ],
+      "subject": "Mathematics",
+      "chapter": "Coordinate Geometry",
+      "difficulty": "hard",
+      "confidence_score": 0.76,
+      "needs_review": false,
+      "has_diagram": false,
+      "source_page_start": 11,
+      "source_page_end": 11
+    },
+    {
+      "question_number": 6,
+      "question_text": "A diagram-based question referencing a circuit figure that could not be read clearly from the source scan.",
+      "options": [
+        {"key": "A", "text": "Option text partially illegible"},
+        {"key": "B", "text": "5 ohm"}
+      ],
+      "subject": "Physics",
+      "chapter": null,
+      "difficulty": null,
+      "confidence_score": 0.38,
+      "needs_review": true,
+      "has_diagram": true,
+      "source_page_start": 12,
+      "source_page_end": 12,
+      "verified_with_image": true
+    }
+  ]
+}

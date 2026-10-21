@@ -1,0 +1,654 @@
+
+
+--- Page 1 ---
+
+2025 (28 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+Q1. Let O be the origin, the point A be z1 = √3 + 2√2i , the point B (z2) be such that √3 |z2| = |z1| and
+    arg (z2) = arg (z1) + π6 . Then
+     (1) area of triangle ABO is  11                         (2) ABO is an obtuse angled isosceles triangle
+                           √3
+     (3) area of triangle ABO is 11                         (4) ABO is a scalene triangle                                     4
+
+Q2. Let f : R →R be a function defined by f(x) = (2 + 3a)x2 + ( a+2a−1 )x + b, a ≠1. If
+    f(x + y) = f(x) + f(y) + 1 −27 xy , then the value of 28 ∑5i=1 |f(i)| is
+     (1) 545                                                (2) 715
+     (3) 735                                                (4) 675
+
+Q3. Let ABCD be a trapezium whose vertices lie on the parabola y2 = 4x. Let the sides AD and BC of the
+    trapezium be parallel to y -axis. If the diagonal AC is of length 25                                                            and it passes through the point (1, 0), then                                                                              4
+    the area of ABCD is
+     (1) 75          4                                                            (2) = 252
+     (3) 125                                                 (4) 75           8                                                            8
+
+Q4. The sum of all local minimum values of the function
+                     ⎧ 1 −2x,             x < −1
+                                 f(x) =                                                        3 (7 + 2|x|),     −1 ≤x ≤2                     ⎨ 1
+                                                        11                     ⎩                                                        18 (x −4)(x −5),      x > 2
+
+     is
+     (1) 157                                                 (2) 131          72                                                           72
+     (3) 171                                                 (4) 167          72                                                           72
+
+Q5. Let nCr−1 = 28, nCr = 56 and nCr+1 = 70. Let A(4 cos t, 4 sin t), B(2 sin t, −2 cos t) and
+  C (3r −n, r2 −n −1) be the vertices of a triangle ABC , where t is a parameter. If (3x −1)2 + (3y)2 = α, is
+    the locus of the centroid of triangle ABC , then α equals
+     (1) 6                                                   (2) 18
+     (3) 8                                                   (4) 20
+
+Q6. Let the equation of the circle, which touches x-axis at the point (a, 0), a > 0 and cuts off an intercept of length b
+    on y-axis be x2 + y2 −αx + βy + γ = 0. If the circle lies below x-axis, then the ordered pair (2a, b2) is equal
+     to
+     (1) (γ, β2 −4α)                                       (2) (α, β2 + 4γ)
+     (3) (γ, β2 + 4α)                                       (4) (α, β2 −4γ)
+
+                    2xQ7. If f(x) =                               , x ∈R, then ∑81k=1 f ( 82k ) is equal to              2x+√2
+     (1) 1.81√2                                            (2) 41
+     (3) 82                                                  (4) 81                                                                        2
+
+Q8. Two number k1 and k2 are randomly chosen from the set of natural numbers. Then, the probability that the
+    value of ik1 + ik2, (i = √−1) is non-zero, equals                     ⎪                     ⎪
+
+--- Page 2 ---
+
+2025 (28 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+     (1) 1                                                   (2) 3          2                                                            4
+     (3) 1                                                   (4) 2          4                                                            3
+Q9. If the image of the point (4, 4, 3) in the line x−12 = y−21 = z−13   is (α, β, γ), then α + β + γ is equal to
+     (1) 9                                                   (2) 12
+     (3) 7                                                   (4) 8
+
+Q10. cos (sin−1 35 + sin−1 135 + sin−1 3365 ) is equal to:
+      (1) 1                                                  (2) 0
+      (3) 32                                                 (4) 33           65                                                           65
+
+Q11.Let A(x, y, z) be a point in xy-plane, which is equidistant from three points (0, 3, 2), (2, 0, 3) and ( 0, 0, 1 ). Let
+   B = (1, 4, −1) and C = (2, 0, −2). Then among the statements (S1) : △ABC is an isosceles right angled
+      triangle, and (S2) : the area of △ABC is 9√22   ,
+      (1) both are true                                       (2) only (S2) is true
+      (3) only (S1) is true                                   (4) both are false
+
+Q12.The area (in sq. units) of the region {(x, y) : 0 ≤y ≤2|x| + 1, 0 ≤y ≤x2 + 1, |x| ≤3} is
+      (1) 80                                                 (2) 64            3                                                            3
+      (3) 32                                                 (4) 17            3                                                            3
+
+Q13.The sum, of the squares of all the roots of the equation x2 + |2x −3| −4 = 0, is
+      (1) 3(3 −√2)                                        (2) 6(3 −√2)
+      (3) 6(2 −√2)                                        (4) 3(2 −√2)
+
+Q14.Let Tr be the rth term of an A.P. If for some m, Tm = 251 , T25 = 201  , and 20 ∑25r=1 Tr = 13, then
+     5 m ∑2r=mm Tr is equal to
+      (1) 98                                                 (2) 126
+      (3) 142                                                (4) 112
+
+Q15.Three defective oranges are accidently mixed with seven good ones and on looking at them, it is not possible
+      to differentiate between them. Two oranges are drawn at random from the lot. If x denote the number of
+      defective oranges, then the variance of x is
+      (1) 28/75                                              (2) 18/25
+      (3) 26/75                                             (4) 14/25
+
+                                           x > 0 and f(2) = 3. Then f(6) is equal toQ16.Let for some function y = f(x), ∫x0 tf(t)dt = x2f(x),
+      (1) 1                                                  (2) 3
+      (3) 6                                                  (4) 2
+
+
+             π
+                dx = π (απ2 + β), α, β ∈Z , then (α + β)2 equalsQ17.If ∫ −π2 2  96x2(1+ex)cos2 x
+      (1) 64                                                 (2) 196
+      (3) 144                                                (4) 100
+
+Q18.Let ⟨an⟩ be a sequence such that a0 = 0, a1 = 12 and 2an+2 = 5an+1 −3an, n = 0, 1, 2, 3, … . Then ∑100k=1 ak
+       is equal to
+
+--- Page 3 ---
+
+2025 (28 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+      (1) 3a99 −100                                        (2) 3a100 −100
+      (3) 3a99 + 100                                        (4) 3a100 + 100
+
+Q19.The number of different 5 digit numbers greater than 50000 that can be formed using the digits 0 ,
+      1, 2, 3, 4, 5, 6, 7, such that the sum of their first and last digits should not be more than 8 , is
+      (1) 4608                                              (2) 5720
+      (3) 5719                                              (4) 4607
+
+Q20.The relation R = {(x, y) : x, y ∈Z and x + y is even } is:
+      (1) reflexive and symmetric but not transitive        (2) an equivalence relation
+      (3) symmetric and transitive but not reflexive        (4) reflexive and transitive but not symmetric
+
+Q21.        ⎧3x,                     x < 0
+     Let f(x) =  min{1 + x + [x], x + 2[x]},  0 ≤x ≤2 where [.] denotes greatest integer function. If α and β        ⎨        ⎩5,                      x > 2,
+      are the number of points, where f is not continuous and is not differentiable, respectively, then α + β equals
+     __________
+
+Q22.Let M denote the set of all real matrices of order 3 × 3 and let S = {−3, −2, −1, 1, 2}. Let
+
+                         S1 = {A = [aij] ∈M : A = AT and aij ∈ S, ∀i, j},
+                         S2 = {A = [aij] ∈M : A = −AT and aij ∈ S, ∀i, j},
+                         S3 = {A = [aij] ∈M : a11 + a22 + a33 = 0 and aij ∈ S, ∀i, j}.
+
+       If n ( S1 ∪2 US3) = 125α, then α equals _______
+
+Q23.  If α = 1 + ∑6r=1(−3)r−1  12C2r−1 , then the distance of the point (12, √3) from the line αx −√3y + 1 = 0
+       is _________.
+
+                        be an ellipse. Ellipses E1 's are constructed such that their centres and eccentricities areQ24.Let E1 : x29 + y24 = 1
+    same as that of E1 , and the length of minor axis of Ei is the length of major axis of Ei+1(i ≥1). If Ai is the
+     area of the ellipse Ei , then π5 (∑∞i=1 Ai), is equal to
+
+         →       →   →Q25.Let →a = ^i +^j + ^k, b = 2^i + 2^j + ^k and d = →a × b. If→cis a vector such that →a ⋅→c= |→c|, |→c−2→a|2 = 8 and the
+        →          →   →                               π     angle between d and→cis                                                      , then |10 −3 b ⋅→c| + |d ×→c|2 is equal to                                    4
+
+Q26.Three infinitely long wires with linear charge density λ are placed along the x −axis, y-axis and z− axis
+      respectively. Which of the following denotes an equipotential surface?
+      (1) xyz = constant                                    (2) xy + yz + zx = constant
+      (3) (x2 + y2) (y2 + z2) (z2 + x2) = constant        (4) (x + y)(y + z)(z + x) = constant
+
+Q27.Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R Assertion
+     A: A sound wave has higher speed in solids than gases. Reason R: Gases have higher value of Bulk modulus
+     than solids. In the light of the above statements, choose the correct answer from the options given below        ⎪        ⎪
+
+--- Page 4 ---
+
+2025 (28 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+      (1) Both A and R are true but R is NOT the correct (2) A is true but R is false
+         explanation of A
+      (3) A is false but R is true                            (4) Both A and R are true and R is the correct
+                                                           explanation of A
+
+Q28.Two capacitors C1 and C2 are connected in parallel to a battery. Charge-time graph is shown below for the two
+      capacitors. The energy stored with them are U1 and U2 , respectively. Which of the given statements is true?
+
+
+
+
+
+      (1) C2 > C1, U2 < U1                                (2) C1 > C2, U1 > U2
+      (3) C1 > C2, U1 < U2                                (4) C2 > C1, U2 > U1
+
+Q29.A thin prism P1 with angle 4∘ made of glass having refractive index 1.54 , is combined with another thin prism
+    P2 made of glass having refractive index 1.72 to get dispersion without deviation. The angle of the prism P2 in
+     degrees is
+      (1) 3                                                  (2) 16/3
+      (3) 4                                                  (4) 1.5
+
+Q30.A particle of mass ' m ' and charge ' q  ' is fastened to one end ' A ' of a massless string having equilibrium
+     length l, whose other end is fixed at point ' O '. The whole system is placed on a frictionless horizontal plane
+     and is initially at rest. If uniform electric field is switched on along the direction as shown in figure, then the
+
+
+
+
+
+     speed of the particle when it crosses the x -axis is
+      (1) √qEl2 m                                             (2) √qElm
+      (3) √qEl4 m                                             (4) √2qElm
+
+Q31.Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R
+     Assertion A: In a central force field, the work done is independent of the path chosen. Reason R: Every force
+     encountered in mechanics does not have an associated potential energy. In the light of the above statements,
+     choose the most appropriate answer from the options given below
+
+--- Page 5 ---
+
+2025 (28 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+      (1) A is false but R is true                            (2) Both A and R are true but R is NOT the correct
+                                                           explanation of A
+      (3) A is true but R is false                            (4) Both A and R are true and R is the correct
+                                                           explanation of A
+
+Q32.Choose the correct nuclear process from the below options [p: proton, n : neutron, e− : electron, e+ : positron,
+     v : neutrino, ¯v : antineutrino]
+      (1) n →p + e+ + ¯v                                  (2) n →p + e+ + v
+      (3) n →p + e−+ v                                  (4) n →p + e−+ ¯v
+
+Q33.A hemispherical vessel is completely filled with a liquid of refractive index μ. A small coin is kept at the
+     lowest point (O) of the vessel as shown in figure. The minimum value of the refractive index of the liquid so
+      that a person can see the coin from point E (at the level of the vessel) is
+
+
+
+
+
+      (1) √3                                                (2) √3
+                                                                         2
+      (3) 3                                                             (4) √2           2
+
+Q34.A Carnot engine (E) is working between two temperatures 473 K and 273 K . In a new system two engines -
+     engine E1 works between 473 K to 373 K and engine E2 works between 373 K to 273 K . If η12, η1 and η2 are
+      the efficiencies of the engines E, E1 and E2 , respectively, then
+      (1) η12 = η1η2                                        (2) η12 ≥η1 + η2
+      (3) η12 = η1 + η2                                     (4) η12 < η1 + η2
+
+Q35.Consider a long thin conducting wire carrying a uniform current I. A particle having mass " M " and charge " q
+      " is released at a distance " a " from the wire with a speed v0 along the direction of current in the wire. The
+      particle gets attracted to the wire due to magnetic force. The particle turns round when it is at distance x from
+      the wire. The value of x is [ μ0 is vacuum permeability]
+      (1) ae−4πmvoqμoI                                            (2) a [1 − 2qμoImvo ]
+       −                                                                        2                    qμoI      (3) a [1               mv ]                                      (4) a
+
+Q36.A wire of resistance R is bent into an equilateral triangle and an identical wire is bent into a square. The ratio
+     of resistance between the two end points of an edge of the triangle to that of the square is Options
+      (1) 8/9                                                (2) 27/32
+      (3) 32/27                                             (4) 9/8
+
+Q37.In the experiment for measurement of viscosity ' η ' of given liquid with a ball having radius R, consider
+     following statements. A. Graph between terminal velocity V and R will be a parabola. B. The terminal
+      velocities of different diameter balls are constant for a given liquid. C. Measurement of terminal velocity is
+     dependent on the temperature. D. This experiment can be utilized to assess the density of a given liquid. E. If
+
+--- Page 6 ---
+
+2025 (28 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      balls are dropped with some initial speed, the value of η will change. Choose the correct answer from the
+     options given below:
+      (1) A, B and E Only                                  (2) B, D and E Only
+      (3) A, C and D Only                                 (4) C, D and E Only
+
+Q38.Due to presence of an em-wave whose electric component is given by E = 100 sin(ωt −kx)NC−1 , a cylinder
+     of length 200 cm holds certain amount of em-energy inside it. If another cylinder of same length but half
+     diameter than previous one holds same amount of em-energy, the magnitude of the electric field of the
+     corresponding em-wave should be modified as
+      (1) 400 sin(ωt −kx)NC−1                           (2) 200 sin(ωt −kx)NC−1
+      (3) 50 sin(ωt −kx)NC−1                             (4) 25 sin(ωt −kx)NC−1
+
+Q39.A bead of mass ' m ' slides without friction on the wall of a vertical circular hoop of radius ' R ' as shown in
+      figure. The bead moves under the combined action of gravity and a massless spring ( k ) attached to the bottom
+     of the hoop. The equilibrium length of the spring is ' R '. If the bead is released from top of the hoop with
+      (negligible) zero initial speed, velocity of bead, when the length of spring becomes ' R ', would be (spring
+
+
+
+
+
+     constant is ' k ', g is accleration due to gravity)
+      (1) √3Rg + kR2m                                      (2) 2√gR + kR2m
+      (3) √2Rg + kR2m                                      (4) √2Rg + 4kR2m
+
+Q40.Find the equivalent resistance between two ends of the following circuit
+
+
+
+
+
+      (1)  r                                                  (2)  r           9                                                            3
+      (3) r                                                   (4)  r                                                                        6
+
+Q41.Consider following statements: A. Surface tension arises due to extra energy of the molecules at the interior as
+     compared to the molecules at the surface, of a liquid. B. As the temperature of liquid rises, the coefficient of
+      viscosity increases. C. As the temperature of gas increases, the coefficient of viscosity increases D. The onset
+     of turbulence is determined by Reynold's number. E. In a steady flow two stream lines never intersect. Choose
+      the correct answer from the options given below:
+
+--- Page 7 ---
+
+2025 (28 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      (1) C, D, E Only                                      (2) A, D, E Only
+      (3) B, C, D Only                                      (4) A, B, C Only
+
+Q42.The center of mass of a thin rectangular plate (fig - x ) with sides of length a and b, whose mass per unit area
+
+
+
+
+
+     (σ) varies as σ = σ0xab  (where σ0 is a constant), would be
+      (1) ( 23 a, 2b )                                          (2) ( a2 , 2b )
+      (3) ( 13 a, 2b )                                          (4) ( 23 a, 23 b)
+
+Q43.Which of the following circuits has the same outpur as that of the given circuit?
+
+
+
+
+
+      (1)                                                    (2)
+
+
+      (3)                                                    (4)
+
+
+
+Q44.For a particular ideal gas which of the following graphs represents the variation of mean squared velocity of
+      the gas molecules with temperature?
+
+--- Page 8 ---
+
+2025 (28 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      (1)                                                    (2)
+
+
+
+
+
+      (3)                                                    (4)
+
+
+
+
+
+Q45.A proton of mass ' mp  ' has same energy as that of a photon of wavelength ' λ '. If the proton is moving at non-
+      relativistic speed, then ratio of its de Broglie wavelength to the wavelength of photon is.
+      (1) 1                                                  (2) 1             c √Emp                                                            c √2Emp
+      (3)  1                                                  (4) 1    E            2c √Emp                                                           c √ 2 mp
+
+Q46.A double slit interference experiment performed with a light of wavelength 600 nm forms an interference
+      fringe pattern on a screen with 10 th bright fringe having its centre at a distance of 10 mm from the central
+    maximum. Distance of the centre of the same 10th bright fringe from the central maximum when the source of
+      light is replaced by another source of wavelength 660 nm would be _________ mm .
+
+Q47.In a measurement, it is asked to find modulus of elasticity per unit torque applied on the system. The measured
+      quantity has dimension of [M aLbT c]. If b = −3, the value of c is ________
+
+Q48.A tiny metallic rectangular sheet has length and breadth of 5 mm and 2.5 mm , respectively. Using a specially
+     designed screw gauge which has pitch of 0.75 mm and 15 divisions in the circular scale, you are asked to find
+      the area of the sheet. In this measurement, the maximum fractional error will be  x  where x is _________.                                                                                                  100
+
+Q49.Two iron solid discs of negligible thickness have radii R1 and R2 and moment of intertia I1 and I2 ,
+      respectively. For R2 = 2R1 , the ratio of I1 and I2 would be 1/x, where x = ________ -
+
+Q50.The moment of inertia of a solid disc rotating along its diameter is 2.5 times higher than the moment of inertia
+     of a ring rotating in similar way. The moment of inertia of a solid sphere which has same radius as the disc and
+      rotating in similar way, is n times higher than the moment of inertia of the given ring. Here,
+     $\mathrm{n}=_________ Consider all the bodies have equal masses.
+
+Q51.Given below are two statements: Statement I : D-glucose pentaacetate reacts with 2, 4-dinitrophenylhydrazine
+     Statement II : Starch, on heating with concentrated sulfuric acid at 100∘C and 2-3 atmosphere pressure
+     produces glucose. In the light of the above statements, choose the correct answer from the options given below
+
+--- Page 9 ---
+
+2025 (28 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      (1) Statement I is false but Statement II is true       (2) Both Statement I and Statement II are false
+      (3) Both Statement I and Statement II are true        (4) Statement I is true but Statement II is false
+
+Q52.Both acetaldehyde and acetone (individually) undergo which of the following reactions? A. Iodoform Reaction
+     B. Cannizaro Reaction C. Aldol Condensation D. Tollen's Test E. Clemmensen Reduction Choose the correct
+     answer from the options given below:
+      (1) A, B and D Only                                  (2) C and E Only
+      (3) A, C and E Only                                  (4) B, C and D Only
+
+Q53.Which of the following oxidation reactions are carried out by both K2Cr2O7 and KMnO4 in acidic medium?
+     A. Γ−→I2 B. S 2−→S C. Fe2+ →Fe3+ D. Γ−→IO3− E. S2O32−→SO42− Choose the correct answer
+     from the options given below:
+      (1) C, D and E Only                                  (2) B, C and D Only
+      (3) A, D and E Only                                  (4) A, B and C Only
+
+Q54.A molecule (" P ") on treatment with acid undergoes rearrangement and gives ("Q"). ("Q") on ozonolysis
+     followed by reflux under alkaline condition gives (" R "). The structure of (" R ") is given below.
+
+
+
+
+
+    The structure of (" P′′ ) is
+      (1)                                                    (2)
+
+
+
+
+
+      (3)                                                    (4)
+
+--- Page 10 ---
+
+                                                                                                                                                                                                                                                                                                                                2025 (28 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+                                                                                                                                                                                                                                                                                                                                                    JEE Main 2025 January                                                                   MathonGo
+
+
+                                                                                                                                                                                                                                                                                                                                              Q55.The correct order of stability of following carbocations is :
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              (1) C > B > A > D                                  (2) A > B > C > D
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              (3) B > C > A > D                                  (4) C > A > B > D
+
+                                                                                                                                                                                                                                                                                                                                              Q56.The products A and B in the following reactions, respectively are
+                                                                                                                                                                                                                                                                                                                                                                                                  Ag−NO2                       AgCN
+−A ⟷CH3 −CH2 −CH2 −Br  → B
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              (1) CH3 −CH2 −CH2 −NO2, CH3 −CH2 −CH2 −CN
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              (2) CH3 −CH2 −CH2 −ONO, CH3 −CH2 −CH2 −NC
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              (3) CH3 −CH2 −CH2 −ONO, CH3 −CH2 −CH2 −CN
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              (4) CH3 −CH2 −CH2 −NO2, CH3 −CH2 −CH2 −NC
+
+                                                                                                                                                                                                                                                                                                                                                                   Q57.In a multielectron atom, which of the following orbitals described by three quantum numbers will have same
+                                                                                                                                                                                                                                                                                                                                                                                                              energy in absence of electric and magnetic fields? A. n = 1, l = 0, m1 = 0 B. n = 2, l = 0, m1 = 0 C.
+                                                                                                                                                                                                                                                                                                                                   n = 2, l = 1, m1 = 1 D. n = 3, l = 2, m1 = 1 E. n = 3, l = 2, m1 = 0 Choose the correct answer from the
+                                                                                                                                                                                                                                                                                                                                                                                                                                          options given below:
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              (1) B and C Only                                     (2) A and B Only
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              (3) C and D Only                                     (4) D and E Only
+
+                                                                                                                                                                                                                                                                                                                   Q58.A weak acid HA has degree of dissociation x . Which option gives the correct expression of ( pH pKa )?
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              (1) 0                                                  (2) log(1 + 2x)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              (3) log ( 1−xx )                                         (4) log ( 1−xx )
+
+                                                                                                                                                                                                                                                                                                                                              Q59.The molecules having square pyramidal geometry are
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              (1) BrF5&PCl5                                       (2) SbF5&PCl5
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              (3) SbF5&XeOF4                                    (4) BrF5&XeOF4
+
+                                                                                                                                                                                                                                                                                                                                                                                Q60.Consider the following elements In, Tl, Al, Pb, Sn and Ge . The most stable oxidation states of elements with
+                                                                                                                                                                                                                                                                                                                                                                                                                                                  highest and lowest first ionisation enthalpies, respectively, are
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              (1) +4 and +1                                         (2) +1 and +4
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              (3) +4 and +3                                         (4) +2 and +3
+
+--- Page 11 ---
+
+2025 (28 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q61.
+
+
+
+
+
+     For a given reaction R →P, t1/2 is related to [A]0 as given in table. Given: log 2 = 0.30 Which of the
+     following is true? A. The order of the reaction is 1/2. B. If [A]0 is 1 M , then t1/2 is 200√10 min C. The order
+     of the reaction changes to 1 if the concentration of reactant changes from 0.100 M to 0.500 M . D. t1/2 is 800
+    min for [A]0 = 1.6M Choose the correct answer from the options given below: Options
+      (1) A and C Only                                     (2) A, B and D Only
+      (3) C and D Only                                     (4) A and B Only
+
+Q62.Match the LIST-I with LIST-II
+
+
+
+
+
+     Choose the correct answer from the options given below:
+      (1) A-II, B-III, C-I, D-IV                             (2) A-III, B-IV, C-I, D-II
+      (3) A-IV, B-I, C-II, D-III                             (4) A-II, B-III, C-IV, D-I
+
+Q63.Given below are two statements: Statement I: In the oxalic acid vs KMnO4 (in the presence of dil H2SO4 )
+      titration the solution needs to be heated initially to 60∘C, but no heating is required in Ferrous ammonium
+     sulphate (FAS) vs KMnO4 titration (in the presence of dil H2SO4 ) Statement II: In oxalic acid vs KMnO4
+       titration, the initial formation of MnSO4 takes place at high temperature, which then acts as catalyst for further
+      reaction. In the case of FAS vs KMnO4 , heating oxidizes Fe2+ into Fe3+ by oxygen of air and error may be
+     introduced in the experiment. In the light of the above statements, choose the correct answer from the options
+     given below
+      (1) Both Statement I and Statement II are false       (2) Both Statement I and Statement II are true
+      (3) Statement I is false but Statement II is true       (4) Statement I is true but Statement II is false
+
+--- Page 12 ---
+
+2025 (28 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q64.The metal ion whose electronic configuration is not affected by the nature of the ligand and which gives a
+      violet colour in non-luminous flame under hot condition in borax bead test is
+      (1) Mn2+                                             (2) Cr3+
+      (3) Ni2+                                              (4) Ti3+
+
+Q65.
+
+
+
+    The compounds that produce CO2 with aqueous NaHCO3 solution are: A.
+
+
+
+
+     B.
+
+
+
+
+
+     C.
+
+
+
+
+
+     D.
+
+
+
+
+
+     E.
+     Choose the correct answer from the options given below:
+      (1) A, C and D Only                                  (2) A, B and E Only
+      (3) A and C Only                                     (4) A and B Only
+
+Q66.What is the freezing point depression constant of a solvent, 50 g of which contain 1 g non volatile solute
+     (molar mass 256 g mol−1 ) and the decrease in freezing point is 0.40 K ?
+      (1) 3.72 K kg mol−1                                  (2) 1.86 K kg mol−1
+      (3) 4.43 K kg mol−1                                  (4) 5.12 K kg mol−1
+
+--- Page 13 ---
+
+2025 (28 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q67.Given below are two statements:
+
+
+
+
+
+     involving lone pair of electrons on nitrogen. In the light of the above statements, choose the most appropriate
+     answer from the options given below
+      (1) Statement I is incorrect but Statement II is        (2) Statement I is correct but Statement II is
+         correct                                               incorrect
+      (3) Both Statement I and Statement II are correct     (4) Both Statement I and Statement II are incorrect
+
+Q68.Ice and water are placed in a closed container at a pressure of 1 atm and temperature 273.15 K . If pressure of
+      the system is increased 2 times, keeping temperature constant, then identify correct observation from following
+      (1) Volume of system increases .                      (2) The solid phase (ice) disappears completely.
+      (3) Liquid phase disappears completely.              (4) The amount of ice decreases.
+
+Q69.The incorrect decreasing order of atomic radii is
+      (1) Si > P > Cl > F                                 (2) Be > Mg > Al > Si
+      (3) Al > B > N > F                                 (4) Mg > Al > C > O
+
+Q70.Consider ' n ' is the number of lone pair of electrons present in the equatorial position of the most stable
+      structure of ClF3 . The ions from the following with ' n ' number of unpaired electrons are A. V3+ B. Ti3+ C.
+    Cu2+ D. Ni2+ E. Ti2+ Choose the correct answer from the options given below:
+      (1) A and C Only                                     (2) A, D and E Only
+      (3) B and D Only                                     (4) B and C Only
+
+Q71.The formation enthalpies, ΔHf⊖ for H(g) and O(g) are 220.0 and 250.0 kJ mol−1 , respectively, at 298.15 K ,
+     and ΔHf ⊖ for H2O(g) is −242.0 kJ mol−1 at the same temperature. The average bond enthalpy of the O −H
+     bond in water at 298.15 K is __________ kJmol−1 (nearest integer).
+
+Q72.The molarity of a 70% (mass / mass) aqueous solution of a monobasic acid (X) is __________ ×10−1
+     M(Nearest integer) [Given: Density of aqueous solution of (X) is 1.25 g mL−1 Molar mass of the acid is
+     70 g mol−1 ]
+
+--- Page 14 ---
+
+2025 (28 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q73.Consider the following sequence of reactions:
+
+
+
+
+
+     11.25 mg of chlorobenzene will produce __________ ×10−1mg of product B . (Consider the reactions result
+      in complete conversion.) [Given molar mass of C, H, O, N and Cl as 12, 1, 16, 14 and 35.5 g mol−1
+      respectively]
+
+Q74.Quantitative analysis of an organic compound (X) shows following \% composition. C : 14.5% Cl : 64.46\%
+     H: 1.8 \% (Empirical formula mass of the compound (X) is __________ ×10−1 (Given molar mass in gmol−1
+     of C : 12, H : 1, O : 16, Cl : 35.5 )
+
+Q75.Given below is the plot of the molar conductivity vs √ concentration for KCl in aqueous solution.
+
+
+
+
+
+       If, for the higher concentration of KCl solution, the resistance of the conductivity cell is 100Ω, then the
+      resistance of the same cell with the dilute solution is ' x ' Ω The value of x is __________ (Nearest integer)
+
+--- Page 15 ---
+
+2025 (28 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                   MathonGo
+
+
+ ANSWER KEYS
+
+1. (2)          2. (4)          3. (1)          4. (1)          5. (4)          6. (4)          7. (4)          8. (2)
+
+9. (1)         10. (2)        11. (3)        12. (2)        13. (3)        14. (2)        15. (1)        16. (1)
+
+17. (4)        18. (2)        19. (4)        20. (2)        21. (5)        22. (1613)    23. (5)        24. (54)
+
+25. (6)        26. (3)        27. (2)        28. (4)        29. (1)        30. (2)        31. (2)        32. (4)
+
+33. (4)        34. (4)        35. (1)        36. (3)        37. (3)        38. (2)        39. (1)        40. (1)
+
+41. (1)        42. (1)        43. (2)        44. (2)        45. (4)        46. (11)       47. (0)        48. (3)
+
+49. (16)       50. (4)        51. (1)        52. (3)        53. (4)        54. (4)        55. (4)        56. (4)
+
+57. (4)        58. (4)        59. (4)        60. (3)        61. (2)        62. (4)        63. (2)        64. (3)
+
+65. (1)        66. (4)        67. (3)        68. (2)        69. (2)        70. (2)        71. (466)      72. (125)
+
+73. (93)       74. (1655)    75. (150)

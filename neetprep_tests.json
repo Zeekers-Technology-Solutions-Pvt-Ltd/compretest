@@ -1,0 +1,1747 @@
+{
+  "source": "neetprep",
+  "fetched_at": "2026-09-17T11:26:35.213399+00:00",
+  "total_tests": 46,
+  "api_total_count": 46,
+  "tests": [
+    {
+      "test_id": "8784866",
+      "relay_id": "VGVzdDo4Nzg0ODY2",
+      "name": "ReNEET 2026 Exam Paper",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2026-06-21T12:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "PHYSICS",
+          "start_question": 1
+        },
+        {
+          "name": "CHEMISTRY",
+          "start_question": 46
+        },
+        {
+          "name": "BIOLOGY",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "8308739",
+      "relay_id": "VGVzdDo4MzA4NzM5",
+      "name": "NEET 2026 Exam Paper",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2026-05-03T11:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "PHYSICS",
+          "start_question": 1
+        },
+        {
+          "name": "CHEMISTRY",
+          "start_question": 46
+        },
+        {
+          "name": "BIOLOGY",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "5811326",
+      "relay_id": "VGVzdDo1ODExMzI2",
+      "name": "NEET 2025 Exam Paper",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2025-05-04T11:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "PHYSICS",
+          "start_question": 1
+        },
+        {
+          "name": "CHEMISTRY",
+          "start_question": 46
+        },
+        {
+          "name": "BIOLOGY",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "3577818",
+      "relay_id": "VGVzdDozNTc3ODE4",
+      "name": "NEET 2024 Exam Paper",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2024-05-06T11:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 200,
+      "total_questions": 200,
+      "duration_minutes": 200,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "Physics - Section A",
+          "start_question": 1
+        },
+        {
+          "name": "Physics - Section B",
+          "start_question": 36,
+          "question_count": 10
+        },
+        {
+          "name": "Chemistry - Section A",
+          "start_question": 51
+        },
+        {
+          "name": "Chemistry - Section B",
+          "start_question": 86,
+          "question_count": 10
+        },
+        {
+          "name": "Biology - 1 - Section A",
+          "start_question": 101
+        },
+        {
+          "name": "Biology - 1 - Section B",
+          "start_question": 136,
+          "question_count": 10
+        },
+        {
+          "name": "Biology - 2 - Section A",
+          "start_question": 151
+        },
+        {
+          "name": "Biology - 2 - Section B",
+          "start_question": 186,
+          "question_count": 10
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "5057800",
+      "relay_id": "VGVzdDo1MDU3ODAw",
+      "name": "NEET 2024 Exam Paper (180 Q)",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2024-05-05T14:30:10+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "PHYSICS",
+          "start_question": 1
+        },
+        {
+          "name": "CHEMISTRY",
+          "start_question": 46
+        },
+        {
+          "name": "BIOLOGY",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "3594338",
+      "relay_id": "VGVzdDozNTk0MzM4",
+      "name": "NEET 2024 Exam Paper - Jhajjar ",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2024-05-05T13:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 200,
+      "total_questions": 200,
+      "duration_minutes": 200,
+      "subjects": [],
+      "sections": [],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "5057836",
+      "relay_id": "VGVzdDo1MDU3ODM2",
+      "name": "NEET 2024 Exam Paper - Jhajjar (180 Q)",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2024-05-05T13:25:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "PHYSICS",
+          "start_question": 1
+        },
+        {
+          "name": "CHEMISTRY",
+          "start_question": 46
+        },
+        {
+          "name": "BIOLOGY",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "3725732",
+      "relay_id": "VGVzdDozNzI1NzMy",
+      "name": "NEET 2024 Exam Paper - (1563 RENEET) ",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2024-05-05T13:20:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 200,
+      "total_questions": 200,
+      "duration_minutes": 200,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "Physics - Section A",
+          "start_question": 1
+        },
+        {
+          "name": "Physics - Section B",
+          "start_question": 36,
+          "question_count": 10
+        },
+        {
+          "name": "Chemistry - Section A",
+          "start_question": 51
+        },
+        {
+          "name": "Chemistry - Section B",
+          "start_question": 86,
+          "question_count": 10
+        },
+        {
+          "name": "Biology - I - Section A",
+          "start_question": 101
+        },
+        {
+          "name": "Biology - I - Section B",
+          "start_question": 136,
+          "question_count": 10
+        },
+        {
+          "name": "Biology - II - Section A",
+          "start_question": 151
+        },
+        {
+          "name": "Biology - II - Section B",
+          "start_question": 186,
+          "question_count": 10
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "5057825",
+      "relay_id": "VGVzdDo1MDU3ODI1",
+      "name": "NEET 2024 Exam Paper - (1563 RENEET) [180 Q]",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2024-05-05T12:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "PHYSICS",
+          "start_question": 1
+        },
+        {
+          "name": "CHEMISTRY",
+          "start_question": 46
+        },
+        {
+          "name": "BIOLOGY",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "5057791",
+      "relay_id": "VGVzdDo1MDU3Nzkx",
+      "name": "NEET 2023 Exam Paper - Manipur (180 Q)",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2023-06-06T08:00:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "PHYSICS",
+          "start_question": 1
+        },
+        {
+          "name": "CHEMISTRY",
+          "start_question": 46
+        },
+        {
+          "name": "BIOLOGY",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "2568452",
+      "relay_id": "VGVzdDoyNTY4NDUy",
+      "name": "NEET 2023 Exam Paper - Manipur",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2023-06-06T08:00:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 200,
+      "total_questions": 200,
+      "duration_minutes": 200,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "Physics - Section A",
+          "start_question": 1
+        },
+        {
+          "name": "Physics - Section B",
+          "start_question": 36,
+          "question_count": 10
+        },
+        {
+          "name": "Chemistry - Section A",
+          "start_question": 51
+        },
+        {
+          "name": "Chemistry - Section B",
+          "start_question": 86,
+          "question_count": 10
+        },
+        {
+          "name": "Biology - I - Section A",
+          "start_question": 101
+        },
+        {
+          "name": "Biology - I - Section B",
+          "start_question": 136,
+          "question_count": 10
+        },
+        {
+          "name": "Biology - II - Section A",
+          "start_question": 151
+        },
+        {
+          "name": "Biology - II - Section B",
+          "start_question": 186,
+          "question_count": 10
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "5057766",
+      "relay_id": "VGVzdDo1MDU3NzY2",
+      "name": "NEET 2023 Exam Paper (180 Q)",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2023-05-07T11:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "PHYSICS",
+          "start_question": 1
+        },
+        {
+          "name": "CHEMISTRY",
+          "start_question": 46
+        },
+        {
+          "name": "BIOLOGY",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "2524911",
+      "relay_id": "VGVzdDoyNTI0OTEx",
+      "name": "NEET 2023 Exam Paper",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2023-05-07T11:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 200,
+      "total_questions": 200,
+      "duration_minutes": 200,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "Physics - Section A",
+          "start_question": 1
+        },
+        {
+          "name": "Physics - Section B",
+          "start_question": 36,
+          "question_count": 10
+        },
+        {
+          "name": "Chemistry - Section A",
+          "start_question": 51
+        },
+        {
+          "name": "Chemistry - Section B",
+          "start_question": 86,
+          "question_count": 10
+        },
+        {
+          "name": "Biology - I - Section A",
+          "start_question": 101
+        },
+        {
+          "name": "Biology - I - Section B",
+          "start_question": 136,
+          "question_count": 10
+        },
+        {
+          "name": "Biology - II - Section A",
+          "start_question": 151
+        },
+        {
+          "name": "Biology - II - Section B",
+          "start_question": 186,
+          "question_count": 10
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "5057738",
+      "relay_id": "VGVzdDo1MDU3NzM4",
+      "name": "NEET 2022 Exam Paper - Ganganagar (180 Q)",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2022-09-04T08:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "PHYSICS",
+          "start_question": 1
+        },
+        {
+          "name": "CHEMISTRY",
+          "start_question": 46
+        },
+        {
+          "name": "BIOLOGY",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "1854162",
+      "relay_id": "VGVzdDoxODU0MTYy",
+      "name": "NEET 2022 Exam Paper - Ganganagar",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2022-09-04T08:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 200,
+      "total_questions": 200,
+      "duration_minutes": 200,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "Physics - Section A",
+          "start_question": 1
+        },
+        {
+          "name": "Physics - Section B",
+          "start_question": 36,
+          "question_count": 10
+        },
+        {
+          "name": "Chemistry - Section A",
+          "start_question": 51
+        },
+        {
+          "name": "Chemistry - Section B",
+          "start_question": 86,
+          "question_count": 10
+        },
+        {
+          "name": "Biology - 1 - Section A",
+          "start_question": 101
+        },
+        {
+          "name": "Biology - 1 - Section B",
+          "start_question": 136,
+          "question_count": 10
+        },
+        {
+          "name": "Biology - 2 - Section A",
+          "start_question": 151
+        },
+        {
+          "name": "Biology - 2 - Section B",
+          "start_question": 186,
+          "question_count": 10
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "1776007",
+      "relay_id": "VGVzdDoxNzc2MDA3",
+      "name": "NEET 2022 Exam Paper",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2022-07-17T13:00:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 200,
+      "total_questions": 200,
+      "duration_minutes": 200,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "Physics - Section A",
+          "start_question": 1
+        },
+        {
+          "name": "Physics - Section B",
+          "start_question": 36,
+          "question_count": 10
+        },
+        {
+          "name": "Chemistry - Section A",
+          "start_question": 51
+        },
+        {
+          "name": "Chemistry - Section B",
+          "start_question": 86,
+          "question_count": 10
+        },
+        {
+          "name": "Biology - 1 - Section A",
+          "start_question": 101
+        },
+        {
+          "name": "Biology - 1 - Section B",
+          "start_question": 136,
+          "question_count": 10
+        },
+        {
+          "name": "Biology - 2 - Section A",
+          "start_question": 151
+        },
+        {
+          "name": "Biology - 2 - Section B",
+          "start_question": 186,
+          "question_count": 10
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "5057704",
+      "relay_id": "VGVzdDo1MDU3NzA0",
+      "name": "NEET 2022 Exam Paper (180 Q)",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2022-07-17T12:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "PHYSICS",
+          "start_question": 1
+        },
+        {
+          "name": "CHEMISTRY",
+          "start_question": 46
+        },
+        {
+          "name": "BIOLOGY",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "1780731",
+      "relay_id": "VGVzdDoxNzgwNzMx",
+      "name": "NEET 2022 Exam Paper - Abroad",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2022-07-17T08:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 200,
+      "total_questions": 200,
+      "duration_minutes": 200,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "Physics - Section A",
+          "start_question": 1
+        },
+        {
+          "name": "Physics - Section B",
+          "start_question": 36,
+          "question_count": 10
+        },
+        {
+          "name": "Chemistry - Section A",
+          "start_question": 51
+        },
+        {
+          "name": "Chemistry - Section B",
+          "start_question": 86,
+          "question_count": 10
+        },
+        {
+          "name": "Biology - 1 - Section A",
+          "start_question": 101
+        },
+        {
+          "name": "Biology - 1 - Section B",
+          "start_question": 136,
+          "question_count": 10
+        },
+        {
+          "name": "Biology - 2 - Section A",
+          "start_question": 151
+        },
+        {
+          "name": "Biology - 2 - Section B",
+          "start_question": 186,
+          "question_count": 10
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "5057728",
+      "relay_id": "VGVzdDo1MDU3NzI4",
+      "name": "NEET 2022 Exam Paper - Abroad (180 Q)",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2022-05-05T11:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "PHYSICS",
+          "start_question": 1
+        },
+        {
+          "name": "CHEMISTRY",
+          "start_question": 46
+        },
+        {
+          "name": "BIOLOGY",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "1153023",
+      "relay_id": "VGVzdDoxMTUzMDIz",
+      "name": "NEET 2021 Exam Paper",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2021-09-12T13:00:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 200,
+      "total_questions": 200,
+      "duration_minutes": 200,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "Physics - Section A",
+          "start_question": 1
+        },
+        {
+          "name": "Physics - Section B",
+          "start_question": 36,
+          "question_count": 10
+        },
+        {
+          "name": "Chemistry - Section A",
+          "start_question": 51
+        },
+        {
+          "name": "Chemistry - Section B",
+          "start_question": 86,
+          "question_count": 10
+        },
+        {
+          "name": "Biology - 1 - Section A",
+          "start_question": 101
+        },
+        {
+          "name": "Biology - 1 - Section B",
+          "start_question": 136,
+          "question_count": 10
+        },
+        {
+          "name": "Biology - 2 - Section A",
+          "start_question": 151
+        },
+        {
+          "name": "Biology - 2 - Section B",
+          "start_question": 186,
+          "question_count": 10
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "5057522",
+      "relay_id": "VGVzdDo1MDU3NTIy",
+      "name": "NEET 2021 Exam Paper (180 Q)",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2021-09-12T12:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "PHYSICS",
+          "start_question": 1
+        },
+        {
+          "name": "CHEMISTRY",
+          "start_question": 46
+        },
+        {
+          "name": "BIOLOGY",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "364364",
+      "relay_id": "VGVzdDozNjQzNjQ=",
+      "name": "NEET 2020 Exam (Covid Re-exam)",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2020-09-19T18:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 91
+        },
+        {
+          "name": "Physics",
+          "start_question": 136
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "5738917",
+      "relay_id": "VGVzdDo1NzM4OTE3",
+      "name": "NEET 2020 Exam (Covid Re-exam) (180 Q)",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2020-09-18T18:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "PHYSICS",
+          "start_question": 1
+        },
+        {
+          "name": "CHEMISTRY",
+          "start_question": 46
+        },
+        {
+          "name": "BIOLOGY",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "45168",
+      "relay_id": "VGVzdDo0NTE2OA==",
+      "name": "NEET 2020 Exam Paper",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2020-09-13T14:00:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Physics",
+        "Chemistry"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Physics",
+          "start_question": 91
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 136
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "5738891",
+      "relay_id": "VGVzdDo1NzM4ODkx",
+      "name": "NEET 2020 Exam Paper (180 Q)",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2020-09-13T13:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "PHYSICS",
+          "start_question": 1
+        },
+        {
+          "name": "CHEMISTRY",
+          "start_question": 46
+        },
+        {
+          "name": "BIOLOGY",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "30571",
+      "relay_id": "VGVzdDozMDU3MQ==",
+      "name": "NEET 2019 Exam Paper (Odisha)",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2019-07-29T18:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 91
+        },
+        {
+          "name": "Physics",
+          "start_question": 136
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "5774747",
+      "relay_id": "VGVzdDo1Nzc0NzQ3",
+      "name": "NEET 2019 Exam Paper (Odisha) (180 Q)",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2019-07-28T18:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "PHYSICS",
+          "start_question": 1
+        },
+        {
+          "name": "CHEMISTRY",
+          "start_question": 46
+        },
+        {
+          "name": "BIOLOGY",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "5774688",
+      "relay_id": "VGVzdDo1Nzc0Njg4",
+      "name": "NEET 2019 Exam Paper (180 Q)",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2019-05-05T11:30:53+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "PHYSICS",
+          "start_question": 1
+        },
+        {
+          "name": "CHEMISTRY",
+          "start_question": 46
+        },
+        {
+          "name": "BIOLOGY",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "419",
+      "relay_id": "VGVzdDo0MTk=",
+      "name": "NEET 2019 Exam Paper",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2019-05-05T11:30:53+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 91
+        },
+        {
+          "name": "Physics",
+          "start_question": 136
+        }
+      ],
+      "syllabus": "<p>NEET 2019 Exam Paper</p>\r\n",
+      "pdf_url": null
+    },
+    {
+      "test_id": "348",
+      "relay_id": "VGVzdDozNDg=",
+      "name": "NEET 2018 Exam Paper",
+      "exam": "NEET",
+      "year": 2018,
+      "started_at": "2018-05-14T18:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 91
+        },
+        {
+          "name": "Physics",
+          "start_question": 136
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "347",
+      "relay_id": "VGVzdDozNDc=",
+      "name": "NEET 2017 Exam Paper",
+      "exam": "NEET",
+      "year": 2017,
+      "started_at": "2017-06-14T18:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 91
+        },
+        {
+          "name": "Physics",
+          "start_question": 136
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "350",
+      "relay_id": "VGVzdDozNTA=",
+      "name": "NEET 2016 Phase 2 Paper",
+      "exam": "NEET",
+      "year": 2016,
+      "started_at": "2016-09-14T18:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 91
+        },
+        {
+          "name": "Physics",
+          "start_question": 136
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "359",
+      "relay_id": "VGVzdDozNTk=",
+      "name": "AIPMT 2016 (NEET Phase 1)",
+      "exam": "AIPMT",
+      "year": 2016,
+      "started_at": "2016-05-14T18:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 91
+        },
+        {
+          "name": "Physics",
+          "start_question": 136
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "366",
+      "relay_id": "VGVzdDozNjY=",
+      "name": "NEET 2015 Re-exam Paper",
+      "exam": "NEET",
+      "year": 2015,
+      "started_at": "2015-08-14T18:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 91
+        },
+        {
+          "name": "Physics",
+          "start_question": 136
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "367",
+      "relay_id": "VGVzdDozNjc=",
+      "name": "NEET 2015 Exam Paper",
+      "exam": "NEET",
+      "year": 2015,
+      "started_at": "2015-05-14T18:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 91
+        },
+        {
+          "name": "Physics",
+          "start_question": 136
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "370",
+      "relay_id": "VGVzdDozNzA=",
+      "name": "AIPMT 2014",
+      "exam": "AIPMT",
+      "year": 2014,
+      "started_at": "2014-05-14T18:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 91
+        },
+        {
+          "name": "Physics",
+          "start_question": 136
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "372",
+      "relay_id": "VGVzdDozNzI=",
+      "name": "AIPMT 2013",
+      "exam": "AIPMT",
+      "year": 2013,
+      "started_at": "2013-06-07T18:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 91
+        },
+        {
+          "name": "Physics",
+          "start_question": 136
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "2537026",
+      "relay_id": "VGVzdDoyNTM3MDI2",
+      "name": "NEET 2013 Exam Paper - Karnataka",
+      "exam": "NEET",
+      "year": null,
+      "started_at": "2013-05-07T11:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 180,
+      "total_questions": 180,
+      "duration_minutes": 180,
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology"
+      ],
+      "sections": [
+        {
+          "name": "Physics",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 46
+        },
+        {
+          "name": "Biology",
+          "start_question": 91
+        }
+      ],
+      "syllabus": null,
+      "pdf_url": null
+    },
+    {
+      "test_id": "377",
+      "relay_id": "VGVzdDozNzc=",
+      "name": "AIPMT 2012",
+      "exam": "AIPMT",
+      "year": 2102,
+      "started_at": "2012-06-14T18:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 200,
+      "total_questions": 200,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 101
+        },
+        {
+          "name": "Physics",
+          "start_question": 151
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "919437",
+      "relay_id": "VGVzdDo5MTk0Mzc=",
+      "name": "AIPMT MAINS (2012)",
+      "exam": "AIPMT",
+      "year": null,
+      "started_at": "2012-05-09T18:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 120,
+      "total_questions": 120,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 61
+        },
+        {
+          "name": "Physics",
+          "start_question": 91
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "383",
+      "relay_id": "VGVzdDozODM=",
+      "name": "AIPMT 2011",
+      "exam": "AIPMT",
+      "year": 2011,
+      "started_at": "2011-05-20T06:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 200,
+      "total_questions": 199,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 101
+        },
+        {
+          "name": "Physics",
+          "start_question": 151
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "384",
+      "relay_id": "VGVzdDozODQ=",
+      "name": "AIPMT 2010",
+      "exam": "AIPMT",
+      "year": 2010,
+      "started_at": "2010-05-15T17:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 200,
+      "total_questions": 200,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 101
+        },
+        {
+          "name": "Physics",
+          "start_question": 151
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "387",
+      "relay_id": "VGVzdDozODc=",
+      "name": "AIPMT 2009",
+      "exam": "AIPMT",
+      "year": 2009,
+      "started_at": "2009-06-15T17:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 200,
+      "total_questions": 200,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 101
+        },
+        {
+          "name": "Physics",
+          "start_question": 151
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "388",
+      "relay_id": "VGVzdDozODg=",
+      "name": "AIPMT 2008",
+      "exam": "AIPMT",
+      "year": 2008,
+      "started_at": "2008-06-15T17:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 200,
+      "total_questions": 200,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 101
+        },
+        {
+          "name": "Physics",
+          "start_question": 151
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "396",
+      "relay_id": "VGVzdDozOTY=",
+      "name": "AIPMT 2007",
+      "exam": "AIPMT",
+      "year": 2007,
+      "started_at": "2007-05-15T17:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 200,
+      "total_questions": 200,
+      "duration_minutes": 180,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 101
+        },
+        {
+          "name": "Physics",
+          "start_question": 151
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    },
+    {
+      "test_id": "398",
+      "relay_id": "VGVzdDozOTg=",
+      "name": "AIPMT 2006",
+      "exam": "AIPMT",
+      "year": 2006,
+      "started_at": "2006-06-15T17:30:00+00:00",
+      "can_start": true,
+      "free": true,
+      "num_questions": 200,
+      "total_questions": 200,
+      "duration_minutes": 200,
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "sections": [
+        {
+          "name": "Biology",
+          "start_question": 1
+        },
+        {
+          "name": "Chemistry",
+          "start_question": 101
+        },
+        {
+          "name": "Physics",
+          "start_question": 151
+        }
+      ],
+      "syllabus": "",
+      "pdf_url": null
+    }
+  ]
+}

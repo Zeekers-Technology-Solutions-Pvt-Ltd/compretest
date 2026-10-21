@@ -1,0 +1,654 @@
+
+
+--- Page 1 ---
+
+2025 (29 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+                      t (t2 −9t + 20)dt, 1 ≤x ≤5. If the range of f is [α, β], then 4(α + β) equals :Q1. Let f(x) = ∫t0
+     (1) 253                                                (2) 154
+     (3) 125                                                (4) 157
+
+                      →Q2.    Let ^a be a unit vector perpendicular to the vectors b = ^i −2^j + 3^k and→c= 2^i + 3^j −^k, and makes an angle of
+
+                                                                        α    cos−1 (−13 ) with the vector ^i + ^j + ^k. If ^a makes an angle of π3 with the vector ^i + α^j + ^k, then the value of
+     is :
+     (1) √6                                                 (2) −√6
+     (3) −√3                                               (4) √3
+
+Q3. If for the solution curve y = f(x) of the differential equation  dydx + (tan x)y = (1+22+secsec xx)2 ,
+   x ∈( −π2  , π2 ), f ( π3 ) = √310 , then f ( π4 ) is equal to :
+     (1)  √3+1                                             (2) 5−√3
+         10(4+√3)                                           2√2
+     (3)  9√3+3                                             (4) 4−√2
+         10(4+√3)                                                      14
+
+Q4. Let P be the foot of the perpendicular from the point (1, 2, 2) on the line L : x−11 = y+1−1 = z−22   . Let the line       →r = (−^i + ^j −2^k) + λ(^i −^j + ^k), λ ∈R, intersect the line L at Q . Then 2(PQ)2 is equal to :
+     (1) 25                                                  (2) 19
+     (3) 29                                                  (4) 27
+
+Q5. Let A = [aij] be a matrix of order 3 × 3, with aij = (√2)i+j . If the sum of all the elements in the third row of
+   A2 is α + β√2, α, β ∈Z, then α + β is equal to :
+     (1) 280                                                (2) 224
+     (3) 210                                                (4) 168
+
+Q6. Let the line x + y = 1 meet the axes of x and y at A and B, respectively. A right angled triangle AMN is
+    inscribed in the triangle OAB , where O is the origin and the points M and N lie on the lines OB and AB,
+     respectively. If the area of the triangle AMN is 4                                                      of the area of the triangle OAB and AN : NB = λ : 1, then                                                            9
+    the sum of all possible value(s) of is λ :
+     (1) 2                                                   (2) 5                                                                       2
+     (3) 1                                                   (4) 13          2                                                             6
+
+Q7. If all the words with or without meaning made using all the letters of the word "KANPUR" are arranged as in a
+     dictionary, then the word at 440th position in this arrangement, is :
+     (1) PRNAUK                                          (2) PRKANU
+     (3) PRKAUN                                          (4) PRNAKU
+
+Q8. If the set of all a ∈R, for which the equation 2x2 + (a −5)x + 15 = 3a has no real root, is the interval (α, β),
+    and X = {x ∈Z : α < x < β}, then ∑x∈X x2 is equal to :
+     (1) 2109                                               (2) 2129
+     (3) 2119                                               (4) 2139
+
+Q9. Let A = [aij] be a 2 × 2 matrix such that aij ∈{0, 1} for all i and j. Let the random variable X denote the
+    possible values of the determinant of the matrix A . Then, the variance of X is :
+
+--- Page 2 ---
+
+2025 (29 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+     (1) 3                                                   (2) 5          4                                                            8
+     (3) 3                                                   (4) 1          8                                                            4
+
+Q10.Let the function f(x) = (x2 + 1) x2 −ax + 2 + cos |x| be not differentiable at the two points x = α = 2
+     and x = β . Then the distance of the point (α, β) from the line 12x + 5y + 10 = 0 is equal to :
+      (1) 5                                                  (2) 4
+      (3) 3                                                  (4) 2
+
+Q11.Let the area enclosed between the curves |y| = 1 −x2 and x2 + y2 = 1 be α. If 9α = βπ + γ; β, γ are
+      integers, then the value of |β −γ| equals.
+      (1) 27                                                 (2) 33
+      (3) 15                                                 (4) 18
+
+Q12.The remainder, when 7103 is divided by 23 , is equal to :
+      (1) 6                                                  (2) 17
+      (3) 9                                                  (4) 14
+
+Q13.If αx + βy = 109 is the equation of the chord of the ellipse x29 + y24 = 1                                                                                                                                 , whose mid point is ( 52 , 12 ), then
+    α + β is equal to :
+      (1) 58                                                 (2) 46
+      (3) 37                                                 (4) 72
+
+Q14.If the domain of the function log5 (18x −x2 −77) is (α, β) and the domain of the function
+                                 is (γ, δ), then α2 + β2 + γ 2 is equal to :      log(x−1)         ( 2x2+3x−2x2−3x−4 )
+      (1) 195                                                (2) 179
+      (3) 186                                                (4) 174
+
+Q15.Let a circle C pass through the points (4, 2) and (0, 2), and its centre lie on 3x + 2y + 2 = 0. Then the length
+     of the chord, of the circle C , whose mid-point is (1, 2), is :
+      (1) √3                                                (2) 2√2
+      (3) 2√3                                               (4) 4√2
+
+Q16.Let a straight line L pass through the point P(2, −1, 3) and be perpendicular to the lines x−12 = y+11 = z−3−2
+     and x−3             1 = y−23 = z+24   . If the line L intersects the yz -plane at the point Q , then the distance between the
+      points P and Q is :
+      (1) √10                                               (2) 2√3
+      (3) 2                                                  (4) 3
+
+Q17.Bag 1 contains 4 white balls and 5 black balls, and Bag 2 contains n white balls and 3 black balls. One ball is
+     drawn randomly from Bag 1 and transferred to Bag 2. A ball is then drawn randomly from Bag 2. If the
+      probability, that the ball drawn is white, is 29/45, then n is equal to :
+      (1) 6                                                  (2) 3
+      (3) 5                                                  (4) 4      ∣∣
+
+--- Page 3 ---
+
+2025 (29 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q18.Let α, β(α ≠β) be the values of m , for which the equations x + y + z = 1; x + 2y + 4z = m and
+    x + 4y + 10z = m2 have infinitely many solutions. Then the value of ∑10n=1 (nα + nβ) is equal to :
+      (1) 3080                                              (2) 560
+      (3) 3410                                              (4) 440
+
+Q19.Let S = N ∪{0}. Define a relation R from S to R by : R = {(x, y) : loge y = x loge ( 25 ), x ∈ S, y ∈R}
+     Then, the sum of all the elements in the range of R is equal to :
+      (1) 10                                                 (2) 3            9                                                           2
+      (3) 5                                                  (4) 5           2                                                            3
+
+Q20.If sin x + sin2 x = 1, x ∈(0, π2 ), then
+     (cos12 x + tan12 x) + 3 (cos10 x + tan10 x + cos8 x + tan8 x) + (cos6 x + tan6 x) is equal to :
+      (1) 4                                                  (2) 1
+      (3) 3                                                  (4) 2
+
+
+                 π
+Q21.If 24 ∫ 0 4 (sin 4x − 12π + [2 sin x])dx = 2π + α, where [⋅] denotes the greatest integer function, then α is
+     equal to _______.
+
+Q22.Let a1, a2, … , a2024 be an Arithmetic Progression such that
+     a1 + (a5 + a10 + a15 + … + a2020) + a2024 = 2233. Then a1 + a2 + a3 + … + a2024 is equal to _______
+
+
+                                                   1                                                                     2
+                                                                     3 , then α is equal to ________                (3x +                                                                       t = 5eα ( 85 )Q23.If limt→0 (∫10                     5)tdx)
+
+Q24.Let y2 = 12x be the parabola and S be its focus. Let PQ be a focal chord of the parabola such that
+    (SP)(SQ) = 1474  . Let C be the circle described taking PQ as a diameter. If the equation of a circle C is
+     64x2 + 64y2 −αx −64√3y = β , then β −α is equal to ________.
+
+Q25.Let integers a, b ∈[−3, 3] be such that a + b ≠0. Then the number of all possible ordered pairs (a, b), for
+                         z + 1   ω     ω2
+     which             z−a = 1 and  ω    z + ω2    1  = 1, z ∈C, where ω and ω2 are the roots of x2 + x + 1 = 0, is             z+b
+                        ω2     1     z + ω
+     equal to ________.
+
+Q26.Given below are two statements. One is labelled as Assertion (A) and the other is labelled as Reason (R).
+
+
+
+
+
+     Assertion (A) :
+     Three identical spheres of same mass undergo one dimensional motion as shown in figure with initial
+      velocities vA = 5 m/s, vB = 2 m/s, vC = 4 m/s. If we wait sufficiently long for elastic collision to happen,
+     then vA = 4 m/s, vB = 2 m/s, vC = 5 m/s will be the final velocities. Reason (R): In an elastic collision    ∣∣                                 ∣                            ∣               ∣
+
+--- Page 4 ---
+
+2025 (29 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+     between identical masses, two objects exchange their velocities. In the light of the above statements, choose
+      the correct answer from the options given below :
+      (1) (A) is false but (R) is true                         (2) Both (A) and (R) are true but (R) is NOT the
+                                                               correct explanation of (A)
+      (3) Both (A) and (R) are true and (R) is the correct   (4) (A) is true but (R) is false
+         explanation of (A)
+
+Q27.Two identical symmetric double convex lenses of focal length f are cut into two equal parts L1, L2 by AB
+     plane and L3, L4 by XY plane as shown in figure respectively. The ratio of focal lengths of lenses L1 and L3
+
+
+
+
+
+       is
+      (1) 1:1                                                (2) 1:2
+      (3) 1:4                                                (4) 2:1
+
+Q28.Two bodies A and B of equal mass are suspended from two massless springs of spring constant k1 and k2 ,
+      respectively. If the bodies oscillate vertically such that their amplitudes are equal, the ratio of the maximum
+      velocity of A to the maximum velocity of B is
+      (1) k1                                                 (2)            k2                                √k1k2
+      (3)                                                    (4) k2                                                                            k1      √k2k1
+
+Q29.Given below are two statements. One is labelled as Assertion (A) and the other is labelled as Reason (R).
+     Assertion (A) : With the increase in the pressure of an ideal gas, the volume falls off more rapidly in an
+     isothermal process in comparison to the adiabatic process. Reason (R) : In isothermal process, PV = constant,
+     while in adiabatic process PVγ = constant. Here γ is the ratio of specific heats, P is the pressure and V is the
+     volume of the ideal gas. In the light of the above statements, choose the correct answer from the options given
+     below :
+      (1) Both (A) and (R) are true and (R) is the correct   (2) Both (A) and (R) are true but (R) is NOT the
+         explanation of (A)                                   correct explanation of (A)
+      (3) (A) is true but (R) is false                         (4) (A) is false but (R) is true
+
+--- Page 5 ---
+
+2025 (29 Jan Shift 2)
+
+JEE Main 2025 January
+
+Q30.
+
+The truth table for the circuit given below is : 
+
+(1)
+(2)
+
+(3)
+(4)
+
+energy, the material should have
+
+(1) high thermal conductivity and high electrical
+
+conductivity
+
+(3) high thermal conductivity and low electrical
+
+conductivity
+
+Q32.
+
+Match List - I with List - II. 
+
+Choose the correct answer from the options given below :
+
+m(t)
+(v)
+dm
+
+dt ∝√v
+
+following relationship is true?
+
+Q31.The difference of temperature in a material can convert heat energy into electrical energy. To harvest the heat
+
+(1) (A)-(I), (B)-(III), (C)-(II), (D)-(IV)
+(2) (A)-(IV), (B)-(II), (C)-(III), (D)-(I)
+
+(3) (A)-(II), (B)-(IV), (C)-(I), (D)-(III)
+(4) (A)-(II), (B)-(I), (C)-(IV), (D)-(III)
+
+Q33.A sand dropper drops sand of mass 
+ on a conveyer belt at a rate proportional to the square root of speed
+
+ of the belt, i.e. 
+. If P is the power delivered to run the belt at constant speed then which of the
+
+JEE Main Previous Year Paper
+
+MathonGo
+
+(2) low thermal conductivity and low electrical
+
+conductivity
+
+(4) low thermal conductivity and high electrical
+
+conductivity
+
+
+--- Page 6 ---
+
+                                                                                                                                                                                                                                                                                                                            2025 (29 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+                                                                                                                                                                                                                                                                                                                                                JEE Main 2025 January                                                                   MathonGo
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (1) P ∝√v                                           (2) P ∝v
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (3) P2 ∝v5                                           (4) P2 ∝v3
+
+                                                                                                                                                                                                                                                                                                                                                           Q34.
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                             Three equal masses m are kept at vertices (A, B, C) of an equilateral triangle of side a in free space. At t = 0,
+−−−−−−→     →      →   → →   →                                                                                                                                                                                                                                                                                                                                                                                                                             they are given an initial velocity →VA = V0AC, →VB = V0BA and →VC = V0CB . Here, AC, CB and BA are unit
+                                                                                                                                                                                                                                                                                                                                                                                                                                              vectors along the edges of the triangle. If the three masses interact gravitationally, then the magnitude of the
+                                                                                                                                                                                                                                                                                                                                                                                                                                                     net angular momentum of the system at the point of collision is :
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (1) 3amV0                                            (2) 32 a mV0
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (3) √3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            2  a mV0                                        (4) 12 a mV0
+
+                                                                                                                                                                                                                                                                                                                                          Q35.The number of spectral lines emitted by atomic hydrogen that is in the 4th energy level, is
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (1) 3                                                  (2) 1
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (3) 6                                                  (4) 0
+
+                                                                                                                                                                                                                                                                                                                Q36.A convex lens made of glass (refractive index = 1.5 ) has focal length 24 cm in air. When it is totally
+                                                                                                                                                                                                                                                                                                                                                                        immersed in water (refractive index = 1.33 ), its focal length changes to
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (1) 24 cm                                             (2) 96 cm
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (3) 48 cm                                             (4) 72 cm
+
+                                                                                                                                                                                                                                                                                                                                                               Q37.In an experiment with photoelectric effect, the stopping potential,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (1) increases with increase in the intensity of the     (2) decreases with increase in the intensity of the
+                                                                                                                                                                                                                                                                                                                                                                                                                                                            incident light                                        incident light
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (3) increases with increase in the wavelength of the  (4) is ( 1e ) times the maximum kinetic energy of the
+                                                                                                                                                                                                                                                                                                                                                                                                                                                            incident light                                      emitted photoelectrons
+
+                                                                                                                                                                                                                                                                                                                Q38.A capacitor, C1 = 6μ F is charged to a potential difference of V0 = 5 V using a 5 V battery. The battery is
+                                                                                                                                                                                                                                                                                                                                                                    removed and another capacitor, C2 = 12μ F is inserted in place of the battery. When the switch 'S' is closed,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                     the charge flows between the capacitors for some time until equilibrium condition is reached. What are the
+
+--- Page 7 ---
+
+2025 (29 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+     charges (q1 and q2) on the capacitors C1 and C2 when equilibrium condition is reached.
+
+
+
+
+
+      (1) q1 = 10μC, q2 = 20μC                           (2) q1 = 30μC, q2 = 15μC
+      (3) q1 = 20μC, q2 = 10μC                           (4) q1 = 15μC, q2 = 30μC
+
+Q39.A plane electromagnetic wave propagates along the +x direction in free space. The components of the electric       field, →E and magnetic field, →B vectors associated with the wave in Cartesian frame are
+      (1) Ex, By                                            (2) Ey, Bz
+      (3) Ez, By                                            (4) Ey, Bx
+
+Q40.A cup of coffee cools from 90∘C to 80∘C in t minutes when the room temperature is 20∘C. The time taken by
+      the similar cup of coffee to cool from 80∘C to 60∘C at the same room temperature is :
+      (1) 13           10 t                                                (2) 1013 t
+      (3)           13            5 t                                                (4) 135 t
+
+Q41.
+
+
+
+
+
+    Two concave refracting surfaces of equal radii of curvature and refractive index 1.5 face each other in air as
+    shown in figure. A point object O is placed midway, between P and B . The separation between the images of
+   O, formed by each refracting surface is :
+      (1) 0.214 R                                           (2) 0.411 R
+      (3) 0.124 R                                           (4) 0.114 R
+
+Q42.
+
+
+
+
+
+   A poly-atomic molecule ( CV = 3R, CP = 4R, where R is gas constant) goes from phase space point
+   A (PA = 105 Pa, VA = 4 × 10−6 m3) to point B (PB = 5 × 104 Pa, VB = 6 × 10−6 m3) to point
+
+--- Page 8 ---
+
+2025 (29 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+   C (PC = 104 Pa, VC = 8 × 10−6 m3). A to B is an adiabatic path and B to C is an isothermal path. The net
+     heat absorbed per unit mole by the system is :
+      (1) 500R(ln 3 + ln 4)                                 (2) 450R(ln 4 −ln 3)
+      (3) 500R ln 2                                          (4) 400R ln 4
+
+Q43.Match List - I with List - II.
+      List - I                                                    List - II
+     (A) Magnetic induction                                             (I) Ampere meter 2
+     (B) Magnetic intensity                                               (II) Weber
+     (C) Magnetic flux                                                    (III) Gauss
+     (D) Magnetic moment                                    (IV) Ampere/meter
+      (1) (A)-(I), (B)-(II), (C)-(III), (D)-(IV)               (2) (A)-(III), (B)-(IV), (C)-(I), (D)-(II)
+      (3) (A)-(III), (B)-(II), (C)-(I), (D)-(IV)               (4) (A)-(III), (B)-(IV), (C)-(II), (D)-(I)
+
+Q44.A point charge causes an electric flux of −2 × 104Nm2C−1 to pass through a spherical Gaussian surface of 8.0
+    cm radius, centred on the charge. The value of the point charge is : (Given ϵ0 = 8.85 × 10−12C2 N−1 m−2 )
+      (1) 15.7 × 10−8C                                     (2) 17.7 × 10−8C
+      (3) −15.7 × 10−8C                                   (4) −17.7 × 10−8C
+
+Q45.An electric dipole is placed at a distance of 2 cm from an infinite plane sheet having positive charge density σo
+
+
+
+
+
+         . Choose the correct option from the following.
+      (1) Potential energy and torque both are maximum.  (2) Torque on dipole is zero and net force is directed
+                                                away from the sheet.
+      (3) Torque on dipole is zero and net force acts        (4) Potential energy of dipole is minimum and torque
+        towards the sheet.                                           is zero.
+
+Q46.The magnetic field inside a 200 turns solenoid of radius 10 cm is 2.9 × 10−4Tesla. If the solenoid carries a
+      current of 0.29 A , then the length of the solenoid is ________ πcm .
+
+Q47.A parallel plate capacitor consisting of two circular plates of radius 10 cm is being charged by a constant
+      current of 0.15 A . If the rate of change of potential difference between the plates is 7 × 108 V/s then the
+      integer value of the distance between the parallel plates is ( Take, ϵ0 = 9 × 10−12 mF , π = 227 ) ________ μm .
+
+--- Page 9 ---
+
+2025 (29 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q48.Two planets, A and B are orbiting a common star in circular orbits of radii RA and RB , respectively, with
+   RB = 2RA . The planet B is 4√2 times more massive than planet A . The ratio ( LBLA ) of angular momentum
+    (LB) of planet B to that of planet A (LA) is closest to integer ________.
+
+Q49.Two cars P and Q are moving on a road in the same direction. Accleration of car P increases linearly with
+     time whereas car Q moves with a constant accleration. Both cars cross each other at time t = 0, for the first
+      time. The maximum possible number of crossing(s) (including the crossing at t = 0) is ________.
+
+Q50.A physical quantity Q is related to four observables a, b, c, d as follows : Q = ab4cd where,
+     a = (60 ± 3)Pa; b = (20 ± 0.1)m; c = (40 ± 0.2)Nsm−2 and d = (50 ± 0.1)m , then the percentage error in
+   Q is            x   , where x = ________ .            1000
+
+Q51.Consider the equilibrium CO( g) + 3H2( g) ⇌CH4( g) + H2O( g) If the pressure applied over the system
+      increases by two fold at constant temperature then (A) Concentration of reactants and products increases. (B)
+     Equilibrium will shift in forward direction. (C) Equilibrium constant increases since concentration of products
+      increases. (D) Equilibrium constant remains unchanged as concentration of reactants and products remain
+     same. Choose the correct answer from the options given below :
+      (1) (A), (B) and (C) only                              (2) (A) and (B) only
+      (3) (A), (B) and (D) only                             (4) (B) and (C) only
+
+Q52.Drug X becomes ineffective after 50% decomposition. The original concentration of drug in a bottle was
+    16mg/mL which becomes 4mg/mL in 12 months. The expiry time of the drug in months is __________
+    Assume that the decomposition of the drug follows first order kinetics.
+      (1) 2                                                  (2) 6
+      (3) 12                                                 (4) 3
+
+Q53. O2 gas will be evolved as a product of electrolysis of : (A) an aqueous solution of AgNO3 using silver
+      electrodes. (B) an aqueous solution of AgNO3 using platinum electrodes. (C) a dilute solution of H2SO4 using
+     platinum electrodes. (D) a high concentration solution of H2SO4 using platinum electrodes. Choose the correct
+     answer from the options given below :
+      (1) (A) and (C) only                                  (2) (B) and (C) only
+      (3) (A) and (D) only                                  (4) (B) and (D) only
+
+Q54.Identify the homoleptic complexes with odd number of d electrons in the central metal : (A) [FeO4]2− (B)
+     [Fe(CN)6]3− (C) [Fe(CN)5NO]2− (D) [CoCl4]2− (E) [Co(H2O)3 F3] Choose the correct answer from the
+     options given below :
+      (1) (A), (B) and (D) only                             (2) (C) and (E) only
+      (3) (B) and (D) only                                  (4) (A), (C) and (E) only
+
+Q55.Which one of the following, with HBr will give a phenol?
+
+--- Page 10 ---
+
+2025 (29 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      (1)                                                    (2)
+
+
+
+
+      (3)                                                    (4)
+
+
+
+
+Q56.Given below are two statements : Statement (I) : NaCl is added to the ice at 0∘C, present in the ice cream box
+      to prevent the melting of ice cream. Statement (II) : On addition of NaCl to ice at 0∘C, there is a depression in
+      freezing point. In the light of the above statements, choose the correct answer from the options given below :
+      (1) Both Statement I and Statement II are false       (2) Statement I is false but Statement II is true
+      (3) Statement I is true but Statement II is false       (4) Both Statement I and Statement II are true
+
+Q57.Match List - I with List - II :
+
+
+
+
+
+     Choose the correct answer from the options given below :
+      (1) (A)-(III), (B)-(II), (C)-(IV), (D)-(I)               (2) (A)-(II), (B)-(III), (C)-(IV), (D)-(I)
+      (3) (A)-(III), (B)-(I), (C)-(IV), (D)-(II)               (4) (A)-(IV), (B)-(III), (C)-(II), (D)-(I)
+
+Q58.For hydrogen like species, which of the following graphs provides the most appropriate representation of E vs
+    Z plot for a constant n ? [E: Energy of the stationary state, Z : atomic number, n = principal quantum number]
+      (1)                                                    (2)
+
+
+
+
+
+      (3)                                                    (4)
+
+
+
+
+
+Q59.Which one of the following reaction sequences will give an azo dye?
+
+--- Page 11 ---
+
+2025 (29 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      (1)
+
+
+
+
+      (2)
+
+
+
+
+
+      (3)
+
+
+
+
+
+      (4)
+
+
+
+
+
+Q60.Identify the essential amino acids from below : (A) Valine (B) Proline (C) Lysine (D) Threonine (E) Tyrosine
+     Choose the correct answer from the options given below :
+      (1) (A), (C) and (E) only                              (2) (A), (C) and (D) only
+      (3) (C), (D) and (E) only                              (4) (B), (C) and (E) only
+
+Q61.The calculated spin-only magnetic moments of K3 [Fe(OH)6] and K4 [Fe(OH)6] respectively are :
+      (1) 3.87 and 4.90 B.M.                                (2) 4.90 and 5.92 B.M.
+      (3) 4.90 and 4.90 B.M.                                (4) 5.92 and 4.90 B.M.
+
+Q62.The type of oxide formed by the element among Li, Na, Be, Mg, B and Al that has the least atomic radius is :
+      (1) A2O                                              (2) A2O3
+      (3) AO2                                               (4) AO
+
+Q63.Total number of sigma ( σ )     and pi(π)     bonds respectively present in hex-1-en-4-yne are :
+      (1) 3 and 13                                           (2) 11 and 3
+      (3) 13 and 3                                           (4) 14 and 3
+
+Q64.First ionisation enthalpy values of first four group 15 elements are given below. Choose the correct value for
+      the element that is a main component of apatite family :
+      (1) 1402 kJ mol−1                                    (2) 834 kJ mol−1
+      (3) 1012 kJ mol−1                                    (4) 947 kJ mol−1
+
+Q65.Given below are two statements : Statement (I) : On nitration of m-xylene with HNO3, H2SO4 followed by
+      oxidation, 4-nitrobenzene-1,3-dicarboxylic acid is obtained as the major product. Statement (II) : −CH3 group
+       is o/p-directing while −NO2 group is m-directing group. In the light of the above statements, choose the
+      correct answer from the options given below :
+
+--- Page 12 ---
+
+2025 (29 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      (1) Both Statement I and Statement II are false       (2) Statement I is false but Statement II is true
+      (3) Statement I is true but Statement II is false       (4) Both Statement I and Statement II are true
+
+Q66.Which among the following halides will generate the most stable carbocation in the nucleophilic substitution
+      reaction?
+      (1)                                                    (2)
+
+
+
+
+
+      (3)                                                    (4)
+
+
+
+
+
+Q67.Given below are two statements : Statement (I) : It is impossible to specify simultaneously with arbitrary
+      precision, both the linear momentum and the position of a particle. Statement (II) : If the uncertainty in the
+     measurement of position and uncertainty in measurement of momentum are equal for an electron, then the
+
+                                                                        1      uncertainty in the measurement of velocity is                                                                                                           . In the light of the above statements, choose the                                           m                       ⩾√hπ × 2
+      correct answer from the options given below :
+      (1) Statement I is false but Statement II is true       (2) Both Statement I and Statement II are false
+      (3) Both Statement I and Statement II are true        (4) Statement I is true but Statement II is false
+
+Q68.0.1 M solution of KI reacts with excess of H2SO4 and KIO3 solutions. According to equation
+    5I−+ IO−3 + 6H+ →3I2 + 3H2O Identify the correct statements : (A) 200 mL of KI solution reacts with
+     0.004 mol of KIO3 (B) 200 mL of KI solution reacts with 0.006 mol of H2SO4 (C) 0.5 L of KI solution
+     produced 0.005 mol of I2 (D) Equivalent weight of KIO3 is equal to (  Molecular5 weight  ) Choose the correct
+     answer from the options given below :
+      (1) (A) and (D) only                                  (2) (C) and (D) only
+      (3) (B) and (C) only                                  (4) (A) and (B) only
+
+Q69.Given below are two statements : Statement (I): In partition chromatography, stationary phase is thin film of
+      liquid present in the inert support. Statement (II) : In paper chromatography, the material of paper acts as a
+      stationary phase. In the light of the above statements, choose the correct answer from the options given below :
+      (1) Statement I is true but Statement II is false       (2) Statement I is false but Statement II is true
+      (3) Both Statement I and Statement II are false       (4) Both Statement I and Statement II are true
+
+Q70.If  C (diamond ) →C (graphite ) + XkJmol−1 C( diamond ) + O2( g) →CO2( g) + YkJmol−1 C
+      (graphite) +O2( g) →CO2( g) + ZkJmol−1 at constant temperature. Then
+      (1) X=-Y+Z                                           (2) -X=Y+Z
+      (3) X=Y+Z                                           (4) X=Y-Z
+
+Q71.In the sulphur estimation, 0.20 g of a pure organic compound gave 0.40 g of barium sulphate. The percentage
+     of sulphur in the compound is ______ ×10−1% . (Molar mass : O = 16, S = 32, Ba = 137 in gmol−1 )
+
+--- Page 13 ---
+
+2025 (29 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+Q72.Isomeric hydrocarbons →   negative Baeyer's test (Molecular formula C9H12 ) The total number of
+     isomers from above with four different non-aliphatic substitution sites is -
+
+Q73.Consider the following low-spin complexes K3 [Co(NO2)6], K4 [Fe(CN)6],
+    K3 [Fe(CN)6], Cuu2 [Fe(CN)6] and Zn2 [Fe(CN)6] The sum of the spin-only magnetic moment values of
+     complexes having yellow colour is. _____ B.M. (answer in nearest integer)
+
+Q74.In the Claisen-Schmidt reaction to prepare, dibenzalacetone from 5.3 g of benzaldehyde, a total of 3.51 g of
+     product was obtained. The percentage yield in this reaction was ______ %.
+
+Q75.Total number of non bonded electrons present in NO2− ion based on Lewis theory is
+
+--- Page 14 ---
+
+2025 (29 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                   MathonGo
+
+
+ ANSWER KEYS
+
+1. (4)          2. (2)          3. (4)          4. (4)          5. (2)          6. (1)          7. (3)          8. (4)
+
+9. (3)         10. (3)        11. (2)        12. (4)        13. (1)        14. (3)        15. (3)        16. (4)
+
+17. (1)        18. (4)        19. (4)        20. (4)        21. (12)       22. (11132)   23. (64)       24. (1328)
+
+25. (10)       26. (1)        27. (2)        28. (2)        29. (1)        30. (4)        31. (4)        32. (3)
+
+33. (3)        34. (3)        35. (3)        36. (2)        37. (4)        38. (1)        39. (2)        40. (4)
+
+41. (4)        42. (2)        43. (4)        44. (4)        45. (4)        46. (8)        47. (1320)    48. (8)
+
+49. (3)        50. (7700)    51. (2)        52. (2)        53. (2)        54. (3)        55. (3)        56. (4)
+
+57. (3)        58. (1)        59. (1)        60. (2)        61. (4)        62. (2)        63. (3)        64. (3)
+
+65. (4)        66. (3)        67. (3)        68. (1)        69. (1)        70. (4)        71. (275)      72. (2)
+
+73. (0)        74. (60)       75. (12)

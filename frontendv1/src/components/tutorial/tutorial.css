@@ -1,0 +1,161 @@
+.tutorial-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: auto;
+}
+
+.tutorial-dim {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tutorial-ring {
+  animation: tutorial-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes tutorial-pulse {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: 0.45; }
+}
+
+.tutorial-tooltip {
+  position: fixed;
+  width: 320px;
+  max-width: 88vw;
+  /* Belt-and-braces alongside the JS clamping in TutorialOverlay.jsx's
+     computeTooltipPosition(): that math positions the card using a rough
+     220px height estimate (TOOLTIP_HEIGHT), so a step with an unusually
+     long body could still render taller than the space the clamp assumed
+     and push the Skip/Back/Next row below the viewport with no way to
+     scroll to it. Capping the card's own height and letting the body text
+     (not the header/actions) scroll internally keeps the action row
+     reachable no matter how long a step's text turns out to be. */
+  max-height: min(480px, calc(100vh - 24px));
+  display: flex;
+  flex-direction: column;
+  padding: 18px 18px 14px;
+  z-index: 10000;
+  font-family: inherit;
+  color: var(--text);
+  animation: tutorial-fade-in 0.18s ease-out;
+}
+
+@keyframes tutorial-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.tutorial-tooltip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.tutorial-step-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text3);
+  letter-spacing: 0.02em;
+}
+
+.tutorial-close {
+  background: none;
+  border: none;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text3);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.tutorial-close:hover {
+  background: var(--bg3);
+  color: var(--text);
+}
+
+.tutorial-title {
+  margin: 4px 0 6px;
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.tutorial-body {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text2);
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.tutorial-progress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.tutorial-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border2);
+  transition: background 0.15s, width 0.15s;
+}
+.tutorial-dot.active {
+  background: var(--accent);
+  width: 16px;
+  border-radius: 3px;
+}
+
+.tutorial-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.tutorial-actions-right {
+  display: flex;
+  gap: 8px;
+}
+
+.tutorial-btn {
+  border: none;
+  border-radius: 0.75rem;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), opacity var(--transition), color var(--transition);
+}
+
+.tutorial-btn-primary {
+  background: var(--accent);
+  color: #04121a;
+}
+.tutorial-btn-primary:hover {
+  opacity: 0.88;
+}
+
+.tutorial-btn-secondary {
+  background: var(--bg3);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.tutorial-btn-secondary:hover {
+  background: var(--card2);
+}
+
+.tutorial-btn-ghost {
+  background: none;
+  color: var(--text3);
+}
+.tutorial-btn-ghost:hover {
+  color: var(--text2);
+}

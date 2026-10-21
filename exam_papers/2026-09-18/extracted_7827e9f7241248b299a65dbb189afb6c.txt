@@ -1,0 +1,621 @@
+
+
+--- Page 1 ---
+
+2025 (24 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q1. Group A consists of 7 boys and 3 girls, while group B consists of 6 boys and 5 girls. The number of ways, 4
+    boys and 4 girls can be invited for a picnic if 5 of them must be from group A and the remaining 3 from group
+  B, is equal to :
+     (1) 8750                                               (2) 9100
+     (3) 8925                                               (4) 8575
+
+Q2.                   x + 2y −3z = 2
+     If the system of equations 2x + λy + 5z = 5   has infinitely many solutions, then λ + μ is equal to :
+                        14x + 3y + μz = 33
+     (1) 13                                                  (2) 10
+     (3) 12                                                  (4) 11
+
+                                                               andQ3. Let A = {x             ∈(0, π) −{ π2 } : log(2/π) | sin x| + log(2/π) | cos x| = 2}
+   B = {x ⩾0 : √x(√x −4) −3|√x −2| + 6 = 0}. Then n(A ∪B) is equal to :
+     (1) 4                                                   (2) 8
+     (3) 6                                                   (4) 2
+
+Q4. The area of the region enclosed by the curves y = ex, y = |ex −1| and y-axis is:
+     (1) 1 −loge 2                                          (2) loge 2
+     (3) 1 + loge 2                                          (4) 2 loge 2 −1
+
+                                                                 y2Q5. The equation of the chord, of the ellipse x2                            = 1, whose mid-point is (3, 1) is :                                                    25 + 16
+     (1) 48x + 25y = 169                                  (2) 5x + 16y = 31
+     (3) 25x + 101y = 176                                 (4) 4x + 122y = 134
+
+Q6. Let the points ( 112 , α) lie on or inside the triangle with sides x + y = 11, x + 2y = 16 and 2x + 3y = 29. Then
+    the product of the smallest and the largest values of α is equal to :
+     (1) 44                                                  (2) 22
+     (3) 33                                                  (4) 55
+
+Q7. Let f : (0, ∞) →R be a function which is differentiable at all points of its domain and satisfies the condition
+    x2f ′(x) = 2xf(x) + 3, with f(1) = 4. Then 2f(2) is equal to :
+     (1) 39                                                  (2) 19
+     (3) 29                                                  (4) 23
+
+Q8. If 7 = 5 + 17 (5 + α) + 721 (5 + 2α) + 731 (5 + 3α)+   ∞, then the value of α is :
+     (1) 6                                                   (2) 6          7
+     (3) 1                                                   (4) 1          7
+
+Q9. Let [x] denote the greatest integer function, and let m and n respectively be the numbers of the points, where the
+    function f(x) = [x] + |x −2|, −2 < x < 3, is not continuous and not differentiable. Then m + n is equal to :
+     (1) 6                                                   (2) 8
+     (3) 9                                                   (4) 7
+
+Q10.Let A = [aij] be a square matrix of order 2 with entries either 0 or 1 . Let E be the event that A is an invertible
+      matrix. Then the probability P(E) is :
+
+--- Page 2 ---
+
+2025 (24 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+      (1)  3                                                  (2) 5           16                                                           8
+      (3) 3                                                  (4) 1           8                                                            8
+Q11.Let the position vectors of three vertices of a triangle be 4→p + →q −3→r, −5→p + →q + 2→r and 2→p−→q+ 2→r. If the                                                                                                                         →p+→q+→r     position vectors of the orthocenter and the circumcenter of the triangle are                                                                         and α→p + β→q + γ→r                                                                                              4
+      respectively, then α + 2β + 5γ is equal to :
+      (1) 3                                                  (2) 4
+      (3) 1                                                  (4) 6
+
+           →          →Q12.Let →a = 3^i −^j + 2^k, b =→a× (^i −2^k) and→c= b × ^k. Then the projection of→c−2^j on →a is :
+      (1) 2√14                                             (2) √14
+      (3) 3√7                                               (4) 2√7
+
+Q13. The number of real solution(s) of the equation x2 + 3x + 2 = min{|x −3|, |x + 2|} is :
+      (1) 1                                                  (2) 0
+      (3) 2                                                  (4) 3
+
+Q14. The function f : (−∞, ∞) →(−∞, 1), defined by f(x) = 2x−2−x2x+2−x  is :
+      (1) Neither one-one nor onto                       (2) Onto but not one-one
+      (3) Both one-one and onto                          (4) One-one but not onto
+
+Q15. In an arithmetic progression, if S40 = 1030 and S12 = 57, then S30 −S10 is equal to :
+      (1) 525                                                (2) 510
+      (3) 515                                                (4) 505
+
+Q16.Suppose A and B are the coefficients of 30th and 12th terms respectively in the binomial expansion of
+     (1 + x)2n−1 . If 2 A = 5 B , then n is equal to :
+      (1) 22                                                 (2) 20
+      (3) 21                                                 (4) 19
+
+Q17.Let (2, 3) be the largest open interval in which the function f(x) = 2 loge(x −2) −x2 + ax + 1 is strictly
+      increasing and (b, c) be the largest open interval, in which the function g(x) = (x −1)3(x + 2 −a)2 is strictly
+      decreasing. Then 100(a + b −c) is equal to :
+      (1) 420                                                (2) 360
+      (3) 160                                                (4) 280
+
+Q18.                      a +  sinx x     1        b
+     For some a, b, let f(x) =    a     1 +  sinx x     b       , x ≠0, limx→0 f(x) = λ + μa + νb. Then
+                             a        1     b +  sinx x
+     (λ + μ + ν)2 is equal to :
+      (1) 16                                                 (2) 25
+      (3) 9                                                  (4) 36
+
+Q19.If the equation of the parabola with vertex V ( 32 , 3) and the directrix x + 2y = 0 is
+    αx2 + βy2 −γxy −30x −60y + 225 = 0, then α + β + γ is equal to :                                      ∣                                       ∣
+
+--- Page 3 ---
+
+2025 (24 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      (1) 7                                                  (2) 9
+      (3) 8                                                  (4) 6
+
+                                                             (1+β2)                                                                                     (1+γ2)                                                                                                             (1+α2)
+                                                                                                                                          is                            +                                        +                                                     +Q20.If α > β > γ > 0, then the expression cot−1 {β                                                            (α−β) }                                  + cot−1 {γ                                                                                       (β−γ) }                                              + cot−1 {α                                                                                                              (γ−α) }
+     equal to :
+      (1) π                                                  (2) 0
+      (3) π           2 −(α + β + γ)                                 (4) 3π
+
+                                                                 L.Q21.Let P be the image of the point Q(7, −2, 5) in the line L : x−12 = y+13 = 4z and R(5, p, q) be a point on
+    Then the square of the area of △PQR is ________.
+
+                                                             x + 1 + C, where C is theQ22.If ∫2x2+5x+9 dx = x√x2 + x + 1 + α√x2 + x + 1 + β loge x + 12 + √x2 +         √x2+x+1
+     constant of integration, then α + 2β is equal to     _______.
+
+Q23.Let y = y(x) be the solution of the differential equation 2 cos x dxdy = sin 2x −4y sin x, x ∈(0, π2 ). If
+     y ( π3 ) = 0, then y′ ( π4 ) + y ( π4 ) is equal to     ________.
+
+Q24.Number of functions f : {1, 2, … , 100} →{0, 1}, that assign 1 to exactly one of the positive integers less
+     than or equal to 98 , is equal to ________.
+
+                                                            y2
+                       +                          = 1 be two hyperbolas having length of latus rectums 15√2 and             = 1 and H2 : −x2Q25.Let H1 : x2a2 −y2b2                                        A2                                                 B2
+                                                   and e2 respectively. If the product of the lengths of    12√5 respectively. Let their ecentricities be e1 = √52
+      their transverse axes is 100√10, then 25e22 is equal to ________.
+
+Q26.Which of the following figure represents the relation between Celsius and Fahrenheit temperatures ?
+      (1)                                                    (2)
+
+
+
+
+
+      (3)                                                    (4)      ∣∣
+
+--- Page 4 ---
+
+2025 (24 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+Q27.The position vector of a moving body at any instant of time is given as →r =                          . The magnitude                                                                                     (5t2^i −5t^j)m
+     and direction of velocity at t = 2 s is,
+      (1) 5√15 m/s, making an angle of tan−1 4 with - ve (2) 5√15 m/s, making an angle of tan−1 4 with + ve
+      Y axis                          X axis
+      (3) 5√17 m/s, making an angle of tan−1 4 with + ve (4) 5√17 m/s, making an angle of tan−1 4 with - ve
+    X axis                                Y axis
+
+Q28.The output of the circuit is low (zero) for :
+
+
+
+
+
+     (A) X = 0, Y = 0 (B) X = 0, Y = 1 (C) X = 1, Y = 0 (D) X = 1, Y = 1 Choose the correct answer from the
+     options given below :
+      (1) (B), (C) and (D) only                              (2) (A), (B) and (C) only
+      (3) (A), (C) and (D) only                             (4) (A), (B) and (D) only
+
+Q29.Young's double slit inteference apparatus is immersed in a liquid of refractive index 1.44. It has slit separation
+     of 1.5 mm . The slits are illuminated by a parallel beam of light whose wavelength in air is 690 nm . The
+     fringe-width on a screen placed behind the plane of slits at a distance of 0.72 m , will be :
+      (1) 0.23 mm                                          (2) 0.33 mm
+      (3) 0.63 mm                                          (4) 0.46 mm
+
+Q30.The magnitude of heat exchanged by a system for the given cyclic process ABCA (as shown in figure) is (in SI
+
+
+
+
+
+      unit) :
+      (1) 5π                                                 (2) 40π
+      (3) 10π                                                (4) zero
+
+Q31.A long straight wire of a circular cross-section with radius ' a ' carries a steady current I . The current I is
+     uniformly distributed across this cross-section. The plot of magnitude of magnetic field B with distance r from
+      the centre of the wire is given by
+
+--- Page 5 ---
+
+2025 (24 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      (1)                                                    (2)
+
+
+
+
+
+      (3)                                                    (4)
+
+
+
+
+
+Q32.In photoelectric effect, the stopping potential (V0)v/s frequency (ν) curve is plotted. ( h is the Planck's
+     constant and ϕ0 is work function of metal ) (A) V0v/sν is linear. (B) The slope of V0v/sν curve = ϕ0h (C) h
+     constant is related to the slope of V0v/sν line. (D) The value of electric charge of electron is not required to
+     determine h using the V0v/sν curve. (E) The work function can be estimated without knowing the value of h.
+     Choose the correct answer from the options given below :
+      (1) (C) and (D) only                                  (2) (A), (C) and (E) only
+      (3) (A), (B) and (C) only                              (4) (D) and (E) only
+
+Q33.A solid sphere and a hollow sphere of the same mass and of same radius are rolled on an inclined plane. Let
+      the time taken to reach the bottom by the solid sphere and the hollow sphere be t1 and t2 , respectively, then
+      (1) t1 > t2                                            (2) t1 = t2
+      (3) t1 < t2                                            (4) t1 = 2t2
+
+Q34.A small uncharged conducting sphere is placed in contact with an identical sphere but having 4 × 10−8C
+     charge and then removed to a distance such that the force of repulsion between them is 9 × 10−3 N . The
+      distance between them is (Take   1  as 9 × 109inSI units)                                              4πϵo
+      (1) 3 cm                                              (2) 2 cm
+      (3) 4 cm                                              (4) 1 cm
+
+--- Page 6 ---
+
+2025 (24 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q35.
+
+
+
+
+
+   N equally spaced charges each of value q , are placed on a circle of radius R . The circle rotates about its axis
+     with an angular velocity ω as shown in the figure. A bigger Amperian loop B encloses the whole circle where
+     as a smaller Amperian loop A encloses a small segment. The difference between enclosed currents, IA −IB ,
+      for the given Amperian loops is
+      (1) 2π       N qω                                              (2) N22π qω
+      (3) N          π qω                                              (4) 2πN qω
+
+Q36.A particle oscillates along the x-axis according to the law, x(t) = x0 sin2 ( 2t ) where x0 = 1 m . The kinetic
+     energy (K) of the particle as a function of x is correctly represented by the graph
+      (1)                                                    (2)
+
+
+
+
+
+      (3)                                                    (4)
+
+
+
+
+
+Q37.A photograph of a landscape is captured by a drone camera at a height of 18 km . The size of the camera film
+       is 2 cm × 2 cm and the area of the landscape photographed is 400 km2 . The focal length of the lens in the
+     drone camera is :
+      (1) 1.8 cm                                             (2) 0.9 cm
+      (3) 2.8 cm                                             (4) 2.5 cm
+
+--- Page 7 ---
+
+2025 (24 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q38.
+
+
+
+
+
+      (1) Kq2                                                                                                  0 (3 −√2)            a                  0 (4 −2√2)                                    (2) Kq2a
+      (3) Kq2                                                                                                  0 (3√2 −2)            a                  0 (4√2 −2)                                    (4) Kq2a
+
+Q39.Arrange the following in the ascending order of wavelength (λ) : (A) Microwaves (λ1) (B) Ultraviolet rays
+     (λ2) (C) Infrared rays (λ3) (D) X-rays (λ4) Choose the most appropriate answer from the options given below
+        :
+      (1) λ4 < λ3 < λ2 < λ1                               (2) λ3 < λ4 < λ2 < λ1
+      (3) λ4 < λ3 < λ1 < λ2                               (4) λ4 < λ2 < λ3 < λ1
+
+Q40.The energy E and momentum p of a moving body of mass m are related by some equation. Given that c
+      represents the speed of light, identify the correct equation
+      (1) E2 = pc2 + m2c2                                 (2) E2 = p2c2 + m2c2
+      (3) E2 = pc2 + m2c4                                 (4) E2 = p2c2 + m2c4
+
+Q41.The temperature of a body in air falls from 40∘C to 24∘C in 4 minutes. The temperature of the air is 16∘C. The
+     temperature of the body in the next 4 minutes will be:
+      (1) 14            3 ∘C                                              (2) 423 ∘C
+      (3) 28            3 ∘C                                              (4) 563 ∘C
+
+Q42.A solid sphere is rolling without slipping on a horizontal plane. The ratio of the linear kinetic energy of the
+      centre of mass of the sphere and rotational kinetic energy is :
+      (1) 3                                                  (2) 4           4                                                            3
+      (3) 5                                                  (4) 2           2                                                            5
+
+Q43.In a Young's double slit experiment, three polarizers are kept as shown in the figure. The transmission axes of
+    P1 and P2 are orthogonal to each other. The polarizer P3 covers both the slits with its transmission axis at 45∘
+      to those of P1 and P2 . An unpolarized light of wavelength λ and intensity I0 is incident on P1 and P2 . The
+
+--- Page 8 ---
+
+2025 (24 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+      intensity at a point after P3 where the path difference between the light waves from s1 and s2 is λ3 , is
+
+
+
+
+
+      (1)  I0                                                 (2)  I0            2                                                            4
+      (3)  I0                                                             (4) I0           3
+
+Q44.Given below are two statements. One is labelled as Assertion (A) and the other is labelled as Reason (R).
+     Assertion (A) : In an insulated container, a gas is adiabatically shrunk to half of its initial volume. The
+     temperature of the gas decreases. Reason (R): Free expansion of an ideal gas is an irreversible and an adiabatic
+      process. In the light of the above statements, choose the correct answer from the options given below :
+      (1) Both (A) and (R) are true but (R) is NOT the   (2) (A) is false but (R) is true
+         correct explanation of (A)
+      (3) (A) is true but (R) is false                         (4) Both (A) and (R) are true and (R) is the correct
+                                                           explanation of (A)
+
+Q45.Given below are two statements. One is labelled as Assertion (A) and the other is labelled as Reason (R).
+     Assertion (A) : A electron in a certain region of uniform magnetic field is moving with constant velocity in a
+      straight line path. Reason (R): The magnetic field in that region is along the direction of velocity of the
+      electron. In the light of the above statements, choose the correct answer from the options given below :
+      (1) (A) is true but (R) is false                         (2) Both (A) and (R) are true but (R) is NOT the
+                                                               correct explanation of (A)
+      (3) Both (A) and (R) are true and (R) is the correct (4) (A) is false but (R) is true
+         explanation of (A)
+
+Q46.The ratio of the power of a light source S1 to that the light source S2 is 2. S1 is emitting 2 × 1015 photons per
+     second at 600 nm . If the wavelength of the source S2 is 300 nm , then the number of photons per second
+     emitted by S2 is … … ×1014 .
+
+--- Page 9 ---
+
+2025 (24 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q47.
+
+
+
+
+
+   A string of length L is fixed at one end and carries a mass of M at the other end. The mass makes ( π3 )
+      rotations per second about the vertical axis passing through end of the string as shown. The tension in the
+      string is … … ML.
+
+Q48.The increase in pressure required to decrease the volume of a water sample by 0.2% is P × 105Nm−2 . Bulk
+     modulus of water is 2.15 × 109Nm−2 . The value of P is … …
+
+Q49.A tightly wound long solenoid carries a current of 1.5 A . An electron is executing uniform circular motion
+      inside the solenoid with a time period of 75 ns . The number of turns per metre in the solenoid is … … -.
+     [Take mass of electron me = 9 × 10−31 kg, charge of electron |qe| = 1.6 × 10−19C,
+     μ0 = 4π × 10−7 N , 1 ns = 10−9                       A2              s]
+
+Q50.Acceleration due to gravity on the surface of earth is ' g '. If the diameter of earth is reduced to one third of its
+      original value and mass remains unchanged, then the acceleration due to gravity on the surface of the earth is
+  … … g.
+
+Q51.For hydrogen atom, the orbital/s with lowest energy is/are : (A) 4 s (B) 3px (C) 3 dx2−y2 (D) 3 dz2 (E) 4pz
+     Choose the correct answer from the options given below :
+      (1) (B), (C) and (D) only                              (2) (A) and (E) only
+      (3) (A) only                                           (4) (B) only
+
+Q52.Match List - I with List - II.
+
+
+
+
+
+     Choose the correct answer from the options given below :
+      (1) (A) −(III), (B) −(I), (C) −(IV), (D) −(II)    (2) (A) −(III), (B) −(I), (C) −(II), (D) −(IV)
+      (3) (A) −(IV), (B) −(II), (C) −(III), (D) −(I)    (4) (A) −(II), (B) −(IV), (C) −(I), (D) −(III)
+
+Q53.Given below are two statements : Statement (I): Experimentally determined oxygen-oxygen bond lengths in
+      the O3 are found to be same and the bond length is greater than that of a O = O (double bond) but less than
+
+--- Page 10 ---
+
+2025 (24 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      that of a single (O −O) bond. Statement (II) : The strong lone pair-lone pair repulsion between oxygen atoms
+       is solely responsible for the fact that the bond length in ozone is smaller than that of a double bond (O = O)
+     but more than that of a single bond (O −O). In the light of the above statements, choose the correct answer
+     from the options given below :
+      (1) Both Statement I and Statement II are false       (2) Statement I is false but Statement II is true
+      (3) Statement I is true but Statement II is false       (4) Both Statement I and Statement II are true
+
+Q54.When Ethane-1,2-diamine is added progressively to an aqueous solution of Nickel (II) chloride, the sequence
+     of colour change observed will be :
+      (1) Violet → Blue → Pale Blue → Green            (2) Pale Blue → Blue → Green → Violet
+      (3) Green → Pale Blue → Blue → Violet             (4) Pale Blue → Blue → Violet → Green
+
+Q55.Given below are two statements :
+     Statement (I) : The first ionization energy of Pb is greater than that of Sn .
+     Statement (II) : The first ionization energy of Ge is greater than that of Si .
+     In the light of the above statements, choose the correct answer from the options given below :
+      (1) Statement I is false but Statement II is true       (2) Statement I is true but Statement II is false
+      (3) Both Statement I and Statement II are true        (4) Both Statement I and Statement II are false
+
+Q56.Identify correct statement/s : (A) −OCH3 and −NHCOCH3 are activating group. (B) -CN and -OH are meta
+      directing group. (C) -CN and −SO3H are meta directing group. (D) Activating groups act as ortho - and para
+      directing groups. (E) Halides are activating groups. Choose the correct answer from the options given below :
+      (1) (A) only                                           (2) (A), (B) and (E) only
+      (3) (A) and (C) only                                  (4) (A), (C) and (D) only
+Q57.                         E∘Cr2O2−7 /Cr3+ = 1.33 V  E∘Cl2/Cl(−) = 1.36 V
+     Based on the data given below :                                               the strongest reducing agent is :
+                             E∘     = 1.51 V  E∘   = −0.74 V
+                                MnO−4 /Mn2+                Cr3+/Cr
+      (1) Cr                                                 (2) Cl−
+      (3) MnO−4                                             (4) Mn2+
+
+Q58.For the reaction, H2( g) + I2( g) ⇌2HI( g) Attainment of equillibrium is predicted correctly by :
+
+--- Page 11 ---
+
+                                                                                                                                                                                                                                                                                                          2025 (24 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+                                                                                                                                                                                                                                                                                                                             JEE Main 2025 January                                                                   MathonGo
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                (1)                                                    (2)
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                (3)                                                    (4)
+
+
+
+
+
+−−Q59.Find the compound ' A ' from the following reaction sequences. A  aqua-regia→ B  (1) KNO2∣NH4OH→ yellow ppt
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             (2) AcOH
+                                                                                                                                                                                                                                                                                                                                                                                                                                                (1) CoS                                               (2) ZnS
+                                                                                                                                                                                                                                                                                                                                                                                                                                                (3) NiS                                                (4) MnS
+
+                                                                                                                                                                                                                                                                                                                        Q60.The elemental composition of a compound is 54.2%C, 9.2%H and 36.6%O. If the molar mass of the
+                                                                                                                                                                                                                                                                                                                              compound is 132 g mol−1 , the molecular formula of the compound is : [Given : The relative atomic mass of
+                                                                                                                                                                                                                                        C : H : O = 12 : 1 : 16 ]
+                                                                                                                                                                                                                                                                                                                                                                                                                                                (1) C4H9O3                                           (2) C6H12O6
+                                                                                                                                                                                                                                                                                                                                                                                                                                                (3) C4H8O2                                           (4) C6H12O3
+
+                                                                                                                                                                                                                                                                                                                        Q61.The conditions and consequence that favours the t2ggeg1 configuration in a metal complex are
+                                                                                                                                                                                                                                                                                                                                                                                                                                                (1) weak field ligand, low spin complex              (2) weak field ligand, high spin complex
+                                                                                                                                                                                                                                                                                                                                                                                                                                                (3) strong field ligand, high spin complex            (4) strong field ligand, low spin complex
+
+                                                                                                                                                                                                                                                                                                                                           Q62.In the given structure, number of sp and sp2 hybridized carbon atoms present respectively are :
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                (1) 4 and 5                                            (2) 3 and 5
+                                                                                                                                                                                                                                                                                                                                                                                                                                                (3) 3 and 6                                            (4) 4 and 6
+
+--- Page 12 ---
+
+2025 (24 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q63.
+
+
+
+
+
+     Given below are two statements :
+     In the light of the above statements, choose the correct answer from the options given below :
+      (1) Both Statement I and Statement II are true        (2) Statement I is false but Statement II is true
+      (3) Statement I is true but Statement II is false       (4) Both Statement I and Statement II are false
+
+Q64.
+
+
+
+
+
+     Choose the correct answer from the options given below :
+      (1) (A)-(III), (B)-(IV), (C)-(II), (D)-(I)               (2) (A)-(I), (B)-(III), (C)-(II), (D)-(IV)
+      (3) (A)-(III), (B)-(IV), (C)-(I), (D)-(II)               (4) (A)-(IV), (B)-(III), (C)-(I), (D)-(II)
+
+Q65.The structure of the major product formed in the following reaction is :
+
+--- Page 13 ---
+
+2025 (24 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      (1)                                                    (2)
+
+
+
+
+
+      (3)                                                    (4)
+
+
+
+
+
+Q66.
+
+
+
+
+
+     For reaction
+    The correct order of set of reagents for the above conversion is :
+      (1) Br2 ∣FeBr3, H2O(Δ), NaOH                    (2) H2SO4, Ac2O, Br2, H2O(Δ), NaOH
+      (3) Ac2O, Br2, H2O(Δ), NaOH                      (4) Ac2O, H2SO4, Br2, NaOH
+
+Q67.The successive 5 ionisation energies of an element are 800, 2427, 3658, 25024 and 32824 kJ/mol,
+      respectively. By using the above values predict the group in which the above element is present :
+      (1) Group 13                                          (2) Group 14
+      (3) Group 2                                           (4) Group 4
+
+--- Page 14 ---
+
+2025 (24 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q68.
+
+
+
+
+
+     Choose the correct answer from the options given below :
+      (1) (A)-(IV), (B)-(III), (C)-(II), (D)-(I)               (2) (A)-(III), (B)-(IV), (C)-(II), (D)-(I)
+      (3) (A)-(III), (B)-(IV), (C)-(I), (D)-(II)               (4) (A)-(III), (B)-(I), (C)-(IV), (D)-(II)
+
+Q69.Which of the following mixing of 1 M base and 1 M acid leads to the largest increase in temperature?
+      (1) 30 mLCH3COOH and 30 mL NaOH             (2) 45mLCH3COOHand25mLNaOH
+      (3) 30 mL HCl and 30 mL NaOH                     (4) 50 mL HCl and 20 mL NaOH
+
+--- Page 15 ---
+
+2025 (24 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+Q70.       3     S( g) +  O2( g) →SO3( g) + 2xkcal
+            2                                     The heat of formation of SO2( g) is given by :
+              1
+    SO2( g) +  O2( g) →SO3( g) + ykcal
+              2
+      (1) x + ykcal                                         (2) y −2xkcal
+      (3) 2x            y kcal                                            (4) 2x + ykcal
+
+Q71.In Carius method of estimation of halogen, 0.25 g of an organic compound gave 0.15 g of silver bromide
+    (AgBr). The percentage of Bromine in the organic compound is … … ×10−1% (Nearest integer). (Given :
+     Molar mass of Ag is 108 and Br is 80 g mol−1 )
+
+Q72.The observed and normal molar masses of compound MX2 are 65.6 and 164 respectively. The percent degree
+     of ionisation of MX2 is … … %. (Nearest integer)
+
+Q73.Consider a complex reaction taking place in three steps with rate constants k1, k2 and k3 respectively. The
+      overall rate constant k is given by the expression k =             . If the activation energies of the three steps are                                              √k1k3k2
+     60,30 and 10 kJ mol−1 respectively, then the overall energy of activation in kJmol−1 is … … . (Nearest
+      integer)
+
+Q74.The possible number of stereoisomers for 5-phenylpent-4-en-2-ol is … …
+
+Q75.The hydrocarbon (X) with molar mass 80 g mol−1 and 90% carbon has … … degree of unsaturation.
+
+--- Page 16 ---
+
+2025 (24 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                   MathonGo
+
+
+ ANSWER KEYS
+
+1. (3)          2. (3)          3. (2)          4. (1)          5. (1)          6. (3)          7. (1)          8. (2)
+
+9. (2)         10. (3)        11. (1)        12. (1)        13. (3)        14. (4)        15. (3)        16. (3)
+
+17. (2)        18. (1)        19. (2)        20. (1)        21. (957)      22. (16)       23. (1)        24. (392)
+
+25. (55)       26. (4)        27. (4)        28. (1)        29. (1)        30. (1)        31. (4)        32. (2)
+
+33. (3)        34. (2)        35. (4)        36. (4)        37. (1)        38. (4)        39. (4)        40. (4)
+
+41. (4)        42. (3)        43. (2)        44. (2)        45. (3)        46. (5)        47. (36)       48. (43)
+
+49. (250)      50. (9)        51. (1)        52. (1)        53. (3)        54. (3)        55. (2)        56. (4)
+
+57. (1)        58. (2)        59. (1)        60. (4)        61. (2)        62. (2)        63. (3)        64. (4)
+
+65. (3)        66. (2)        67. (1)        68. (2)        69. (3)        70. (2)        71. (255)      72. (75)
+
+73. (20)       74. (4)        75. (3)

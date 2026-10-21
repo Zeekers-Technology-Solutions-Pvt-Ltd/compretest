@@ -1,0 +1,99 @@
+{
+  "course": {
+    "code": "PY101",
+    "title": "Python Programming",
+    "description": "A foundational course covering Python programming from basics to file handling and modular programming.",
+    "credits": 4,
+    "duration_weeks": 15
+  },
+  "units": [
+    {
+      "unit_no": 1,
+      "title": "Introduction to Python & Basics",
+      "topics": [
+        "Overview of Python, installation & IDEs",
+        "Variables, data types, and operators",
+        "Input/Output statements",
+        "Type conversion and expressions"
+      ],
+      "hours": 9
+    },
+    {
+      "unit_no": 2,
+      "title": "Control Structures",
+      "topics": [
+        "Conditional statements (if, if-else, elif)",
+        "Looping constructs (for, while)",
+        "break, continue, pass",
+        "Nested loops and control flow"
+      ],
+      "hours": 9
+    },
+    {
+      "unit_no": 3,
+      "title": "Data Structures in Python",
+      "topics": [
+        "Lists and list comprehensions",
+        "Tuples and sets",
+        "Dictionaries",
+        "Strings and string manipulation"
+      ],
+      "hours": 9
+    },
+    {
+      "unit_no": 4,
+      "title": "Functions and Modules",
+      "topics": [
+        "Defining and calling functions",
+        "Function arguments and return values",
+        "Recursion",
+        "Modules and packages",
+        "Lambda, map, filter, reduce"
+      ],
+      "hours": 9
+    },
+    {
+      "unit_no": 5,
+      "title": "File Handling, Exceptions & OOP Basics",
+      "topics": [
+        "File I/O operations (read/write/append)",
+        "Exception handling (try, except, finally)",
+        "Introduction to classes and objects",
+        "Constructors and basic inheritance"
+      ],
+      "hours": 9
+    }
+  ],
+  "course_outcomes": [
+    {
+      "co_no": "CO1",
+      "description": "Understand and apply basic Python syntax, data types, and operators to write simple programs.",
+      "mapped_units": [1]
+    },
+    {
+      "co_no": "CO2",
+      "description": "Design and implement programs using conditional and looping control structures.",
+      "mapped_units": [2]
+    },
+    {
+      "co_no": "CO3",
+      "description": "Utilize Python's built-in data structures (lists, tuples, sets, dictionaries) to solve data-oriented problems.",
+      "mapped_units": [3]
+    },
+    {
+      "co_no": "CO4",
+      "description": "Develop modular and reusable code using functions, lambda expressions, and Python modules.",
+      "mapped_units": [4]
+    },
+    {
+      "co_no": "CO5",
+      "description": "Implement file handling and exception handling techniques to build robust programs.",
+      "mapped_units": [5]
+    },
+    {
+      "co_no": "CO6",
+      "description": "Apply fundamental object-oriented programming concepts to design simple class-based solutions.",
+      "mapped_units": [5]
+    }
+  ]
+}

@@ -1,0 +1,602 @@
+
+
+--- Page 1 ---
+
+                                                                                                                                                                                                                                                                                                                                                     2025 (28 Jan Shift 2)                                       JEE Main Previous Year Paper
+
+                                                                                                                                                                                                                                                                                                                                                                          JEE Main 2025 January                                                                    MathonGo
+
+                                                                                                                                                                                                                                                                                                                                                                                   Q1.              1  −2            cos θ  −sin θ
+                                                                                                                                                                                                                                                                                                                                                                                                                                            Let A =  √2       and P =                θ > 0. If B = PAPT, C = PTB10P and the sum of the                                                                                                                                                                                                                                                                                                                                                                                               [ sin θ   cos θ ],                                                                                                                                                                                                                                                                                                                                            [ 0    1 ]
+                                                                                                                                                                                                                                                                                                                                                                                                                                                        diagonal elements of C is m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               , where gcd(m, n) = 1, then m + n is :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              n
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (1) 127                                                (2) 258
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (3) 65                                                  (4) 2049
+
+                                                                                                                                                                                                                         →                                                                                                                                                                                                                                                                                                                                                                                   Q2.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           If the components of →a = α^i + β^j + γ^k along and perpendicular to b = 3^i + ^j −^k respectively, are
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         16                                                                                                                                                                                                                                                                                                                                                                                                                            γ 2 is equal to :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         11 (3^i + ^j −^k) and 111 (−4^i −5^j −17^k), then α2 + β2 +
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (1) 26                                                  (2) 18
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (3) 23                                                  (4) 16
+
+                                                                                                                                                                                                                                                                                                                                                                                   Q3. Let A, B, C be three points in xy-plane, whose position vector are given by √3^i + ^j,^i + √3^j and a^i + (1 −a)^j
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      respectively with respect to the origin O . If the distance of the point C from the line bisecting the angle between
+−−→  →
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  the vectors OA and OB is  9  , then the sum of all the possible values of a is :
+                                                                                                                                                                                                                                                                                                                                                                                                                                    √2
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (1) 2                                                   (2) 9/2
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (3) 1                                                   (4) 0
+
+                                                                                                                                                                                                                                                                                                                                                                                   Q4. Let the coefficients of three consecutive terms Tr, Tr+1 and Tr+2 in the binomial expansion of (a + b)12 be in a
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                       G.P. and let p be the number of all possible values of r. Let q be the sum of all rational terms in the binomial
+                                                                                                                                                                                                                                                                                                                                                                                                                                     expansion of (4√3 + 3√4)12 . Then p + q is equal to :
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (1) 283                                                (2) 287
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (3) 295                                                (4) 299
+
+                                                                                                                                                                                                                                                                                                                                                                                   Q5. Let [x] denote the greatest integer less than or equal to x. Then the domain of f(x) = sec−1(2[x] + 1) is :
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (1) (−∞, −1] ∪[0, ∞)                                (2) (−∞, −1] ∪[1, ∞)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (3) (−∞, ∞)                                          (4) (−∞, ∞) −{0}
+
+                                                                                                                                                                                                                                                                                                                                                                                   Q6. Let S be the set of all the words that can be formed by arranging all the letters of the word GARDEN. From the
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                set S, one word is selected at random. The probability that the selected word will NOT have vowels in
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      alphabetical order is :
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (1) 1                                                   (2) 1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             2                                                             4
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (3) 2                                                   (4) 1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             3                                                             3
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 1                                                                                                                                                                                                                                                                      = a√3 + b, a, b ∈Z, then a2 + b2 is equal to :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            π                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      π                                                                                                                                                                                                                                                                                                                                                                                   Q7. If ∑13r=1 { sin(                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     4 +(r−1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                6 ) sin( π4 + rπ6 ) }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (1) 10                                                  (2) 4
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (3) 2                                                   (4) 8
+
+                                                                                                                                                                                                                                                                                                                                                                                   Q8. Let f be a real valued continuous function defined on the positive real axis such that g(x) = ∫x0 tf(t)dt. If
+                                                                                                                                                                                                                                                                                                                                                                                           g (x3) = x6 + x7 , then value of ∑15r=1 f (r3) is :
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (1) 270                                                (2) 340
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (3) 320                                                (4) 310
+
+                                                                                                                                                                                                                                                                                                                                                                                   Q9. Let f : [0, 3] → A be defined by f(x) = 2x3 −15x2 + 36x + 7 and g : [0, ∞) →B be defined by
+                                                                                                                                                                                                                                                                                                                                                                                                                          g(x) =                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   x2025   . If both the functions are onto and S = {x ∈Z : x ∈ A or x ∈ B}, then n(S) is equal to :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         x2025+1
+
+--- Page 2 ---
+
+ 2025 (28 Jan Shift 2)                                       JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                    MathonGo
+
+
+    (1) 29                                                  (2) 30
+    (3) 31                                                  (4) 36
+
+Q10.Bag B1 contains 6 white and 4 blue balls, Bag B2 contains 4 white and 6 blue balls, and Bag B3 contains 5
+     white and 5 blue balls. One of the bags is selected at random and a ball is drawn from it. If the ball is white,
+     then the probability, that the ball is drawn from Bag B2 , is :
+      (1)  4                                                  (2) 1           15                                                           3
+      (3) 2                                                  (4) 2           5                                                            3
+
+Q11. Let f : R →R be a twice differentiable function such that f(2) = 1. If F(x) = xf(x) for all x ∈R,
+    ∫20 x F′(x)dx = 6 and ∫20 x2 F′′(x)dx = 40, then F′(2) + ∫20 F(x)dx is equal to :
+     (1) 11                                                 (2) 13
+     (3) 15                                                 (4) 9
+
+                                                                                      507S2025 is :Q12.For positive integers n, if 4an = (n2 + 5n + 6) and Sn = ∑nk=1 ( ak1 ), then the value of
+      (1) 540                                                (2) 675
+      (3) 1350                                               (4) 135
+
+Q13.Let f : R −{0} →(−∞, 1) be a polynomial of degree 2, satisfying f(x)f ( x1 ) = f(x) + f ( x1 ). If
+    f(K) = −2K , then the sum of squares of all possible values of K is :
+      (1) 7                                                  (2) 6
+      (3) 1                                                  (4) 9
+
+                                                                                            and aQ14.If A and B are the points of intersection of the circle x2 + y2 −8x = 0 and the hyperbola x29 −y24 = 1
+     point P moves on the line 2x −3y + 4 = 0, then the centroid of △PAB lies on the line :
+      (1) x + 9y = 36                                       (2) 4x −9y = 12
+      (3) 6x −9y = 20                                     (4) 9x −9y = 32
+
+Q15.If f(x) = ∫       1    dx, f(0) = −6, then f(1) is equal to :                     x1/4(1+x1/4)
+      (1) 4 (loge 2 −2)                                      (2) 2 −loge2 2
+      (3) loge 2 + 2                                         (4) 4 (loge 2 + 2)
+
+Q16.The area of the region bounded by the curves x (1 + y2) = 1 and y2 = 2x is:
+      (1) 2 ( π2 −13 )                                        (2) π2 −13
+      (3) π           4 −13                                             (4) 12 ( π2 −13 )
+Q17.The square of the distance of the point ( 157 , 327 , 7) from the line x+13 = y+35 = z+57  in the direction of the
+     vector ^i + 4^j + 7^k is :
+      (1) 54                                                 (2) 44
+      (3) 41                                                 (4) 66
+
+                                                                 y2Q18.If the midpoint of a chord of the ellipse x2                                                                       α                                                     9 +                                                           4 = 1 is (√2, 4/3), and the length of the chord is 2√α3   , then
+       is :
+      (1) 20                                                 (2) 22
+      (3) 18                                                 (4) 26
+
+--- Page 3 ---
+
+ 2025 (28 Jan Shift 2)                                       JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                    MathonGo
+
+
+Q19.If α + iβ and γ + iδ are the roots of x2 −(3 −2i)x −(2i −2) = 0, i = √−1, then αγ + βδ is equal to :
+      (1) −2                                                (2) 6
+      (3) −6                                                (4) 2
+
+Q20.Two equal sides of an isosceles triangle are along −x + 2y = 4 and x + y = 4. If m is the slope of its third
+      side, then the sum, of all possible distinct values of m, is :
+      (1) −2√10                                            (2) 12
+      (3) 6                                                  (4) −6
+
+Q21.Let A and B be the two points of intersection of the line y + 5 = 0 and the mirror image of the parabola
+     y2 = 4x with respect to the line x + y + 4 = 0. If d denotes the distance between A and B , and a denotes the
+     area of △SAB, where S is the focus of the parabola y2 = 4x, then the value of (a + d) is        -
+
+Q22.The number of natural numbers, between 212 and 999 , such that the sum of their digits is 15 , is
+
+Q23.If y = y(x) is the solution of the differential equation,
+                                          ( 2 ), −2 ≤x ≤2, y(2) =   4   , then y2(0) is equal to   √4 −x2 dxdy = ((sin−1  x   2              x                        π2−8                          ( 2 )) −y) sin−1
+
+Q24.The interior angles of a polygon with n sides, are in an A.P. with common difference 6∘ . If the largest interior
+     angle of the polygon is 219∘ , then n is equal to
+
+                                                                                             . Then limx→0 (x−f(x))ex−ef(x)  is equal toQ25.Let f(x) = limn→∞∑nr=0 ( tan(x/2r+1)+tan3(x/2r+1)1−tan2(x/2r+1)   )
+
+Q26.
+
+
+
+
+
+   A bar magnet has total length 2l = 20 units and the field point P is at a distance d = 10 units from the centre
+     of the magnet. If the relative uncertainty of length measurement is 1% , then uncertainty of the magnetic field at
+     point P is :
+      (1) 4%                                                (2) 15%
+      (3) 5%                                                (4) 10%
+
+Q27.A concave mirror produces an image of an object such that the distance between the object and image is 20 cm
+         . If the magnification of the image is ' -3 ', then the magnitude of the radius of curvature of the mirror is :
+      (1) 30 cm                                             (2) 3.75 cm
+      (3) 15 cm                                             (4) 7.5 cm
+
+--- Page 4 ---
+
+ 2025 (28 Jan Shift 2)                                       JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                    MathonGo
+
+
+Q28.The velocity-time graph of an object moving along a straight line is shown in figure. What is the distance
+     covered by the object between t = 0 to t = 4 s ?
+
+
+
+
+
+      (1) 30 m                                              (2) 11 m
+      (3) 10 m                                              (4) 13 m
+
+Q29.A body of mass 4 kg is placed on a plane at a point P having coordinate (3, 4)m . Under the action of force
+  →
+   F = (2^i + 3^j)N , it moves to a new point Q having coordinates (6, 10)m in 4 sec . The average power and
+     instanteous power at the end of 4 sec are in the ratio of :
+      (1) 13 : 6                                              (2) 4 : 3
+      (3) 1 : 2                                               (4) 6 : 13
+
+Q30.Match List - I with List - II.
+
+
+
+
+
+      (1) (A)-(II), (B)-(I), (C)-(IV), (D)-(III)                (2) (A)-(I), (B)-(III), (C)-(IV), (D)-(II)
+      (3) (A)-(III), (B)-(I), (C)-(II), (D)-(IV)                (4) (A)-(III), (B)-(I), (C)-(IV), (D)-(II)
+
+Q31.A uniform magnetic field of 0.4 T acts perpendicular to a circular copper disc 20 cm in radius. The disc is
+     having a uniform angular velocity of 10πrads−1 about an axis through its centre and perpendicular to the disc.
+    What is the potential difference developed between the axis of the disc and the rim ? (π = 3.14)
+      (1) 0.5024 V                                          (2) V
+      (3) 0.2512V V                                        (4) 0.1256V V
+
+Q32.
+
+
+
+
+
+    An infinite wire has a circular bend of radius a, and carrying a current I as shown in figure. The magnitude of
+
+--- Page 5 ---
+
+ 2025 (28 Jan Shift 2)                                       JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                    MathonGo
+
+
+     magnetic field at the origin O of the arc is given by :
+           μ0      (1)             a          4π                I [ π2 + 1]                                      (2) 4πμ0 aI [ 3π2 + 2]
+           μ0      (3)          2π              a                    I [ π2 + 2]                                      (4) 4πμ0 aI [ 3π2 + 1]
+
+Q33.In a long glass tube, mixture of two liquids A and B with refractive indices 1.3 and 1.4 respectively, forms a
+     convex refractive meniscus towards A . If an object placed at 13 cm from the vertex of the meniscus in A forms
+     an image with a magnification of ' −2′ then the radius of curvature of meniscus is :
+      (1) 1           3 cm                                              (2) 43 cm
+      (3) 1 cm                                               (4) 23 cm
+
+Q34.A 400 g solid cube having an edge of length 10 cm floats in water. How much volume of the cube is outside the
+     water ? (Given : density of water = 1000 kg m−3 )
+      (1) 1400 cm3                                          (2) 600 cm3
+      (3) 4000 cm3                                          (4) 400 cm3
+
+Q35.Given below are two statements. One is labelled as Assertion (A) and the other is labelled as Reason (R).
+     Assertion (A) : Knowing initial position x0 and initial momentum p0 is enough to determine the position and
+    momentum at any time t for a simple harmonic motion with a given angular frequency ω. Reason (R): The
+     amplitude and phase can be expressed in terms of x0 and p0 . In the light of the above statements, choose the
+     correct answer from the options given below :
+      (1) (A) is false but (R) is true                         (2) (A) is true but (R) is false
+      (3) Both (A) and (R) are true but (R) is NOT the     (4) Both (A) and (R) are true and (R) is the correct
+         correct explanation of (A)                          explanation of (A)
+
+Q36.A uniform rod of mass 250 g having length 100 cm is balanced on a sharp edge at 40 cm mark. A mass of 400 g
+       is suspended at 10 cm mark. To maintain the balance of the rod, the mass to be suspended at 90 cm mark, is
+      (1) 190 g                                              (2) 200 g
+      (3) 300 g                                              (4) 290 g
+
+Q37.Earth has mass 8 times and radius 2 times that of a planet. If the escape velocity from the earth is 11.2 km/s,
+     the escape velocity in km/s from the planet will be :
+      (1) 2.8                                                (2) 11.2
+      (3) 5.6                                                (4) 8.4
+
+                     →
+                                                                          sin [ω (t −zc )] (S.I. Units). TheQ38.The magnetic field of an E.M. wave is given by B = ( √32  ^i                                  + 12 ^j)30
+     corresponding electric field in S.I. units is :
+   →                     →      (1)         1                                            (2)         3      1     E =                                                                           cos [ω (t −zc )]         ( 2^i −√32 ^j)30c                               sin [ω (t −zc )]         E = ( 4^i                                     + 4 ^j)30c
+   →                     →                  √3      (3)                                                             (4)     E =          +                                     E =                               sin [ω (t + zc )]                                                                                   sin [ω (t + zc )]         ( 12^i                          2 ^j)30c                                             ( √32  ^i −12 ^j)30c
+
+Q39.The kinetic energy of translation of the molecules in 50 g of CO2 gas at 17∘C is
+      (1) 4205.5 J                                           (2) 4102.8 J
+      (3) 3582.7 J                                           (4) 3986.3 J
+
+Q40.Which of the following phenomena can not be explained by wave theory of light?
+
+--- Page 6 ---
+
+ 2025 (28 Jan Shift 2)                                       JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                    MathonGo
+
+
+      (1) Compton effect                                    (2) Refraction of light
+      (3) Reflection of light                                 (4) Diffraction of light
+
+Q41.A balloon and its content having mass M is moving up with an acceleration ' a '. The mass that must be
+     released from the content so that the balloon starts moving up with an acceleration ' 3a′ will be (Take ' g ' as
+     acceleration due to gravity)
+      (1) 2Ma                                               (2) 3Ma          3a+g                                                 2a−g
+      (3) 3Ma                                               (4) 2Ma          2a+g                                                 3a−g
+
+Q42.The ratio of vapour densities of two gases at the same temperature is  4  , then the ratio of r.m.s. velocities will                                                                                     25
+     be:
+      (1) 25                                                 (2) 2           4                                                           5
+      (3) 5                                                  (4)  4           2                                                            25
+
+Q43.A parallel plate capacitor of capacitance 1μ F is charged to a potential difference of 20 V . The distance
+     between plates is 1μ m . The energy density between plates of capacitor is.
+      (1) 2 × 10−4 J/m3                                    (2) 1.8 × 105 J/m3
+      (3) 1.8 × 103 J/m3                                   (4) 2 × 102 J/m3
+
+Q44.The frequency of revolution of the electron in Bohr's orbit varies with n, the principal quantum number as
+      (1)  1                                                  (2)  1           n4                                                          n2
+      (3) 1                                                  (4)  1          n                                                           n3
+
+Q45.
+
+
+
+
+
+     In the circuit shown here, assuming threshold voltage of diode is negligibly small, then voltage VAB is
+     correctly represented by :
+      (1) VAB would be zero at all times                    (2)
+
+
+
+
+      (3)                                                    (4)
+
+
+
+
+
+Q46.A thin transparent film with refractive index 1.4 , is held on circular ring of radius 1.8 cm . The fluid in the film
+     evaporates such that transmission through the film at wavelength 560 nm goes to a minimum every 12 seconds.
+    Assuming that the film is flat on its two sides, the rate of evaporation is ____ π × 10−13 m3/s.
+
+--- Page 7 ---
+
+ 2025 (28 Jan Shift 2)                                       JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                    MathonGo
+
+
+Q47.The value of current I in the electrical circuit as given below, when potential at A is equal to the potential at B,
+
+
+
+
+
+      will be ____ A.
+
+Q48.An electric dipole of dipole moment 6 × 10−6Cm is placed in uniform electric field of magnitude 106 V/m .
+      Initially, the dipole moment is parallel to electric field. The work that needs to be done on the dipole to make
+       its dipole moment opposite to the field, will be ____ J.
+
+Q49.
+
+
+
+
+
+   A conducting bar moves on two conducting rails as shown in the figure. A constant magnetic field B exists into
+     the page. The bar starts to move from the vertex at time t = 0 with a constant velocity. If the induced EMF is
+   E ∝tn , then value of n is _.
+
+Q50.The volume contraction of a solid copper cube of edge length 10 cm , when subjected to a hydraulic pressure
+     of 7 × 106 Pa, would be ____ mm3 . (Given bulk modulus of copper = 1.4 × 1011 N m−2 )
+
+Q51.Concentrated nitric acid is labelled as 75% by mass. The volume in mL of the solution which contains 30 g of
+      nitric acid is ____. Given : Density of nitric acid solution is 1.25 g/mL .
+      (1) 40                                                 (2) 32
+      (3) 45                                                 (4) 55
+
+Q52.
+
+
+    Given below are two statements : Statement (I) :
+
+     are isomeric compounds.Statement (II) :
+     are functional group isomers.
+      (1) Both Statement (I) and Statement (II) are false. (2) Both Statement (I) and Statement (II) are true.
+      (3) Statement (I) is false but Statement (II) is true. (4) Statement (I) is true but Statement (II) is false.
+
+--- Page 8 ---
+
+ 2025 (28 Jan Shift 2)                                       JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                    MathonGo
+
+
+Q53.Identify product [A], [B] and [C] in the following reaction sequence.
+
+
+
+
+      (1)
+
+
+
+      (2)
+
+      (3)
+
+      (4)
+
+
+Q54.The total number of compounds from below when treated with hot KMnO4 giving benzoic acid is :
+
+
+
+
+
+      (1) 6                                                  (2) 3
+      (3) 5                                                  (4) 4
+
+Q55.Match List - I with List - II.
+
+
+
+
+
+    Choose the correct answer from the options given below :
+      (1) (A)-(I), (B)-(IV), (C)-(III), (D)-(II)                  (2) (A)-(I), (B)-(II), (C)-(III), (D)-(IV)
+      (3) (A)-(III), (B)-(IV), (C)-(I), (D)-(II)                  (4) (A)-(III), (B)-(II), (C)-(I), (D)-(IV)
+
+Q56.Identify correct statements : (A) Primary amines do not give diazonium salts when treated with NaNO2 in
+     acidic condition. (B) Aliphatic and aromatic primary amines on heating with CHCl3 and ethanolic KOH form
+
+--- Page 9 ---
+
+ 2025 (28 Jan Shift 2)                                       JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                    MathonGo
+
+
+     carbylamines. (C) Secondary and tertiary amines also give carbylamine test. (D) Benzenesulfonyl chloride is
+    known as Hinsberg's reagent. (E) Tertiary amines reacts with benzenesulfonyl chloride very easily. Choose the
+     correct answer from the options given below :
+      (1) (A) and (B) only                                  (2) (D) and (E) only
+      (3) (B) and (D) only                                  (4) (B) and (C) only
+
+Q57.For bacterial growth in a cell culture, growth law is very similar to the law of radioactive decay. Which of the
+     following graphs is most suitable to represent bacterial colony growth ? Where N - Number of Bacteria at any
+     time, N0 - Initial number of Bacteria.
+      (1)                                                    (2)
+
+
+
+
+
+      (3)                                                    (4)
+
+
+
+
+
+Q58.The amphoteric oxide among V2O3, V2O4 and V2O5 , upon reaction with alkali leads to formation of an oxide
+     anion. The oxidation state of V in the oxide anion is :
+      (1) +3                                                (2) +4
+      (3) +7                                                (4) +5
+
+Q59.Arrange the following in increasing order of solubility product : Ca(OH)2, AgBr, PbS, HgS
+      (1) HgS < AgBr < PbS < Ca(OH)2                (2) Ca(OH)2 < AgBr < HgS < PbS
+      (3) PbS < HgS < Ca(OH)2 < AgBr                (4) HgS < PbS < AgBr < Ca(OH)2
+
+Q60.The purification method based on the following physical transformation is :
+
+
+
+
+      (1) Distillation                                        (2) Extraction
+      (3) Sublimation                                       (4) Crystallization
+
+Q61.Which of the following is/are not correct with respect to energy of atomic orbitals of hydrogen atom? (A)
+    1 s < 2p < 3 d < 4 s (B) 1 s < 2 s = 2p < 3 s = 3p (C) 1 s < 2 s < 2p < 3 s < 3p (D) 1 s < 2 s < 4 s < 3 d
+
+--- Page 10 ---
+
+ 2025 (28 Jan Shift 2)                                       JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                    MathonGo
+
+
+    Choose the correct answer from the options given below :
+      (1) (A) and (C) only                                  (2) (B) and (D) only
+      (3) (C) and (D) only                                  (4) (A) and (B) only
+
+Q62.Consider an elementary reaction A(g) + B(g) →C(g) + D(g) If the volume of reaction mixture is suddenly
+     reduced to 1 of its initial volume, the reaction rate will become ' x ' times of the original reaction rate. The                   3
+     value of x is :
+      (1) 3                                                  (2) 19
+      (3) 9                                                  (4) 13
+
+Q63.The product B formed in the following reaction sequence is :
+
+
+
+
+
+      (1)                                                    (2)
+
+
+
+
+
+      (3)                                                    (4)
+
+
+
+
+
+Q64.Assume a living cell with 0.9%(ω/ω) of glucose solution (aqueous). This cell is immersed in another solution
+     having equal mole fraction of glucose and water. (Consider the data upto first decimal place only) The cell will
+        :
+      (1) show no change in volume since solution is       (2) shrink since solution is 0.5%(ω/ω)
+       0.9%(ω/ω)
+      (3) swell up since solution is 1%(ω/ω)               (4) None of these
+
+Q65.Given below are two statements : Statement (I): According to the Law of Octaves, the elements were arranged
+      in the increasing order of their atomic number. Statement (II): Meyer observed a periodically repeated pattern
+    upon plotting physical properties of certain elements against their respective atomic numbers. In the light of the
+     above statements, choose the correct answer from the options given below :
+      (1) Both Statement (I) and Statement (II) are false. (2) Both Statement (I) and Statement (II) are true.
+      (3) Statement (I) is false but Statement (II) is true. (4) Statement (I) is true but Statement (II) is false.
+
+--- Page 11 ---
+
+ 2025 (28 Jan Shift 2)                                       JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                    MathonGo
+
+
+Q66.
+
+
+
+
+
+    Match List - I with List - II.
+    Choose the correct answer from the options given below :
+      (1) (A)-(IV), (B)-(II), (C)-(I), (D)-(III)                (2) (A)-(I), (B)-(II), (C)-(III), (D)-(IV)
+      (3) (A)-(III), (B)-(I), (C)-(IV), (D)-(II)                (4) (A)-(II), (B)-(IV), (C)-(III), (D)-(I)
+
+Q67.
+
+
+
+
+
+    An ideal gas undergoes a cyclic transformation starting from the point A and coming back to the same point by
+     tracing the path A →B →C →D →A as shown in the three cases above. Choose the correct option
+     regarding ΔU :
+      (1) ΔU( Case-I ) = ΔU( Case-II ) = ΔU( Case-III  (2) ΔU( Case-I ) > ΔU( Case-III ) > ΔU( Case-II
+         )                                                      )
+      (3) ΔU( Case-III ) > ΔU( Case-II ) > ΔU( Case-I  (4) ΔU( Case-I ) > ΔU( Case-II ) > ΔU( Case-III
+         )                                                      )
+
+Q68.Identify the inorganic sulphides that are yellow in colour : (A) (NH4)2 S (B) Pbs (C) Cus (D) As2 S3 (E)
+    As2 S5 Choose the correct answer from the options given below :
+      (1) (A), (D) and (E) only                              (2) (D) and (E) only
+      (3) (A) and (B) only                                  (4) (A) and (C) only
+
+Q69.The major product of the following reaction is :
+
+
+
+
+
+      (1) 2-Phenylhepta-2,5-diene                          (2) 6-Phenylhepta-2,4-diene
+      (3) 6-Phenylhepta-3,5-diene                          (4) 2-Phenylhepta-2,4-diene
+
+Q70.Identify correct conversion during acidic hydrolysis from the following : (A) starch gives galactose. (B) cane
+     sugar gives equal amount of glucose and fructose. (C) milk sugar gives glucose and galactose. (D) amylopectin
+
+--- Page 12 ---
+
+ 2025 (28 Jan Shift 2)                                       JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                    MathonGo
+
+
+     gives glucose and fructose. (E) amylose gives only glucose. Choose the correct answer from the options given
+    below :
+      (1) (A), (B) and (C) only                              (2) (B), (C) and (E) only
+      (3) (C), (D) and (E) only                              (4) (B), (C) and (D) only
+
+Q71.Electrolysis of 600 mL aqueous solution of NaCl for 5 min changes the pH of the solution to 12 . The current
+      in Amperes used for the given electrolysis is ____. (Nearest integer).
+
+Q72.A group 15 element forms dπ −dπ bond with transition metals. It also forms hydride, which is a strongest
+     base among the hydrides of other group members that form dπ −dπ bond. The atomic number of the element
+       is ____.
+
+Q73.Total number of molecules/species from following which will be paramagnetic is ______
+    O2, O+2 , O−2 , NO, NO2, CO, K2 [NiCl4], [Co(NH3)6]Cl3, K2 [Ni(CN)4]
+
+Q74.Consider the following data : Heat of formation of CO2( g) = −393.5 kJ mol−1 Heat of formation of
+    H2O(l) = −286.0 kJ mol−1 Heat of combustion of benzene = −3267.0 kJ mol−1 The heat of formation of
+     benzene is _ kJmol−1 . (Nearest integer)
+
+Q75.The spin only magnetic moment ( μ ) value (B.M.) of the compound with strongest oxidising power among
+    Mn2O3, TiO and VO is ____ B.M. (Nearest integer).
+
+--- Page 13 ---
+
+2025 (28 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                   MathonGo
+
+
+ ANSWER KEYS
+
+1. (3)          2. (1)          3. (3)          4. (1)          5. (3)          6. (1)          7. (4)          8. (4)
+
+9. (2)         10. (1)        11. (1)        12. (2)        13. (2)        14. (3)        15. (1)        16. (2)
+
+17. (4)        18. (2)        19. (4)        20. (3)        21. (14)       22. (64)       23. (4)        24. (20)
+
+25. (1)        26. (1)        27. (3)        28. (1)        29. (4)        30. (4)        31. (3)        32. (4)
+
+33. (4)        34. (2)        35. (4)        36. (1)        37. (3)        38. (1)        39. (2)        40. (1)
+
+41. (1)        42. (3)        43. (3)        44. (4)        45. (4)        46. (54)       47. (2)        48. (12)
+
+49. (1)        50. (50)       51. (2)        52. (2)        53. (3)        54. (3)        55. (4)        56. (3)
+
+57. (3)        58. (4)        59. (4)        60. (3)        61. (3)        62. (3)        63. (4)        64. (4)
+
+65. (3)        66. (3)        67. (1)        68. (1)        69. (4)        70. (2)        71. (2)        72. (15)
+
+73. (6)        74. (48)       75. (5)

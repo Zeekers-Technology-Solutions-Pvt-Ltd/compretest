@@ -1,0 +1,75 @@
+﻿# =========================
+# Secrets & Env
+# =========================
+.env
+.env.*
+*.env
+!.env.example
+
+# =========================
+# SSL / TLS Keys & Certs
+# =========================
+ssl/
+*.pem
+*.key
+*.crt
+*.csr
+
+# =========================
+# Database Dumps & Backups
+# =========================
+*.sql
+*.tar
+*.tar.gz
+*.zip
+*.gz
+*.db
+*.sqlite3
+
+# =========================
+# Python Artifacts
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# =========================
+# Frontend (Next.js / Node)
+# =========================
+node_modules/
+*/node_modules/
+.next/
+*/.next/
+out/
+build/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =========================
+# Large Uploads / Runtime Data
+# =========================
+evidence/
+storage/
+uploads/
+
+# =========================
+# IDE / OS
+# =========================
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

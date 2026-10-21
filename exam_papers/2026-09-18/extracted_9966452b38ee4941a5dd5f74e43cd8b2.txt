@@ -1,0 +1,629 @@
+
+
+--- Page 1 ---
+
+2025 (22 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q1. Let a1, a2, a3, … be a G.P. of increasing positive terms. If a1a5 = 28 and a2 + a4 = 29, then a6 is equal to:
+     (1) 628                                                (2) 812
+     (3) 526                                                (4) 784
+
+                                           = 0. If x(1) = 1, then x ( 12 ) is :Q2. Let x = x(y) be the solution of the differential equation y2 dx + (x −1y )dy
+     (1) 1          2 + e                                              (2) 3 + e
+     (3) 3 −e                                               (4) 32 + e
+
+Q3. Two balls are selected at random one by one without replacement from a bag containing 4 white and 6 black
+     balls. If the probability that the first selected ball is black, given that the second selected ball is also black, is m ,                                                                                                            n
+    where gcd(m, n) = 1, then m + n is equal to :
+     (1) 4                                                   (2) 14
+     (3) 13                                                  (4) 11
+
+Q4. The product of all solutions of the equation e5(loge x)2+3 = x8, x > 0, is :
+     (1) e8/5                                                (2) e6/5
+     (3) e2                                                  (4) e
+
+Q5. Let the triangle PQR be the image of the triangle with vertices (1, 3), (3, 1) and (2, 4) in the line x + 2y = 2. If
+    the centroid of △PQR is the point (α, β), then 15(α −β) is equal to :
+     (1) 19                                                  (2) 24
+     (3) 21                                                  (4) 22
+
+Q6. Let for f(x) = 7 tan8 x + 7 tan6 x −3 tan4 x −3 tan2 x,   I1 = ∫π/40  f(x)dx and I2 = ∫π/40  xf(x)dx. Then
+    7I1 + 12I2 is equal to :
+     (1) 2                                                   (2) 1
+     (3) 2π                                                 (4) π
+
+Q7. Let the parabola y = x2 + px −3, meet the coordinate axes at the points P, Q and R . If the circle C with centre
+     at (−1, −1) passes through the points P, Q and R, then the area of △PQR is :
+     (1) 7                                                   (2) 4
+     (3) 6                                                   (4) 5
+
+Q8. Let L1 : x−12 = y−23 = z−34  and L2 : x−23 = y−44 = z−55  be two lines. Then which of the following points lies
+    on the line of the shortest distance between L1 and L2 ?
+     (1) ( 143 , −3, 223 )                                      (2) (−53 , −7, 1)
+     (3) (2, 3, 13 )                                           (4) ( 83 , −1, 13 )
+
+Q9. Let f(x) be a real differentiable function such that f(0) = 1 and f(x + y) = f(x)f ′(y) + f ′(x)f(y) for all
+    x, y ∈R. Then ∑100n=1 loge f(n) is equal to :
+     (1) 2525                                               (2) 5220
+     (3) 2384                                               (4) 2406
+
+Q10.From all the English alphabets, five letters are chosen and are arranged in alphabetical order. The total number
+     of ways, in which the middle letter is ' M ', is :
+
+--- Page 2 ---
+
+2025 (22 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      (1) 5148                                              (2) 6084
+      (3) 4356                                              (4) 14950
+
+Q11.Using the principal values of the inverse trigonometric functions, the sum of the maximum and the minimum
+                                                           is :     values of 16                ((sec−1 x)2                + (cosec−1 x)2)
+      (1) 24π2                                               (2) 22π2
+      (3) 31π2                                               (4) 18π2
+
+Q12.Let f : R →R be a twice differentiable function such that f(x + y) = f(x)f(y) for all x, y ∈R. If
+     f ′(0) = 4a and f satisfies f ′′(x) −3af ′(x) −f(x) = 0, a > 0, then the area of the region
+   R = {(x, y) ∣0 ≤y ≤f(ax), 0 ≤x ≤2} is:
+      (1) e2 −1                                             (2) e2 + 1
+      (3) e4 + 1                                             (4) e4 −1
+
+Q13.The area of the region, inside the circle (x −2√3)2 + y2 = 12 and outside the parabola y2 = 2√3x is :
+      (1) 3π + 8                                            (2) 6π −16
+      (3) 3π −8                                            (4) 6π −8
+
+Q14.Let the foci of a hyperbola be (1, 14) and (1, −12). If it passes through the point (1, 6), then the length of its
+     latus-rectum is :
+      (1) 24                                                 (2) 25            5                                                            6
+      (3) 144                                                (4) 288            5                                                            5
+
+                                                                                      is equal to :Q15.If ∑nr=1 Tr = (2n−1)(2n+1)(2n+3)(2n+5)64                  , then limn→∞∑nr=1 ( Tr1 )
+      (1) 0                                                  (2) 23
+      (3) 1                                                  (4) 13
+
+Q16.A coin is tossed three times. Let X denote the number of times a tail follows a head. If μ and σ2 denote the
+    mean and variance of X , then the value of 64 (μ + σ2) is :
+      (1) 51                                                 (2) 64
+      (3) 32                                                 (4) 48
+
+Q17.The number of non-empty equivalence relations on the set {1, 2, 3} is :
+      (1) 6                                                  (2) 5
+      (3) 7                                                  (4) 4
+
+Q18.A circle C of radius 2 lies in the second quadrant and touches both the coordinate axes. Let r be the radius of a
+      circle that has centre at the point (2, 5) and intersects the circle C at exactly two points. If the set of all
+      possible values of r is the interval (α, β), then 3β −2α is equal to :
+      (1) 10                                                 (2) 15
+      (3) 12                                                 (4) 14
+
+Q19.Let A = {1, 2, 3, … , 10} and B = { mn  : m, n ∈A, m < n and gcd(m, n) = 1}. Then n(B) is equal to :
+      (1) 36                                                 (2) 31
+      (3) 37                                                 (4) 29
+
+--- Page 3 ---
+
+2025 (22 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+Q20.Let z1, z2 and z3 be three complex numbers on the circle |z| = 1 with arg (z1) = −π4  , arg (z2) = 0 and
+     arg (z3) = π4 . If |z1¯z2 + z2¯z3 + z3¯z1|2 = α + β√2, α, β ∈Z, then the value of α2 + β2 is :
+      (1) 24                                                 (2) 29
+      (3) 41                                                 (4) 31
+
+Q21.Let A be a square matrix of order 3 such that det(A) = −2 and det(3 adj(−6 adj(3A))) = 2m+n ⋅3mn, m > n
+         . Then 4 m + 2n is equal to _______
+
+                                                                    , then m −n is equal to _______Q22.If ∑5r=0 11C22r2r+2 = mn , gcd(m, n) = 1
+Q23.Let →c be the projection vector of →b = λ^i + 4^k, λ > 0, on the vector →a = ^i + 2^j + 2^k. If |→a + →c| = 7, then the     area of the parallelogram formed by the vectors →b and →c is ________
+Q24.Let the function, f(x) = {−3ax2a2 + bx,−2,  xx <⩾11 be differentiable for all x ∈R, where a > 1, b ∈R. If the
+     area of the region enclosed by y = f(x) and the line y = −20 is α + β√3, α, β ∈Z , then the value of α + β is
+     ________
+
+Q25.Let L1 : x−13 = y−1−1 = z+10  and L2 : x−22 = 0y = z+4α  , α ∈R, be two lines, which intersect at the point B. If
+    P is the foot of perpendicular from the point A(1, 1, −1) on L2 , then the value of 26α( PB)2 is _________
+
+Q26.An electron is made to enter symmetrically between two parallel and equally but oppositely charged metal
+      plates, each of 10 cm length. The electron emerges out of the electric field region with a horizontal component
+     of velocity 106 m/s. If the magnitude of the electric field between the plates is 9.1 V/cm , then the vertical
+     component of velocity of electron is (mass of electron = 9.1 × 10−31 kg and charge of electron
+   = 1.6 × 10−19C )
+      (1) 0                                                  (2) 1 × 106 m/s
+      (3) 16 × 106 m/s                                     (4) 16 × 104 m/s
+
+Q27.Given below are two statements : Statement-I : The equivalent emf of two nonideal batteries connected in
+      parallel is smaller than either of the two emfs. Statement-II : The equivalent internal resistance of two nonideal
+      batteries connected in parallel is smaller than the internal resistance of either of the two batteries. In the light
+     of the above statements, choose the correct answer from the options given below.
+      (1) Both Statement-I and Statement-II are false       (2) Statement-I is false but Statement-II is true
+      (3) Both Statement-I and Statement-II are true       (4) Statement-I is true but Statement-II is false
+
+Q28.A uniform circular disc of radius ' R ' and mass ' M ' is rotating about an axis perpendicular to its plane and
+     passing through its centre. A small circular part of radius R/2 is removed from the original disc as shown in
+
+--- Page 4 ---
+
+2025 (22 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      the figure. Find the moment of inertia of the remaining part of the original disc about the axis as given above.
+
+
+
+
+
+      (1)           32            7 MR2                                           (2) 329 MR2
+      (3) 17           32 MR2                                           (4) 1332 MR2
+
+Q29.An amount of ice of mass 10−3 kg and temperature −10∘C is transformed to vapour of temperature 110∘C by
+     applying heat. The total amount of work required for this conversion is, (Take, specific heat of ice
+   = 2100Jkg−1 K−1 , specific heat of water = 4180Jkg−1 K−1 , specific heat of steam = 1920Jkg−1 K−1 ,
+     Latent heat of ice = 3.35 × 105Jkg−1 and Latent heat of steam = 2.25 × 106 Jkg−1 )
+      (1) 3043 J                                             (2) 3024 J
+      (3) 3003 J                                             (4) 3022 J
+
+Q30.An electron in the ground state of the hydrogen atom has the orbital radius of 5.3 × 10−11 m while that for the
+      electron in third excited state is 8.48 × 10−10 m . The ratio of the de Broglie wavelengths of electron in the
+     excited state to that in the ground state is
+      (1) 3                                                  (2) 16
+      (3) 9                                                  (4) 4
+
+Q31.A bob of mass m is suspended at a point O by a light string of length l and left to perform vertical motion
+      (circular) as shown in figure. Initially, by applying horizontal velocity v0 at the point ' A ', the string becomes
+      slack when, the bob reaches at the point ' D '. The ratio of the kinetic energy of the bob at the points B and C is
+
+
+
+
+
+     ______ -.
+      (1) 1                                                  (2) 2
+      (3) 4                                                  (4) 3
+
+Q32.Given is a thin convex lens of glass (refractive index μ ) and each side having radius of curvature R. One side
+       is polished for complete reflection. At what distance from the lens, an object be placed on the optic axis so that
+
+--- Page 5 ---
+
+2025 (22 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      the image gets formed on the object itself ?
+      (1) R/μ                                               (2) R/(2μ −3)
+      (3) μR                                                (4) R/(2μ −1)
+
+Q33.Which of the following circuits represents a forward biased diode?
+
+
+
+
+
+     Choose the correct answer from the options given below :
+      (1) (A) and (D) only                                  (2) (B), (D) and (E) only
+      (3) (C) and (E) only                                   (4) (B), (C) and (E) only
+
+Q34.
+
+
+
+
+
+     Sliding contact of a potentiometer is in the middle of the potentiometer wire having resistance Rp = 1Ω as
+    shown in the figure. An external resistance of Re = 2Ω is connected via the sliding contact. The electric
+      current in the circuit is :
+      (1) 0.9 A                                              (2) 1.35 A
+      (3) 0.3 A                                              (4) 1.0 A
+
+--- Page 6 ---
+
+2025 (22 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q35.A small point of mass m is placed at a distance 2R from the centre ' O′ of a big uniform solid sphere of mass
+   M and radius R . The gravitational force on ' m ' due to M is F1 . A spherical part of radius R/3 is removed
+     from the big sphere as shown in the figure and the gravitational force on m due to remaining part of M is found
+
+
+
+
+
+      to be F2 . The value of ratio F1 : F2 is
+      (1) 12 : 11                                            (2) 11 : 10
+      (3) 12 : 9                                              (4) 16 : 9
+
+Q36.A closed organ and an open organ tube are filled by two different gases having same bulk modulus but
+      different densities ρ1 and ρ2′ , respectively. The frequency of 9th harmonic of closed tube is identical with 4th
+     harmonic of open tube. If the length of the closed tube is 10 cm and the density ratio of the gases is
+     ρ1 : ρ2 = 1 : 16, then the length of the open tube is :
+      (1) 15            7 cm                                             (2) 207 cm
+      (3) 15            9 cm                                             (4) 209 cm
+
+Q37.If B is magnetic field and μ0 is permeability of free space, then the dimensions of (B/μ0) is
+      (1) ML2 T−2 A−1                                    (2) MT−2 A−1
+      (3) L−1 A                                             (4) LT−2 A−1
+
+Q38.A line charge of length   ' a '  is kept at the center of an edge BC of a cube ABCDEFGH having edge length '                                   2
+    a ' as shown in the figure. If the density of line charge is λ C per unit length, then the total electric flux through
+
+
+
+
+
+       all the faces of the cube will be          . (Take, ϵ0 as the free space permittivity)
+      (1)  λa                                                 (2)  λa             2ϵ0                                                                  4ϵ0
+      (3)  λa                                                (4)  λa            16ϵ0                                                                 8ϵ0
+
+Q39.Given below are two statements : Statement I : In a vernier callipers, one vernier scale division is always
+     smaller than one main scale division. Statement II : The vernier constant is given by one main scale division
+      multiplied by the number of vernier scale divisions. In the light of the above statements, choose the correct
+     answer from the options given below.
+      (1) Statement I is true but Statement II is false       (2) Statement I is false but Statement II is true
+      (3) Both Statement I and Statement II are false       (4) Both Statement I and Statement II are true
+
+--- Page 7 ---
+
+2025 (22 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q40.The work functions of cesium (Cs) and lithium (Li) metals are 1.9 eV and 2.5 eV , respectively. If we incident
+     a light of wavelength 550 nm on these two metal surfaces, then photo-electric effect is possible for the case of
+      (1) Both Cs and Li                                    (2) Neither Cs nor Li
+      (3) Cs only                                            (4) Li only
+
+Q41.Two spherical bodies of same materials having radii 0.2 m and 0.8 m are placed in same atmosphere. The
+     temperature of the smaller body is 800 K and temperature of the bigger body is 400 K . If the energy radiated
+     from the smaller body is E, the energy radiated from the bigger body is (assume, effect of the surrounding
+     temperature to be negligible),
+      (1) 16 E                                               (2) E
+      (3) 64 E                                               (4) 256 E
+
+Q42.In the diagram given below, there are three lenses formed. Considering negligible thickness of each of them as
+     compared to |R1| and |R2|, i.e., the radii of curvature for upper and lower surfaces of the glass lens, the power
+
+
+
+
+
+     of the combination is
+      (1) 1         −                                      +                           |R2|                                                                                                  |R2|           6 ( |R1|1                         1 )                                   (2) −16 ( |R1|1                                                                                       1 )
+      (3) 1         +                                      −                          |R2|                                                                                                  |R2|           6 ( |R1|1                         1 )                                   (4) −16 ( |R1|1                                                                                       1 )
+
+Q43.Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).
+     Assertion-(A) : If Young's double slit experiment is performed in an optically denser medium than air, then the
+     consecutive fringes come closer. Reason-(R) : The speed of light reduces in an optically denser medium than
+      air while its frequency does not change. In the light of the above statements, choose the most appropriate
+     answer from the options given below :
+      (1) Both (A) and (R) are true but (R) is not the     (2) Both (A) and (R) are true and (R) is the correct
+         correct explanation of (A)                         explanation of (A)
+      (3) (A) is true but (R) is false                         (4) (A) is false but (R) is true
+
+Q44.A parallel-plate capacitor of capacitance 40μ F is connected to a 100 V power supply. Now the intermediate
+     space between the plates is filled with a dielectric material of dielectric constant K = 2. Due to the
+      introduction of dielectric material, the extra charge and the change in the electrostatic energy in the capacitor,
+      respectively, are
+      (1) 4 mC and 0.2 J                                    (2) 8 mC and 2.0 J
+      (3) 2 mC and 0.4 J                                    (4) 2 mC and 0.2 J
+
+--- Page 8 ---
+
+                                                                                                                                                                                                                                                                                                                                        2025 (22 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+                                                                                                                                                                                                                                                                                                                                                            JEE Main 2025 January                                                                   MathonGo
+
+
+                                                                                                                                                                                                                                                                                                                                                   Q45.Which of the following resistivity ( ρ ) v/s temperature (T) curves is most suitable to be used in wire bound
+                                                                                                                                                                                                                                                                                                                                                                                                                                                 standard resistors?
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (1)                                                    (2)
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (3)                                                    (4)
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                      Q46.The driver sitting inside a parked car is watching vehicles approaching from behind with the help of his side
+                                                                                                                                                                                                                                                                                                                                                                                           view mirror, which is a convex mirror with radius of curvature R = 2 m . Another car approaches him from
+                                                                                                                                                                                                                                                                                                                                                                                                                     behind with a uniform speed of 90 km/hr. When the car is at a distance of 24 m from him, the magnitude of
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                    the acceleration of the image of the car in the side view mirror is ' a '. The value of 100 a is _______ m/s2 .
+
+                                                                                                                                                                                                                                                                                                                                    Q47.Two soap bubbles of radius 2 cm and 4 cm , respectively, are in contact with each other. The radius of
+                                                                                                                                                                                                                                                                                                                                                                                                                                                     curvature of the common surface, in cm , is ______ .
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    and                                                                                                                                                                                                                                                                                                                                                      Q48.The position vectors of two 1 kg particles, (A) and (B), are given by→rA = (α1t2^i                                                                                                                                                                                                                                                                                       + α2t^j + α3t^k)m
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            , respectively;                                                                                                                                                                                                                                                                                                                                                                                                                                                                →rB = (β1t^i                                                                                                                                                                                                                                                  + β2t2^j + β3t^k)m
+                                                                                                                                                                                                                                                                                                                                                                                    (α1 = 1 m/s2, α2 = 3nm/s, α3 = 2 m/s, β1 = 2 m/s, β2 = −1 m/s2, β3 = 4pm/s), where t is time, n and p
+−→                                                                                                                                                                                                                                                                                                                                                                                                                                                                    are constants. At t = 1 s, VA =  →VB and velocities →VA and →VB of the particles are orthogonal to each other.
+
+                                                                                                                                                                                                                                                                                                                                                                                  At t = 1 s, the magnitude of angular momentum of particle (A) with respect to the position of particle (B) is
+                                                                                                                                                                                                                                                                                                        √Lkgm2 s−1 . The value of L is _______ .
+
+                                                                                                                                                                                                                                                                                                                                                                           Q49.Three conductors of same length having thermal conductivity k1, k2 and k3 are connected as shown in figure.
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                           Area of cross sections of 1st and 2nd conductor are same and for 3rd conductor it is double of the 1st
+                                                                                                                                                                                                                                                                                                                                                                                                                                                     conductor. The temperatures are given in the figure. In steady state condition, the value of θ is _______ ∘C.
+                                                                                                                                                                                                                                                                                                                                                                                                             (Given : k1 = 60Js−1 m−1 K−1, k2 = 120Js−1 m−1 K−1, k3 = 135Js−1 m−1 K−1 )                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ∣ ∣∣
+
+--- Page 9 ---
+
+2025 (22 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+Q50.A particle is projected at an angle of 30∘ from horizontal at a speed of 60 m/s. The height traversed by the
+      particle in the first second is h0 and height traversed in the last second, before it reaches the maximum height,
+       is h1 . The ratio h0 : h1 is _________ [Take, g = 10 m/s2 ]
+
+Q51.Radius of the first excited state of Helium ion is given as : a0 → radius of first stationary state of hydrogen
+     atom.
+      (1) r = 4a0                                            (2) r = 2a0
+      (3) r = a02                                             (4) r = a04
+
+Q52.The incorrect statements regarding geometrical isomerism are : (A) Propene shows geometrical isomerism. (B)
+     Trans isomer has identical atoms/groups on the opposite sides of the double bond. (C) Cis-but-2-ene has higher
+     dipole moment than trans-but-2-ene. (D) 2-methylbut-2-ene shows two geometrical isomers. (E) Trans-isomer
+     has lower melting point than cis isomer. Choose the correct answer from the options given below :
+      (1) (A) and (E) Only                                  (2) (A), (D) and (E) Only
+      (3) (B) and (C) Only                                  (4) (C), (D) and (E) Only
+
+Q53.A liquid when kept inside a thermally insulated closed vessel at 25∘C was mechanically stirred from outside.
+    What will be the correct option for the following thermodynamic parameters ?
+      (1) ΔU < 0, q = 0, w > 0                            (2) ΔU = 0, q = 0, w = 0
+      (3) ΔU > 0, q = 0, w > 0                            (4) ΔU = 0, q < 0, w > 0
+
+Q54.Which of the following electronegativity order is incorrect?
+      (1) Mg < Be < B < N                               (2) S < Cl < O < F
+      (3) Al < Si < C < N                                 (4) Al < Mg < B < N
+
+Q55.Lanthanoid ions with 4f 7 configuration are : (A) Eu2+ (B) Gd3+ (C) Eu3+ (D) Tb3+ (E) Sm2+ Choose the
+      correct answer from the options given below :
+      (1) (A) and (D) only                                  (2) (B) and (C) only
+      (3) (A) and (B) only                                  (4) (B) and (E) only
+
+Q56.Given below are two statements : Statement I : One mole of propyne reacts with excess of sodium to liberate
+      half a mole of H2 gas. Statement II : Four g of propyne reacts with NaNH2 to liberate NH3 gas which
+     occupies 224 mL at STP. In the light of the above statements, choose the most appropriate answer from the
+     options given below:
+      (1) Statement I is incorrect but Statement II is        (2) Both Statement I and Statement II are correct
+         correct
+      (3) Statement I is correct but Statement II is          (4) Both Statement I and Statement II are incorrect
+         incorrect
+
+--- Page 10 ---
+
+2025 (22 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q57.
+
+
+    The compounds which give positive Fehling's test are : (A)
+
+
+
+
+
+     (B)
+
+
+
+     (C) HOCH2 −CO −(CHOH)3 −CH2 −OH (D)
+
+
+
+     (E)
+     Choose the correct answer from the options given below :
+      (1) (A), (D) and (E) Only                             (2) (C), (D) and (E) Only
+      (3) (A), (C) and (D) Only                             (4) (A), (B) and (C) Only
+
+Q58.Which of the following electrolyte can be used to obtain H2 S2O8 by the process of electrolysis?
+      (1) Dilute solution of sodium sulphate.               (2) Acidified dilute solution of sodium sulphate.
+      (3) Dilute solution of sulphuric acid                  (4) Concentrated solution of sulphuric acid
+
+Q59.Given below are two statements : Statement I : CH3 −O −CH2 −Cl will undergo SN1 reaction though it is a
+
+
+
+
+     primary halide. Statement II :
+      will not undergo SN2 reaction very easily though it is a primary halide. In the light of the above statements,
+     choose the most appropriate answer from the options given below :
+      (1) Both Statement I and Statement II are incorrect   (2) Both Statement I and Statement II are correct
+      (3) Statement I is incorrect but Statement II is        (4) Statement I is correct but Statement II is
+         correct                                               incorrect
+
+Q60.Which of the following acids is a vitamin?
+      (1) Adipic acid                                        (2) Ascorbic acid
+      (3) Saccharic acid                                     (4) Aspartic acid
+
+Q61.Match List-I with List-II.
+
+                             List −I                           cList −II
+                      (A)  Al3+ < Mg2+ < Na+ < F−  (I)    IonisationEnthalpy
+                     (B)  B < C < O < N             (II)   Metalliccharacter
+                     (C)  B < Al < Mg < K          (III)  Electronegativity
+                    (D)  Si < P < S < Cl           (IV )   Ionicradii
+
+--- Page 11 ---
+
+2025 (22 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+     Choose the correct answer from the options given below :
+      (1) (A)-(IV), (B)-(I), (C)-(II), (D)-(III)               (2) (A)-(IV), (B)-(I), (C)- (III), (D)-(II)
+      (3) (A)-(III), (B)-(IV), (C)- (II), (D)-(I)               (4) (A)-(II), (B)-(III), (C)-(IV), (D)-(I)
+
+Q62.Which of the following statement is not true for radioactive decay?
+      (1) Decay constant increases with increase in         (2) Amount of radioactive substance remained after
+         temperature.                                         three half lives is 1 th of original amount.                                                                                            8
+      (3) Decay constant does not depend upon            (4) Half life is ln 2 times of  rate constant1         .
+         temperature.
+
+Q63.
+
+
+
+
+
+    The products formed in the following reaction sequence are :
+      (1)                                                    (2)
+
+
+
+
+               , CH3 −CHO                                                               , CH3 −COOH
+      (3)                                                    (4)
+
+
+
+               , CH3 −CHO
+
+
+Q64.How many different stereoisomers are possible for the given molecule?
+
+
+
+
+
+      (1) 2                                                  (2) 1
+      (3) 4                                                  (4) 3
+
+Q65.A vessel at 1000 K contains CO2 with a pressure of 0.5 atm . Some of CO2 is converted into CO on addition
+     of graphite. If total pressure at equilibrium is 0.8 atm , then Kp is :
+      (1) 1.8 atm                                            (2) 0.3 atm
+      (3) 3 atm                                              (4) 0.18 atm
+
+Q66.A solution of aluminium chloride is electrolysed for 30 minutes using a current of 2 A . The amount of the
+     aluminium deposited at the cathode is [Given : molar mass of aluminium and chlorine are 27 g mol−1 and
+     35.5 g mol−1 respectively. Faraday constant = 96500Cmol−1]
+      (1) 1.660 g                                            (2) 0.336 g
+      (3) 0.441 g                                            (4) 1.007 g
+
+--- Page 12 ---
+
+2025 (22 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q67.
+
+
+    The IUPAC name of the following compound is :
+      (1) Methyl-6-carboxy-2,5-dimethylhexanoate.        (2) 2-Carboxy-5-methoxycarbonylhexane.
+      (3) 6-Methoxycarbonyl-2,5-dimethylhexanoic acid.  (4) Methyl-5-carboxy-2-methylhexanoate.
+
+Q68.In which of the following complexes the CFSE, Δo will be equal to zero?
+      (1) [Fe(en)3]Cl3                                      (2) K4 [Fe(CN)6]
+      (3) [Fe(NH3)6]Br2                                   (4) K3 [Fe(SCN)6]
+
+Q69.Arrange the following solutions in order of their increasing boiling points. (i) 10−4M NaCl (ii) 10−4M Urea
+        (iii) 10−3M NaCl (iv) 10−2M NaCl
+      (1) (i) < (ii) < (iii) < (iv)                              (2) (iv) < (iii) < (i) < (ii)
+      (3) (ii) < (i ) ≡(iii) < (iv)                             (4) (ii) < (i) < (iii) < (iv)
+
+Q70.From the magnetic behaviour of [NiCl4]2− (paramagnetic) and [Ni(CO)4] (diamagnetic), choose the correct
+     geometry and oxidation state.
+      (1) [NiCl4]2−: NiII , tetrahedral [Ni(CO)4] : NiII ,    (2) [NiCl4]2− : NiII , square planar [Ni(CO)4] : Ni(0)
+         square planar                                                                 , square planar
+      (3) [NiCl4]2−: NiII , tetrahedral [Ni(CO)4] : Ni(0),  (4) [NiCl4]2−: Ni(0), tetrahedral [Ni(CO)4] : Ni(0),
+          tetrahedral                                       square planar
+
+Q71.The number of molecules/ions that show linear geometry among the following is ________
+    SO2, BeCl2, CO2, N−3 , NO2, F2O, XeF2, NO+2 , I−3 , O3
+
+Q72. A → B The molecule A changes into its isomeric form B by following a first order kinetics at a temperature
+     of 1000 K . If the energy barrier with respect to reactant energy for such isomeric transformation is
+     191.48 kJ mol−1 and the frequency factor is 1020 , the time required for 50% molecules of A to become B is
+     _________ picoseconds (nearest integer). [R = 8.314 J K−1 mol−1]
+
+Q73.
+
+
+
+
+
+     Consider the following sequence of reactions :
+     Molar mass of the product formed (A) is _______ gmol−1 .
+
+Q74.Some CO2 gas was kept in a sealed container at a pressure of 1 atm and at 273 K . This entire amount of CO2
+     gas was later passed through an aqueous solution of Ca(OH)2 . The excess unreacted Ca(OH)2 was later
+      neutralized with 0.1 M of 40 mL HCl . If the volume of the sealed container of CO2 was x, then x is ________
+    cm3 (nearest integer). [Given : The entire amount of CO2( g) reacted with exactly half the initial amount of
+    Ca(OH)2 present in the aqueous solution.]
+
+--- Page 13 ---
+
+2025 (22 Jan Shift 1)
+
+JEE Main 2025 January
+
+ )
+
+Ag : 108, Cl : 35.5
+
+Q75.In Carius method for estimation of halogens, 180 mg of an organic compound produced 143.5 mg of AgCl .
+
+The percentage composition of chlorine in the compound is _______ \%. (Given : molar mass in 
+ of
+
+JEE Main Previous Year Paper
+
+MathonGo
+
+gmol−1
+
+
+--- Page 14 ---
+
+2025 (22 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                   MathonGo
+
+
+ ANSWER KEYS
+
+1. (4)          2. (3)          3. (2)          4. (1)          5. (4)          6. (2)          7. (3)          8. (1)
+
+9. (1)         10. (1)        11. (2)        12. (1)        13. (2)        14. (4)        15. (2)        16. (4)
+
+17. (2)        18. (2)        19. (2)        20. (2)        21. (34)       22. (2035)    23. (16)       24. (34)
+
+25. (216)      26. (3)        27. (2)        28. (4)        29. (1)        30. (4)        31. (2)        32. (4)
+
+33. (4)        34. (4)        35. (1)        36. (4)        37. (3)        38. (4)        39. (3)        40. (3)
+
+41. (2)        42. (4)        43. (2)        44. (1)        45. (4)        46. (8)        47. (4)        48. (90)
+
+49. (40)       50. (5)        51. (2)        52. (2)        53. (3)        54. (4)        55. (3)        56. (3)
+
+57. (2)        58. (4)        59. (2)        60. (2)        61. (1)        62. (1)        63. (3)        64. (3)
+
+65. (1)        66. (2)        67. (3)        68. (4)        69. (4)        70. (3)        71. (6)        72. (69)
+
+73. (154)      74. (45)       75. (20)

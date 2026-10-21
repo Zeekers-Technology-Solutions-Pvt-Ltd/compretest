@@ -1,0 +1,565 @@
+
+
+--- Page 1 ---
+
+2025 (24 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q1. Let circle C be the image of x2 + y2 −2x + 4y −4 = 0 in the line 2x −3y + 5 = 0 and A be the point on C
+    such that OA is parallel to x-axis and A lies on the right hand side of the centre O of C . If B(α, β), with β < 4,
+     lies on C such that the length of the are AB is (1/6)th of the perimeter of C , then β −√3α is equal to
+     (1) 3 + √3                                            (2) 4
+     (3) 4 −√3                                            (4) 3
+
+Q2. Let in a △ABC , the length of the side AC be 6 , the vertex B be (1, 2, 3) and the vertices A, C lie on the line
+     x−6       3 = y−72 = z−7−2  . Then the area (in sq. units) of △ABC is:
+     (1) 17                                                  (2) 21
+     (3) 56                                                  (4) 42
+
+                                                                                                           y2                                                    on the ellipse x2                                          +                                             = 1, (a > b), be 74 . Then the                                                                                               a2                                                                                                                   b2Q3. Let the product of the focal distances of the point (√3, 12 )
+    absolute difference of the eccentricities of two such ellipses is
+     (1) 1−√3                                               (2) 3−2√2
+        √2                                               2√3
+     (3) 3−2√2                                              (4) 1−2√2
+         3√2                                           √3
+
+Q4.                    2x −y + z = 4
+     If the system of equations 5x + λy + 3z = 12     has infinitely many solutions, then μ −2λ is equal to
+                        100x −47y + μz = 212
+     (1) 57                                                  (2) 59
+     (3) 55                                                  (4) 56
+
+Q5. For some n ≠10, let the coefficients of the 5 th, 6 th and 7 th terms in the binomial expansion of (1 + x)n+4 be
+     in A.P. Then the largest coefficient in the expansion of (1 + x)n+4 is:
+     (1) 20                                                  (2) 10
+     (3) 35                                                  (4) 70
+
+Q6. The product of all the rational roots of the equation (x2 −9x + 11)2 −(x −4)(x −5) = 3, is equal to
+     (1) 14                                                  (2) 21
+     (3) 28                                                  (4) 7
+
+Q7. Let the line passing through the points (−1, 2, 1) and parallel to the line x−12 = y+13 = 4z intersect the line
+            y−3     x+2
+       3 =                2 = z−41   at the point P . Then the distance of P from the point Q(4, −5, 1) is
+     (1) 5                                                   (2) 5√5
+     (3) 5√6                                               (4) 10
+
+Q8. Let the lines 3x −4y −α = 0, 8x −11y −33 = 0, and 2x −3y + λ = 0 be concurrent. If the image of the
+    point (1, 2) in the line 2x −3y + λ = 0 is ( 5713 , −4013 ), then |αλ| is equal to
+     (1) 84                                                  (2) 113
+     (3) 91                                                  (4) 101
+
+Q9. If α and β are the roots of the equation 2z2 −3z −2i = 0, where i = √−1, then
+               α19+β19+α11+β11          α19+β19+α11+β11    16 ⋅Re              ⋅lm                       is equal to        (     α15+β15   )   (     α15+β15   )
+
+--- Page 2 ---
+
+2025 (24 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+     (1) 441                                                (2) 398
+     (3) 312                                                (4) 409
+
+Q10.For a statistical data x1, x2, … , x10 of 10 values, a student obtained the mean as 5.5 and ∑10i=1 x2i = 371. He
+      later found that he had noted two values in the data incorrectly as 4 and 5 , instead of the correct values 6 and 8
+         , respectively. The variance of the corrected data is
+      (1) 9                                                  (2) 5
+      (3) 7                                                  (4) 4
+
+Q11.The area of the region {(x, y) : x2 + 4x + 2 ≤y ≤|x + 2|} is equal to
+      (1) 7                                                  (2) 5
+      (3) 24/5                                              (4) 20/3
+
+Q12.Let Sn = 12 + 16 + 121 + 201 + … upto n terms. If the sum of the first six terms of an A.P. with first term -p
+     and common difference p is √2026 S2025 , then the absolute difference betwen 20th and 15th terms of the A.P.
+       is
+      (1) 20                                                 (2) 90
+      (3) 45                                                 (4) 25
+
+Q13.Let f : R −{0} →R be a function such that f(x) −6f ( x1 ) = 3x35 −52 . If the
+     limx→0 ( αx1 + f(x)) = β; α, β ∈R, then α + 2β is equal to
+      (1) 5                                                  (2) 3
+      (3) 4                                                  (4) 6
+
+                              n > 0, then I(9, 14) + I(10, 13) isQ14. IfI(m, n) = ∫10 xm−1(1 −x)n−1dx, m,
+      (1) I(19, 27)                                          (2) I(9, 1)
+      (3) I(1, 13)                                           (4) I(9, 13)
+
+Q15. A and B alternately throw a pair of dice. A wins if he throws a sum of 5 before B throws a sum of 8 , and B
+     wins if he throws a sum of 8 before A throws a sum of 5 . The probability, that A wins if A makes the first
+     throw, is
+      (1)  8                                                  (2)  9           17                                                           19
+      (3)  9                                                  (4)  8           17                                                           19
+
+Q16.Let f(x) =                      2x+2+16     . Then the value of 8 (f ( 151 ) +                                                    f ( 152 ) + … + f ( 5915 )) is equal to                   22x+1+2x+4+32
+      (1) 92                                                 (2) 118
+      (3) 102                                                (4) 108
+
+                                        +                                             + (1 + x2)dy = 0, y(0) = 0.Q17.Let y = y(x) be the solution of the differential equation (xy −5x2√1                                                           x2)dx
+    Then y(√3) is equal to
+      (1) √152                                               (2) 5√32
+      (3) 2√2                                               (4) √143
+
+                                                                                       is:Q18. limx→0 cosec x (√2                         cos2 x + 3 cos x −√cos2 x + sin x + 4)
+
+--- Page 3 ---
+
+2025 (24 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+      (1) 0                                                  (2)   1
+                                                          √15
+      (3)   1                                                 (4) −  1
+         2√5                                                2√5
+
+Q19.Consider the region R = {(x, y) : x ≤y ≤9 −113 x2, x ≥0}. The area, of the largest rectangle of sides
+      parallel to the coordinate axes and inscribed in R , is:
+      (1) 730                                                (2) 625           119                                                          111
+      (3) 821                                                (4) 567           123                                                          121
+Q20.Let →a = ^i + 2^j + 3^k,→b = 3^i + ^j −^k and →c be three vectors such that →c is coplanar with →a and →b. If the vector →C       is perpendicular to →b and →a ⋅→c = 5, then |→c| is equal to
+      (1) √116                                               (2) 3√21
+      (3) 16                                                 (4) 18
+
+Q21.Let S = {p1, p2 … . , p10} be the set of first ten prime numbers. Let A = S ∪P , where P is the set of all
+      possible products of distinct elements of S . Then the number of all ordered pairs ( x, y ), x ∈S , y ∈A , such
+      that x divides y, is ______.
+
+Q22.If for some α, β; α ≤β, α + β −8 and sec2 (tan−1 α) + cosec2 (cot−1 β) −36, then α2 + β is_______.
+
+Q23.                                                   ⎡x⎤
+     Let A be a 3 × 3 matrix such that X TAX = O for all nonzero 3 × 1 matrices X =  y   . If
+                                                      ⎣z ⎦
+     ⎡ 1       ⎤          ⎡ 1             ⎤                ⎡1                  ⎤                     ⎡ 0                        ⎤   A        1       =               4                                 , A                      2                =                              4                                                                  , and det(adj(2(A + 1))) −2α3β5γ, α, β, γ ∈N , then α2 + β2 + γ 2
+     ⎣ 1⎦  ⎣ −5 ⎦  ⎣1⎦  ⎣−8 ⎦
+     is_____.
+
+                                                                      x ≥0. ThenQ24.Let f be a differentiable function such that 2(x + 2)2f(x) −3(x + 2)2 = 10 ∫x0 (t + 2)f(t)dt,
+     f(2) is equal to ______.
+
+Q25.The number of 3 -digit numbers, that are divisible by 2 and 3 , but not divisible by 4 and 9 , is______.
+
+Q26.During the transition of electron from state A to state C of a Bohr atom, the wavelength of emitted radiation is
+    2000Å and it becomes 6000Å when the electron jumps from state B to state C. Then the wavelength of the
+      radiation emitted during the transition of electrons from state A to state B is
+      (1) 4000Å                                             (2) 2000Å
+      (3) 3000Å                                             (4) 6000Å
+
+Q27.Consider the following statements: A. The junction area of solar cell is made very narrow compared to a photo
+      diode. B. Solar cells are not connected with any external bias. C. LED is made of lightly doped p-n junction.
+     D. Increase of forward current results in continuous increase of LED light intensity. E. LEDs have to be
+     connected in forward bias for emission of light. Choose the correct answer from the options given below:
+      (1) B, E Only                                         (2) B, D, E Only
+      (3) A, C Only                                         (4) A, C, E Only
+
+Q28.An alternating current is given by I = IA sin ωt + IB cos ωt. The r.m.s current will be                                                      ⎢ ⎥     ⎢ ⎥  ⎢  ⎥  ⎢ ⎥  ⎢  ⎥
+
+--- Page 4 ---
+
+2025 (24 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+      (1) |IA+IB|                                             (2)     A+I2B          √2                                 √I2 2
+
+                                                                        B        + I2B                                         (4) √I2A+I2      (3) √I2A                                                                           2
+
+Q29.A car of mass ' m ' moves on a banked road having radius ' r ' and banking angle θ. To avoid slipping from
+     banked road, the maximum permissible speed of the car is v0 . The coefficient of friction μ between the wheels
+     of the car and the banked road is
+                           θ                                                                                            θ                       tan                                                                                      tan                                                                         0−rg      (1) μ =  v2o+rg                                                             (2) μ =  v2                           θ                       tan                                                                                            θ                                                                          rg−v2                                                                                      tan                   rg+v2o                                                                                                           0
+                           θ                                                                                            θ                       tan                                                                                      v2o+rg tan                 0−rg                                                             (4) μ =      (3) μ =  v2                                                                                            θ                                                                                      tan                           θ                rg+v2                       tan                                                                                         rg−v2o                            0
+
+Q30.A satellite is launched into a circular orbit of radius ' R ' around the earth. A second satellite is launched into an
+      orbit of radius 1.03 R . The time period of revolution of the second satellite is larger than the first one
+     approximately by
+      (1) 9%                                                (2) 3%
+      (3) 4.5%                                              (4) 2.5%
+
+Q31.An ideal gas goes from an initial state to final state. During the process, the pressure of gas increases linearly
+     with temperature. A. The work done by gas during the process is zero. B. The heat added to gas is different
+     from change in its internal energy. C. The volume of the gas is increased. D. The internal energy of the gas is
+      increased. E. The process is isochoric (constant volume process) Choose the correct answer from the options
+     given below:
+      (1) E Only                                            (2) A, B, C, D Only
+      (3) A, D, E Only                                      (4) A, C Only
+
+                                      →
+Q32.An electron of mass ' m ' with an initial velocity →v = v0^i (v0 > 0) enters an electric field E = −Eo^k . If the
+       initial de Broglie wavelength is λ0 , the value after time t would be
+      (1)      λ0                                             (2)            e2E20t2
+                                                                                             m2v2o       √1+ e2E02t2m2v02                            λo√1 +
+      (3)      λ0                                             (4) λ0
+          √1−e2Eo2t2m2v2o
+
+Q33.What is the relative decrease in focal length of a lens for an increase in optical power by 0.1 D from 2.5D ?
+      ['D' stands for dioptre]
+      (1) 0.01                                               (2) 0.04
+      (3) 0.40                                               (4) 0.1
+
+Q34.A force F = α + βx2 acts on an object in the x -direction. The work done by the force is 5 J when the object is
+     displaced by 1 m . If the constant α = 1 N then β will be
+      (1) 15 N/m2                                          (2) 12 N/m2
+      (3) 8 N/m2                                           (4) 10 N/m2
+
+Q35.A thin plano convex lens made of glass of refractive index 1.5 is immersed in a liquid of refractive index 1.2.
+    When the plane side of the lens is silver coated for complete reflection, the lens immersed in the liquid
+
+--- Page 5 ---
+
+2025 (24 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+     behaves like a concave mirror of focal length 0.2 m . The radius of curvature of the curved surface of the lens
+       is
+      (1) 0.20 m                                            (2) 0.25 m
+      (3) 0.15 m                                            (4) 0.10 m
+
+Q36.A particle is executing simple harmonic motion with time period 2 s and amplitude 1 cm . If D and d are the
+      total distance and displacement covered by the particle in 12.5 s , then D is                                                                               d
+      (1) 16                                                             (2) 10            5
+      (3) 15                                                             (4) 25            4
+
+Q37.The amount of work done to break a big water drop of radius ' R ' into 27 small drops of equal radius is 10 J .
+    The work done required to break the same big drop into 64 small drops of equal radius will be
+      (1) 15 J                                               (2) 5 J
+      (3) 20 J                                               (4) 10 J
+
+Q38.A plano-convex lens having radius of curvature of first surface 2 cm exhibits focal length of f1 in air. Another
+     plano-convex lens with first surface radius of curvature 3 cm has focal length of f2 when it is immersed in a
+      liquid of refractive index 1.2 . If both the lenses are made of same glass of refractive index 1.5 , the ratio of f1
+     and f2 will be
+      (1) 1 : 2                                               (2) 1 : 3
+      (3) 3 : 5                                               (4) 2 : 3
+
+Q39.An air bubble of radius 0.1 cm lies at a depth of 20 cm below the free surface of a liquid of density
+     1000 kg/m3 . If the pressure inside the bubble is 2100 N/m2 greater than the atmospheric pressure, then the
+     surface tension of the liquid in SI unit is (use g = 10 m/s2 )
+      (1) 0.1                                                (2) 0.05
+      (3) 0.02                                               (4) 0.25
+
+Q40.A uniform solid cylinder of mass ' m ' and radius ' r ' rolls along an inclined rough plane of inclination 45∘ . If
+        it starts to roll from rest from the top of the plane then the linear acceleration of the cylinder's axis will be
+      (1)  1  g                                              (2)   1  g
+        √2                                               3√2
+      (3) √2 g                                               (4) √2g
+             3
+
+Q41.The Young's double slit interference experiment is performed using light consisting of 480 nm and 600 nm
+     wavelengths to form interference patterns. The least number of the bright fringes of 480 nm light that are
+     required for the first coincidence with the bright fringes formed by 600 nm light is
+      (1) 5                                                  (2) 4
+      (3) 6                                                  (4) 8
+
+Q42.A parallel plate capacitor was made with two rectangular plates, each with a length of l = 3 cm and breath of
+    b = 1 cm . The distance between the plates is 3μ m . Out of the following, which are the ways to increase the
+     capacitance by a factor of 10 ? A. l = 30 cm, b = 1 cm, d = 1μ m B. l = 3 cm, b = 1 cm, d = 30μ m C.
+        l = 6 cm, b = 5 cm, d = 3μ m D. l = 1 cm, b = 1 cm, d = 10μ m E. l = 5 cm, b = 2 cm, d = 1μ m
+     Choose the correct answer from the options given below:
+
+--- Page 6 ---
+
+2025 (24 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      (1) A only                                             (2) C only
+      (3) B and D only                                      (4) C and E only
+
+Q43.Consider a parallel plate capacitor of area A (of each plate) and separation 'd' between the plates. If E is the
+      electric field and ε0 is the permittivity of free space between the plates, then potential energy stored in the
+      capacitor is
+      (1) ε0E2Ad                                           (2) 12 ε0E2Ad
+      (3) 1           4 ε0E2Ad                                         (4) 34 ε0E2Ad
+
+Q44.An object of mass ' m ' is projected from origin in a vertical xy plane at an angle 45∘ with the x axis with an
+       initial velocity v0 . The magnitude and direction of the angular momentum of the object with respect to origin,
+    when it reaches at the maximum height, will be [ g is acceleration due to gravity]
+      (1)  mv3                    o  along negative z -axis                        (2)  mv3                                                                                                      o  along positive z -axis
+          2√2g                                                4√2g
+      (3)  mv3o  along negative z -axis                        (4)  mv3o  along positive z -axis
+          4√2g                                                2√2g
+
+Q45.For an experimental expression y = 32.3×112527.4     , where all the digits are significant. Then to report the value of y
+    we should write
+      (1) y = 1326.19                                      (2) y = 1330
+      (3) y = 1326.186                                     (4) y = 1326.2
+
+Q46.A current of 5A exists in a square loop of side  1 m . Then the magnitude of the magnetic field B at the centre
+                                            √2
+     of the square loop will be p × 10−6 T. where, value of p is _____ . [ Take μ0 = 4π × 10−7TmA−1].
+
+Q47.A square loop of sides a = 1 m is held normally in front of a point charge q = 1C. The flux of the electric
+                                                    1 Nm2      field through the shaded region is                                                                                     , where the value of p is _____.                                              5 ×                                         p                                       C                                                           ε0
+
+
+
+
+
+Q48.The temperature of 1 mole of an ideal monoatomic gas is increased by 50∘C at constant pressure. The total
+     heat added and change in internal energy are E1 and E2 , respectively. If E1                                          = x9 then the value of x is _____                                                                              E2
+
+Q49.The least count of a screw guage is 0.01 mm . If the pitch is increased by 75% and number of divisions on the
+      circular scale is reduced by 50% , the new least count will be _____ ×10−3 mm
+
+Q50.A wire of resistance 9Ω is bent to form an equilateral triangle. Then the equivalent resistance across any two
+      vertices will be _____ ohm.
+
+Q51.The carbohydrate "Ribose" present in DNA, is A. A pentose sugar B. present in pyranose from C. in "D"
+     configuration D. a reducing sugar, when free E. in ∝-anomeric form Choose the correct answer from the
+
+--- Page 7 ---
+
+                                                                                                                                                                                                                                                                                                                                  2025 (24 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+                                                                                                                                                                                                                                                                                                                                                      JEE Main 2025 January                                                                   MathonGo
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                             options given below:
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 (1) A, D and E Only                                  (2) A, C and D Only
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 (3) A, B and E Only                                  (4) B, D and E Only
+
+                                                                                                                                                                                                                                                                                                                                                            Q52.Given below are two statements: Statement I: The conversion proceeds well in the less polar medium.
+                                                                                                                                                                                                                                                                                                                                                                                               HO−
+−CH3 −CH2 −CH2 −CH2 −Cl → CH3 −CH2 −CH2 −CH2 −OH + Cl(−) Statement II: The
+                                                                                                                                                                                                                                                                                                                                                                                                                           conversion proceeds well in the more polar medium.
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                   In the light of the above statements, choose the correct answer from the options given below
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 (1) Both Statement I and Statement II are true        (2) Statement I is true but Statement II is false
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 (3) Statement I is false but Statement II is true       (4) Both Statement I and Statement II are false
+
+                                                                                                                                                                                                                                                                                                                                                Q53.The product (A) formed in the following reaction sequence is
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 (1)                                                    (2)
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 (3)                                                    (4)
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                 Q54.
+
+
+                                                                                                                                                                                                                                                                                                         Aman has been asked to synthesise the molecule
+                                                                                                                                                                                                                                                                                                                                                                                                                                   (x).He thought of preparing the molecule using an aldol condensation reaction. He found a few cyclic alkenes
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  in his laboratory. He thought of performing ozonolysis reaction on alkene to produce a dicarbonyl compound
+                                                                                                                                                                                                                                                                                                                                                                                                                      followed by aldol reaction to prepare " x ". Predict the suitable alkene that can lead to the formation of " x ".
+
+--- Page 8 ---
+
+2025 (24 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      (1)                                                    (2)
+
+
+
+
+
+      (3)                                                    (4)
+
+
+
+
+
+Q55.Which of the following arrangements with respect to their reactivity in nucleophilic addition reaction is
+      correct?
+      (1) acetophenone < benzaldehyde < p-tolualdehyde (2) benzaldehyde < acetophenone < p-
+     < p- nitrobenzaldehyde                           nitrobenzaldehyde < p-tolualdehyde
+      (3) p- nitrobenzaldehyde < benzaldehyde < p-       (4) acetophenone < p-tolualdehyde < benzaldehyde
+         tolualdehyde < acetophenone            < p- nitrobenzaldehyde
+
+Q56.Let us consider an endothermic reaction which is non-spontaneous at the freezing point of water. However, the
+      reaction is spontaneous at boiling point of water. Choose the correct option.
+      (1) Both ΔH and ΔS are (-ve)                        (2) ΔH is (-ve) but ΔS is (+ve)
+      (3) ΔH is (+ve) but ΔS is (−ve)                    (4) Both ΔH and ΔS are (+ve)
+
+Q57.Preparation of potassium permanganate from MnO2 involves two step process in which the 1st step is a
+      reaction with KOH and KNO3 to produce
+      (1) K3MnO4                                          (2) K4 [Mn(OH)6]
+      (3) KMnO4                                           (4) K2MnO4
+
+Q58.For a reaction, N2O5( g) →2NO2( g) + 12 O2( g) in a constant volume container, no products were present
+       initially. The final pressure of the system when 50% of reaction gets completed is
+      (1) 5 times of initial pressure                         (2) 5/2 times of initial pressure
+      (3) 7/2 times of initial pressure                       (4) 7/4 times of initial pressure
+
+Q59.One mole of the octahedral complex compound Co(NH3)5Cl3 gives 3 moles of ions on dissolution in water.
+    One mole of the same complex reacts with excess of AgNO3 solution to yield two moles of AgCl(s) . The
+      structure of the complex is:
+      (1) [Co(NH3)4Cl2] ⋅Cl ⋅NH3                        (2) [Co(NH3)3Cl3] ⋅2NH3
+      (3) [Co(NH3)5Cl]Cl2                                 (4) [Co(NH3)4Cl] ⋅Cl2 ⋅NH3
+
+Q60.Which of the following ions is the strongest oxidizing agent? (Atomic Number of
+    Ce = 58, Eu = 63, Tb = 65, Lu = 71 )
+
+--- Page 9 ---
+
+2025 (24 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+      (1) Eu2+                                              (2) Tb4+
+      (3) Lu3+                                              (4) Ce3+
+
+Q61. Ksp for Cr(OH)3 is 1.6 × 10−30 . What is the molar solubility of this salt in water?
+      (1) 1.8×10−30                                                             (2) 5√1.8 × 10−30               27
+                                    × 10−30      (3) 4√1.6×10−3027                                           (4) 2√1.6
+
+Q62.Which of the following statements are NOT true about the periodic table? A. The properties of elements are
+     function of atomic weights. B. The properties of elements are function of atomic numbers. C. Elements having
+      similar outer electronic configurations are arranged in same period. D. An element's location reflects the
+     quantum numbers of the last filled orbital. E. The number of elements in a period is same as the number of
+     atomic orbitals available in energy level that is being filled. Choose the correct answer from the options given
+     below:
+      (1) A, C and E Only                                  (2) A and E Only
+      (3) B, C and E Only                                  (4) D and E Only
+
+Q63.Given below are two statements I and II. Statement I: Dumas method is used for estimation of "Nitrogen" in an
+     organic compound. Statement II: Dumas method involves the formation of ammonium sulphate by heating the
+     organic compound with conc H2SO4 . In the light of the above statements, choose the correct answer from the
+     options given below
+      (1) Statement I is true but Statement II is false       (2) Both Statement I and Statement II are false
+      (3) Statement I is false but Statement II is true       (4) Both Statement I and Statement II are true
+
+Q64.Which of the following statement is true with respect to H2O, NH3 and CH4 ? A. The central atoms of all the
+     molecules are sp3 hybridized. B. The H −O −H, H −N −H and H −C −H angles in the above molecules
+      are 104.5∘, 107.5∘ and 109.5∘ , respectively. C. The increasing order of dipole moment is CH4 < NH3 < H2O.
+     D. Both H2O and NH3 are Lewis acids and CH4 is a Lewis base. E. A solution of NH3 in H2O is basic. In this
+      solution NH3 and H2O act as Lowry-Bronsted acid and base respectively. Choose the correct answer from the
+     options given below:
+      (1) A, B and C Only                                  (2) A, D and E Only
+      (3) C, D and E Only                                  (4) A, B, C and E Only
+
+Q65.Which one of the carbocations from the following is most stable?
+      (1)                                                    (2)
+
+
+
+      (3)                                                    (4)
+
+--- Page 10 ---
+
+2025 (24 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q66.Following are the four molecules "P", "Q", "R" and "S". Which one among the four molecules will react with
+
+
+
+
+
+   H −Br(aq) at the fastest rate?
+      (1) R                                                  (2) P
+      (3) Q                                                  (4) S
+
+Q67.For the given cell Fe2+ (aq) + Ag+ (aq) →Fe3+(aq) + Ag(s) The standard cell potential of the above reaction is
+         Ag+ + e−→Ag   Eθ = xV
+     Given: Fe2+ + 2e−→Fe  Eθ = yV
+          Fe3+ + 3e−→Fe  Eθ = zV
+      (1) x + y −z                                         (2) x + 2y
+      (3) x + 2y −3z                                       (4) y −2x
+
+Q68.The large difference between the melting and boiling points of oxygen and sulphur may be explained on the
+      basis of
+      (1) Atomicity                                         (2) Electron gain enthalpy
+      (3) Electronegativity                                  (4) Atomic size
+
+Q69.Consider the given plots of vapour pressure (VP) vs temperature(T/K). Which amongst the following options
+       is correct graphical representation showing ΔTf , depression in the freezing point of a solvent in a solution?
+      (1)                                                    (2)
+
+
+
+
+
+      (3)                                                    (4)
+
+
+
+
+
+Q70.Which of the following linear combination of atomic orbitals will lead to formation of molecular orbitals in
+     homonuclear diatomic molecules [internuclear axis in z -direction] ? A. 2pz and 2px B. 2 s and 2px C. 3 dxy
+
+--- Page 11 ---
+
+2025 (24 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+     and 3 dx2−y2 D. 2 s and 2pz E. 2pz and 3dx2 −y2 Choose the correct answer from the options given below:
+      (1) A and B Only                                     (2) D Only
+      (3) E Only                                            (4) C and D Only
+
+Q71.Xg of benzoic acid on reaction with aq NaHCO3 released CO2 that occupied 11.2 L volume at STP. X is
+     _____ g.
+
+Q72.Consider the following reaction occurring in the blast furnace: Fe3O4( s) + 4CO(g) →3Fe(l) + 4CO2( g)  ' x '
+     kg of iron is produced when 2.32 × 103 kgFe3O4 and 2.8 × 102 kgCO are brought together in the furnace.
+    The value of ' x ' is _____. (nearest integer) Given: molar mass of Fe3O4 = 232 g mol−1 molar mass of
+   CO = 28 g mol−1 molar mass of Fe = 56 g mol−1}
+
+Q73. 37.8 g N2O5 was taken in a 1 L reaction vessel and allowed to undergo the following reaction at 500 K
+     2 N2O5( g) ⇌2 N2O4( g) + O2( g) The total pressure at equilibrium was found to be 18.65 bar. Then, Kp =
+     ______ ×10−2 [nearest integer] Assume N2O5 to behave ideally under these conditions. Given: R = 0.082 bar
+    Lmol−1 K−1
+
+Q74.Among the following cations, the number of cations which will give characteristic precipitate in their
+      identification tests with K4 [Fe(CN)6] is _____. Cu2+, Fe3+, Ba2+, Ca2+, NH+4 , Mg2+, Zn2+
+
+Q75.Standard entropies of X2, Y2 and XY5 are 70,50 and 110 J K−1 mol−1 respectively. The temperature in
+     Kelvin at which the reaction 1                                        2 X2 + 52 Y2 ⇌XY5ΔHΘ = −35 kJ mol−1 will be at equilibrium is_______.
+     (Nearest integer)
+
+--- Page 12 ---
+
+2025 (24 Jan Shift 1)                                      JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                   MathonGo
+
+
+ ANSWER KEYS
+
+1. (2)          2. (2)          3. (2)          4. (1)          5. (3)          6. (1)          7. (2)          8. (3)
+
+9. (1)         10. (3)        11. (4)        12. (4)        13. (3)        14. (4)        15. (2)        16. (2)
+
+17. (2)        18. (4)        19. (4)        20. (1)        21. (5120)    22. (14)       23. (44)       24. (19)
+
+25. (125)      26. (3)        27. (1)        28. (2)        29. (3)        30. (3)        31. (3)        32. (1)
+
+33. (2)        34. (2)        35. (4)        36. (4)        37. (1)        38. (2)        39. (2)        40. (3)
+
+41. (1)        42. (4)        43. (2)        44. (3)        45. (2)        46. (8)        47. (48)       48. (15)
+
+49. (35)       50. (2)        51. (2)        52. (1)        53. (2)        54. (3)        55. (4)        56. (4)
+
+57. (4)        58. (4)        59. (3)        60. (2)        61. (3)        62. (1)        63. (1)        64. (1)
+
+65. (2)        66. (3)        67. (3)        68. (1)        69. (1)        70. (2)        71. (61)       72. (420)
+
+73. (962)      74. (3)        75. (700)

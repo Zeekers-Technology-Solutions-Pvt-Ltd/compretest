@@ -1,0 +1,629 @@
+
+
+--- Page 1 ---
+
+                                                                                                                               2025 (22 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+                                                                                                                                       JEE Main 2025 January                                                                   MathonGo
+
+
+                                                                                                                                          Q1. For a 3 × 3 matrix M , let trace (M) denote the sum of all the diagonal elements of M . Let A be a 3 × 3 matrix
+                                                                                                                                                             such that |A| = 12 and trace (A) = 3. If B = adj(adj(2A)), then the value of |B|+ trace (B) equals :
+                                                                                                                                                                                         (1) 56                                                  (2) 132
+                                                                                                                                                                                         (3) 174                                                (4) 280
+
+                                                                                                                                          Q2. In a group of 3 girls and 4 boys, there are two boys B1 and B2 . The number of ways, in which these girls and
+                                                                                                                                                         boys can stand in a queue such that all the girls stand together, all the boys stand together, but B1 and B2 are
+                                                                                                                                                                         not adjacent to each other, is :
+                                                                                                                                                                                         (1) 96                                                  (2) 144
+                                                                                                                                                                                         (3) 120                                                (4) 72
+
+                                                                                                                                          Q3. Let α, β, γ and δ be the coefficients of x7, x5, x3 and x respectively in the expansion of
+                                                                                                                                                                                                                              5                      5                          αu + βv = 18
+                                                                                                      +                                                                                                                                                                                                                                                                                                                         , x > 1. If u and v satisfy the equations                                                                                                                                                                                                                                                              then u + v equals :                                                                                                                           (x                                                                                              + √x3 −1)                                                                                                                                         (x −√x3 −1)                                                                                                                                                                                         γu + δv = 20
+                                                                                                                                                                                         (1) 5                                                   (2) 3
+                                                                                                                                                                                         (3) 4                                                   (4) 8
+
+                                                                                                                                          Q4. Let a line pass through two distinct points P(−2, −1, 3) and Q , and be parallel to the vector 3^i + 2^j + 2^k. If the
+                                                                                                                                                                               distance of the point Q from the point R(1, 3, 3) is 5 , then the square of the area of △PQR is equal to :
+                                                                                                                                                                                         (1) 148                                                (2) 136
+                                                                                                                                                                                         (3) 144                                                (4) 140
+
+                                                                                                                                          Q5. If A and B are two events such that P(A ∩B) = 0.1, and P(A ∣B) and P(B ∣A) are the roots of the equation
+–
+                                                                                                                                                   12x2 −7x + 1 = 0, then the value of P(A∪B) is :
+                                                                                                                                                                                                               P(A∩B)
+                                                                                                                                                                                         (1) 4                                                   (2) 7                                                                                                                                                                                                                3                                                            4
+                                                                                                                                                                                         (3) 5                                                   (4) 9                                                                                                                                                                                                                3                                                            4
+
+                                                                                                                                          Q6.          x sin−1 x       sin−1 x       x                                                                             1                                                                                                     +                                                                                                                                                                                                                        If ∫ex                                                                                                           + 1−x2                                                                                                                  = g(x) + C, where C is the constant of integration, then g ( 2 ) equals                                                                                                                                                                                                                                               (1−x2)3/2                                                                                                     ( √1−x2                                                                                                                                           )dx
+                                                                                                                                                                                                                                                                      :
+                                                                                                                                                                                         (1) π                                                   (2) π                                                                                                                                                                                                                4 √e3                                                       6 √e3
+                                                                                                                                                                                         (3) π                                                                                                                                                                                                                4 √e2                                              (4) π6 √e2
+
+                                                                                                                                          Q7. The area of the region enclosed by the curves y = x2 −4x + 4 and y2 = 16 −8x is :
+                                                                                                                                                                                         (1) 8                                                   (2) 4                                                                                                                                                                                                                3                                                            3
+                                                                                                                                                                                         (3) 8                                                   (4) 5
+
+                                                                                                                                                 x ∈R. Then the numbers of local maximum and local minimum points of f ,                                                                                                                                          Q8. Let f(x) = ∫x20   t2−8t+15et    dt,
+                                                                                                                                                                                          respectively, are :
+                                                                                                                                                                                         (1) 2 and 3                                             (2) 2 and 2
+                                                                                                                                                                                         (3) 3 and 2                                             (4) 1 and 3
+
+                                                                                                                                          Q9. Let P(4, 4√3) be a point on the parabola y2 = 4ax and PQ be a focal chord of the parabola. If M and N are the
+                                                                                                                                                                                   foot of perpendiculars drawn from P and Q respectively on the directrix of the parabola, then the area of the
+                                                                                                                                                                                        quadrilateral PQMN is equal to :
+
+--- Page 2 ---
+
+2025 (22 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+     (1) 17√3                                              (2) 263√3
+                                                                         8
+     (3) 34√3                                               (4) 343√3            3                                                             8
+
+                                                                          πQ10.Let →a and →b be two unit vectors such that the angle between them is                                                                                                                           . If λ→a + 2→b and 3→a −λ→b are                                                                                    3
+     perpendicular to each other, then the number of values of λ in [−1, 3] is :
+      (1) 2                                                  (2) 1
+      (3) 0                                                  (4) 3
+
+                          e      1     x    x                                   loge α
+Q11.If limx→∞(( 1−e ) ( e − 1+x )) = α, then the value of 1+loge α equals :
+      (1) e−1                                                (2) e2
+      (3) e−2                                                (4) e
+
+Q12.Let A = {1, 2, 3, 4} and B = {1, 4, 9, 16}. Then the number of many-one functions f : A →B such that
+     1 ∈f( A) is equal to :
+      (1) 151                                                (2) 139
+      (3) 163                                                (4) 127
+
+Q13.Suppose that the number of terms in an A.P. is 2k, k ∈N . If the sum of all odd terms of the A.P. is 40 , the sum
+     of all even terms is 55 and the last term of the A.P. exceeds the first term by 27, then k is equal to :
+      (1) 6                                                  (2) 5
+      (3) 8                                                  (4) 4
+
+                                                   y+2Q14.The perpendicular distance, of the line x−1                                                     2 =                                               −1 = z+32  from the point P(2, −10, 1), is :
+      (1) 6                                                  (2) 5√2
+      (3) 4√3                                               (4) 3√5
+
+Q15.                        x + y + 2z = 6
+       If the system of linear equations : 2x + 3y + az = a + 1 where a, b ∈R, has infinitely many solutions, then
+                     −x −3y + bz = 2 b
+    7a + 3b is equal to :
+      (1) 16                                                 (2) 12
+      (3) 22                                                 (4) 9
+
+                                               = 0, y ∈(−π2 , π2 ) withQ16.If x = f(y) is the solution of the differential equation (1 + y2) + (x −2etan−1 y) dydx
+                                    is equal to :     f(0) = 1, then f               ( √31 )
+      (1) eπ/12                                               (2) eπ/4
+      (3) eπ/3                                               (4) eπ/6
+
+Q17.Let αθ and βθ be the distinct roots of 2x2 + (cos θ)x −1 = 0, θ ∈(0, 2π). If m and M are the minimum and
+      the maximum values of α4θ + β4θ , then 16(M + m) equals :
+      (1) 24                                                 (2) 25
+      (3) 17                                                 (4) 27
+
+Q18.The sum of all values of θ ∈[0, 2π] satisfying 2 sin2 θ = cos 2θ and 2 cos2 θ = 3 sin θ is
+
+--- Page 3 ---
+
+2025 (22 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+      (1) 4π                                                 (2) 5π6
+      (3) π                                                  (4) π                                                                        2
+
+Q19.Let the curve z(1 + i) + ¯z(1 −i) = 4, z ∈C, divide the region |z −3| ≤1 into two parts of areas α and β .
+    Then |α −β| equals :
+      (1) 1 + π2                                              (2) 1 + π3
+      (3) 1 + π6                                              (4) 1 + π4
+
+Q20.Let E : x2 +  y2 = 1, a > b and H :  x2 −  y2 = 1. Let the distance between the foci of E and the foci of H                 a2      b2                      A2     B2
+     be 2√3. If a −A = 2, and the ratio of the eccentricities of E and H is 13 , then the sum of the lengths of their
+      latus rectums is equal to:
+      (1) 10                                                 (2) 9
+      (3) 8                                                  (4) 7
+
+            = α × 229 , then α is equal to ______Q21.If ∑30r=1 r2(30Cr)230Cr−1
+
+Q22.Let A = {1, 2, 3}. The number of relations on A , containing (1, 2) and (2, 3), which are reflexive and
+      transitive but not symmetric, is ______ -
+
+Q23.Let A(6, 8), B(10 cos α, −10 sin α) and C(−10 sin α, 10 cos α), be the vertices of a triangle. If L(a, 9) and
+    G(h, k) be its orthocenter and centroid respectively, then (5a −3h + 6k + 100 sin 2α) is equal to ______ -.
+
+                                                                                                                          , −1 < x < 1 such thatQ24.Let y = f(x) be the solution of the differential equation  dydx + x2−1xy = √1−x2x6+4x
+     f(0) = 0. If 6 ∫1/2−1/2 f(x)dx = 2π −α then α2 is equal to _______ .
+
+Q25.Let the distance between two parallel lines be 5 units and a point P lie between the lines at a unit distance
+     from one of them. An equilateral triangle PQR is formed such that Q lies on one of the parallel lines, while R
+       lies on the other. Then (QR)2 is equal to _______ -.
+
+Q26.
+
+
+
+
+
+                              A B  Y
+                                             0   0   1
+                                             0   1   1
+                                             1   0   0
+                                             1   1   1
+
+    To obtain the given truth table, following logic gate should be placed at G:
+
+--- Page 4 ---
+
+2025 (22 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      (1) OR Gate                                          (2) AND Gate
+      (3) NOR Gate                                         (4) NAND Gate
+
+Q27.A small rigid spherical ball of mass M is dropped in a long vertical tube containing glycerine. The velocity of
+      the ball becomes constant after some time. If the density of glycerine is half of the density of the ball, then the
+     viscous force acting on the ball will be (consider g as acceleration due to gravity)
+      (1) 2 Mg                                              (2) Mg
+      (3) 3           2 Mg                                              (4) Mg2
+
+Q28.The torque due to the force (2^i + ^j + 2^k) about the origin, acting on a particle whose position vector is
+        (^i + ^j + ^k), would be
+      (1) ^i −^k                                              (2) ^i + ^k
+      (3) ^j + ^k                                              (4) ^i −^j + ^k
+
+Q29.A symmetric thin biconvex lens is cut into four equal parts by two planes AB and CD as shown in figure. If
+      the power of original lens is 4 D then the power of a part of the divided lens is
+
+
+
+
+
+      (1) D                                                  (2) 8D
+      (3) 2D                                                (4) 4D
+
+Q30.For a short dipole placed at origin O, the dipole moment P is along x-axis, as shown in the figure. If the
+      electric potential and electric field at A are V0 and E0 , respectively, then the correct combination of the electric
+      potential and electric field, respectively, at point B on the y-axis is given by
+
+--- Page 5 ---
+
+2025 (22 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+      (1) V0 and E04                                          (2) zero and E016
+      (3) zero and E0                                       (4) V0 and E0                      8                                                 2        16
+
+Q31.A transparent film of refractive index, 2.0 is coated on a glass slab of refractive index, 1.45. What is the
+    minimum thickness of transparent film to be coated for the maximum transmission of Green light of
+     wavelength 550 nm . [Assume that the light is incident nearly perpendicular to the glass surface.]
+      (1) 137.5 nm                                          (2) 275 nm
+      (3) 94.8 nm                                           (4) 68.7 nm
+
+Q32.Given are statements for certain thermodynamic variables, (A) Internal energy, volume (V) and mass (M) are
+     extensive variables. (B) Pressure (P), temperature (T) and density ( ρ ) are intensive variables. (C) Volume (V),
+     temperature (T) and density ( ρ ) are intensive variables. (D) Mass (M), temperature (T) and internal energy
+      are extensive variables. Choose the correct answer from the options given below :
+      (1) (B) and (C) Only                                  (2) (C) and (D) Only
+      (3) (D) and (A) Only                                  (4) (A) and (B) Only
+
+Q33.An electron projected perpendicular to a uniform magnetic field B moves in a circle. If Bohr's quantization is
+      applicable, then the radius of the electronic orbit in the first excited state is :
+      (1) √ πeeBh                                              (2) √2hπeB
+      (3) √ 2πeBh                                              (4) √4πeBh
+
+Q34.Given below are two statements. One is labelled as Assertion (A) and the other is labelled as Reason (R).
+     Assertion (A) : In Young's double slit experiment, the fringes produced by red light are closer as compared to
+     those produced by blue light. Reason (R): The fringe width is directly proportional to the wavelength of light.
+     In the light of the above statements, choose the correct answer from the options given below :
+      (1) Both (A) and (R) are true but (R) is NOT the   (2) (A) is true but (R) is false
+         correct explanation of (A)
+      (3) Both (A) and (R) are true and (R) is the correct   (4) (A) is false but (R) is true
+         explanation of (A)
+
+Q35.A rectangular metallic loop is moving out of a uniform magnetic field region to a field free region with a
+     constant speed. When the loop is partially inside the magnate field, the plot of magnitude of induced emf (ε)
+     with time (t) is given by
+
+--- Page 6 ---
+
+2025 (22 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      (1)                                                    (2)
+
+
+
+
+
+      (3)                                                    (4)
+
+
+
+
+
+Q36.A ball of mass 100 g is projected with velocity 20 m/s at 60∘ with horizontal. The decrease in kinetic energy
+     of the ball during the motion from point of projection to highest point is
+      (1) 5 J                                                 (2) 15 J
+      (3) 20 J                                               (4) zero
+
+Q37.A body of mass 100 g is moving in circular path of radius 2 m on vertical plane as shown in figure. The
+      velocity of the body at point A is 10 m/s. The ratio of its kinetic energies at point B and C is :
+
+
+
+
+
+     (Take acceleration due to gravity as 10 m/s2 )
+      (1) 2+√2                                              (2) 2+√3
+             3                                                            3
+      (3) 3+√3                                              (4) 3−√2
+             2                                                            2
+
+Q38.Given below are two statements. One is labelled as Assertion (A) and the other is labelled as Reason (R).
+     Assertion (A) : A simple pendulum is taken to a planet of mass and radius, 4 times and 2 times, respectively,
+     than the Earth. The time period of the pendulum remains same on earth and the planet. Reason (R): The mass
+
+--- Page 7 ---
+
+2025 (22 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+     of the pendulum remains unchanged at Earth and the other planet. In the light of the above statements, choose
+      the correct answer from the options given below :
+      (1) (A) is false but (R) is true                        (2) (A) is true but (R) is false
+      (3) Both (A) and (R) are true and (R) is the correct (4) Both (A) and (R) are true but (R) is NOT the
+         explanation of (A)                                   correct explanation of (A)
+
+Q39.A series LCR circuit is connected to an alternating source of emf E. The current amplitude at resonant
+     frequency is I0 . If the value of resistance R becomes twice of its initial value then amplitude of current at
+     resonance will be
+      (1) 2I0                                                (2) I0
+      (3)  I0                                                  (4)   I0
+           2                                            √2
+
+Q40.Which one of the following is the correct dimensional formula for the capacitance in F ? M, L, T and C stand
+      for unit of mass, length, time and charge,
+      (1) [F] = [C2M−1 L−2 T2]                           (2) [F] = [C2M−2 L2 T2]
+      (3) [F] = [CM−2 L−2 T−2]                          (4) [F] = [CM−1 L−2 T2]
+
+Q41.
+
+
+
+
+
+   A tube of length L is shown in the figure. The radius of cross section at the point (1) is 2 cm and at the point
+      (2) is 1 cm , respectively. If the velocity of water entering at point (1) is 2 m/s, then velocity of water leaving
+      the point (2) will be
+      (1) 4 m/s                                             (2) 2 m/s
+      (3) 6 m/s                                             (4) 8 m/s
+
+Q42.A light source of wavelength λ illuminates a metal surface and electrons are ejected with maximum kinetic
+     energy of 2 eV . If the same surface is illuminated by a light source of wavelength λ , then the maximum                                                                                                     2
+      kinetic energy of ejected electrons will be (The work function of metal is 1 eV )
+      (1) 3 eV                                               (2) 2 eV
+      (3) 6 eV                                               (4) 5 eV
+
+Q43.The maximum percentage error in the measurment of density of a wire is [Given, mass of wire
+   = (0.60 ± 0.003)g radius of wire = (0.50 ± 0.01)cm length of wire = (10.00 ± 0.05)cm]
+      (1) 8                                                  (2) 5
+      (3) 4                                                  (4) 7
+
+                                                                               for another diatomic molecules, but                                          for rigid molecules and γ2 =Q44.For a diatomic gas, if γ1 = ( CpCv )                                               ( CpCv )
+      also having vibrational modes. Then, which one of the following options is correct ? (Cp and Cv are specific
+      heats of the gas at constant pressure and volume)
+
+--- Page 8 ---
+
+2025 (22 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+      (1) γ2 = γ1                                           (2) 2γ2 = γ1
+      (3) γ2 < γ1                                           (4) γ2 > γ1
+
+     →
+Q45.A force F = 2^i + b^j + ^k is applied on a particle and it undergoes a displacement ^i −2^j −^k. What will be the
+     value of b, if work done on the particle is zero.
+      (1) 0                                                  (2) 1                                                                        2
+      (3) 2                                                  (4) 1                                                                        3
+
+Q46.A proton is moving undeflected in a region of crossed electric and magnetic fields at a constant speed of
+     2 × 105 ms−1 . When the electric field is switched off, the proton moves along a circular path of radius 2 cm .
+    The magnitude of electric field is x × 104 N/C. The value of x is _______ Take the mass of the proton
+   = 1.6 × 10−27 kg.
+
+Q47.The net current flowing in the given circuit is_______ A.
+
+
+
+
+
+Q48.A parallel plate capacitor of area A = 16 cm2 and separation between the plates 10 cm , is charged by a DC
+      current. Consider a hypothetical plane surface of area A0 = 3.2 cm2 inside the capacitor and parallel to the
+      plates. At an instant, the current through the circuit is 6A. At the same instant the displacement current through
+    A0 is ________ mA .
+
+Q49.A tube of length 1 m is filled completely with an ideal liquid of mass 2 M , and closed at both ends. The tube is
+      rotated uniformly in horizontal plane about one of its ends. If the force exerted by the liquid at the other end is
+
+    F then angular velocity of the tube is        in SI unit. The value of α is __________.                 √FαM
+
+Q50.Two long parallel wires X and Y , separated by a distance of 6 cm , carry currents of 5A and 4A, respectively,
+      in opposite directions as shown in the figure. Magnitude of the resultant magnetic field at point P at a distance
+
+--- Page 9 ---
+
+2025 (22 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+     of 4 cm from wire Y is x × 10−5 T. The value of x is__________ . Take permeability of free space as
+
+
+
+
+
+     μ0 = 4π × 10−7SI units.
+
+Q51.Given below are two statements : Statement (I) : Nitrogen, sulphur, halogen and phosphorus present in an
+     organic compound are detected by Lassaigne's Test. Statement (II) : The elements present in the compound are
+     converted from covalent form into ionic form by fusing the compound with Magnesium in Lassaigne's test. In
+      the light of the above statements, choose the correct anower from the options given below :
+      (1) Statement I is false but Statement II is true       (2) Both Statement I and Statement II are true
+      (3) Both Statement I and Statement II are false       (4) Statement I is true but Statement II is false
+
+Q52.Density of 3 M NaCl solution is 1.25 g/mL. The molality of the solution is :
+      (1) 1.79 m                                            (2) 2.79 m
+      (3) 2 m                                                (4) 3 m
+
+Q53.The correct order of the following complexes in terms of their crystal field stabilization energies is :
+      (1) [Co(NH3)4]2+ < [Co(NH3)6]2+ < [Co(en)3]3+ < [Co(NH3)6]3+
+      (2) [Co(NH3)6]2+ < [Co(NH3)6]3+ < [Co(NH3)4]2+ < [Co(en)3]3+
+      (3) [Co(en)3]3+ < [Co(NH3)6]3+ < [Co(NH3)6]2+ < [Co(NH3)4]2+
+      (4) [Co(NH3)4]2+ < [Co(NH3)6]2+ < [Co(NH3)6]3+ < [Co(en)3]3+
+
+Q54.Given below are two statements : Statement (I) : Corrosion is an electrochemical phenomenon in which pure
+     metal acts as an anode and impure metal as a cathode. Statement (II) : The rate of corrosion is more in alkaline
+    medium than in acidic medium. In the light of the above statements, choose the correct answer from the
+     options given below :
+      (1) Both Statement I and Statement II are true        (2) Statement I is false but Statement II is true
+      (3) Statement I is true but Statement II is false       (4) Both Statement I and Statement II are false
+
+--- Page 10 ---
+
+2025 (22 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q55.
+
+
+
+
+
+     Consider the given figure and choose the correct option :
+      (1) Activation energy of both forward and backward (2) Activation energy of forward reaction is E1 + E2
+         reaction is E1 + E2 and reactant is more stable     and product is less stable than reactant.
+         than product.
+      (3) Activation energy of backward reaction is E1 and (4) Activation energy of forward reaction is E1 + E2
+         product is more stable than reactant.              and product is more stable than reactant.
+
+Q56.
+
+
+
+
+    The maximum number of RBr producing 2-methylbutane by above sequence of reactions is ________ -
+     (Consider the structural isomers only)
+      (1) 5                                                  (2) 4
+      (3) 3                                                  (4) 1
+
+Q57.The species which does not undergo disproportionation reaction is :
+      (1) ClO−3                                              (2) ClO−
+      (3) ClO−2                                              (4) ClO−4
+
+Q58.The molar solubility(s) of zirconium phosphate with molecular formula (Zr4+)3(PO3−4 )4 is given by relation :
+      (1)   Ksp    13                                           (2)   Ksp    17
+      ( 9612 )                               ( 6912 )
+      (3)   Ksp    17                                           (4)   Ksp    16
+      ( 8435 )                               ( 5348 )
+
+Q59.Identify the homoleptic complex(es) that is/are low spin. (A) [Fe(CN)5NO]2− (B) [CoF6]3− (C) [Fe(CN)6]4−
+     (D) [Co(NH3)6]3+ (E)   [Cr(H2O)6]2+ Choose the correct answer from the options given below :
+      (1) (C) only                                           (2) (C) and (D) only
+      (3) (A) and (C) only                                  (4) (B) and (E) only
+
+--- Page 11 ---
+
+2025 (22 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q60.
+
+
+
+
+
+    Match List - I with List - II.
+     Choose the correct answer from the options given below :
+      (1) (A)-(II), (B)-(I), (C)-(III), (D)-(IV)               (2) (A)-(I), (B)-(II), (C)-(IV), (D)-(III)
+      (3) (A)-(II), (B)-(I), (C)-(IV), (D)-(III)               (4) (A)-(II), (B)-(III), (C)-(I), (D)-(IV)
+
+Q61.Identify the number of structure/s from the following which can be correlated to D-glyceraldehyde.
+
+
+
+
+
+      (1) four                                               (2) one
+      (3) two                                                (4) three
+
+Q62.Given below are two statements : Statement (I) : A spectral line will be observed for a 2px →2py transition.
+     Statement (II) : 2Px and 2py are degenerate orbitals. In the light of the above statements, choose the correct
+     answer from the options given below :
+      (1) Both Statement I and Statement II are true        (2) Statement I is false but Statement II is true
+      (3) Both Statement I and Statement II are false       (4) Statement I is true but Statement II is false
+
+Q63.Given below are two statements : Statement (I) : An element in the extreme left of the periodic table forms
+      acidic oxides. Statement (II) : Acid is formed during the reaction between water and oxide of a reactive
+     element present in the extreme right of the periodic table. In the light of the above statements, choose the
+      correct answer from the options given below :
+      (1) Statement I is true but Statement II is false       (2) Both Statement I and Statement II are true
+      (3) Both Statement I and Statement II are false       (4) Statement I is false but Statement II is true
+
+--- Page 12 ---
+
+2025 (22 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q64.
+
+
+
+
+
+     Residue (A) + HCl (dil) → Compound (B) Structure of residue (A) and compound (B) formed respectively is
+
+        :
+      (1)                                                    (2)
+
+
+
+
+
+      (3)                                                    (4)
+
+
+
+
+
+Q65.The alkane from below having two secondary hydrogens is :
+      (1) 4-Ethyl-3,4-dimethyloctane                       (2) 2,2,3,3-Tetramethylpentane
+      (3) 2,2,4,5-Tetramethylheptane                       (4) 2,2,4,4-Tetramethylhexane
+
+Q66.When sec-butylcyclohexane reacts with bromine in the presence of sunlight, the major product is :
+      (1)                                                    (2)
+
+
+
+
+
+      (3)                                                    (4)
+
+
+
+
+
+Q67.The most stable carbocation from the following is :
+
+--- Page 13 ---
+
+2025 (22 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+      (1)                                                    (2)
+
+
+
+
+
+      (3)                                                    (4)
+
+
+
+
+
+Q68.Match the Compounds (List - I) with the appropriate Catalyst/Reagents (List - II) for their reduction into
+
+
+
+
+
+     corresponding amines.
+     Choose the correct answer from the options given below :
+      (1) (A)-(II), (B)-(I), (C)-(III), (D)-(IV)               (2) (A)-(III), (B)-(II), (C)-(IV), (D)-(I)
+      (3) (A)-(II), (B)-(IV), (C)-(III), (D)-(I)               (4) (A)-(III), (B)-(IV), (C)-(II), (D)-(I)
+
+Q69.Arrange the following compounds in increasing order of their dipole moment : HBr, H2 S, NF3 and CHCl3
+      (1) H2 S < HBr < NF3 < CHCl3                   (2) NF3 < HBr < H2 S < CHCl3
+      (3) HBr < H2 S < NF3 < CHCl3                   (4) CHCl3 < NF3 < HBr < H2 S
+
+Q70.The maximum covalency of a non-metallic group 15 element ' E ' with weakest E −E bond is :
+      (1) 4                                                  (2) 6
+      (3) 3                                                  (4) 5
+
+Q71.The compound with molecular formula C6H6 , which gives only one monobromo derivative and takes up four
+     moles of hydrogen per mole for complete hydrogenation has ________ = electrons.
+
+--- Page 14 ---
+
+2025 (22 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+JEE Main 2025 January                                                                   MathonGo
+
+
+Q72.20 mL of 2 M NaOH solution is added to 400 mL of 0.5 M NaOH solution. The final concentration of the
+      solution is _______ ×10−2M. (Nearest integer)
+
+Q73.Consider the following cases of standard enthalpy of reaction (ΔH∘r in kJmol−1)
+               7
+    C2H6( g) +  O2( g) →2CO2( g) + 3H2O(l)ΔH∘1 = −1550
+               2
+   C (graphite) + O2( g) →CO2( g)  ΔH∘2 = −393.5       The magnitude of ΔH∘fC2H6( g) is _______
+             1
+    H2( g) +  O2( g) →H2O(l)  ΔH∘3 = −286
+             2
+    kJmol−1 (Nearest integer).
+
+Q74.Niobium ( Nb ) and ruthenium (Ru) have " x " and " y " number of electrons in their respective 4 d orbitals.
+    The value of x + y is ______ -.
+
+Q75.The complex of Ni2+ ion and dimethyl glyoxime contains ________ number of Hydrogen (H) atoms.
+
+--- Page 15 ---
+
+2025 (22 Jan Shift 2)                                      JEE Main Previous Year Paper
+
+ JEE Main 2025 January                                                                   MathonGo
+
+
+ ANSWER KEYS
+
+1. (4)          2. (2)          3. (1)          4. (2)          5. (4)          6. (2)          7. (1)          8. (1)
+
+9. (4)         10. (3)        11. (4)        12. (1)        13. (2)        14. (4)        15. (1)        16. (4)
+
+17. (2)        18. (3)        19. (1)        20. (3)        21. (465)      22. (3)        23. (145)      24. (27)
+
+25. (28)       26. (3)        27. (4)        28. (1)        29. (3)        30. (2)        31. (1)        32. (4)
+
+33. (1)        34. (4)        35. (4)        36. (2)        37. (3)        38. (4)        39. (3)        40. (1)
+
+41. (4)        42. (4)        43. (2)        44. (3)        45. (2)        46. (2)        47. (1)        48. (1200)
+
+49. (1)        50. (1)        51. (4)        52. (2)        53. (4)        54. (3)        55. (2)        56. (2)
+
+57. (4)        58. (2)        59. (2)        60. (3)        61. (4)        62. (2)        63. (4)        64. (4)
+
+65. (2)        66. (3)        67. (3)        68. (4)        69. (2)        70. (1)        71. (8)        72. (57)
+
+73. (95)       74. (11)       75. (14)
