@@ -30,6 +30,9 @@ const TTL = {
   managers:     30_000,   // 30s  — manager roster, org admin only
 }
 
+// After a failed background fetch, wait this long before retrying.
+const FAILURE_COOLDOWN_MS = 10_000
+
 function makeEntry() {
   return { data: null, fetchedAt: 0, promise: null }
 }
@@ -74,6 +77,12 @@ export function DataProvider({ children }) {
       return entry.data
     }
 
+    // A recent attempt failed -- don't hammer the API (and the console) on
+    // every re-render; try again after a short cool-down.
+    if (entry.failedAt && now - entry.failedAt < FAILURE_COOLDOWN_MS) {
+      return entry.data
+    }
+
     // Already fetching — don't fire a second request
     if (!entry.promise) {
       entry.promise = fetcher()
@@ -83,9 +92,14 @@ export function DataProvider({ children }) {
           return data
         })
         .catch(err => {
-          cache.current[key].promise = null
+          // Fire-and-forget path: nobody awaits this promise, so re-throwing
+          // here surfaced as an "unhandledRejection". Log and remember the
+          // failure instead; refresh() (below) still rejects for callers
+          // that do await it.
+          entry.promise = null
+          entry.failedAt = Date.now()
           console.error(`[cache] ${key} failed:`, err)
-          throw err
+          return null
         })
     }
 

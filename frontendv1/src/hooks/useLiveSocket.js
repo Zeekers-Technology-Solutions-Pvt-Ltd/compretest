@@ -1,18 +1,12 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { resolveWsBase } from '../api/base'
 
-// Same pattern as AdminMonitor's buildAdminWsUrl: reuse NEXT_PUBLIC_API_URL so the
-// ws/http always point at the same backend, falling back to same-origin so
-// the Vite dev proxy can do its job.
+// WebSockets connect straight to the backend (Next's rewrite proxy can't carry
+// them) -- see resolveWsBase() in ../api/base.js.
 function buildLiveWsUrl(code, token, link_token) {
-  const apiBase = process.env.NEXT_PUBLIC_API_URL || ''
-  if (apiBase) {
-    const wsBase = apiBase.replace(/^http/, 'ws').replace(/\/$/, '')
-    return `${wsBase}/live/ws/${code}?token=${token}&link=${link_token}`
-  }
-  const proto = window.location.protocol === 'https:' ? 'wss' : 'ws'
-  return `${proto}://${window.location.host}/live/ws/${code}?token=${token}&link=${link_token}`
+  return `${resolveWsBase()}/live/ws/${code}?token=${token}&link=${link_token}`
 }
 
 const HEARTBEAT_INTERVAL_MS = 5000

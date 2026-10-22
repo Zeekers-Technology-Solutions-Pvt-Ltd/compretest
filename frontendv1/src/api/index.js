@@ -1,25 +1,7 @@
-let BASE = process.env.NEXT_PUBLIC_API_URL || ''
+import { resolveApiBase } from './base'
 
-// Guard against mixed-content blocking: if this page is loaded over https
-// but NEXT_PUBLIC_API_URL resolved to http:// (a stale build that predates a
-// build-time env var fix, or a misconfigured deploy), every fetch() call
-// below would otherwise be silently blocked by the browser with a "Mixed
-// Content" console error and no visible network request. Upgrading the
-// scheme to match the page's own protocol is safe here since the backend
-// is always expected to be reachable over https in any deployment that
-// itself uses https. See the identical guard + rationale in ./client.js.
-if (
-  typeof window !== 'undefined' &&
-  window.location.protocol === 'https:' &&
-  BASE.startsWith('http://')
-) {
-  console.warn(
-    `NEXT_PUBLIC_API_URL was set to "${BASE}" (http) but this page is served over https -- ` +
-    `upgrading to https to avoid a mixed-content block. Rebuild the frontend with the correct NEXT_PUBLIC_API_URL.`
-  )
-  BASE = 'https://' + BASE.slice('http://'.length)
-}
-
+// '/api' (proxied by next.config.ts) when NEXT_PUBLIC_API_URL is empty -- see ./base.js.
+const BASE = resolveApiBase()
 
 // fetch() rejects with an opaque TypeError ("Failed to fetch") when the
 // backend is down, blocked by CORS, or the URL is wrong -- which used to
@@ -48,7 +30,7 @@ function messageFor(status, detail, fallback) {
   // No JSON detail at all -> the response didn't come from our API handlers
   // (e.g. Next.js's own 404 page, or a proxy/gateway error).
   if (status === 404) {
-    return 'Service not found (404). The API endpoint could not be reached -- check NEXT_PUBLIC_API_URL / the /auth proxy configuration.'
+    return 'Service not found (404). The API endpoint could not be reached -- check NEXT_PUBLIC_API_URL / the /api proxy (BACKEND_URL) configuration.'
   }
   if (status >= 500) {
     return `Server error (${status}). The backend may be down or unreachable -- please try again shortly.`

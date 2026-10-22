@@ -2,26 +2,10 @@
 // Attaches the auth token from localStorage automatically, mirroring how
 // AuthContext stores it after login.
 
-let BASE = process.env.NEXT_PUBLIC_API_URL || "";
+import { resolveApiBase } from "./base";
 
-// Guard against mixed-content blocking: if this page is loaded over https
-// but NEXT_PUBLIC_API_URL was baked in as http:// (e.g. a misconfigured build-time
-// env var), every request would otherwise be silently blocked by the
-// browser with a "Mixed Content" console error and no visible network
-// request. Upgrading the scheme to match the page's own protocol is safe
-// here since the backend is always expected to be reachable over https in
-// any deployment that itself uses https.
-if (
-  typeof window !== "undefined" &&
-  window.location.protocol === "https:" &&
-  BASE.startsWith("http://")
-) {
-  console.warn(
-    `NEXT_PUBLIC_API_URL was set to "${BASE}" (http) but this page is served over https -- ` +
-    `upgrading to https to avoid a mixed-content block. Fix NEXT_PUBLIC_API_URL at build time.`
-  );
-  BASE = "https://" + BASE.slice("http://".length);
-}
+// "/api" (proxied by next.config.ts) when NEXT_PUBLIC_API_URL is empty -- see ./base.js.
+const BASE = resolveApiBase();
 
 async function request(method, path, { data, params } = {}) {
   let url = BASE + path;

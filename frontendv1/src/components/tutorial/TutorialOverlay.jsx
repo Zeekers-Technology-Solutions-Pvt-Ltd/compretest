@@ -17,6 +17,10 @@ const SCROLL_SETTLE_MS = 350
 // after this grace period, in case the element simply hasn't mounted yet
 // (e.g. data still loading) rather than truly not existing.
 const NOT_FOUND_RETRY_MS = 250
+// ...and how many times to retry (250ms x 12 = 3s) before concluding the
+// target really isn't coming. Data-backed targets (rows, cards) need the API
+// to answer first, which routinely takes longer than one 250ms tick.
+const NOT_FOUND_MAX_RETRIES = 12
 
 // Sidebar (desktop) and BottomNav/MobileHeader (mobile) both carry the
 // same data-tutorial-id for a given step, but only one is visible at a
@@ -25,7 +29,6 @@ const NOT_FOUND_RETRY_MS = 250
 function findVisibleTarget(id) {
   const els = document.querySelectorAll(`[data-tutorial-id="${id}"]`)
   const viewportW = window.innerWidth || document.documentElement.clientWidth
-  const viewportH = window.innerHeight || document.documentElement.clientHeight
   for (const candidate of els) {
     const r = candidate.getBoundingClientRect()
     // width/height > 0 alone isn't enough: an element can be pushed off-canvas
@@ -36,7 +39,13 @@ function findVisibleTarget(id) {
     // off-screen drawer copy of a nav link could be picked over the real,
     // currently-visible one -- pointing the tour's spotlight (and the
     // full-viewport click-blocking overlay) at nothing reachable.
-    if (r.width > 0 && r.height > 0 && r.right > 0 && r.left < viewportW && r.bottom > 0 && r.top < viewportH) {
+    // Only the HORIZONTAL range is checked on purpose. A target further down
+    // the page (a row below the fold, a table at the bottom...) is perfectly
+    // valid -- recompute() scrolls it into view. Requiring it to already be
+    // inside the viewport vertically made every below-the-fold target look
+    // "missing", so skipIfMissing steps were auto-skipped one after another
+    // and the tour ended on its own.
+    if (r.width > 0 && r.height > 0 && r.right > 0 && r.left < viewportW) {
       return candidate
     }
   }
@@ -111,6 +120,14 @@ export default function TutorialOverlay() {
   // timeout are what guarantee that.
   const pendingIdRef = useRef(null)
   const timeoutRef = useRef(null)
+  // Latest next()/isLast for timers scheduled by recompute() -- they can fire
+  // after a re-render and must not act on a stale step index.
+  const nextRef = useRef(next)
+  const isLastRef = useRef(isLast)
+  useEffect(() => {
+    nextRef.current = next
+    isLastRef.current = isLast
+  })
 
   const recompute = useCallback(() => {
     if (!currentStep) return
@@ -128,20 +145,28 @@ export default function TutorialOverlay() {
           return
         }
 
-        // Give the target a brief grace period in case it just hasn't
-        // mounted yet (e.g. data still loading), then skip this step
-        // entirely if it truly doesn't exist -- e.g. a brand-new admin
-        // with zero courses/quizzes has no row/detail element to point at.
+        // Give the target a grace period in case it just hasn't mounted yet
+        // (data still loading), polling a few times. Only if it truly never
+        // appears is the step skipped -- and a missing FINAL step is shown
+        // as a centered card instead of skipping, because skipping past the
+        // end closed (and marked as seen) the whole tour by itself.
         setRect(null)
-        timeoutRef.current = setTimeout(() => {
+        let attempts = 0
+        const poll = () => {
           if (pendingIdRef.current !== stepId) return
           const retryEl = findVisibleTarget(stepId)
           if (retryEl) {
             setRect(rectFromElement(retryEl))
-          } else {
-            next()
+            return
           }
-        }, NOT_FOUND_RETRY_MS)
+          attempts += 1
+          if (attempts < NOT_FOUND_MAX_RETRIES) {
+            timeoutRef.current = setTimeout(poll, NOT_FOUND_RETRY_MS)
+            return
+          }
+          if (!isLastRef.current) nextRef.current()
+        }
+        timeoutRef.current = setTimeout(poll, NOT_FOUND_RETRY_MS)
         return
       }
 
@@ -167,7 +192,7 @@ export default function TutorialOverlay() {
         if (settledEl) setRect(rectFromElement(settledEl))
       }, SCROLL_SETTLE_MS)
     })
-  }, [currentStep, next])
+  }, [currentStep])
 
   useLayoutEffect(() => {
     if (!isOpen) return

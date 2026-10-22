@@ -1,6 +1,6 @@
 'use client'
 
-import React, { createContext, useContext, useState, useCallback, useEffect } from 'react'
+import React, { createContext, useContext, useState, useCallback, useEffect, useRef } from 'react'
 
 /**
  * Drives the LibreOffice/Office-style "spotlight" onboarding tour(s). See
@@ -54,6 +54,8 @@ function writeSeen(storageKey) {
  */
 export function TutorialProvider({ steps, autoStart, storageKey = DEFAULT_STORAGE_KEY, children }) {
   const [isOpen, setIsOpen] = useState(false)
+  const isOpenRef = useRef(false)
+  useEffect(() => { isOpenRef.current = isOpen }, [isOpen])
   const [stepIndex, setStepIndex] = useState(0)
   // Non-null while a page-scoped tour (Course Management, Manage Quizzes,
   // ...) is running, temporarily overriding the main app-wide tour's
@@ -104,13 +106,15 @@ export function TutorialProvider({ steps, autoStart, storageKey = DEFAULT_STORAG
   // stale closure over isOpen.
   const maybeAutoStartTour = useCallback((tourSteps, tourStorageKey) => {
     if (!tourSteps || tourSteps.length === 0) return
-    setIsOpen(currentlyOpen => {
-      if (currentlyOpen) return currentlyOpen
-      if (readSeen(tourStorageKey)) return currentlyOpen
-      setActiveTour({ steps: tourSteps, storageKey: tourStorageKey })
-      setStepIndex(0)
-      return true
-    })
+    // Read the live "is a tour open" flag from a ref instead of calling
+    // setActiveTour/setStepIndex inside a setIsOpen updater: updaters must be
+    // pure (React may run them twice), and doing side effects there could
+    // restart/advance a tour unexpectedly.
+    if (isOpenRef.current) return
+    if (readSeen(tourStorageKey)) return
+    setActiveTour({ steps: tourSteps, storageKey: tourStorageKey })
+    setStepIndex(0)
+    setIsOpen(true)
   }, [])
 
   const closeTutorial = useCallback((markSeen = true) => {

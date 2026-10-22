@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef, useCallback } from 'react'
 import { useAuth } from '../../../../context/AuthContext'
 import { api } from '../../../../api'
+import { resolveWsBase } from '../../../../api/base'
 
 const MAX_EVENTS = 50
 
@@ -15,13 +16,7 @@ const MAX_EVENTS = 50
 // always point at the same backend; falling back to same-origin lets the
 // Vite dev proxy (see vite.config.js) do its job.
 function buildAdminWsUrl(token) {
-  const apiBase = process.env.NEXT_PUBLIC_API_URL || ''
-  if (apiBase) {
-    const wsBase = apiBase.replace(/^http/, 'ws').replace(/\/$/, '')
-    return `${wsBase}/ws/admin?token=${token}`
-  }
-  const proto = window.location.protocol === 'https:' ? 'wss' : 'ws'
-  return `${proto}://${window.location.host}/ws/admin?token=${token}`
+  return `${resolveWsBase()}/ws/admin?token=${token}`
 }
 
 function EventCard({ ev, i }) {

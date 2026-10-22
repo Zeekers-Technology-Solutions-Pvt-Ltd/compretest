@@ -11,7 +11,7 @@
 // server-side to audience === 'public_catalog' && status === 'ready' (see
 // app/routers/exams.py) -- nothing here needs to re-filter that.
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || process.env.BACKEND_URL || 'http://localhost:8000'
 
 // Catalog content changes as admins publish tests, so keep the cache short
 // (it used to be 1 hour, which kept showing a stale empty "coming soon"
