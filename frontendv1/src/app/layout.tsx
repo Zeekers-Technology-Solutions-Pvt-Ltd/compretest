@@ -1,19 +1,25 @@
 import type { Metadata, Viewport } from 'next'
-import { Open_Sans } from 'next/font/google'
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import Script from 'next/script'
 import 'katex/dist/katex.min.css'
 import './globals.css'
 import Providers from './providers'
 
-// Loads the same "Open Sans" family the old index.html pulled in from the
-// Google Fonts CDN (see tailwind.config.js fontFamily.sans/head). Using
-// next/font instead of a <link> self-hosts the font at build time -- no
-// CDN round trip, no layout shift, and no separate <link> tag to manage.
-const openSans = Open_Sans({
+// Inter: crisp, highly readable UI/body face (font-sans).
+// Plus Jakarta Sans: sharper display face for headings (font-head).
+// next/font self-hosts both at build time -- no CDN round trip, no layout
+// shift. Exposed as CSS variables consumed by tailwind.config.js and
+// --font-head in globals.css.
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
-  style: ['normal', 'italic'],
-  variable: '--font-open-sans',
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-jakarta',
   display: 'swap',
 })
 
@@ -33,7 +39,7 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
-    { media: '(prefers-color-scheme: dark)', color: '#050609' },
+    { media: '(prefers-color-scheme: dark)', color: '#020617' },
   ],
 }
 
@@ -48,7 +54,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`h-full ${openSans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`h-full ${inter.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <head>
         {/* Applies the saved theme before first paint. Without this the page
             renders with the default (dark) variables and then flips once

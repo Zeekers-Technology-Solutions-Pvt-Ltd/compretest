@@ -114,8 +114,8 @@ export default function Result() {
   )
 
   const pct = data.total > 0 ? Math.round((data.score / data.total) * 100) : 0
-  const grade = pct >= 80 ? { label: 'Excellent!', color: '#5fdcff',  emoji: '🏆' }
-    : pct >= 60          ? { label: 'Good Job!',   color: '#5fdcff',    emoji: '👍' }
+  const grade = pct >= 80 ? { label: 'Excellent!', color: '#a5b4fc',  emoji: '🏆' }
+    : pct >= 60          ? { label: 'Good Job!',   color: '#a5b4fc',    emoji: '👍' }
     : pct >= 40          ? { label: 'Keep Trying',  color: '#fbbf24', emoji: '💪' }
     :                      { label: 'Needs Work',   color: '#f87171',    emoji: '📚' }
 

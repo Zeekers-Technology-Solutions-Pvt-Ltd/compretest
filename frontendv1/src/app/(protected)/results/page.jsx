@@ -72,7 +72,7 @@ export default function Results() {
             <div className="flex flex-col gap-3 md:hidden fade-up-2">
               {results.map(r => {
                 const pct = r.total > 0 ? Math.round((r.score / r.total) * 100) : null
-                const colorCls = pct == null ? 'text-white/40' : pct >= 80 ? 'text-accent-400' : pct >= 60 ? 'text-[#5fdcff]' : pct >= 40 ? 'text-amber-400' : 'text-rose-400'
+                const colorCls = pct == null ? 'text-white/40' : pct >= 80 ? 'text-accent-400' : pct >= 60 ? 'text-[#a5b4fc]' : pct >= 40 ? 'text-amber-400' : 'text-rose-400'
                 return (
                   <div key={r.id} className="glass-panel p-4 flex flex-col gap-2 cursor-pointer" onClick={() => router.push(`/results/${r.id}`)}>
                     <div className="flex justify-between items-start gap-2">
@@ -107,7 +107,7 @@ export default function Results() {
                   <tbody>
                     {results.map(r => {
                       const pct = r.total > 0 ? Math.round((r.score / r.total) * 100) : null
-                      const colorCls = pct == null ? 'text-white/40' : pct >= 80 ? 'text-accent-400' : pct >= 60 ? 'text-[#5fdcff]' : pct >= 40 ? 'text-amber-400' : 'text-rose-400'
+                      const colorCls = pct == null ? 'text-white/40' : pct >= 80 ? 'text-accent-400' : pct >= 60 ? 'text-[#a5b4fc]' : pct >= 40 ? 'text-amber-400' : 'text-rose-400'
                       return (
                         <tr key={r.id} className="cursor-pointer" onClick={() => router.push(`/results/${r.id}`)}>
                           <td className="font-medium">{r.quiz_title}</td>

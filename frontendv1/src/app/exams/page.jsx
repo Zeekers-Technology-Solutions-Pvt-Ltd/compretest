@@ -34,7 +34,7 @@ export default async function ExamsIndexPage() {
   }
 
   return (
-    <main className="min-h-screen bg-white text-slate-900">
+    <main className="min-h-screen">
       <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
 
         {/* JSON-LD */}
@@ -51,24 +51,24 @@ export default async function ExamsIndexPage() {
             Practice Tests
           </span>
 
-          <h1 className="mt-4 font-head text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl md:text-5xl">
+          <h1 className="mt-4 font-head text-3xl font-extrabold leading-tight tracking-tight heading-text sm:text-4xl md:text-5xl">
             Free practice tests for
             <span className="text-[var(--accent)]"> India&apos;s top exams</span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 body-text sm:text-base">
             Prepare smarter with free mock tests, practice questions and
             previous year papers. Choose your exam and start practicing.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-slate-500">
-            <span className="rounded-full bg-slate-50 px-3 py-2">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3 text-xs font-medium body-text">
+            <span className="rounded-full border border-[var(--border)] bg-[var(--bg3)] px-3 py-2">
               ✓ Free to practice
             </span>
-            <span className="rounded-full bg-slate-50 px-3 py-2">
+            <span className="rounded-full border border-[var(--border)] bg-[var(--bg3)] px-3 py-2">
               ✓ Instant results
             </span>
-            <span className="rounded-full bg-slate-50 px-3 py-2">
+            <span className="rounded-full border border-[var(--border)] bg-[var(--bg3)] px-3 py-2">
               ✓ No sign-up required
             </span>
           </div>
@@ -87,7 +87,7 @@ export default async function ExamsIndexPage() {
               >
                 <div className="mb-5">
                   <h2 className="font-head text-xl font-bold md:text-2xl heading-text">{cat.label}</h2>
-                  <p className="mt-1 max-w-3xl text-sm meta-text">{cat.blurb}</p>
+                  <p className="mt-1 max-w-3xl text-sm body-text">{cat.blurb}</p>
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-4">
@@ -107,7 +107,7 @@ export default async function ExamsIndexPage() {
                         </div>
 
                         {exam.full_name && (
-                          <span className="line-clamp-2 text-xs leading-5 meta-text">{exam.full_name}</span>
+                          <span className="line-clamp-2 text-xs leading-5 body-text">{exam.full_name}</span>
                         )}
 
                         <span
@@ -129,16 +129,16 @@ export default async function ExamsIndexPage() {
 
         {/* Empty state */}
         {exams.length === 0 && (
-          <div className="mx-auto mt-12 max-w-md rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center shadow-sm">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-xl">
+          <div className="mx-auto mt-12 max-w-md surface px-6 py-12 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent-dim)] text-xl">
               📚
             </div>
 
-            <h2 className="mt-5 font-head text-lg font-bold text-slate-900">
+            <h2 className="mt-5 font-head text-lg font-bold heading-text">
               Exams are coming soon
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-slate-500">
+            <p className="mt-2 text-sm leading-6 body-text">
               We&apos;re adding new exams and practice tests. Please check back
               soon.
             </p>

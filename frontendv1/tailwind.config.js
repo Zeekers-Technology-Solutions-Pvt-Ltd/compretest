@@ -9,38 +9,38 @@ export default {
     extend: {
       colors: {
         space: {
-          950: '#050609',
-          900: '#0a0d16',
-          850: '#0e1220',
-          800: '#12172a',
-          700: '#1a2036',
+          950: '#020617',
+          900: '#0b1120',
+          850: '#0f172a',
+          800: '#1e293b',
+          700: '#334155',
         },
+        // Indigo accent (replaces the old cyan/sky blue). 600 is used for
+        // text/buttons on light backgrounds, 300-500 on dark.
         accent: {
-          300: '#8fe9ff',
-          400: '#5fdcff',
-          500: '#3fc6f5',
-          600: '#22a3d6',
+          300: '#c7d2fe',
+          400: '#a5b4fc',
+          500: '#818cf8',
+          600: '#4f46e5',
         },
         glow: {
-          violet: '#8b7cff',
-          pink: '#ff7cd6',
-          mint: '#6ef7c8',
+          violet: '#a78bfa',
+          pink: '#f0abfc',
+          mint: '#6ee7b7',
         },
       },
       fontFamily: {
-        // var(--font-open-sans) is set by next/font/google in
-        // src/app/layout.tsx (className passed to <html>) -- referencing
-        // the literal "Open Sans" string here would silently fall back to
-        // the system font, since next/font renames the actual loaded font
-        // to a hashed local family and only exposes it through this var.
-        sans: ['var(--font-open-sans)', 'system-ui', 'sans-serif'],
-        head: ['var(--font-open-sans)', 'system-ui', 'sans-serif'],
+        // --font-inter / --font-jakarta are set by next/font/google in
+        // src/app/layout.tsx (classes on <html>). Reference the CSS vars,
+        // not the literal family names -- next/font hashes the real family.
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        head: ['var(--font-jakarta)', 'var(--font-inter)', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         glass: '0 8px 32px -8px rgba(0,0,0,0.5)',
         'glass-lg': '0 24px 64px -12px rgba(0,0,0,0.6)',
-        glow: '0 0 32px -6px rgba(63,198,245,0.55)',
-        'glow-violet': '0 0 32px -6px rgba(139,124,255,0.5)',
+        glow: '0 0 32px -6px rgba(129,140,248,0.50)',
+        'glow-violet': '0 0 32px -6px rgba(167,139,250,0.45)',
         'inner-glass': 'inset 0 1px 0 0 rgba(255,255,255,0.08)',
       },
       borderRadius: {

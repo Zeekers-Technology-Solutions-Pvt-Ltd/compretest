@@ -10,67 +10,67 @@
  * variable names onto the real palette so those pages render on-theme.
  */
 :root {
-  --bg: #050609;
-  --bg2: #0a0d16;
-  --bg3: rgba(255, 255, 255, 0.04);
-  --card: rgba(255, 255, 255, 0.055);
+  --bg: #020617;                          /* slate-950 */
+  --bg2: #0f172a;                         /* slate-900 */
+  --bg3: rgba(148, 163, 184, 0.08);
+  --card: rgba(255, 255, 255, 0.05);
   --card2: rgba(255, 255, 255, 0.09);
-  --border: rgba(255, 255, 255, 0.10);
-  --border2: rgba(255, 255, 255, 0.20);
+  --border: rgba(148, 163, 184, 0.16);    /* muted slate */
+  --border2: rgba(148, 163, 184, 0.28);
 
-  --text: rgba(255, 255, 255, 0.90);
-  --text2: rgba(255, 255, 255, 0.60);
-  --text3: rgba(255, 255, 255, 0.40);
+  --text: rgba(248, 250, 252, 0.95);
+  --text2: rgba(226, 232, 240, 0.74);
+  --text3: rgba(203, 213, 225, 0.60);     /* >= 4.5:1 on --bg */
 
-  --accent: #3fc6f5;
-  --accent2: #6ef7c8;
-  --accent-dim: rgba(63, 198, 245, 0.10);
+  --accent: #818cf8;                      /* indigo-400 */
+  --accent2: #6ee7b7;
+  --accent-dim: rgba(129, 140, 248, 0.14);
 
-  --blue: #5fdcff;
-  --purple: #8b7cff;
+  --blue: #a5b4fc;
+  --purple: #a78bfa;
   --yellow: #fbbf24;
   --red: #f87171;
   --red-dim: rgba(248, 113, 113, 0.10);
 
-  --font-head: 'Open Sans', system-ui, sans-serif;
+  --font-head: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
   --radius: 1.25rem;
   --radius-sm: 0.75rem;
   --transition: 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root[data-theme="midnight"] {
-  --bg: #030712;
+  --bg: #020617;
   --bg2: #0f172a;
-  --bg3: rgba(255, 255, 255, 0.05);
-  --card: rgba(255, 255, 255, 0.06);
-  --card2: rgba(255, 255, 255, 0.1);
-  --border: rgba(255, 255, 255, 0.12);
-  --border2: rgba(255, 255, 255, 0.22);
-  --text: rgba(255, 255, 255, 0.92);
-  --text2: rgba(255, 255, 255, 0.66);
-  --text3: rgba(255, 255, 255, 0.42);
-  --accent: #38bdf8;
-  --accent2: #22c55e;
-  --accent-dim: rgba(56, 189, 248, 0.12);
+  --bg3: rgba(148, 163, 184, 0.08);
+  --card: rgba(255, 255, 255, 0.055);
+  --card2: rgba(255, 255, 255, 0.10);
+  --border: rgba(148, 163, 184, 0.18);
+  --border2: rgba(148, 163, 184, 0.30);
+  --text: rgba(248, 250, 252, 0.96);
+  --text2: rgba(226, 232, 240, 0.76);
+  --text3: rgba(203, 213, 225, 0.62);
+  --accent: #818cf8;
+  --accent2: #6ee7b7;
+  --accent-dim: rgba(129, 140, 248, 0.15);
 }
 
 :root[data-theme="light"] {
-  --bg: #f8fafc;
-  --bg2: #eef2ff;
+  --bg: #f8fafc;                          /* slate-50 */
+  --bg2: #eef2ff;                         /* indigo-50 */
   --bg3: rgba(15, 23, 42, 0.05);
-  --card: rgba(255, 255, 255, 0.92);
-  --card2: rgba(255, 255, 255, 0.98);
-  --border: rgba(15, 23, 42, 0.10);
-  --border2: rgba(15, 23, 42, 0.16);
-  --text: rgba(15, 23, 42, 0.94);
-  --text2: rgba(15, 23, 42, 0.68);
-  --text3: rgba(15, 23, 42, 0.50);
-  --accent: #2563eb;
+  --card: rgba(255, 255, 255, 0.94);
+  --card2: #ffffff;
+  --border: #e2e8f0;                      /* slate-200 */
+  --border2: #cbd5e1;                     /* slate-300 */
+  --text: #0f172a;                        /* slate-900 */
+  --text2: rgba(15, 23, 42, 0.78);
+  --text3: rgba(15, 23, 42, 0.64);        /* >= 4.5:1 on --bg */
+  --accent: #4f46e5;                      /* indigo-600 */
   --accent2: #0f766e;
-  --accent-dim: rgba(37, 99, 235, 0.10);
-  --blue: #2563eb;
+  --accent-dim: rgba(79, 70, 229, 0.10);
+  --blue: #4f46e5;
   --purple: #7c3aed;
-  --yellow: #d97706;
+  --yellow: #b45309;
   --red: #dc2626;
   --red-dim: rgba(220, 38, 38, 0.08);
 }
@@ -129,8 +129,8 @@
     @apply text-white/90 font-sans antialiased;
     background-color: var(--bg);
     background-image:
-      radial-gradient(ellipse 900px 600px at 12% -5%, rgba(139,124,255,0.16), transparent 55%),
-      radial-gradient(ellipse 800px 700px at 90% 5%, rgba(63,198,245,0.12), transparent 55%);
+      radial-gradient(ellipse 900px 600px at 12% -5%, rgba(139,92,246,0.16), transparent 55%),
+      radial-gradient(ellipse 800px 700px at 90% 5%, rgba(99,102,241,0.14), transparent 55%);
     background-attachment: fixed;
     background-repeat: no-repeat;
   }
@@ -139,12 +139,12 @@
     @apply text-slate-900;
     background-color: #f8fafc;
     background-image:
-      radial-gradient(ellipse 900px 500px at 10% -10%, rgba(59,130,246,0.08), transparent 60%),
+      radial-gradient(ellipse 900px 500px at 10% -10%, rgba(99,102,241,0.09), transparent 60%),
       radial-gradient(ellipse 700px 500px at 95% 0%, rgba(99,102,241,0.06), transparent 60%);
   }
 
   :root[data-theme="light"] ::selection {
-    @apply bg-blue-500/20 text-slate-900;
+    @apply bg-indigo-500/20 text-slate-900;
   }
 
   ::selection {
@@ -207,13 +207,13 @@
     @apply bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900;
   }
   :root[data-theme="light"] .btn-primary {
-    @apply text-white bg-gradient-to-b from-blue-500 to-blue-600 shadow-[0_10px_24px_rgba(37,99,235,0.20)];
+    @apply text-white bg-gradient-to-b from-indigo-500 to-indigo-600 shadow-[0_10px_24px_rgba(79,70,229,0.20)];
   }
   :root[data-theme="light"] .btn-danger {
     @apply bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100;
   }
   :root[data-theme="light"] .input {
-    @apply bg-white border-slate-200 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-blue-400 focus:ring-blue-500/10;
+    @apply bg-white border-slate-200 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-indigo-400 focus:ring-indigo-500/10;
   }
   :root[data-theme="light"] .input-label {
     @apply text-slate-500;
@@ -236,7 +236,7 @@
     @apply bg-rose-50 text-rose-700 border-rose-200;
   }
   :root[data-theme="light"] .badge-blue {
-    @apply bg-blue-50 text-blue-700 border-blue-200;
+    @apply bg-indigo-50 text-indigo-700 border-indigo-200;
   }
   :root[data-theme="light"] .page-title,
   :root[data-theme="light"] .stat-value,
@@ -248,7 +248,7 @@
   :root[data-theme="light"] .stat-label,
   :root[data-theme="light"] .text-white\/30,
   :root[data-theme="light"] .text-white\/35 {
-    color: rgb(51 65 85 / 0.52) !important;
+    color: rgb(51 65 85 / 0.68) !important;
   }
   :root[data-theme="light"] .page-sub,
   :root[data-theme="light"] .stat-sub,
@@ -259,10 +259,10 @@
   :root[data-theme="light"] .text-white\/70,
   :root[data-theme="light"] .text-white\/75,
   :root[data-theme="light"] .text-white\/80 {
-    color: rgb(51 65 85 / 0.72) !important;
+    color: rgb(51 65 85 / 0.82) !important;
   }
   :root[data-theme="light"] .text-white\/20 {
-    color: rgb(51 65 85 / 0.52) !important;
+    color: rgb(51 65 85 / 0.68) !important;
   }
   :root[data-theme="light"] .text-white,
   :root[data-theme="light"] .text-white\/85,
@@ -276,7 +276,7 @@
      (bg-white/80), so the current page never visibly highlights in the
      sidebar on light theme. */
   :root[data-theme="light"] .bg-white\/\[0\.09\] {
-    background: rgba(37, 99, 235, 0.08) !important;
+    background: rgba(79, 70, 229, 0.08) !important;
   }
 
   /* TakeQuiz/PublicTakeQuiz use bare Tailwind palette colors (not the
@@ -287,7 +287,7 @@
      is close to invisible) once the background flips to near-white. */
   :root[data-theme="light"] .text-accent-300,
   :root[data-theme="light"] .text-accent-400 {
-    color: #2563eb !important;
+    color: #4f46e5 !important;
   }
   :root[data-theme="light"] .text-rose-300,
   :root[data-theme="light"] .text-rose-400 {
@@ -402,7 +402,7 @@
     @apply bg-rose-50 border-rose-200 text-rose-700;
   }
   :root[data-theme="light"] .toast-info {
-    @apply bg-blue-50 border-blue-200 text-blue-700;
+    @apply bg-indigo-50 border-indigo-200 text-indigo-700;
   }
   :root[data-theme="light"] .sidebar,
   :root[data-theme="light"] aside {
@@ -433,7 +433,7 @@
     @apply bg-slate-200 border-slate-300 text-slate-700;
   }
   :root[data-theme="light"] .q-dot.current {
-    @apply bg-blue-500 text-white border-blue-500;
+    @apply bg-indigo-500 text-white border-indigo-500;
   }
   :root[data-theme="light"] .q-dot.answered {
     @apply bg-emerald-500 text-white border-emerald-500;
@@ -459,8 +459,8 @@
     border-color: rgba(15, 23, 42, 0.22);
   }
   :root[data-theme="light"] .option-btn.selected {
-    background: rgba(37, 99, 235, 0.08);
-    border-color: rgba(37, 99, 235, 0.5);
+    background: rgba(79, 70, 229, 0.08);
+    border-color: rgba(79, 70, 229, 0.5);
   }
   :root[data-theme="light"] .option-btn.correct {
     background: rgba(16, 185, 129, 0.10);
@@ -752,8 +752,8 @@
   .auth-bg {
     @apply absolute inset-0 -z-10;
     background-image:
-      radial-gradient(ellipse 700px 500px at 20% 20%, rgba(139,124,255,0.25), transparent 55%),
-      radial-gradient(ellipse 700px 500px at 80% 80%, rgba(63,198,245,0.20), transparent 55%);
+      radial-gradient(ellipse 700px 500px at 20% 20%, rgba(139,92,246,0.25), transparent 55%),
+      radial-gradient(ellipse 700px 500px at 80% 80%, rgba(99,102,241,0.20), transparent 55%);
   }
   .auth-card { @apply glass-panel w-full max-w-md p-8 shadow-glass-lg; }
   .auth-logo { @apply font-head font-extrabold text-2xl text-white text-center; }
