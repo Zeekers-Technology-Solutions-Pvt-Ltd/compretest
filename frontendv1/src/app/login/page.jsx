@@ -18,6 +18,15 @@ export default function Login() {
   const [error, setError] = useState('')
   const [googleLoading, setGoogleLoading] = useState(false)
 
+  // One place for every failed sign-in: inline alert (stays visible) plus a
+  // toast. e.message already says exactly what happened -- "Invalid
+  // credentials", "Backend server unreachable...", "Server error (500)...".
+  const showError = (e) => {
+    const message = e?.message || 'Sign-in failed. Please try again.'
+    setError(message)
+    toast(message, 'error')
+  }
+
   const goToDest = (user) => {
     // Same next-path handling as the password flow below.
     router.replace(nextPath || (user.is_admin ? '/admin' : '/dashboard'))
@@ -31,7 +40,7 @@ export default function Login() {
       toast('Welcome! 👋', 'success')
       goToDest(user)
     } catch (e) {
-      setError(e.message)
+      showError(e)
     } finally {
       setGoogleLoading(false)
     }
@@ -59,7 +68,7 @@ export default function Login() {
         router.push(`/verify-email?email=${encodeURIComponent(e.detail.email)}`)
         return
       }
-      setError(e.message)
+      showError(e)
     } finally {
       setLoading(false)
     }
@@ -74,7 +83,7 @@ export default function Login() {
         <div className="auth-logo">Compre<span>Test</span></div>
         <div className="auth-subtitle">Sign in to continue learning</div>
 
-        {error && <div className="auth-error">{error}</div>}
+        {error && <div className="auth-error" role="alert" aria-live="assertive">{error}</div>}
 
         <GoogleSignInButton onCredential={handleGoogleCredential} disabled={busy} />
 

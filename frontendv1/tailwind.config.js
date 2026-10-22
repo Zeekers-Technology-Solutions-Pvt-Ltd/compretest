@@ -1,5 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  // `dark:` must follow the app's own data-theme switch (ThemeContext), not the
+  // OS setting -- 'system' is already resolved to light/midnight there.
+  darkMode: ['selector', ':root[data-theme="midnight"]'],
   content: ['./src/**/*.{js,jsx,ts,tsx}'],
   // JS like `if (!input)` is picked up by Tailwind's scanner as the
   // "important" utility `!input`, which mangles the .input rules in

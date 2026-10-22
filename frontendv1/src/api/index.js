@@ -20,10 +20,46 @@ if (
   BASE = 'https://' + BASE.slice('http://'.length)
 }
 
+
+// fetch() rejects with an opaque TypeError ("Failed to fetch") when the
+// backend is down, blocked by CORS, or the URL is wrong -- which used to
+// surface as a silent/generic failure. Turn it into a clear message.
+async function safeFetch(url, options) {
+  try {
+    return await fetch(url, options)
+  } catch {
+    const error = new Error(
+      'Backend server unreachable. Please check your connection or try again in a moment.'
+    )
+    error.status = 0
+    error.code = 'network'
+    throw error
+  }
+}
+
+// Builds a human-readable message from a failed response. FastAPI sends
+// detail as a string (401/403/404), an array (422 validation) or an object.
+function messageFor(status, detail, fallback) {
+  // Prefer what the backend actually said (e.g. "Invalid credentials",
+  // "Quiz not found") so existing pages keep their precise messages.
+  if (typeof detail === 'string' && detail) return detail
+  if (Array.isArray(detail) && detail[0]?.msg) return detail[0].msg
+  if (detail?.message) return detail.message
+  // No JSON detail at all -> the response didn't come from our API handlers
+  // (e.g. Next.js's own 404 page, or a proxy/gateway error).
+  if (status === 404) {
+    return 'Service not found (404). The API endpoint could not be reached -- check NEXT_PUBLIC_API_URL / the /auth proxy configuration.'
+  }
+  if (status >= 500) {
+    return `Server error (${status}). The backend may be down or unreachable -- please try again shortly.`
+  }
+  return fallback
+}
+
 async function req(method, path, body, token) {
   const headers = { 'Content-Type': 'application/json' }
   if (token) headers['Authorization'] = `Bearer ${token}`
-  const res = await fetch(BASE + path, {
+  const res = await safeFetch(BASE + path, {
     method,
     headers,
     body: body ? JSON.stringify(body) : undefined,
@@ -34,7 +70,7 @@ async function req(method, path, body, token) {
     // (e.g. { message, attempt_id, status } from the lazy-expiry routes) —
     // keep both so callers that only read e.message keep working, while
     // callers that need the structured payload can read e.detail.
-    const message = typeof err.detail === 'string' ? err.detail : (err.detail?.message || 'Request failed')
+    const message = messageFor(res.status, err.detail, 'Request failed')
     const error = new Error(message)
     error.status = res.status
     error.detail = err.detail
@@ -65,7 +101,7 @@ export const api = {
   googleAuth: (credential) => req('POST', '/auth/google', { credential }),
   login: async (username, password) => {
     const form = new URLSearchParams({ username, password })
-    const res = await fetch(BASE + '/auth/login', { method: 'POST', body: form })
+    const res = await safeFetch(BASE + '/auth/login', { method: 'POST', body: form })
     if (!res.ok) {
       const err = await res.json().catch(() => ({ detail: 'Login failed' }))
       // detail is a plain string for a normal bad-credentials 401, but a
@@ -74,7 +110,7 @@ export const api = {
       // thrown Error like req()'s error.detail does below, so Login.jsx
       // can branch on e.detail?.code without re-parsing a stringified
       // message.
-      const message = typeof err.detail === 'string' ? err.detail : (err.detail?.message || 'Login failed')
+      const message = messageFor(res.status, err.detail, 'Login failed')
       const error = new Error(message)
       error.status = res.status
       error.detail = err.detail
