@@ -1,0 +1,18 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+frontend
+frontendv1
+nginx
+certbot
+node_modules
+__pycache__
+*.pyc
+.venv
+venv
+*.md
+requirements copy.txt
+pyproject copy.toml
+docker-compose*.yml

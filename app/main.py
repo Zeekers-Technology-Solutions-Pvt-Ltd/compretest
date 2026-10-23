@@ -204,6 +204,38 @@ async def _expiry_reaper():
 # ---------------------------------------------------------
 # Startup
 # ---------------------------------------------------------
+# ---------------------------------------------------------
+# Health checks (Docker / load balancer / uptime monitors)
+# ---------------------------------------------------------
+@app.get("/health", include_in_schema=False)
+async def health():
+    """Liveness: the process is up."""
+    return {"status": "ok"}
+
+
+@app.get("/health/ready", include_in_schema=False)
+async def health_ready():
+    """Readiness: database and Redis answer."""
+    from fastapi.responses import JSONResponse
+    from sqlalchemy import text as _text
+    from app.redis_client import redis_client
+
+    checks = {}
+    try:
+        async with AsyncSessionLocal() as db:
+            await db.execute(_text("SELECT 1"))
+        checks["database"] = "ok"
+    except Exception as exc:  # noqa: BLE001
+        checks["database"] = f"error: {type(exc).__name__}"
+    try:
+        await redis_client.ping()
+        checks["redis"] = "ok"
+    except Exception as exc:  # noqa: BLE001
+        checks["redis"] = f"error: {type(exc).__name__}"
+    ok = all(v == "ok" for v in checks.values())
+    return JSONResponse({"status": "ok" if ok else "degraded", **checks}, status_code=200 if ok else 503)
+
+
 @app.on_event("startup")
 async def startup():
 

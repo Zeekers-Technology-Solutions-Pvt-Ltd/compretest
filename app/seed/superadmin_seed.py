@@ -22,6 +22,7 @@ Usage:
 """
 
 import asyncio
+import os
 import selectors
 
 from sqlalchemy import select
@@ -34,11 +35,13 @@ from app.core.security import hash_password
 # Edit before running, or override via environment/CLI if you prefer --
 # kept as a simple inline constant to match this project's other seed
 # scripts (organization_seed.py, single_user.py).
+# In production set SUPERADMIN_USERNAME / SUPERADMIN_EMAIL / SUPERADMIN_PASSWORD
+# in .env so the well-known default password is never used.
 SUPER_ADMIN = {
-    "name": "Platform Super Admin",
-    "username": "superadmin",
-    "email": "superadmin@example.com",
-    "password": "Admin@123",
+    "name": os.getenv("SUPERADMIN_NAME", "Platform Super Admin"),
+    "username": os.getenv("SUPERADMIN_USERNAME", "superadmin"),
+    "email": os.getenv("SUPERADMIN_EMAIL", "superadmin@example.com"),
+    "password": os.getenv("SUPERADMIN_PASSWORD", "Admin@123"),
 }
 
 
@@ -69,9 +72,13 @@ async def seed_super_admin():
                     is_admin=True,
                     role=UserRole.SUPER_ADMIN,
                 )
+                if hasattr(user, "is_email_verified"):
+                    user.is_email_verified = True  # otherwise /auth/login returns 403
                 db.add(user)
-                print(f"➕ Created super admin: {user.username} / {SUPER_ADMIN['password']}")
-                print("   ⚠️  Change this password after first login.")
+                print(f"➕ Created super admin: {user.username}")
+                if SUPER_ADMIN["password"] == "Admin@123":
+                    print("   ⚠️  Using the DEFAULT password -- change it after first login "
+                          "(or set SUPERADMIN_PASSWORD).")
 
             await db.commit()
             print("✅ Super admin seed completed!")

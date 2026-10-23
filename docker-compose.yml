@@ -1,0 +1,118 @@
+# Compretest -- production stack (single domain).
+#
+#   browser ──443──▶ nginx ─┬─ /api/*          ─▶ backend  (FastAPI, prefix stripped)
+#                           ├─ websocket       ─▶ backend  (/live/ws/*, /ws/admin)
+#                           └─ everything else ─▶ frontend (Next.js)
+#
+# Usage:  cp .env.example .env   (fill it in)   then   docker compose up -d --build
+# Full guide: DEPLOYMENT.md
+name: compretest
+
+services:
+  compretest-db:
+    image: postgres:17-alpine
+    container_name: compretest-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-quiz}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # No published ports: the database is reachable only from this network.
+
+  redis:
+    image: redis:7-alpine
+    container_name: compretest-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: dockerfile
+    container_name: compretest-backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@compretest-db:5432/${POSTGRES_DB:-quiz}
+      REDIS_URL: redis://redis:6379/0
+      # Uploaded/generated files live on a volume so they survive redeploys.
+      EVIDENCE_STORAGE_PATH: /data/evidence
+      EXAM_PAPER_STORAGE_PATH: /data/exam_papers
+      PAPER_TEMPLATE_DIR: /data/paper_templates
+      # YOLO11 weights ship in the repo (models/yolo/yolo11n.pt).
+      YOLO_MODEL_PATH: /project/models/yolo/yolo11n.pt
+    volumes:
+      - appdata:/data
+    depends_on:
+      compretest-db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health', timeout=4).status == 200 else 1)"]
+      interval: 15s
+      timeout: 6s
+      retries: 5
+      start_period: 60s
+
+  frontend:
+    build:
+      context: ./frontendv1
+      args:
+        # Empty = same-origin "/api" (nginx forwards it to the backend).
+        NEXT_PUBLIC_API_URL: ""
+        BACKEND_URL: http://backend:8000
+        NEXT_PUBLIC_APP_URL: ${PUBLIC_URL:?Set PUBLIC_URL in .env (e.g. https://compretest.zeekerstech.com)}
+        NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+        NEXT_PUBLIC_PROCTORING_FRAME_INTERVAL_SECONDS: ${PROCTORING_FRAME_INTERVAL_SECONDS:-4}
+    container_name: compretest-frontend
+    restart: unless-stopped
+    environment:
+      # Server-side rendering (exam catalog) calls the backend over the
+      # internal network.
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    expose:
+      - "3000"
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: compretest-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env (e.g. compretest.zeekerstech.com)}
+    volumes:
+      # nginx's image renders *.template files with the env vars above.
+      - ./nginx/compretest.conf:/etc/nginx/templates/default.conf.template:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+    depends_on:
+      - frontend
+      - backend
+
+volumes:
+  pgdata:
+  redisdata:
+  appdata:
