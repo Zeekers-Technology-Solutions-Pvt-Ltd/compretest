@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import PasswordInput from '@/components/PasswordInput'
 import { useRouter } from 'next/navigation'
 import { api } from '../../../../api'
 import { useAuth } from '../../../../context/AuthContext'
@@ -323,9 +324,8 @@ function OrgEmailSettingsCard({ token, toast }) {
             </div>
             <div>
               <label className="input-label">App Password</label>
-              <input
+              <PasswordInput
                 className="input"
-                type="password"
                 value={form.smtp_password}
                 onChange={set('smtp_password')}
                 placeholder={settings?.password_set ? '•••••••• set — leave blank to keep' : 'App password'}

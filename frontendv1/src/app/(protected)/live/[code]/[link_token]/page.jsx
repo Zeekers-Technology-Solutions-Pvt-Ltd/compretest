@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState, useRef } from 'react'
+import PasswordInput from '@/components/PasswordInput'
 import { useAuth } from '../../../../../context/AuthContext'
 import { useToast } from '../../../../../context/ToastContext'
 import { useLiveSocket } from '../../../../../hooks/useLiveSocket'
@@ -134,7 +135,7 @@ function JoinForm({ onJoin }) {
         </div>
         <div className="input-group">
           <label className="input-label">Password (if the host set one)</label>
-          <input className="input" type="password" value={password} onChange={e => setPassword(e.target.value)} />
+          <PasswordInput className="input" value={password} onChange={e => setPassword(e.target.value)} />
         </div>
         <button className="btn btn-primary w-full" disabled={!code.trim()} onClick={() => onJoin(code.trim(), password)}>
           Join live quiz

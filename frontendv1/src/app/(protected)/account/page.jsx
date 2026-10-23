@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import PasswordInput from '@/components/PasswordInput'
 import { api } from '../../../api'
 import { useAuth } from '../../../context/AuthContext'
 import { useToast } from '../../../context/ToastContext'
@@ -121,9 +122,8 @@ function ChangePasswordCard({ token, toast }) {
       <div className="flex flex-col gap-4">
         <div className="input-group">
           <label className="input-label">Current password</label>
-          <input
+          <PasswordInput
             className="input"
-            type="password"
             value={currentPassword}
             onChange={e => setCurrentPassword(e.target.value)}
             placeholder="••••••••"
@@ -131,9 +131,8 @@ function ChangePasswordCard({ token, toast }) {
         </div>
         <div className="input-group">
           <label className="input-label">New password</label>
-          <input
+          <PasswordInput
             className="input"
-            type="password"
             value={newPassword}
             onChange={e => setNewPassword(e.target.value)}
             placeholder="At least 6 characters"
@@ -141,9 +140,8 @@ function ChangePasswordCard({ token, toast }) {
         </div>
         <div className="input-group">
           <label className="input-label">Confirm new password</label>
-          <input
+          <PasswordInput
             className="input"
-            type="password"
             value={confirmPassword}
             onChange={e => setConfirmPassword(e.target.value)}
             placeholder="Repeat new password"

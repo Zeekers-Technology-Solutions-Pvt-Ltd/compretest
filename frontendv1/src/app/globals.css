@@ -1493,3 +1493,86 @@
   .app-sidebar .sidebar-nav-item { padding-top: 0.4rem; padding-bottom: 0.4rem; }
   .app-sidebar .sidebar-header { padding-bottom: 0.6rem; margin-bottom: 0.5rem; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Fixes: native <select> chevron, dashboard hover isolation, sidebar
+   spacing, and cross-device safety nets.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Native <select class="input">: the browser draws its arrow flush against
+   the far right edge (outside the rounded padding) and ignores our border
+   radius. Draw our own chevron, inset from the edge, and reserve room for
+   it so long option text never runs underneath. */
+select.input {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.75rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem 1rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a5b4fc' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+:root[data-theme="light"] select.input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+/* Open dropdown list: readable in both themes (it used to inherit near-white
+   text on a white popup in dark mode on some browsers). */
+select.input option { background: var(--bg2); color: var(--text); }
+
+/* Admin dashboard: Quick Actions rows. Hover is a plain background/border
+   change on the row itself (no `transition: all`, no inline handlers), and
+   each card is its own paint/stacking boundary so a hover repaint on one
+   card can never bleed into its neighbour (Platform Status). */
+.dash-card { position: relative; isolation: isolate; contain: layout paint; }
+.quick-action {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 0.875rem 1rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.quick-action:hover,
+.quick-action:focus-visible {
+  background: var(--card2);
+  border-color: var(--border2);
+  outline: none;
+}
+.quick-action:focus-visible { box-shadow: 0 0 0 3px var(--accent-dim); }
+
+/* Sidebar: keep the scrolling nav list clear of the pinned account block so
+   a hovered/active last item (Account) never touches the divider line. */
+.app-sidebar .sidebar-nav-scroll { padding-bottom: 0.5rem; }
+
+/* ── Cross-device safety nets ─────────────────────────────────────────── */
+img, video, canvas, iframe { max-width: 100%; }
+img, video { height: auto; }
+/* Use the *dynamic* viewport so mobile browser toolbars don't cut off the
+   bottom of full-height screens. Falls back to vh where unsupported. */
+@supports (height: 100dvh) {
+  .min-h-screen { min-height: 100dvh; }
+  .auth-page { min-height: 100dvh; }
+}
+/* Wide tables scroll inside themselves on phones/small tablets instead of
+   pushing the whole page sideways. */
+@media (max-width: 1023px) {
+  main table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+/* Pages: roomier gutters between phone and desktop, readable line lengths on
+   very large screens. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .page-wrap { gap: 1.25rem; }
+  .stats-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important; }
+}
+/* Tap targets >= 44px on touch devices. */
+@media (pointer: coarse) {
+  .btn, .input, .quick-action, select.input { min-height: 2.75rem; }
+}

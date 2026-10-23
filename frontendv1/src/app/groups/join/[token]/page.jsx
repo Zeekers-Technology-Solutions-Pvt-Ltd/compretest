@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import PasswordInput from '@/components/PasswordInput'
 import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import { api } from '../../../../api'
@@ -123,7 +124,7 @@ export default function GroupInvite() {
               </div>
               <div className="input-group">
                 <label className="input-label">Password</label>
-                <input className="input" type="password" placeholder="••••••••" value={form.password}
+                <PasswordInput className="input"  placeholder="••••••••" value={form.password}
                   onChange={e => setForm(f => ({ ...f, password: e.target.value }))} required />
               </div>
               <button className="btn btn-primary btn-lg w-full mt-2" type="submit" disabled={registering}>

@@ -36,7 +36,14 @@ export const EXAM_CATEGORIES = [
 // GET /exams — every active exam, summary shape. Used by the /exams
 // category page and by sitemap.ts.
 export function listExams() {
-  return catalogFetch('/exams').then(r => r || [])
+  // A backend that is down/unreachable must not 500 the whole public catalog
+  // page -- show the empty state instead (the error is still logged).
+  return catalogFetch('/exams')
+    .then(r => (Array.isArray(r) ? r : []))
+    .catch((err) => {
+      console.error('[examCatalog] listExams failed:', err?.message || err)
+      return []
+    })
 }
 
 // GET /exams plus a `test_count` per exam (number of published tests), so

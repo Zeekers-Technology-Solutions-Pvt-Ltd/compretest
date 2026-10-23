@@ -24,7 +24,7 @@ const THEME_META = {
 //
 // Admins are the exception: BottomNav (the other mobile nav surface)
 // deliberately renders nothing for admins -- see BottomNav.jsx -- and the
-// Sidebar itself is desktop-only (`hidden md:flex`), so without this,
+// Sidebar itself is desktop-only (`hidden lg:flex`), so without this,
 // admin mobile has NO way to reach anything past this header (Dashboard,
 // Quizzes, Users, etc. all unreachable). The burger button + drawer below
 // is admin mobile's only nav surface, mirroring the desktop Sidebar's
@@ -67,7 +67,7 @@ export default function MobileHeader() {
 
   return (
     <>
-    <header className={`md:hidden sticky top-0 z-40 flex items-center justify-between gap-3 px-4 h-14 glass border-b border-white/10 transform-gpu transition-transform duration-300 ease-out ${(hidden && !drawerOpen) ? '-translate-y-full' : 'translate-y-0'}`}>
+    <header className={`lg:hidden sticky top-0 z-40 flex items-center justify-between gap-3 px-4 h-14 glass border-b border-white/10 transform-gpu transition-transform duration-300 ease-out ${(hidden && !drawerOpen) ? '-translate-y-full' : 'translate-y-0'}`}>
       <div className="flex items-center gap-2 min-w-0">
         {user?.is_admin && (
           <button
@@ -129,14 +129,14 @@ export default function MobileHeader() {
           <div
             role="presentation"
             onClick={() => setDrawerOpen(false)}
-            className={`md:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity duration-200 ${
+            className={`lg:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity duration-200 ${
               drawerOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
             }`}
           />
 
           {/* Slide-in drawer with the same adminNav the desktop Sidebar uses */}
           <aside
-            className={`md:hidden fixed left-0 top-0 bottom-0 z-50 w-72 max-w-[80vw] flex flex-col glass rounded-r-3xl shadow-glass-lg p-4 pt-5 border-r border-white/10 transition-transform duration-300 ease-out ${
+            className={`lg:hidden fixed left-0 top-0 bottom-0 z-50 w-72 max-w-[80vw] flex flex-col glass rounded-r-3xl shadow-glass-lg p-4 pt-5 border-r border-white/10 transition-transform duration-300 ease-out ${
               drawerOpen ? 'translate-x-0' : '-translate-x-full'
             }`}
             aria-hidden={!drawerOpen}

@@ -195,7 +195,7 @@ export default function Sidebar() {
   }, [pathname])
 
   return (
-    <aside className="app-sidebar hidden md:flex fixed left-4 top-4 bottom-4 w-64 z-40 flex-col glass-panel p-4 animate-fade-up">
+    <aside className="app-sidebar hidden lg:flex fixed left-4 top-4 bottom-4 w-64 z-40 flex-col glass-panel p-4 animate-fade-up">
       <div className="sidebar-header shrink-0 px-2 pt-2 pb-5 border-b border-white/10 mb-4 flex items-center gap-2.5">
         {user?.organization_logo_url && (
           <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-white border border-slate-200 flex items-center justify-center p-1">
@@ -273,7 +273,7 @@ export default function Sidebar() {
       )}
       </div>
 
-      <div className="shrink-0 pt-4 border-t border-white/10">
+      <div className="shrink-0 mt-3 pt-4 border-t border-white/10">
         <div className="theme-toggle mb-3" role="group" aria-label="Choose theme">
           {[
             { value: 'midnight', icon: '☾', label: 'Midnight theme' },

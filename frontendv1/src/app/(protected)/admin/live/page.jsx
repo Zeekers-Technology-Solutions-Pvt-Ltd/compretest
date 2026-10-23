@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import PasswordInput from '@/components/PasswordInput'
 import QRCode from 'react-qr-code'
 import { api } from '../../../../api'
 import { useAuth } from '../../../../context/AuthContext'
@@ -69,9 +70,8 @@ function MyChannelsPanel({ token,link, userId, toast, onRejoined,onCopy, refresh
               </button>
             </div>
             {ch.locked && (
-              <input
+              <PasswordInput
                 className="input"
-                type="password"
                 placeholder="Channel password"
                 value={passwords[ch.code] || ''}
                 onChange={e => setPasswords(p => ({ ...p, [ch.code]: e.target.value }))}
@@ -88,7 +88,6 @@ function MyChannelsPanel({ token,link, userId, toast, onRejoined,onCopy, refresh
 function CreateChannelForm({ token, toast, onCreated }) {
   const [quizzes, setQuizzes] = useState([])
   const [loading, setLoading] = useState(true)
-  
   const [quizId, setQuizId] = useState('')
   const [name, setName] = useState('')
   const [password, setPassword] = useState('')

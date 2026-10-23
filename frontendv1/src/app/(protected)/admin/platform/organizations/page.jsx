@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import PasswordInput from '@/components/PasswordInput'
 import { api } from '../../../../../api'
 import { useAuth } from '../../../../../context/AuthContext'
 import { useToast } from '../../../../../context/ToastContext'
@@ -100,7 +101,7 @@ function OnboardOrgModal({ token, toast, onClose, onCreated }) {
             </div>
             <div>
               <label className="input-label">Password</label>
-              <input className="input" type="password" value={form.admin_password} onChange={set('admin_password')} />
+              <PasswordInput className="input" value={form.admin_password} onChange={set('admin_password')} />
             </div>
           </div>
           <p className="text-xs text-white/35 mt-2">

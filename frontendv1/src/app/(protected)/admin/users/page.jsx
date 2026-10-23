@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import PasswordInput from '@/components/PasswordInput'
 import * as XLSX from 'xlsx'
 import { downloadCsvAsXlsx } from '../../../../utils/csvToXlsx'
 import { api } from '../../../../api'
@@ -104,7 +105,7 @@ function StudentModal({ student, canCreateManager, isSuperAdmin, orgs, defaultOr
         </div>
         <div>
           <label className="input-label">{editing ? 'New Password (leave blank to keep current)' : 'Password'}</label>
-          <input className="input" type="password" value={form.password} onChange={set('password')} placeholder={editing ? '••••••••' : ''} />
+          <PasswordInput className="input" value={form.password} onChange={set('password')} placeholder={editing ? '••••••••' : ''} />
         </div>
         <div className="flex justify-end gap-2 mt-2">
           <button type="button" className="btn btn-ghost" onClick={onClose}>Cancel</button>
