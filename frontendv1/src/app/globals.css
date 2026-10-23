@@ -1576,3 +1576,18 @@ img, video { height: auto; }
 @media (pointer: coarse) {
   .btn, .input, .quick-action, select.input { min-height: 2.75rem; }
 }
+
+/* Admin dashboard cards: no blurred-glass backdrop. Chromium repaints a
+   backdrop-filter surface in rectangular tiles, so a hover on one card
+   (Quick Actions) left a lighter vertical band across its neighbour
+   (Platform Status). A calm translucent fill looks the same on the dark
+   page and cannot glitch. The entrance animation also stops holding a
+   transform after it finishes, so no extra compositor layer remains. */
+.dash-card {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: color-mix(in srgb, var(--bg2) 82%, transparent);
+  animation-fill-mode: backwards;
+  contain: none;
+}
+:root[data-theme="light"] .dash-card { background-color: var(--card); }
