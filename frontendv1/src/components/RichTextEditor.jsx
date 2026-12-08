@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { sanitizeHtml } from '../utils/sanitizeHtml'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // ─────────────────────────────────────────────────────────────────────────
 // Lightweight rich-text editor for question bodies.
@@ -213,7 +214,7 @@ export default function RichTextEditor({ value, onChange, placeholder = 'Write t
         <ToolbarButton label="+row" title="Add table row (cursor must be in a table)" onClick={addTableRow} />
         <ToolbarButton label="+col" title="Add table column (cursor must be in a table)" onClick={addTableCol} />
         <label className="btn btn-ghost btn-sm" style={{ minWidth: 32, padding: '0.3rem 0.5rem', fontSize: '0.85rem', cursor: 'pointer' }} title="Insert image">
-          🖼
+          <EmojiIcon value="🖼" />
           <input
             type="file" accept="image/jpeg,image/png,image/webp,image/gif"
             style={{ display: 'none' }}

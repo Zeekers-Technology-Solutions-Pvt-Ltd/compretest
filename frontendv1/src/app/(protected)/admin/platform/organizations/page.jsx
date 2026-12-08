@@ -189,7 +189,7 @@ export default function PlatformOrganizations() {
       <div className="fade-up flex flex-wrap items-center justify-between gap-3" style={{ marginBottom: '1.25rem' }}>
         <input
           className="input"
-          placeholder="🔍  Search by name or slug..."
+          placeholder="Search by name or slug..."
           value={search}
           onChange={e => setSearch(e.target.value)}
           style={{ maxWidth: 400 }}

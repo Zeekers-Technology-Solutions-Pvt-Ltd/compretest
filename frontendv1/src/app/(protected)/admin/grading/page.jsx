@@ -6,6 +6,7 @@ import { useAuth } from '../../../../context/AuthContext'
 import { useToast } from '../../../../context/ToastContext'
 import { Loading, Spinner } from '../../../../components/Shared'
 import QuestionText, { MathText } from '../../../../components/QuestionText'
+import EmojiIcon from '@/components/EmojiIcon'
 
 function formatAnswer(value) {
   if (value === null || value === undefined || value === '') return 'No answer'
@@ -210,7 +211,7 @@ function GradeAttempt({ attemptId, token, toast, onBack, onGraded }) {
                         background: 'rgba(139,92,246,0.08)', border: '1px solid rgba(139,92,246,0.25)',
                         fontSize: '0.78rem', color: 'var(--text2)', lineHeight: 1.5,
                       }}>
-                        <span style={{ fontWeight: 600, color: 'var(--accent2)' }}>🤖 AI suggestion:</span> {aiReasoning[item.question_id]}
+                        <span style={{ fontWeight: 600, color: 'var(--accent2)' }}>AI suggestion:</span> {aiReasoning[item.question_id]}
                       </div>
                     )}
                   </div>
@@ -255,7 +256,7 @@ function GradeAttempt({ attemptId, token, toast, onBack, onGraded }) {
               onChange={e => setAiEnabled(e.target.checked)}
               disabled={summary?.editable === 0}
             />
-            🤖 AI Grading
+            AI Grading
           </label>
         </div>
 
@@ -276,7 +277,7 @@ function GradeAttempt({ attemptId, token, toast, onBack, onGraded }) {
               </select>
             </div>
             <button className="btn btn-primary w-full" onClick={runAiGrade} disabled={aiGrading || summary?.editable === 0}>
-              {aiGrading ? <Spinner sm /> : '🤖 AI Grade Essay Answers'}
+              {aiGrading ? <Spinner sm /> : 'AI Grade Essay Answers'}
             </button>
           </div>
         )}
@@ -336,7 +337,7 @@ export default function AdminGrading() {
 
       {loading ? <Loading /> : queue.length === 0
         ? <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--text3)' }}>
-            <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>✅</div>
+            <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><EmojiIcon value="✅" /></div>
             <div style={{ fontSize: '1.1rem', color: 'var(--text2)', marginBottom: '0.5rem' }}>All caught up</div>
             <div style={{ fontSize: '0.875rem' }}>Nothing is currently awaiting manual grading.</div>
           </div>

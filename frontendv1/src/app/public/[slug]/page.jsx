@@ -15,6 +15,7 @@ import { AnswerInput, AnswerReview, gradeStatus, isAnswered, QuestionImage } fro
 import { shuffleOptions } from '../../../utils/shuffle'
 import { createGazeTracker, GazeTrackerUnavailable } from '../../../utils/gazeTracker'
 import { Timer, QuitDialog, TabSwitchOverlay, PreStartCountdown, MultiMonitorGate, TAB_COUNTDOWN_SECS } from '../../../components/QuizProctoring'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // Same cadence as TakeQuiz.jsx's camera frame capture.
 const PROCTORING_FRAME_INTERVAL_MS = Math.max(
@@ -322,7 +323,7 @@ export default function PublicTakeQuiz() {
 
       setResult(r)
       setStage('result')
-      toast('Quiz submitted! 🎉', 'success')
+      toast('Quiz submitted!', 'success')
     } catch (e) {
       toast(e.message, 'error')
     } finally {
@@ -697,7 +698,7 @@ export default function PublicTakeQuiz() {
     return (
       <div className="page-wrap max-w-[520px] mx-auto pt-16">
         <div className="glass-panel text-center p-12">
-          <div className="text-3xl mb-4">🔒</div>
+          <div className="text-3xl mb-4"><EmojiIcon value="🔒" /></div>
           <h2 className="font-head font-bold mb-2">Link unavailable</h2>
           <p className="text-white/40">{error || 'This quiz link could not be found.'}</p>
         </div>
@@ -724,7 +725,7 @@ export default function PublicTakeQuiz() {
               {quiz.instructions}
             </div>
           )}
-          <p className="text-xs text-white/40 mb-6">📝 {quiz.question_count ?? quiz.questions?.length ?? 0} questions · No account needed</p>
+          <p className="text-xs text-white/40 mb-6">{quiz.question_count ?? quiz.questions?.length ?? 0} questions · No account needed</p>
 
           <form onSubmit={submitGate} className="flex flex-col gap-3">
             <input
@@ -765,7 +766,7 @@ export default function PublicTakeQuiz() {
       return (
         <div className="page-wrap max-w-[520px] mx-auto pt-16">
           <div className="glass-panel fade-up text-center p-10">
-            <div className="text-4xl mb-3">✅</div>
+            <div className="text-4xl mb-3"><EmojiIcon value="✅" /></div>
             <h2 className="font-head font-bold text-xl text-white/90 mb-2">Quiz submitted!</h2>
             <p className="text-white/50">Your answers have been recorded. Results for this quiz aren't shown to test-takers.</p>
           </div>
@@ -785,7 +786,7 @@ export default function PublicTakeQuiz() {
     return (
       <div className="page-wrap max-w-[760px] mx-auto pt-16">
         <div className="glass-panel fade-up text-center p-10 mb-8">
-          <div className="text-4xl mb-3">{pct >= 60 ? '🏆' : '📚'}</div>
+          <div className="text-4xl mb-3"><EmojiIcon value={pct >= 60 ? '🏆' : '📚'} /></div>
           <div className="font-head text-2xl font-extrabold mb-4 text-accent-300">{pct}%</div>
           <div className="text-white/60">
             You scored <b className="text-white/90">{result.score}</b> out of <b className="text-white/90">{result.total}</b>
@@ -824,7 +825,7 @@ export default function PublicTakeQuiz() {
                     <AnswerReview q={rq} given={chosen} />
                     {rq.explanation && (
                       <div className="mt-3.5 p-3 bg-white/[0.04] rounded-xl text-[0.85rem] text-white/60 border-l-[3px] border-accent-400 leading-relaxed">
-                        💡 {rq.explanation}
+                        {rq.explanation}
                       </div>
                     )}
                   </div>
@@ -889,7 +890,7 @@ export default function PublicTakeQuiz() {
     return (
       <div className="page-wrap max-w-[520px] mx-auto pt-16">
         <div className="glass-panel text-center p-12">
-          <div className="text-3xl mb-4">🔒</div>
+          <div className="text-3xl mb-4"><EmojiIcon value="🔒" /></div>
           <h2 className="font-head font-bold mb-2">Couldn't start the quiz</h2>
           <p className="text-white/40">{startError}</p>
         </div>
@@ -932,7 +933,7 @@ export default function PublicTakeQuiz() {
     return (
       <div className="page-wrap max-w-[520px] mx-auto pt-16">
         <div className="glass-panel text-center p-12">
-          <div className="text-3xl mb-4">📭</div>
+          <div className="text-3xl mb-4"><EmojiIcon value="📭" /></div>
           <h2 className="font-head font-bold mb-2">No questions in this test</h2>
           <p className="text-white/40">
             This test doesn't have any questions attached yet. Please contact whoever shared this link with you.

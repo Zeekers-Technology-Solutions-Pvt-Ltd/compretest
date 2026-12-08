@@ -15,6 +15,7 @@ import QuestionText, { MathText } from '../../../../components/QuestionText'
 import { usePlatformScope } from '../../../../components/PlatformScope'
 import TourButton from '../../../../components/tutorial/TourButton'
 import { manageQuizzesListTutorialSteps, manageQuizzesDetailTutorialSteps } from '../../../../components/tutorial/manageQuizzesTutorialSteps'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // Falls back to the current origin when NEXT_PUBLIC_APP_URL isn't set.
 const FRONTEND_BASE = (process.env.NEXT_PUBLIC_APP_URL || (typeof window !== 'undefined' ? window.location.origin : '')).replace(/\/*$/, '/')
@@ -510,7 +511,7 @@ export function QuizDetail({ quiz, token, toast, onBack, onUpdated }) {
 
       {questions.length === 0
         ? <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text3)' }}>
-          <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>📝</div>
+          <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}><EmojiIcon value="📝" /></div>
           No questions yet — add the first one!
         </div>
         : <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
@@ -545,7 +546,7 @@ export function QuizDetail({ quiz, token, toast, onBack, onUpdated }) {
                   <QuestionSummary q={q} />
                   {q.explanation && (
                     <div style={{ marginTop: '0.625rem', padding: '0.5rem 0.75rem', background: 'var(--bg3)', borderRadius: 6, fontSize: '0.8rem', lineHeight: 1.8, color: 'var(--text3)', borderLeft: '2px solid var(--accent)' }}>
-                      💡 <MathText text={q.explanation} />
+                      <MathText text={q.explanation} />
                     </div>
                   )}
                   <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.75rem', flexWrap: 'wrap' }}>
@@ -976,9 +977,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
 
           <div className="flex items-center gap-3">
 
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg3)] text-lg">
-              📝
-            </div>
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg3)] text-lg"><EmojiIcon value="📝" /></div>
 
             <div>
               <h2 className="font-[var(--font-head)] text-base font-bold text-[var(--text)]">
@@ -1021,7 +1020,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
                     : 'border-transparent text-[var(--text3)] hover:bg-[var(--bg3)] hover:text-[var(--text2)]'
                 }`}
               >
-                <span>{tab.icon}</span>
+                <span><EmojiIcon value={tab.icon} /></span>
                 <span>{tab.label}</span>
                 {tabHasError(tab.key) && <span className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400" />}
               </button>
@@ -1306,9 +1305,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
 
                 <div className="flex items-center gap-2">
 
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg3)] text-sm">
-                    🗓️
-                  </div>
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg3)] text-sm"><EmojiIcon value="🗓️" /></div>
 
                   <div>
                     <h3 className="font-[var(--font-head)] text-sm font-bold text-[var(--text)]">
@@ -1493,7 +1490,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
 
                   {form.quiz_type === 'live' ? (
                     <>
-                      <span className="mr-1">📡</span>
+                      <span className="mr-1"><EmojiIcon value="📡" /></span>
 
                       <span className="font-medium text-[var(--text2)]">
                         Live quiz:
@@ -1504,7 +1501,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
                     </>
                   ) : (
                     <>
-                      <span className="mr-1">🗓️</span>
+                      <span className="mr-1"><EmojiIcon value="🗓️" /></span>
 
                       <span className="font-medium text-[var(--text2)]">
                         Scheduled quiz:
@@ -1576,9 +1573,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
 
                 <div className="flex items-center gap-2">
 
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg3)] text-sm">
-                    🎯
-                  </div>
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg3)] text-sm"><EmojiIcon value="🎯" /></div>
 
                   <div>
                     <h3 className="font-[var(--font-head)] text-sm font-bold text-[var(--text)]">
@@ -1703,7 +1698,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
 
 
                 <div className="rounded-lg bg-[var(--bg3)] px-3 py-2 text-[11px] leading-relaxed text-[var(--text3)]">
-                  💡 Leave the question count empty to use
+                  Leave the question count empty to use
                   every question in the quiz.
                 </div>
 
@@ -1720,9 +1715,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
 
                 <div className="flex items-center gap-2">
 
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg3)] text-sm">
-                    ⚙️
-                  </div>
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg3)] text-sm"><EmojiIcon value="⚙️" /></div>
 
                   <div>
                     <h3 className="font-[var(--font-head)] text-sm font-bold text-[var(--text)]">
@@ -1898,7 +1891,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
               {form.send_result_email && (
                 <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--bg3)] px-3.5 py-3 text-xs leading-relaxed text-[var(--text3)]">
 
-                  <span className="mr-1">✉️</span>
+                  <span className="mr-1"><EmojiIcon value="✉️" /></span>
 
                   A result summary will be sent after the
                   student's submission is graded.
@@ -1921,9 +1914,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
 
                 <div className="flex items-center gap-2">
 
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg3)] text-sm">
-                    🛡️
-                  </div>
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg3)] text-sm"><EmojiIcon value="🛡️" /></div>
 
                   <div>
                     <h3 className="font-[var(--font-head)] text-sm font-bold text-[var(--text)]">
@@ -2076,7 +2067,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
 
                   {!form.proctoring_camera && (form.proctoring_multi_face || form.proctoring_object_detection || form.proctoring_face_identity) && (
                     <div className="rounded-xl border border-amber-400/15 bg-amber-400/[0.06] px-3.5 py-3 text-xs leading-relaxed text-amber-300">
-                      ⚠ Multi-face / object / identity detection all require the camera. Turn Camera on above for these to take effect.
+                      Multi-face / object / identity detection all require the camera. Turn Camera on above for these to take effect.
                     </div>
                   )}
 
@@ -2085,7 +2076,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
 
               <div className="mt-6 border-t border-[var(--border)] pt-5">
                 <div className="mb-3">
-                  <h4 className="text-[13px] font-semibold text-[var(--text)]">📱 Device Availability</h4>
+                  <h4 className="text-[13px] font-semibold text-[var(--text)]">Device Availability</h4>
                   <p className="text-[11px] text-[var(--text3)]">Which device types may take this quiz.</p>
                 </div>
 
@@ -2106,7 +2097,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <div className="text-sm font-semibold text-[var(--text)]">{opt.icon} {opt.label}</div>
+                        <div className="text-sm font-semibold text-[var(--text)]"><EmojiIcon value={opt.icon} /> {opt.label}</div>
                         <div className={`h-4 w-4 rounded-full border ${form[opt.key] ? 'border-[var(--accent)] bg-[var(--accent)]' : 'border-[var(--border)]'}`} />
                       </div>
                       <div className="mt-1 text-[11px] text-[var(--text3)] leading-relaxed">{opt.desc}</div>
@@ -2116,7 +2107,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
 
                 {!form.device_desktop && !form.device_tablet && !form.device_mobile && (
                   <div className="mt-3 rounded-xl border border-rose-400/15 bg-rose-400/[0.06] px-3.5 py-3 text-xs leading-relaxed text-rose-300">
-                    ⚠ At least one device type must stay allowed, or no one will be able to take this quiz.
+                    At least one device type must stay allowed, or no one will be able to take this quiz.
                   </div>
                 )}
               </div>
@@ -2132,9 +2123,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
 
                 <div className="flex items-center gap-2">
 
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg3)] text-sm">
-                    🎯
-                  </div>
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg3)] text-sm"><EmojiIcon value="🎯" /></div>
 
                   <div>
                     <h3 className="font-[var(--font-head)] text-sm font-bold text-[var(--text)]">
@@ -2228,7 +2217,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
 
 
               <div className="mt-4 rounded-lg bg-[var(--bg3)] px-3 py-2 text-[11px] leading-relaxed text-[var(--text3)]">
-                💡 Passing Percentage decides pass/fail on
+                Passing Percentage decides pass/fail on
                 every attempt and drives the pass-rate stat on
                 Analytics. Leave it at 0 if you don't want a
                 pass/fail cutoff. With Allow Retakes off, every
@@ -2421,19 +2410,19 @@ function RowActions({ quiz, onQuestions, onAttempts, onPublicLink, onSendLink, o
             className="w-full text-left px-3 py-2 text-sm text-[var(--text2)] hover:bg-[var(--bg3)]"
             onClick={() => { setOpen(false); onAttempts() }}
           >
-            📊 Attempts
+            Attempts
           </button>
           <button
             className="w-full text-left px-3 py-2 text-sm text-[var(--text2)] hover:bg-[var(--bg3)]"
             onClick={() => { setOpen(false); onPublicLink() }}
           >
-            {quiz.is_public ? '🔗 Public link (on)' : '🔗 Public link'}
+            {quiz.is_public ? 'Public link (on)' : 'Public link'}
           </button>
           <button
             className="w-full text-left px-3 py-2 text-sm text-[var(--text2)] hover:bg-[var(--bg3)]"
             onClick={() => { setOpen(false); onSendLink() }}
           >
-            ✉️ Send link to students
+            Send link to students
           </button>
           <div className="my-1 border-t border-[var(--border)]" />
           <button
@@ -2441,7 +2430,7 @@ function RowActions({ quiz, onQuestions, onAttempts, onPublicLink, onSendLink, o
             onClick={() => { setOpen(false); onDelete() }}
             disabled={deleting}
           >
-            {deleting ? 'Deleting…' : '🗑 Delete quiz'}
+            {deleting ? 'Deleting…' : 'Delete quiz'}
           </button>
         </div>,
         document.body
@@ -2810,7 +2799,7 @@ export default function AdminQuizzes() {
             <div className="flex items-center gap-2">
               <button className="btn btn-ghost btn-sm" onClick={() => setSelectedIds(new Set())} disabled={bulkLinking}>Clear selection</button>
               <button className="btn btn-primary btn-sm" onClick={bulkGenerateLinks} disabled={bulkLinking} title="Turn on a public shareable link for every selected quiz">
-                {bulkLinking ? <Spinner sm /> : `🔗 Generate Public Link${selectedIds.size === 1 ? '' : 's'} (${selectedIds.size})`}
+                {bulkLinking ? <Spinner sm /> : `Generate Public Link${selectedIds.size === 1 ? '' : 's'} (${selectedIds.size})`}
               </button>
             </div>
           )}
@@ -2819,7 +2808,7 @@ export default function AdminQuizzes() {
 
       {loading ? <Loading /> : quizzes.length === 0
         ? <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--text3)' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>📋</div>
+          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><EmojiIcon value="📋" /></div>
           <div style={{ fontSize: '1.1rem', color: 'var(--text2)', marginBottom: '0.5rem' }}>No quizzes found</div>
           <div style={{ fontSize: '0.875rem', marginBottom: '1.5rem' }}>Create your first quiz to get started.</div>
           <button className="btn btn-primary" onClick={() => setShowCreate(true)}>+ Create Quiz</button>
@@ -2852,7 +2841,7 @@ export default function AdminQuizzes() {
                       <td>
                         <div style={{ fontWeight: 600, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                           {q.title}
-                          {q.is_public && <span className="badge badge-blue" style={{ fontSize: '0.62rem' }} title="Public link is on">🔗</span>}
+                          {q.is_public && <span className="badge badge-blue" style={{ fontSize: '0.62rem' }} title="Public link is on"><EmojiIcon value="🔗" /></span>}
                         </div>
                       </td>
                       <td>
@@ -2862,7 +2851,7 @@ export default function AdminQuizzes() {
                       <td><DiffBadge level={q.difficulty} /></td>
                       <td>
                         <span className={`badge ${q.quiz_type === 'live' ? 'badge-blue' : 'badge-gray'}`}>
-                          {q.quiz_type === 'live' ? '📡 Live' : 'Scheduled'}
+                          {q.quiz_type === 'live' ? 'Live' : 'Scheduled'}
                         </span>
                       </td>
                       <td>

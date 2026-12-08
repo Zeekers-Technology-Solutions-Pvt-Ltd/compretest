@@ -1,6 +1,7 @@
 'use client'
 
 import { getDeviceType } from '../utils/deviceDetect'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // Shown instead of QuizPermissions when the quiz's admin-configured
 // device_restriction excludes the device the student is currently on --
@@ -14,9 +15,7 @@ export default function DeviceRestrictedNotice({ deviceRestriction, onBack }) {
   return (
     <div className="min-h-screen w-full px-4 py-8 sm:px-6 lg:px-8 flex items-center justify-center">
       <div className="mx-auto w-full max-w-md text-center rounded-3xl border border-white/10 bg-[#101116]/90 p-8 shadow-2xl backdrop-blur-xl">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-2xl">
-          🚫
-        </div>
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-2xl"><EmojiIcon value="🚫" /></div>
 
         <h1 className="font-head text-xl font-bold tracking-tight text-white">
           This device isn&apos;t allowed for this quiz

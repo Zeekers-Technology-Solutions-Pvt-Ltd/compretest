@@ -8,6 +8,7 @@ import { api } from '../../../../api'
 import { useAuth } from '../../../../context/AuthContext'
 import { useToast } from '../../../../context/ToastContext'
 import { Loading, Spinner } from '../../../../components/Shared'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // Standalone route (no AppShell) — same pattern as PublicTakeQuiz.jsx —
 // since this page has to work for someone with no account and no logged-in
@@ -84,7 +85,7 @@ export default function GroupInvite() {
   return (
     <div className="page-wrap max-w-[720px]">
       <div className="glass-panel p-8 text-center">
-        <div className="text-4xl mb-4">👥</div>
+        <div className="text-4xl mb-4"><EmojiIcon value="👥" /></div>
         <h1 className="font-head text-2xl font-bold mb-2">{invite.group_name}</h1>
         <p className="text-white/45 mb-4">{invite.description || 'No description'}</p>
         <div className="text-sm text-white/40 mb-8">

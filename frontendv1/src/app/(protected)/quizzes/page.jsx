@@ -174,7 +174,7 @@ export default function Quizzes() {
             onClick={() => setSelfQuizOpen(true)}
             title="Build a timed quiz from your own AI Practice questions"
           >
-            ✨ Self-generated quiz
+            Self-generated quiz
           </button>
         )}
       </div>

@@ -4,6 +4,7 @@ import { useEffect, useState, useRef, useCallback } from 'react'
 import { useAuth } from '../../../../context/AuthContext'
 import { api } from '../../../../api'
 import { resolveWsBase } from '../../../../api/base'
+import EmojiIcon from '@/components/EmojiIcon'
 
 const MAX_EVENTS = 50
 
@@ -46,7 +47,7 @@ function EventCard({ ev, i }) {
         background: bg, border: `1px solid ${border}`,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontSize: '0.65rem', fontWeight: 700, color,
-      }}>{icon}</span>
+      }}><EmojiIcon value={icon} /></span>
 
       {/* Body */}
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -265,7 +266,7 @@ export default function AdminMonitor() {
             background: 'var(--card)', border: '1px solid var(--border)',
             borderRadius: 'var(--radius)', color: 'var(--text3)',
           }}>
-            <div style={{ fontSize: '2.5rem', marginBottom: '1rem', opacity: 0.4 }}>📡</div>
+            <div style={{ fontSize: '2.5rem', marginBottom: '1rem', opacity: 0.4 }}><EmojiIcon value="📡" /></div>
             <div style={{ fontSize: '1rem', color: 'var(--text2)', marginBottom: '0.375rem' }}>
               {connected ? 'Waiting for activity…' : statusMsg}
             </div>

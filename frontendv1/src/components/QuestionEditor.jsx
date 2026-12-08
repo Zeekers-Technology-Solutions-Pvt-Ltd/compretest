@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Spinner, Select } from './Shared'
 import RichTextEditor from './RichTextEditor'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // ─────────────────────────────────────────────────────────────────────────
 // Reusable Question Editor.
@@ -372,12 +373,12 @@ export default function QuestionEditor({ initial, onSubmit, onCancel, toast, cat
           <span className="question-editor-kicker">Question builder</span>
           <h3>{initial ? 'Edit question' : 'Create a new question'}</h3>
         </div>
-        <span className="question-type-chip">{QUESTION_TYPES.find(t => t.value === form.question_type)?.icon} {questionTypeLabel(form.question_type)}</span>
+        <span className="question-type-chip">{QUESTION_TYPES.find(t => t.value === form.question_type)?.icon && <EmojiIcon value={QUESTION_TYPES.find(t => t.value === form.question_type).icon} />} {questionTypeLabel(form.question_type)}</span>
       </div>
 
       <div className="question-editor-section">
         <Select label="Question Type" value={form.question_type} onChange={changeType}
-          options={QUESTION_TYPES.map(t => ({ value: t.value, label: `${t.icon} ${t.label}` }))} />
+          options={QUESTION_TYPES.map(t => ({ value: t.value, label: t.label }))} />
 
         <div className="input-group">
           <label className="input-label">Question Text</label>

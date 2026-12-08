@@ -159,3 +159,18 @@
 .tutorial-btn-ghost:hover {
   color: var(--text2);
 }
+
+/* Light theme: dark text on indigo was unreadable; use white on accent. */
+:root[data-theme="light"] .tutorial-btn-primary {
+  background: #4f46e5;
+  color: #ffffff;
+}
+:root[data-theme="light"] .tutorial-btn-primary:hover {
+  background: #4338ca;
+  opacity: 1;
+}
+:root[data-theme="light"] .tutorial-tooltip {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+}

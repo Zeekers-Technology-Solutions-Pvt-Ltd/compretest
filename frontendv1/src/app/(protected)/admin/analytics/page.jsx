@@ -130,7 +130,7 @@ export default function AdminAnalytics() {
                     {leaderboard.entries.map(e => (
                       <tr key={e.attempt_id}>
                         <td className="font-head font-bold">
-                          {e.rank === 1 ? '🥇' : e.rank === 2 ? '🥈' : e.rank === 3 ? '🥉' : `#${e.rank}`}
+                          {`#${e.rank}`}
                         </td>
                         <td className="font-medium">{e.student_name || e.guest_name || 'Guest'}</td>
                         <td>{e.obtained_points}/{e.max_points}</td>

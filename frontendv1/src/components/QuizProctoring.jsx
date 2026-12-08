@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // Shared proctoring UI — used by both the authenticated TakeQuiz flow and
 // the guest PublicTakeQuiz flow so the two never drift from each other.
@@ -207,7 +208,7 @@ export function MultiMonitorGate({ onReady }) {
   return (
     <div className="page-wrap max-w-[480px]">
       <div className="glass-panel p-10 text-center fade-up">
-        <div className="text-4xl mb-3">🖥️🖥️</div>
+        <div className="text-4xl mb-3"><EmojiIcon value="🖥️🖥️" /></div>
         <h2 className="font-head font-bold text-xl text-white/90 mb-2">Extra display detected</h2>
         <p className="text-sm text-white/45 mb-7">
           This quiz doesn't allow a second monitor or extended display. Please
@@ -230,7 +231,7 @@ export function QuitDialog({ onStay, onQuit, submitting }) {
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-space-950/80 backdrop-blur-md p-4 animate-[fadeUp_0.25s_ease-out]">
       <div className="glass-panel w-full max-w-sm p-7 text-center shadow-glass-lg">
-        <div className="text-3xl mb-3">⚠️</div>
+        <div className="text-3xl mb-3"><EmojiIcon value="⚠️" /></div>
         <h2 className="font-head font-bold text-lg text-white/90 mb-2">Exited fullscreen</h2>
         <p className="text-sm text-white/50 mb-6">
           The quiz requires fullscreen mode. Return to fullscreen to keep going, or quit now to submit your answers as they are.
@@ -256,7 +257,7 @@ export function TabSwitchOverlay({ count, countdown }) {
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-space-950/85 backdrop-blur-lg p-4 pointer-events-none animate-[fadeUp_0.2s_ease-out]">
       <div className="glass-panel w-full max-w-sm p-7 text-center shadow-glass-lg">
-        <div className="text-3xl mb-3">👀</div>
+        <div className="text-3xl mb-3"><EmojiIcon value="👀" /></div>
         <h2 className="font-head font-bold text-lg text-rose-300 mb-2">Tab switch detected</h2>
         <p className="text-sm text-white/50 mb-1">
           Leaving the quiz tab is recorded as a proctoring event.

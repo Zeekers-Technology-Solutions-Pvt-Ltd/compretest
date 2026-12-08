@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation'
 import { api } from '../../../../../api'
 import { useAuth } from '../../../../../context/AuthContext'
 import { Loading } from '../../../../../components/Shared'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // Shown right after a student submits an exam, instead of dropping them
 // straight into the Result page. Two reasons this exists as its own step
@@ -57,7 +58,7 @@ export default function SubmissionAck() {
   return (
     <div className="page-wrap max-w-[560px]">
       <div className="glass-panel fade-up text-center p-8 sm:p-12">
-        <div className="text-5xl mb-4">✅</div>
+        <div className="text-5xl mb-4"><EmojiIcon value="✅" /></div>
 
         <h1 className="font-head font-extrabold text-xl sm:text-2xl mb-2">
           Exam Submitted

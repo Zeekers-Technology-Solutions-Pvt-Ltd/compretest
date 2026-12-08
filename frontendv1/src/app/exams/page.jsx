@@ -1,6 +1,7 @@
 
 import Link from 'next/link'
 import { listExamsWithCounts, EXAM_CATEGORIES, appUrl } from '../../lib/examCatalog'
+import EmojiIcon from '@/components/EmojiIcon'
 
 export const metadata = {
   title: 'Free Online Mock Tests & Practice Exams',
@@ -134,9 +135,7 @@ export default async function ExamsIndexPage() {
         {/* Empty state */}
         {exams.length === 0 && (
           <div className="mx-auto mt-12 max-w-md surface px-6 py-12 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent-dim)] text-xl">
-              📚
-            </div>
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent-dim)] text-xl"><EmojiIcon value="📚" /></div>
 
             <h2 className="mt-5 font-head text-lg font-bold heading-text">
               Exams are coming soon

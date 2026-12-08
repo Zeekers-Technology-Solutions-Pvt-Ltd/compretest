@@ -14,6 +14,7 @@ import { useParams, useRouter } from 'next/navigation'
 import { api } from '../../../../api'
 import { useAuth } from '../../../../context/AuthContext'
 import { Loading, EmptyState } from '../../../../components/Shared'
+import EmojiIcon from '@/components/EmojiIcon'
 
 const STATUS_META = {
   weak: { label: 'Weak', cls: 'badge-hard' },
@@ -63,7 +64,7 @@ export default function ExamInsights() {
     return (
       <div className="page-wrap">
         <div className="glass-panel text-center p-12">
-          <div className="text-3xl mb-4">❌</div>
+          <div className="text-3xl mb-4"><EmojiIcon value="❌" /></div>
           <h2 className="font-head font-bold mb-2">Couldn&apos;t load progress</h2>
           <p className="text-white/40 mb-6">{error}</p>
           <button className="btn btn-ghost" onClick={() => router.push('/progress')}>← Back to My Progress</button>

@@ -8,6 +8,7 @@ import { api } from '../../../api'
 import { Loading } from '../../../components/Shared'
 import TourButton from '../../../components/tutorial/TourButton'
 import { adminDashboardTutorialSteps } from '../../../components/tutorial/adminDashboardTutorialSteps'
+import EmojiIcon from '@/components/EmojiIcon'
 
 function StatCard({ label, value, sub, color, icon, delay = 0 }) {
   return (
@@ -18,7 +19,7 @@ function StatCard({ label, value, sub, color, icon, delay = 0 }) {
           <div className="stat-value" style={{ color: color || 'var(--text)' }}>{value}</div>
           <div className="stat-sub">{sub}</div>
         </div>
-        <div style={{ fontSize: '1.5rem', opacity: 0.5 }}>{icon}</div>
+        <div style={{ fontSize: '1.5rem', opacity: 0.5 }}><EmojiIcon value={icon} size="1.5rem" /></div>
       </div>
     </div>
   )
@@ -120,7 +121,7 @@ export default function AdminDashboard() {
                 className="shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center text-xl transition-colors duration-150 active:scale-95"
                 style={{ background: 'var(--bg3)', border: '1px solid var(--border)' }}
               >
-                {item.icon}
+                <EmojiIcon value={item.icon} />
               </button>
             ))}
           </div>
@@ -129,7 +130,7 @@ export default function AdminDashboard() {
           <div className="hidden md:flex flex-col gap-2.5">
             {quickActions.map(item => (
               <button key={item.to} type="button" onClick={() => router.push(item.to)} className="quick-action">
-                <span style={{ fontSize: '1.25rem' }}>{item.icon}</span>
+                <span style={{ fontSize: '1.25rem' }}><EmojiIcon value={item.icon} /></span>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: '0.875rem' }}>{item.label}</div>
                   <div style={{ color: 'var(--text3)', fontSize: '0.75rem' }}>{item.sub}</div>

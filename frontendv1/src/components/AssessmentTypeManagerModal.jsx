@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { Modal, Spinner, Loading } from './Shared'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // Admin CRUD for the org's Assessment Type list (CAT1, CAT2, OCR, MODEL,
 // TERMINAL, ...) -- see app/models/assessment_type.py /
@@ -108,11 +109,9 @@ export default function AssessmentTypeManagerModal({ token, toast, onClose, onCh
             }}>
               <span style={{ fontWeight: 600 }}>{t.name}</span>
               <div style={{ display: 'flex', gap: '0.375rem' }}>
-                <button className="btn btn-ghost btn-sm" onClick={() => renameType(t)} disabled={busyId === t.id}>
-                  ✏️
-                </button>
+                <button className="btn btn-ghost btn-sm" onClick={() => renameType(t)} disabled={busyId === t.id}><EmojiIcon value="✏️" /></button>
                 <button className="btn btn-ghost btn-sm" onClick={() => deleteType(t)} disabled={busyId === t.id}>
-                  {busyId === t.id ? <Spinner sm /> : '🗑️'}
+                  {busyId === t.id ? <Spinner sm /> : <EmojiIcon value="🗑️" />}
                 </button>
               </div>
             </div>

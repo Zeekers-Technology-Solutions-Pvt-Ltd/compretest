@@ -170,9 +170,9 @@ function QuestionCard({ q, number, busy, onQuickInstruction }) {
             </div>
           ) : (
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.4rem', flexWrap: 'wrap' }}>
-              <button className="btn btn-ghost btn-sm" disabled={busy} onClick={() => setEditing(true)}>✏️ Edit</button>
-              <button className="btn btn-ghost btn-sm" disabled={busy} onClick={() => onQuickInstruction(`Regenerate question ${number} with a different but equally valid version.`)}>🔄 Regenerate</button>
-              <button className="btn btn-ghost btn-sm" disabled={busy} onClick={() => onQuickInstruction(`Delete question ${number}.`)}>🗑️ Delete</button>
+              <button className="btn btn-ghost btn-sm" disabled={busy} onClick={() => setEditing(true)}>Edit</button>
+              <button className="btn btn-ghost btn-sm" disabled={busy} onClick={() => onQuickInstruction(`Regenerate question ${number} with a different but equally valid version.`)}>Regenerate</button>
+              <button className="btn btn-ghost btn-sm" disabled={busy} onClick={() => onQuickInstruction(`Delete question ${number}.`)}>Delete</button>
             </div>
           )}
         </div>
@@ -189,11 +189,8 @@ function MessageBubble({ msg }) {
   const isUser = msg.role === 'user'
   return (
     <div style={{ display: 'flex', justifyContent: isUser ? 'flex-end' : 'flex-start', marginBottom: '0.75rem' }}>
-      <div style={{
+      <div className={isUser ? 'ai-chat-bubble ai-chat-bubble-user' : 'ai-chat-bubble ai-chat-bubble-bot'} style={{
         maxWidth: '85%', padding: '0.625rem 0.875rem', borderRadius: 14,
-        background: isUser ? 'var(--accent2)' : 'var(--bg3)',
-        color: isUser ? '#0a0a0f' : 'var(--text)',
-        border: isUser ? 'none' : '1px solid var(--border)',
         fontSize: '0.86rem', lineHeight: 1.45, whiteSpace: 'pre-wrap',
       }}>
         {msg.content}
@@ -202,7 +199,7 @@ function MessageBubble({ msg }) {
             {msg.actions_summary.map((s, i) => (
               <span key={i} style={{
                 fontSize: '0.68rem', padding: '0.15rem 0.5rem', borderRadius: 999,
-                background: 'rgba(0,0,0,0.15)', opacity: 0.85,
+                background: 'var(--accent-dim)', color: 'inherit', opacity: 0.9,
               }}>{s}</span>
             ))}
           </div>

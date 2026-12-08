@@ -6,6 +6,7 @@ import { useAuth } from '../../../../../context/AuthContext'
 import { useToast } from '../../../../../context/ToastContext'
 import { EmptyState, Loading, Modal, Select, Spinner } from '../../../../../components/Shared'
 import QuestionText, { renderMathText } from '../../../../../components/QuestionText'
+import EmojiIcon from '@/components/EmojiIcon'
 
 const KEYS = ['A', 'B', 'C', 'D', 'E', 'F']
 const DIFFICULTIES = ['easy', 'medium', 'hard']
@@ -195,7 +196,7 @@ function AutoImportPanel({ token, toast, sources, onImported }) {
   return (
     <div className="card fade-up" style={{ padding: '1rem', marginBottom: '1.25rem' }}>
       <h3 className="font-head font-bold text-sm" style={{ marginBottom: '0.75rem' }}>
-        ⚡ Automatic Official Import
+        Automatic Official Import
       </h3>
       <form onSubmit={submit} className="flex items-end gap-2 flex-wrap">
         <div style={{ minWidth: 200 }}>
@@ -289,7 +290,7 @@ function AnswerKeyModal({ token, toast, paper, onClose, onApplied }) {
         </p>
         {paper.answer_key_url && (
           <a href={paper.answer_key_url} target="_blank" rel="noopener noreferrer" className="text-xs text-accent-300 hover:underline break-all">
-            🔑 Open this paper's answer key PDF
+            Open this paper's answer key PDF
           </a>
         )}
         <textarea
@@ -440,9 +441,9 @@ function QuestionReviewCard({ q, index, paper, token, toast, onChanged }) {
         <div style={{ display: 'flex', gap: '0.375rem', flexWrap: 'wrap', flex: 1 }}>
           {q.status === 'approved' ? <span className="badge-blue">Approved</span> : <span className="badge badge-gray" style={{ color: 'var(--accent2)' }}>Draft</span>}
           {confidenceBadge(q.confidence_score)}
-          {needsReview && <span className="badge-hard">⚠ Needs review</span>}
-          {hasDiagram && <span className="badge-medium">🖼 Diagram</span>}
-          {imageVerified && <span className="tag" title="Extracted with the page-image fallback, not text-only">🖼 Image-verified</span>}
+          {needsReview && <span className="badge-hard">Needs review</span>}
+          {hasDiagram && <span className="badge-medium">Diagram</span>}
+          {imageVerified && <span className="tag" title="Extracted with the page-image fallback, not text-only">Image-verified</span>}
           {q.category && <span className="tag">{q.category}</span>}
           {q.topic && <span className="tag">{q.topic}</span>}
           {q.difficulty && <span className="tag">{q.difficulty}</span>}
@@ -455,10 +456,10 @@ function QuestionReviewCard({ q, index, paper, token, toast, onChanged }) {
                 className="tag"
                 style={{ color: 'var(--accent2)', textDecoration: 'none' }}
               >
-                📄 {pageLabel}
+                {pageLabel}
               </a>
             ) : (
-              <span className="tag">📄 {pageLabel}</span>
+              <span className="tag">{pageLabel}</span>
             )
           )}
         </div>
@@ -490,7 +491,7 @@ function QuestionReviewCard({ q, index, paper, token, toast, onChanged }) {
             // the small 🖼 badge above, since that badge alone gives the
             // reviewer no way to actually go look at the figure.
             <p style={{ fontSize: '0.76rem', color: 'var(--text3)', marginTop: '0.5rem' }}>
-              🖼 This question has a diagram, but no crop is available.{' '}
+              This question has a diagram, but no crop is available.{' '}
               {paper.source_url && q.source_page_start ? (
                 <a
                   href={`${paper.source_url}#page=${q.source_page_start}`}
@@ -536,7 +537,7 @@ function QuestionReviewCard({ q, index, paper, token, toast, onChanged }) {
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', marginTop: '0.875rem' }}>
             {isDraft && (
               <>
-                <button className="btn btn-ghost btn-sm" onClick={startEdit} disabled={busy}>✏️ Edit</button>
+                <button className="btn btn-ghost btn-sm" onClick={startEdit} disabled={busy}>Edit</button>
                 <button className="btn btn-danger btn-sm" onClick={reject} disabled={busy}>
                   {busy ? <Spinner sm /> : '✕ Reject'}
                 </button>
@@ -573,7 +574,7 @@ function QuestionReviewCard({ q, index, paper, token, toast, onChanged }) {
                 </button>
                 <input className="input" value={opt} onChange={e => setOption(i, e.target.value)} placeholder={`Option ${KEYS[i] || i + 1}`} />
                 {form.options.length > 2 && (
-                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeOption(i)}>🗑️</button>
+                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeOption(i)}><EmojiIcon value="🗑️" /></button>
                 )}
               </div>
             ))}
@@ -803,7 +804,7 @@ This paper has no visible draft/approved questions left, but still has ` +
           </button>
           {(questions || []).length > 0 && (
             <button className="btn btn-ghost btn-sm" onClick={() => setShowAnswerKey(true)}>
-              🔑 Apply Answer Key
+              Apply Answer Key
             </button>
           )}
           {draftCount > 0 && (
@@ -813,7 +814,7 @@ This paper has no visible draft/approved questions left, but still has ` +
               disabled={discardingDrafts}
               title="Clears bad draft questions so a re-parse doesn't skip them as duplicates"
             >
-              {discardingDrafts ? <Spinner sm /> : `🗑 Discard ${draftCount} Draft${draftCount === 1 ? '' : 's'}`}
+              {discardingDrafts ? <Spinner sm /> : `Discard ${draftCount} Draft${draftCount === 1 ? '' : 's'}`}
             </button>
           )}
           {hasAnyQuestions ? (
@@ -823,7 +824,7 @@ This paper has no visible draft/approved questions left, but still has ` +
               disabled={deleting}
               title="This paper already has questions -- this permanently deletes the paper AND every batch/question it produced (drafts and approved alike)"
             >
-              {deleting ? <Spinner sm /> : '⚠ Force Delete (with questions)'}
+              {deleting ? <Spinner sm /> : 'Force Delete (with questions)'}
             </button>
           ) : (
             <button
@@ -860,7 +861,7 @@ This paper has no visible draft/approved questions left, but still has ` +
               costs one extra image per page but reads notation directly off the rendered page)
             </label>
             <button className="btn btn-primary btn-sm self-end" onClick={doParse} disabled={parsing}>
-              {parsing ? <Spinner sm /> : (paper.parsed_at ? '↻ Re-parse' : '⚙ Parse Questions')}
+              {parsing ? <Spinner sm /> : (paper.parsed_at ? '↻ Re-parse' : 'Parse Questions')}
             </button>
           </div>
         )}

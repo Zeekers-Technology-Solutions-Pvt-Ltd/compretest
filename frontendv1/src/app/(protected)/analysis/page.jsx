@@ -216,7 +216,7 @@ export default function StudentAnalysis() {
           {/* AI Analysis */}
           <section className="surface p-5 fade-up-1">
             <div className="flex items-center justify-between gap-3 flex-wrap mb-1">
-              <h2 className="font-head font-bold text-base heading-text">✨ AI Analysis</h2>
+              <h2 className="font-head font-bold text-base heading-text">AI Analysis</h2>
               {!aiSummary && (
                 <button className="btn btn-primary btn-sm" onClick={generateAiSummary} disabled={aiLoading}>
                   {aiLoading ? <Spinner sm /> : 'Generate AI Analysis'}

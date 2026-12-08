@@ -47,7 +47,7 @@ export default function QuizReview({ sessionId, onClose }) {
       <div className="sheet-panel" style={{ maxWidth: 820, background: 'var(--bg2)', border: '1px solid var(--border)' }}>
         <div className="sheet-handle" />
         <div className="sheet-head">
-          <h2 className="font-head font-bold text-base heading-text">✨ Quiz review</h2>
+          <h2 className="font-head font-bold text-base heading-text">Quiz review</h2>
           <button className="btn btn-ghost btn-sm" onClick={onClose}>✕</button>
         </div>
 

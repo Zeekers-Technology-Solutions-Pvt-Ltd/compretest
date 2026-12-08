@@ -9,6 +9,7 @@ import { QUESTION_TYPES, questionTypeLabel } from '../../../../components/Questi
 import QuestionText, { renderMathText } from '../../../../components/QuestionText'
 import { api } from '../../../../api'
 import PaperEditor from './PaperEditor'
+import EmojiIcon from '@/components/EmojiIcon'
 
 const DIFFICULTIES = ['easy', 'medium', 'hard']
 const K_LEVELS = ['K1', 'K2', 'K3', 'K4', 'K5', 'K6']
@@ -160,7 +161,7 @@ function NewTemplateModal({ token, toast, exams, onClose, onCreated }) {
       <form onSubmit={submit} className="flex flex-col gap-3">
         <div className="flex gap-2">
           <button type="button" className={`btn btn-sm ${mode === 'upload' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setMode('upload')}>
-            📄 Upload a model paper
+            Upload a model paper
           </button>
           <button type="button" className={`btn btn-sm ${mode === 'manual' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setMode('manual')}>
             ✎ Create manually
@@ -644,7 +645,7 @@ function StructureEditor({ template, token, toast, onSaved, cm }) {
                   className={sec.question_types.includes(t.value) ? 'btn btn-primary btn-sm' : 'btn btn-ghost btn-sm'}
                   onClick={() => toggleSectionType(sec._key, t.value)}
                 >
-                  {t.icon} {t.label}
+                  <EmojiIcon value={t.icon} /> {t.label}
                 </button>
               ))}
             </div>
@@ -655,7 +656,7 @@ function StructureEditor({ template, token, toast, onSaved, cm }) {
             </div>
 
             <div className="flex justify-end mt-2">
-              <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeSection(sec._key)}>🗑️ Remove section</button>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeSection(sec._key)}>Remove section</button>
             </div>
           </div>
         ))}
@@ -936,7 +937,7 @@ function GeneratePanel({ template, token, toast, onGenerated, onEditBatch, cm })
 
       <div className="flex justify-end">
         <button className="btn btn-primary" onClick={generate} disabled={generating}>
-          {generating ? <Spinner sm /> : '✨ Generate Paper'}
+          {generating ? <Spinner sm /> : 'Generate Paper'}
         </button>
       </div>
 
@@ -1074,7 +1075,7 @@ function BatchHistory({ token, toast, batches, onChanged, onEdit }) {
               ✎ Preview &amp; edit
             </button>
             <button className="btn btn-danger btn-sm" onClick={() => deleteBatch(b)} disabled={deletingId === b.id}>
-              {deletingId === b.id ? <Spinner sm /> : '🗑 Delete'}
+              {deletingId === b.id ? <Spinner sm /> : 'Delete'}
             </button>
           </div>
         </div>
@@ -1141,7 +1142,7 @@ function TemplateDetail({ template, token, toast, exams, batches, onTemplateChan
             </button>
           )}
           <button className="btn btn-danger btn-sm" onClick={doDelete} disabled={deleting}>
-            {deleting ? <Spinner sm /> : '🗑 Delete template'}
+            {deleting ? <Spinner sm /> : 'Delete template'}
           </button>
         </div>
       </div>

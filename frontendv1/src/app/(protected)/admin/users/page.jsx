@@ -348,7 +348,7 @@ export default function AdminUsers() {
       </div>
 
       <div className="fade-up-2 flex flex-wrap items-center gap-3" style={{ marginBottom: '1.25rem' }}>
-        <input className="input" placeholder="🔍  Search by username or email..."
+        <input className="input" placeholder="Search by username or email..."
           value={search} onChange={e => setSearch(e.target.value)} style={{ maxWidth: 400 }} />
         <div className="flex gap-2">
           {[
@@ -401,10 +401,10 @@ export default function AdminUsers() {
                     <td style={{ color: 'var(--text3)', fontSize: '0.875rem' }}>{u.email}</td>
                     <td>
                       {u.role === 'admin'
-                        ? <span style={{ padding: '0.2rem 0.625rem', borderRadius: 999, fontSize: '0.72rem', fontWeight: 600, background: 'rgba(251,191,36,0.1)', color: 'var(--yellow)' }}>🛡 Admin</span>
+                        ? <span style={{ padding: '0.2rem 0.625rem', borderRadius: 999, fontSize: '0.72rem', fontWeight: 600, background: 'rgba(251,191,36,0.1)', color: 'var(--yellow)' }}>Admin</span>
                         : u.role === 'manager'
-                        ? <span style={{ padding: '0.2rem 0.625rem', borderRadius: 999, fontSize: '0.72rem', fontWeight: 600, background: 'rgba(167,139,250,0.12)', color: 'var(--purple, #a78bfa)' }}>🧑‍💼 Manager</span>
-                        : <span style={{ padding: '0.2rem 0.625rem', borderRadius: 999, fontSize: '0.72rem', fontWeight: 600, background: 'var(--accent-dim)', color: 'var(--accent)' }}>🎓 Student</span>
+                        ? <span style={{ padding: '0.2rem 0.625rem', borderRadius: 999, fontSize: '0.72rem', fontWeight: 600, background: 'rgba(167,139,250,0.12)', color: 'var(--purple, #a78bfa)' }}>Manager</span>
+                        : <span style={{ padding: '0.2rem 0.625rem', borderRadius: 999, fontSize: '0.72rem', fontWeight: 600, background: 'var(--accent-dim)', color: 'var(--accent)' }}>Student</span>
                       }
                     </td>
                     {isSuperAdmin && (

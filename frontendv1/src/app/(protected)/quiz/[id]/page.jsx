@@ -6,11 +6,12 @@ import { api } from '../../../../api'
 import { useAuth } from '../../../../context/AuthContext'
 import { Loading, DiffBadge, SubjectTag } from '../../../../components/Shared'
 import QuestionText from '../../../../components/QuestionText'
+import EmojiIcon from '@/components/EmojiIcon'
 
 function InfoTile({ icon, label, value }) {
   return (
     <div className="glass-panel p-4 flex flex-col gap-1">
-      <div className="text-xs text-white/40 flex items-center gap-1.5">{icon} {label}</div>
+      <div className="text-xs text-white/40 flex items-center gap-1.5"><EmojiIcon value={icon} /> {label}</div>
       <div className="font-head font-bold text-lg text-white/90">{value}</div>
     </div>
   )
@@ -28,7 +29,7 @@ function ScoringModeChoice({ value, onChange }) {
   ]
   return (
     <div className="glass-panel p-6 fade-up-2">
-      <h2 className="font-head font-bold text-sm text-white/70 mb-3 uppercase tracking-wide">🎯 Choose scoring mode</h2>
+      <h2 className="font-head font-bold text-sm text-white/70 mb-3 uppercase tracking-wide">Choose scoring mode</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {options.map(opt => (
           <button
@@ -77,7 +78,7 @@ export default function TestInstructions() {
   if (error || !data) return (
     <div className="page-wrap">
       <div className="glass-panel text-center p-12">
-        <div className="text-3xl mb-4">🔒</div>
+        <div className="text-3xl mb-4"><EmojiIcon value="🔒" /></div>
         <h2 className="font-head font-bold mb-2">Test Unavailable</h2>
         <p className="text-white/40 mb-6">{error || 'This test could not be found.'}</p>
         <button className="btn btn-ghost" onClick={() => router.push('/quizzes')}>← Back to Tests</button>
@@ -120,7 +121,7 @@ export default function TestInstructions() {
 
       {data.instructions && (
         <div className="glass-panel p-6 fade-up-2">
-          <h2 className="font-head font-bold text-sm text-white/70 mb-3 uppercase tracking-wide">📋 Instructions</h2>
+          <h2 className="font-head font-bold text-sm text-white/70 mb-3 uppercase tracking-wide">Instructions</h2>
           <div className="text-sm text-white/70 leading-relaxed">
             <QuestionText text={data.instructions} />
           </div>
@@ -144,7 +145,7 @@ export default function TestInstructions() {
 
       {data.block_reason && !data.has_in_progress_attempt && (
         <div className="rounded-2xl bg-rose-500/10 border border-rose-400/25 text-rose-300 text-sm px-4 py-3 fade-up-2">
-          ⚠️ {data.block_reason}
+          {data.block_reason}
         </div>
       )}
 

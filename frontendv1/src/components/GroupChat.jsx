@@ -219,7 +219,7 @@ export default function GroupChat({ groupId, onDisabled }) {
               </button>
             )}
             {messages.length === 0 ? (
-              <div className="m-auto text-sm text-white/35">No messages yet — say hello 👋</div>
+              <div className="m-auto text-sm text-white/35">No messages yet — say hello</div>
             ) : messages.map(m => (
               <div key={m.id} className={`flex flex-col max-w-[85%] ${m.is_mine ? 'self-end items-end' : 'self-start items-start'}`}>
                 <div className="text-[11px] text-white/35 mb-0.5 px-1">

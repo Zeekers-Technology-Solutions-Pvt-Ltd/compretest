@@ -6,6 +6,7 @@ import { Loading, Modal, Spinner } from '../../../../components/Shared'
 import QuestionEditor, { questionTypeLabel, fromExisting, toPayload } from '../../../../components/QuestionEditor'
 import QuestionText, { renderMathText } from '../../../../components/QuestionText'
 import { api } from '../../../../api'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // ─────────────────────────────────────────────────────────────────────────
 // Paper editor -- a Canva-style workspace for a generated paper.
@@ -776,7 +777,7 @@ export default function PaperEditor({ token, toast, batchId, onClose, exportButt
               <button type="button" className="btn btn-ghost btn-sm" onClick={() => duplicateQuestion(q)} disabled={busy}>⧉ Duplicate</button>
             </div>
             {moveSelect(q.id, fromKey)}
-            <button type="button" className="btn btn-danger btn-sm" onClick={() => deleteQuestion(q)} disabled={!editable}>🗑 Delete question</button>
+            <button type="button" className="btn btn-danger btn-sm" onClick={() => deleteQuestion(q)} disabled={!editable}>Delete question</button>
           </div>
         </>
       )
@@ -819,7 +820,7 @@ export default function PaperEditor({ token, toast, batchId, onClose, exportButt
               <button type="button" className="btn btn-ghost btn-sm" onClick={() => moveSection(s.key, -1)} disabled={si === 0}>↑ Move up</button>
               <button type="button" className="btn btn-ghost btn-sm" onClick={() => moveSection(s.key, 1)} disabled={si === sections.length - 1}>↓ Move down</button>
             </div>
-            <button type="button" className="btn btn-danger btn-sm" onClick={() => removeSection(s.key)}>🗑 Remove section</button>
+            <button type="button" className="btn btn-danger btn-sm" onClick={() => removeSection(s.key)}>Remove section</button>
           </div>
         </>
       )
@@ -910,7 +911,7 @@ export default function PaperEditor({ token, toast, batchId, onClose, exportButt
                 <div className="text-xs text-white/70" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{plain(q.text) || '(empty question)'}</div>
                 <div className="flex gap-2 mt-2">
                   <div style={{ flex: 1 }}>{moveSelect(q.id, POOL)}</div>
-                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => deleteQuestion(q)} disabled={q.status !== 'draft'} title="Delete">🗑</button>
+                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => deleteQuestion(q)} disabled={q.status !== 'draft'} title="Delete"><EmojiIcon value="🗑" /></button>
                 </div>
               </div>
             ))}
@@ -932,7 +933,7 @@ export default function PaperEditor({ token, toast, batchId, onClose, exportButt
           <button type="button" className="btn btn-primary btn-sm" onClick={() => setTab('edit')}>✎ Edit</button>
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setModalQ(q)} disabled={!editable}>Full editor</button>
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => duplicateQuestion(q)} disabled={busy}>⧉</button>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => deleteQuestion(q)} disabled={!editable}>🗑</button>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => deleteQuestion(q)} disabled={!editable}><EmojiIcon value="🗑" /></button>
         </>
       )
     }
@@ -943,7 +944,7 @@ export default function PaperEditor({ token, toast, batchId, onClose, exportButt
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => moveSection(selSec.key, 1)} disabled={selSecIndex === sections.length - 1}>↓</button>
           <button type="button" className="btn btn-primary btn-sm" onClick={() => setTab('edit')}>✎ Edit</button>
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setAdding(selSec.key)}>+ Question</button>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeSection(selSec.key)}>🗑</button>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeSection(selSec.key)}><EmojiIcon value="🗑" /></button>
         </>
       )
     }
@@ -993,7 +994,7 @@ export default function PaperEditor({ token, toast, batchId, onClose, exportButt
         {dirty && <p className="text-xs text-white/40 mt-1">Save before downloading so the file matches this page.</p>}
 
         <div className="grid grid-cols-3 gap-2 mt-2 lg:hidden">
-          {tabBtn('page', '📄 Page')}
+          {tabBtn('page', 'Page')}
           {tabBtn('outline', '☰ Outline')}
           {tabBtn('edit', '✎ Edit')}
         </div>

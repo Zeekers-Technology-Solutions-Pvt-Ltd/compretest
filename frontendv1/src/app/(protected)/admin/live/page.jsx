@@ -11,6 +11,7 @@ import { Loading, Spinner, CopyButton, Select } from '../../../../components/Sha
 import { useData } from '../../../../context/DataContext'
 import { QuestionImage } from '../../../../components/QuestionAnswer'
 import QuestionText, { MathText } from '../../../../components/QuestionText'
+import EmojiIcon from '@/components/EmojiIcon'
 // Falls back to the current origin when NEXT_PUBLIC_APP_URL isn't set (it's missing
 // from .env.production), and is normalized to always end in exactly one
 // slash so the concatenation below can't produce "...comlive/CODE" or
@@ -135,7 +136,7 @@ function CreateChannelForm({ token, toast, onCreated }) {
   if (quizzes.length === 0) {
     return (
       <div className="text-center py-12 text-white/40">
-        <div className="text-3xl mb-3">📡</div>
+        <div className="text-3xl mb-3"><EmojiIcon value="📡" /></div>
         You need at least one quiz marked as "Live" type (with questions) before starting a live channel.
         Set a quiz's type to Live from the Manage Quizzes page.
       </div>
@@ -343,7 +344,7 @@ function HostRoom({ socket,link, channel, token,onCopy, toast, onReset }) {
                 )}
               </div>
               <span className={`badge ${channel.locked ? 'badge-gray' : 'badge-blue'}`}>
-                {channel.locked ? '🔒 Password protected' : '🔓 Open'}
+                {channel.locked ? 'Password protected' : 'Open'}
               </span>
             </div>
             <div className="text-white/40 text-sm">{channel.quiz_title}</div>
@@ -507,7 +508,7 @@ function HostRoom({ socket,link, channel, token,onCopy, toast, onReset }) {
           <ExplainPanel q={explainQuestion} onPrev={explainPrev} onNext={explainNext} />
         ) : (
           <button className="btn btn-primary w-full" onClick={startExplain}>
-            📖 Start explanation walkthrough
+            Start explanation walkthrough
           </button>
         )
       )}

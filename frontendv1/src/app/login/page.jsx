@@ -38,7 +38,7 @@ export default function Login() {
     setGoogleLoading(true)
     try {
       const user = await loginWithGoogle(credential)
-      toast('Welcome! 👋', 'success')
+      toast('Welcome!', 'success')
       goToDest(user)
     } catch (e) {
       showError(e)
@@ -53,7 +53,7 @@ export default function Login() {
     setLoading(true)
     try {
       const user = await login(form.username, form.password)
-      toast('Welcome back! 👋', 'success')
+      toast('Welcome back!', 'success')
       // If they arrived here via a shared link (e.g. /live/:code/:link_token)
       // that redirected them to log in first (see (protected)/layout.jsx's
       // ?next= redirect), send them back to it instead of the default

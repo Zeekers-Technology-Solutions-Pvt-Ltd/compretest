@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { api } from '../../api'
 import { EXAM_CATEGORIES } from '../../lib/examCatalog'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // Sarthaks-style guest homepage hero + exam grid. Rendered from
 // app/page.tsx once auth state resolves to "no user" -- signed-in visitors
@@ -22,7 +23,7 @@ export default function MarketingHome() {
     <div className="max-w-6xl mx-auto px-4 pt-14 pb-24">
       <section className="fade-up grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-20">
         <div>
-          <span className="tag mb-4 inline-block">✨ Free for every student</span>
+          <span className="tag mb-4 inline-block">Free for every student</span>
           <h1 className="font-head font-extrabold text-3xl md:text-5xl leading-tight mb-4">
             Master Your Exams with <span className="text-accent-400">CompreTest</span>
           </h1>
@@ -37,17 +38,17 @@ export default function MarketingHome() {
 
         <div className="glass-panel p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="flex flex-col items-center text-center gap-2 p-3">
-            <span className="text-3xl">📝</span>
+            <span className="text-3xl"><EmojiIcon value="📝" /></span>
             <span className="font-head font-bold text-sm">Online Mock Tests</span>
             <span className="text-xs text-white/40">With instant results &amp; review</span>
           </div>
           <div className="flex flex-col items-center text-center gap-2 p-3">
-            <span className="text-3xl">📚</span>
+            <span className="text-3xl"><EmojiIcon value="📚" /></span>
             <span className="font-head font-bold text-sm">Previous Year Papers</span>
             <span className="text-xs text-white/40">Real exam patterns</span>
           </div>
           <div className="flex flex-col items-center text-center gap-2 p-3">
-            <span className="text-3xl">🎯</span>
+            <span className="text-3xl"><EmojiIcon value="🎯" /></span>
             <span className="font-head font-bold text-sm">Subject-Wise Practice</span>
             <span className="text-xs text-white/40">Focus where it counts</span>
           </div>

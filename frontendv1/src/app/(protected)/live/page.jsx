@@ -168,7 +168,7 @@ function WaitingRoom({ channelInfo, users, isAdmin, participantViolations }) {
                     className="text-[0.68rem] text-rose-300"
                     title={`${violation.event_type} × ${violation.count}`}
                   >
-                    ⚠ {violation.count}
+                    {violation.count}
                   </span>
                 )}
                 {/* Ready = passed the QuizPermissions gate (fullscreen/
@@ -504,7 +504,7 @@ function LeaderboardCard({ scores, finished }) {
   return (
     <div className="card fade-up" style={{ maxWidth: 480, margin: '2rem auto' }}>
       <h2 style={{ fontFamily: 'var(--font-head)', fontWeight: 700, marginBottom: '1rem' }}>
-        {finished ? '🏆 Final results' : 'Leaderboard'}
+        {finished ? 'Final results' : 'Leaderboard'}
       </h2>
       <ol style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', paddingLeft: 0, listStyle: 'none' }}>
         {scores.map((s, i) => (

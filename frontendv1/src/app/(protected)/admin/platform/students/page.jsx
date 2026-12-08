@@ -76,7 +76,7 @@ export default function PlatformPublicStudents() {
       <div className="fade-up flex flex-wrap items-center gap-3" style={{ marginBottom: '1.25rem' }}>
         <input
           className="input"
-          placeholder="🔍  Search by name, username, or email..."
+          placeholder="Search by name, username, or email..."
           value={search}
           onChange={e => setSearch(e.target.value)}
           style={{ maxWidth: 400 }}

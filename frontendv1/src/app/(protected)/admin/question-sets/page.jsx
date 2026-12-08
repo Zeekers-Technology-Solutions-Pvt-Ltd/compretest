@@ -10,6 +10,7 @@ import QuestionText from '../../../../components/QuestionText'
 import TourButton from '../../../../components/tutorial/TourButton'
 import { questionSetsTutorialSteps } from '../../../../components/tutorial/questionSetsTutorialSteps'
 import { api } from '../../../../api'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // ============================================================
 // RULE ROW (difficulty + how many questions) -- lives inside a section
@@ -149,9 +150,7 @@ function SectionCard({
           onClick={onRemove}
           disabled={!removable}
           style={{ opacity: removable ? 1 : 0.4 }}
-        >
-          🗑️
-        </button>
+        ><EmojiIcon value="🗑️" /></button>
       </div>
 
       {units.length > 0 && (
@@ -749,7 +748,7 @@ export default function AdminQuestionSets({ onBack }) {
         <Loading />
       ) : visibleSets.length === 0 ? (
         <div className="card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🗂️</div>
+          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><EmojiIcon value="🗂️" /></div>
           <div style={{ fontSize: '1.1rem', color: 'var(--text2)', marginBottom: '0.5rem' }}>
             No question sets yet
           </div>

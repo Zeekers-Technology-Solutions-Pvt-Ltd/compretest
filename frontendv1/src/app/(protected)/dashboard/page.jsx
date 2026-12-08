@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { useAuth } from '../../../context/AuthContext'
 import { useData } from '../../../context/DataContext'
 import { Loading, QuizCard, EmptyState, Select } from '../../../components/Shared'
+import EmojiIcon from '@/components/EmojiIcon'
 
 const Icon = ({ children }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
@@ -17,7 +18,7 @@ const Icon = ({ children }) => (
 function StatCard({ icon, label, value, suffix, sub }) {
   return (
     <div className="surface p-5 flex items-center gap-4">
-      <span className="icon-chip">{icon}</span>
+      <span className="icon-chip"><EmojiIcon value={icon} /></span>
       <div className="min-w-0">
         <div className="text-[0.7rem] font-semibold uppercase tracking-wider meta-text">{label}</div>
         <div className="font-head font-extrabold text-2xl leading-tight heading-text">

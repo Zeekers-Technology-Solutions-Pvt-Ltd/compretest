@@ -44,7 +44,7 @@ export default function VerifyEmail() {
       // Same Token shape as login()/loginWithGoogle() -- apply it directly
       // instead of sending them back to /login to sign in a second time.
       setSession(data)
-      toast('Email verified! 👋', 'success')
+      toast('Email verified!', 'success')
       router.replace(data.user.is_admin ? '/admin' : '/dashboard')
     } catch (e) {
       setError(e.message)

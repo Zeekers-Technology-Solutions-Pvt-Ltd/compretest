@@ -7,6 +7,7 @@ import { useAuth } from '../../../context/AuthContext'
 import { useToast } from '../../../context/ToastContext'
 import { Spinner } from '../../../components/Shared'
 import { useTutorial } from '../../../components/tutorial/TutorialContext'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // Avatar + username/email + upload control, all in one row so identity
 // and the picture control read as a single unit instead of two stacked
@@ -183,7 +184,7 @@ export default function Account() {
               onClick={startTutorial}
               className="btn btn-ghost w-full justify-center gap-2"
             >
-              <span>🎓</span>
+              <span><EmojiIcon value="🎓" /></span>
               <span>Show tutorial</span>
             </button>
 

@@ -6,6 +6,7 @@ import { useAuth } from '../../../context/AuthContext'
 import { useToast } from '../../../context/ToastContext'
 import { Loading, Spinner } from '../../../components/Shared'
 import GroupChat from '../../../components/GroupChat'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // Student-facing "which group(s) am I in" view -- read-only counterpart
 // of the admin Groups page (AdminGroups.jsx). Each group lists its full
@@ -106,7 +107,7 @@ export default function Groups() {
         <>
           {groups.length === 0 ? (
             <div className="glass-panel p-10 text-center fade-up mb-6">
-              <div className="text-3xl mb-3">👥</div>
+              <div className="text-3xl mb-3"><EmojiIcon value="👥" /></div>
               <h2 className="font-head font-bold mb-2">You're not in any groups yet</h2>
               <p className="text-white/40 text-sm">
                 {joinable.length > 0
@@ -147,7 +148,7 @@ export default function Groups() {
                             className="btn btn-primary btn-sm"
                             onClick={() => toggleChat(group.id)}
                           >
-                            {isChatOpen ? 'Close chat' : '💬 Chat'}
+                            {isChatOpen ? 'Close chat' : 'Chat'}
                           </button>
                         )}
                         {canLeave && (

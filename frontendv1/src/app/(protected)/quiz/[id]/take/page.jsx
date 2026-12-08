@@ -24,6 +24,7 @@ import {
   TAB_COUNTDOWN_SECS,
   FULLSCREEN_STYLE_TAG,
 } from '../../../../../components/QuizProctoring'
+import EmojiIcon from '@/components/EmojiIcon'
 
 const draftKey = (attemptId) => `quiz-draft:${attemptId}`
 
@@ -1310,7 +1311,7 @@ export default function TakeQuiz() {
         myResults.refresh()
 
         toast(
-          'Quiz submitted! 🎉',
+          'Quiz submitted!',
           'success'
         )
 
@@ -1587,9 +1588,7 @@ export default function TakeQuiz() {
     return (
       <div className="page-wrap">
         <div className="glass-panel text-center p-12">
-          <div className="text-3xl mb-4">
-            🔒
-          </div>
+          <div className="text-3xl mb-4"><EmojiIcon value="🔒" /></div>
 
           <h2 className="font-head font-bold mb-2">
             Access Restricted
@@ -1721,7 +1720,7 @@ export default function TakeQuiz() {
     return (
       <div className="page-wrap">
         <div className="glass-panel text-center p-12">
-          <div className="text-3xl mb-4">📭</div>
+          <div className="text-3xl mb-4"><EmojiIcon value="📭" /></div>
           <h2 className="font-head font-bold mb-2">No questions in this test</h2>
           <p className="text-white/40 mb-6">
             This test doesn't have any questions attached yet. Please contact your instructor or test administrator.

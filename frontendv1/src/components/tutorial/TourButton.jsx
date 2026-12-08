@@ -1,6 +1,7 @@
 'use client'
 
 import { usePageTutorial } from './TutorialContext'
+import EmojiIcon from '@/components/EmojiIcon'
 
 /**
  * Drop-in "Take a tour" button for a page's own in-depth tour (Course
@@ -23,7 +24,7 @@ export default function TourButton({ steps, storageKey, label = 'Take a tour', c
       onClick={start}
       title="Walk through this page"
     >
-      <span aria-hidden="true">🎓</span>
+      <span aria-hidden="true"><EmojiIcon value="🎓" /></span>
       <span>{label}</span>
     </button>
   )

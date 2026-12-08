@@ -27,7 +27,7 @@ export default function Register() {
       // there's no separate "please log in" hop here like the password
       // form below.
       const user = await loginWithGoogle(credential)
-      toast('Welcome! 👋', 'success')
+      toast('Welcome!', 'success')
       router.replace(user.is_admin ? '/admin' : '/dashboard')
     } catch (e) {
       setError(e.message)

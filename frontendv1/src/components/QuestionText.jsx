@@ -932,7 +932,7 @@ function MatchTable({ lines }) {
           ))}
           {truncated && (
             <div className="col-span-2 text-xs text-amber-300/80 pt-1">
-              ⚠ This question produced an unusually large number of rows ({Math.max(leftCol.length, rightCol.length)}) -- showing the first {MAX_ROWS}. This almost certainly means the extraction/formatting for this question is broken; edit or re-parse it.
+              This question produced an unusually large number of rows ({Math.max(leftCol.length, rightCol.length)}) -- showing the first {MAX_ROWS}. This almost certainly means the extraction/formatting for this question is broken; edit or re-parse it.
             </div>
           )}
         </div>

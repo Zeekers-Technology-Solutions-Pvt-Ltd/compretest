@@ -176,7 +176,7 @@ function QuestionCard({ q, token, toast, onAnswered, onDeleted, selected, onTogg
         )}
         {q.repeat_count > 0 && (
           <span className="badge-medium" title="How many times the AI wrote this same (or a near-identical) question again for you">
-            🔁 AI repeated this {q.repeat_count}×
+            AI repeated this {q.repeat_count}×
           </span>
         )}
         {q.repeat_of_id && (
@@ -440,7 +440,7 @@ export default function AiPractice() {
   return (
     <div className="page-wrap">
       <div className="page-header fade-up">
-        <h1 className="page-title">✨ AI Practice</h1>
+        <h1 className="page-title">AI Practice</h1>
         <p className="page-sub">Generate NEET practice questions by subject, chapter and difficulty — then answer them and see where you stand.</p>
       </div>
 
@@ -590,7 +590,7 @@ export default function AiPractice() {
                 </div>
               </div>
               {speedInsight(stats.time) && (
-                <p className="text-sm body-text mt-3">💡 {speedInsight(stats.time)}</p>
+                <p className="text-sm body-text mt-3">{speedInsight(stats.time)}</p>
               )}
               {(stats.time.by_difficulty.length > 0 || stats.time.by_subject.length > 0) && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">

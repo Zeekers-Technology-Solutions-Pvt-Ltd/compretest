@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import EmojiIcon from '@/components/EmojiIcon'
 
 export function CopyButton({ value, label = 'Copy', className = '', variant = 'ghost' }) {
   const [copied, setCopied] = useState(false)
@@ -219,9 +220,9 @@ export function DiffBadge({ level }) {
 export function ProctoringBadge({ mode }) {
   if (!mode) return null
   const config = {
-    easy: { cls: 'badge-blue', label: '🎥 Easy' },
-    strict: { cls: 'badge-hard', label: '🎥 Strict' },
-    manual: { cls: 'badge-gray', label: '🎥 Custom' },
+    easy: { cls: 'badge-blue', label: 'Easy' },
+    strict: { cls: 'badge-hard', label: 'Strict' },
+    manual: { cls: 'badge-gray', label: 'Custom' },
   }[mode]
   if (!config) return null
   return <span className={config.cls}>{config.label}</span>
@@ -247,7 +248,7 @@ export function Loading() {
 export function EmptyState({ icon = '📭', title, sub, action }) {
   return (
     <div className="glass-panel flex flex-col items-center justify-center text-center py-16 px-6 fade-up">
-      <div className="text-4xl mb-4 opacity-80">{icon}</div>
+      <div className="text-4xl mb-4 opacity-80"><EmojiIcon value={icon} size="1.5em" /></div>
       <h3 className="font-head font-bold text-lg heading-text">{title}</h3>
       {sub && <p className="text-sm meta-text mt-2 mb-6 max-w-xs">{sub}</p>}
       {action}
@@ -306,7 +307,7 @@ export function ScheduleInfo({ start, end }) {
   const fmt = d => d ? new Date(d).toLocaleString() : '—'
   return (
     <div className="flex gap-4 flex-wrap text-xs text-white/40">
-      <span>🗓 Start: <b className="text-white/60 font-medium">{fmt(start)}</b></span>
+      <span>Start: <b className="text-white/60 font-medium">{fmt(start)}</b></span>
       <span>⏰ End: <b className="text-white/60 font-medium">{fmt(end)}</b></span>
     </div>
   )

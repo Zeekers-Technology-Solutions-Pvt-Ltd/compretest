@@ -1,6 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // Static walkthrough page -- no API calls. Explains the general
 // take-a-test flow and what Easy vs Strict proctoring actually means,
@@ -50,7 +51,7 @@ function StepCard({ step, index }) {
       </div>
       <div>
         <div className="font-head font-bold text-white/90 mb-1 flex items-center gap-2">
-          <span>{step.icon}</span> {step.title}
+          <span><EmojiIcon value={step.icon} /></span> {step.title}
         </div>
         <p className="text-sm text-white/50 leading-relaxed">{step.body}</p>
       </div>
@@ -63,7 +64,7 @@ function ProctoringCard({ mode, badgeClass, title, tagline, points }) {
     <div className="glass-panel p-6 flex flex-col gap-4 fade-up">
       <div className="flex items-center justify-between">
         <h3 className="font-head font-bold text-lg text-white/90">{title}</h3>
-        <span className={badgeClass}>🎥 {mode}</span>
+        <span className={badgeClass}>{mode}</span>
       </div>
       <p className="text-sm text-white/45">{tagline}</p>
       <ul className="text-sm text-white/60 leading-relaxed list-disc pl-5 space-y-1.5">
@@ -119,7 +120,7 @@ export default function MockExamGuide() {
           />
         </div>
         <p className="text-xs text-white/30 mt-4 fade-up-2">
-          A few tests use a custom mix of these settings instead of a preset — <span className="badge-gray">🎥 Custom</span> on the test card means it's a mix, not the standard Easy or Strict setup.
+          A few tests use a custom mix of these settings instead of a preset — <span className="badge-gray">Custom</span> on the test card means it's a mix, not the standard Easy or Strict setup.
         </p>
       </div>
 

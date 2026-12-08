@@ -1,6 +1,7 @@
 'use client'
 
 import { Component } from 'react'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // Generic React error boundary. Class component because getDerivedStateFromError
 // / componentDidCatch have no hook equivalent -- this is the one place in the
@@ -43,7 +44,7 @@ export default class ErrorBoundary extends Component {
       if (this.props.fallback) return this.props.fallback
       return (
         <div className="glass-panel p-6 text-center">
-          <div className="text-2xl mb-2">⚠️</div>
+          <div className="text-2xl mb-2"><EmojiIcon value="⚠️" /></div>
           <div className="font-head font-bold mb-1">Something went wrong displaying this</div>
           <div className="text-white/40 text-sm">
             The rest of the page should still work — try refreshing if this keeps happening.

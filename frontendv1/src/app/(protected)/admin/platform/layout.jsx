@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useAuth } from '../../../../context/AuthContext'
 import { Loading } from '../../../../components/Shared'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // Everything under /admin/platform is Super Admin only (role ===
 // 'super_admin' -- see UserRole in app/models/user.py). The parent
@@ -55,7 +56,7 @@ export default function PlatformLayout({ children }) {
               style={{ color: isActive ? 'var(--accent)' : 'var(--text-secondary)' }}
             >
               <span className="inline-flex items-center gap-1.5">
-                <span aria-hidden="true">{tab.icon}</span>
+                <span aria-hidden="true"><EmojiIcon value={tab.icon} /></span>
                 {tab.label}
               </span>
               {isActive && (

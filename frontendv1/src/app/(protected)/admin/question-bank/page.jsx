@@ -24,6 +24,7 @@ import QuestionEditor, {
 import QuestionText, { MathText } from '../../../../components/QuestionText'
 import { api } from '../../../../api'
 import { usePlatformScope } from '../../../../components/PlatformScope'
+import EmojiIcon from '@/components/EmojiIcon'
 
 const KEYS = ['A', 'B', 'C', 'D']
 
@@ -1452,7 +1453,7 @@ export default function QuestionBank({ onBack }) {
               onClick={bulkDeleteSelected}
               disabled={bulkDeleting}
             >
-              {bulkDeleting ? <Spinner sm /> : `🗑 Delete Selected (${selected.size})`}
+              {bulkDeleting ? <Spinner sm /> : `Delete Selected (${selected.size})`}
             </button>
           )}
           </div>
@@ -1675,7 +1676,7 @@ export default function QuestionBank({ onBack }) {
             padding: '4rem 2rem',
           }}
         >
-          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>📝</div>
+          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><EmojiIcon value="📝" /></div>
           <div
             style={{
               fontSize: '1.1rem',
@@ -1823,7 +1824,7 @@ export default function QuestionBank({ onBack }) {
                         borderLeft: '2px solid var(--accent)',
                       }}
                     >
-                      💡 <MathText text={q.explanation} />
+                      <MathText text={q.explanation} />
                     </div>
                   )}
                 </div>

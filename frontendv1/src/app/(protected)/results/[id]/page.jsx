@@ -8,6 +8,7 @@ import { Loading } from '../../../../components/Shared'
 import QuestionText from '../../../../components/QuestionText'
 import ErrorBoundary from '../../../../components/ErrorBoundary'
 import { AnswerReview, gradeStatus, QuestionImage } from '../../../../components/QuestionAnswer'
+import EmojiIcon from '@/components/EmojiIcon'
 
 const STATUS_LABEL = {
   correct: '✓ Correct',
@@ -105,7 +106,7 @@ export default function Result() {
   if (error || !data) return (
     <div className="page-wrap">
       <div className="glass-panel text-center p-12">
-        <div className="text-3xl mb-4">❌</div>
+        <div className="text-3xl mb-4"><EmojiIcon value="❌" /></div>
         <h2 className="font-head font-bold mb-2">Result not found</h2>
         <p className="text-white/40 mb-6">{error}</p>
         <button className="btn btn-ghost" onClick={() => router.push('/results')}>← Back to Results</button>
@@ -141,7 +142,7 @@ export default function Result() {
 
       {/* ── Score hero ── */}
       <div className="glass-panel fade-up text-center p-6 sm:p-10 mb-8">
-        <div className="text-4xl mb-2">{grade.emoji}</div>
+        <div className="text-4xl mb-2"><EmojiIcon value={grade.emoji} size="1.2em" /></div>
         <div className="font-head text-2xl font-extrabold mb-1" style={{ color: grade.color }}>
           {grade.label}
         </div>
@@ -174,7 +175,7 @@ export default function Result() {
             page is a very long way down. */}
         <div className="mt-6 flex flex-col sm:flex-row gap-2 justify-center">
           <button className="btn btn-ghost btn-sm" onClick={() => router.push('/results')}>← All Results</button>
-          <button className="btn btn-ghost btn-sm" onClick={() => router.push('/analysis')}>📊 My Analysis</button>
+          <button className="btn btn-ghost btn-sm" onClick={() => router.push('/analysis')}>My Analysis</button>
           <button className="btn btn-primary btn-sm" onClick={() => router.push('/quizzes')}>Take Another Quiz</button>
         </div>
       </div>
@@ -259,7 +260,7 @@ export default function Result() {
 
                 {q.explanation && (
                   <div className="mt-3.5 p-3 bg-white/[0.04] rounded-xl text-[0.85rem] text-white/60 border-l-[3px] border-accent-400 leading-relaxed">
-                    💡 {q.explanation}
+                    {q.explanation}
                   </div>
                 )}
               </div>

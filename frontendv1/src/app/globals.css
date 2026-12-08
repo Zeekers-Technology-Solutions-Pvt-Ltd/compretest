@@ -1591,3 +1591,24 @@ img, video { height: auto; }
   contain: none;
 }
 :root[data-theme="light"] .dash-card { background-color: var(--card); }
+
+/* AI chat bubbles: theme-aware, readable in both modes */
+.ai-chat-bubble-bot {
+  background: var(--bg3);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.ai-chat-bubble-user {
+  background: var(--accent2);
+  color: #04120f;
+  border: none;
+}
+:root[data-theme="light"] .ai-chat-bubble-user {
+  background: #4f46e5;
+  color: #ffffff;
+}
+:root[data-theme="light"] .ai-chat-bubble-bot {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+}

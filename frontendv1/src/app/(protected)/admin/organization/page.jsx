@@ -11,6 +11,7 @@ import { Loading, Spinner } from '../../../../components/Shared'
 import RichTextEditor from '../../../../components/RichTextEditor'
 import TourButton from '../../../../components/tutorial/TourButton'
 import { organizationTutorialSteps } from '../../../../components/tutorial/organizationTutorialSteps'
+import EmojiIcon from '@/components/EmojiIcon'
 
 // ── Org profile card ────────────────────────────────────────────────────────
 function OrgProfileCard({ org, token, toast, onSaved, onLogoChanged }) {
@@ -756,7 +757,7 @@ function OrgTabBar({ active, onChange }) {
       }}
           >
             <span className="inline-flex items-center gap-1.5">
-              <span>{t.icon}</span>
+              <span><EmojiIcon value={t.icon} /></span>
               {t.label}
             </span>
             {isActive && (

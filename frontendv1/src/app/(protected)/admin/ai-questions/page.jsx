@@ -12,6 +12,7 @@ import QuestionText, { renderMathText, MathText } from '../../../../components/Q
 import TourButton from '../../../../components/tutorial/TourButton'
 import { aiQuestionsTutorialSteps } from '../../../../components/tutorial/aiQuestionsTutorialSteps'
 import { api } from '../../../../api'
+import EmojiIcon from '@/components/EmojiIcon'
 
 const KEYS = ['A', 'B', 'C', 'D']
 const DIFFICULTIES = ['easy', 'medium', 'hard']
@@ -197,12 +198,12 @@ function DraftRow({ q, token, toast, onChanged, onEdit }) {
           <span className="badge badge-gray">{questionTypeLabel(q.question_type)}</span>
           {q.difficulty && <DiffBadge level={q.difficulty} />}
           {q.points != null && <span className="badge badge-gray">{q.points} pt{q.points === 1 ? '' : 's'}</span>}
-          {q.topic && <span className="badge badge-gray">📖 {q.topic}</span>}
+          {q.topic && <span className="badge badge-gray">{q.topic}</span>}
           {q.co_code && <span className="badge badge-gray">{q.co_code}</span>}
           {q.k_level && <span className="badge badge-gray">{q.k_level}</span>}
           {q.assessment_type && <span className="badge badge-gray">{q.assessment_type}</span>}
           {(q.tags || []).map(tag => (
-            <span key={tag} className="badge badge-gray" style={{ color: 'var(--accent2)' }}>🏷️ {tag}</span>
+            <span key={tag} className="badge badge-gray" style={{ color: 'var(--accent2)' }}>{tag}</span>
           ))}
           {isApproved ? (
             <span className="badge-blue">Approved</span>
@@ -218,10 +219,10 @@ function DraftRow({ q, token, toast, onChanged, onEdit }) {
         {!isApproved && (
           <>
             <button className="btn btn-ghost btn-sm" onClick={onEdit} disabled={busy}>
-              ✏️ Edit
+              Edit
             </button>
             <button className="btn btn-ghost btn-sm" onClick={remove} disabled={busy}>
-              {busy ? <Spinner sm /> : '🗑️ Delete'}
+              {busy ? <Spinner sm /> : 'Delete'}
             </button>
             <button className="btn btn-primary btn-sm" onClick={approve} disabled={busy}>
               {busy ? <Spinner sm /> : '✓ Approve'}
@@ -841,9 +842,7 @@ export default function AdminAiQuestions() {
                     placeholder="opt."
                   />
                 </div>
-                <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeRule(rule.id)} title="Remove row">
-                  🗑️
-                </button>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeRule(rule.id)} title="Remove row"><EmojiIcon value="🗑️" /></button>
               </div>
             ))}
             <div style={{ fontSize: '0.78rem', color: 'var(--text3)' }}>
@@ -877,14 +876,14 @@ export default function AdminAiQuestions() {
               className={selectedTypes.includes(t.value) ? 'btn btn-primary btn-sm' : 'btn btn-ghost btn-sm'}
               onClick={() => toggleType(t.value)}
             >
-              {t.icon} {t.label}
+              <EmojiIcon value={t.icon} /> {t.label}
             </button>
           ))}
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
           <button className="btn btn-primary" onClick={generate} disabled={generating}>
-            {generating ? <Spinner sm /> : '✨ Generate Questions'}
+            {generating ? <Spinner sm /> : 'Generate Questions'}
           </button>
         </div>
 
@@ -932,7 +931,7 @@ export default function AdminAiQuestions() {
                 </div>
                 <DiffBadge level={activeBatch.difficulty} />
                 <span className="badge badge-gray">{activeBatch.status}</span>
-                {activeBatch.topic && <span className="badge badge-gray">📖 {activeBatch.topic}</span>}
+                {activeBatch.topic && <span className="badge badge-gray">{activeBatch.topic}</span>}
                 {activeBatch.co_code && <span className="badge badge-gray">{activeBatch.co_code}</span>}
                 {activeBatch.k_level && <span className="badge badge-gray">{activeBatch.k_level}</span>}
                 {activeBatch.assessment_type && <span className="badge badge-gray">{activeBatch.assessment_type}</span>}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../api'
+import EmojiIcon from '@/components/EmojiIcon'
 
 const NETWORK_WARN_TYPES = ['slow-2g', '2g']
 
@@ -56,7 +57,7 @@ function StatusIcon({ icon, label, status }) {
       className={`flex flex-1 flex-col items-center gap-0.5 rounded-lg border px-1 py-1.5 ${current.bg} ${current.border}`}
     >
       <span className={`text-base leading-none ${current.color}`}>
-        {icon}
+        <EmojiIcon value={icon} />
       </span>
       <span className={`text-[8px] font-semibold uppercase tracking-wide leading-none ${current.color}`}>
         {label}
@@ -78,7 +79,7 @@ function StatusRow({ icon, label, status, detail }) {
       <div
         className={`hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-black/20 text-xl sm:flex ${current.color}`}
       >
-        {icon}
+        <EmojiIcon value={icon} />
       </div>
 
       {/* Content */}
@@ -91,7 +92,7 @@ function StatusRow({ icon, label, status, detail }) {
             <span
               className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-black/20 text-sm sm:hidden ${current.color}`}
             >
-              {icon}
+              <EmojiIcon value={icon} />
             </span>
             <span className="truncate">{label}</span>
           </span>
@@ -470,9 +471,7 @@ export default function QuizPermissions({
 
         {/* Header */}
         {/* <div className="mb-6 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-2xl shadow-xl">
-            🛡️
-          </div>
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-2xl shadow-xl"><EmojiIcon value="🛡️" /></div>
 
           <h1 className="font-head text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Ready to start?
@@ -608,21 +607,21 @@ export default function QuizPermissions({
 
                 {fsStatus === 'error' && (
                   <div className="rounded-xl border border-rose-400/15 bg-rose-400/[0.06] px-3 py-2 text-[11px] leading-snug text-rose-300 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-xs sm:leading-relaxed">
-                    <span className="mr-2">⚠</span>
+                    <span className="mr-2"><EmojiIcon value="⚠" /></span>
                     {fsError}
                   </div>
                 )}
 
                 {camStatus === 'warn' && camError && (
                   <div className="rounded-xl border border-amber-400/15 bg-amber-400/[0.06] px-3 py-2 text-[11px] leading-snug text-amber-300 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-xs sm:leading-relaxed">
-                    <span className="mr-2">⚠</span>
+                    <span className="mr-2"><EmojiIcon value="⚠" /></span>
                     {camError}
                   </div>
                 )}
 
                 {netStatus === 'warn' && (
                   <div className="rounded-xl border border-amber-400/15 bg-amber-400/[0.06] px-3 py-2 text-[11px] leading-snug text-amber-300 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-xs sm:leading-relaxed">
-                    <span className="mr-2">⚠</span>
+                    <span className="mr-2"><EmojiIcon value="⚠" /></span>
                     {netDetail}
                   </div>
                 )}
@@ -648,7 +647,7 @@ export default function QuizPermissions({
                     </>
                   ) : (
                     <>
-                      🔒
+                      <EmojiIcon value="🔒" />
                       Grant permissions
                     </>
                   )}
@@ -684,7 +683,7 @@ export default function QuizPermissions({
 
               <div className="mt-3 hidden rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4 sm:mt-6 sm:block">
                 <div className="flex gap-3">
-                  <div className="text-lg">🔐</div>
+                  <div className="text-lg"><EmojiIcon value="🔐" /></div>
 
                   <div>
                     <p className="text-xs font-semibold text-white/70">
@@ -809,7 +808,7 @@ export default function QuizPermissions({
                   {/* Face error */}
                   {faceStatus === 'error' && faceError && (
                     <div className="mt-3 rounded-xl border border-rose-400/15 bg-rose-400/[0.06] px-3 py-2.5 text-xs text-rose-300">
-                      ⚠ {faceError}
+                      {faceError}
                     </div>
                   )}
 
@@ -822,7 +821,7 @@ export default function QuizPermissions({
                         onClick={captureFace}
                         className="flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-bold text-black shadow-lg transition-all hover:scale-[1.01] hover:bg-white/90 active:scale-[0.99] sm:rounded-2xl sm:px-5 sm:py-3.5 sm:text-sm"
                       >
-                        📸
+                        <EmojiIcon value="📸" />
                         Capture photo
                       </button>
                     )}
@@ -873,9 +872,7 @@ export default function QuizPermissions({
               ) : (
                 <div className="flex min-h-[56px] items-center justify-center rounded-2xl border border-dashed border-white/10 bg-white/[0.02] sm:min-h-[280px] sm:rounded-3xl">
                   <div className="text-center">
-                    <div className="mx-auto mb-2 hidden h-14 w-14 items-center justify-center rounded-2xl bg-white/[0.05] text-2xl sm:mb-3 sm:flex">
-                      🛡️
-                    </div>
+                    <div className="mx-auto mb-2 hidden h-14 w-14 items-center justify-center rounded-2xl bg-white/[0.05] text-2xl sm:mb-3 sm:flex"><EmojiIcon value="🛡️" /></div>
 
                     <p className="text-xs font-semibold text-white/70 sm:text-sm">
                       No identity photo required
@@ -946,7 +943,7 @@ export default function QuizPermissions({
                     disabled={checking}
                     className="group flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-white/[0.1] disabled:cursor-not-allowed disabled:opacity-50 sm:gap-3 sm:rounded-2xl sm:px-5 sm:py-4 sm:text-sm"
                   >
-                    🔒
+                    <EmojiIcon value="🔒" />
                     Complete permissions first
                   </button>
                 ) : enableFaceEnroll &&
@@ -974,7 +971,7 @@ export default function QuizPermissions({
                     disabled={!canProceed}
                     className="group flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-black shadow-xl transition-all duration-200 hover:scale-[1.01] hover:bg-white/90 active:scale-[0.99] sm:gap-3 sm:rounded-2xl sm:px-5 sm:py-4 sm:text-sm"
                   >
-                    <span>🚀</span>
+                    <span><EmojiIcon value="🚀" /></span>
                     Start Quiz
                     <span className="transition-transform group-hover:translate-x-1">
                       →
