@@ -42,7 +42,7 @@ export default function PlatformLayout({ children }) {
       <div
         role="tablist"
         aria-label="Platform administration"
-        className="flex gap-1.5 border-b border-white/10 mb-6 overflow-x-auto"
+        className="tabs-scroll flex gap-1 border-b border-white/10 overflow-x-auto"
       >
         {PLATFORM_TABS.map(tab => {
           const isActive = pathname === tab.href || pathname.startsWith(tab.href + '/')
@@ -52,7 +52,7 @@ export default function PlatformLayout({ children }) {
               href={tab.href}
               role="tab"
               aria-selected={isActive}
-              className="relative px-4 py-3 text-sm font-semibold whitespace-nowrap transition-colors"
+              className="relative px-3.5 py-3 text-sm font-semibold whitespace-nowrap transition-colors"
               style={{ color: isActive ? 'var(--accent)' : 'var(--text-secondary)' }}
             >
               <span className="inline-flex items-center gap-1.5">

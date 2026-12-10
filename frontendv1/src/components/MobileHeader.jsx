@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
-import { NavIcon, getAdminNav, navTutorialIdByPath } from './Sidebar'
+import { NavIcon, getAdminNav, navTutorialIdByPath, userNav } from './Sidebar'
 
 // Icon/label per theme value -- kept in sync with the desktop Sidebar's
 // theme-toggle button group (same THEMES order/meaning, see
@@ -55,18 +55,13 @@ export default function MobileHeader() {
     return () => { clearTimeout(id); window.removeEventListener('resize', updateMore) }
   }, [drawerOpen, updateMore])
 
-  const cycleTheme = () => {
-    const idx = themes.indexOf(theme)
-    setTheme(themes[(idx + 1) % themes.length])
-  }
-  const themeMeta = THEME_META[theme] || THEME_META.system
-  const adminNavItems = user?.is_admin ? getAdminNav(user) : []
+  const adminNavItems = user?.is_admin ? getAdminNav(user) : userNav
 
   return (
     <>
-    <header className={`lg:hidden sticky top-0 z-40 mobile-topbar flex items-center justify-between gap-3 px-4 h-14 glass border-b border-white/10 transform-gpu transition-transform duration-300 ease-out ${(hidden && !drawerOpen) ? '-translate-y-full' : 'translate-y-0'}`}>
+    <header className={`md:hidden sticky top-0 z-40 mobile-topbar flex items-center justify-start gap-3 px-5 h-14 glass border-b border-white/10 transform-gpu transition-transform duration-300 ease-out ${(hidden && !drawerOpen) ? '-translate-y-full' : 'translate-y-0'}`}>
       <div className="flex items-center gap-2 min-w-0">
-        {user?.is_admin && (
+        {user && (
           <button
             type="button"
             onClick={() => {
@@ -93,47 +88,22 @@ export default function MobileHeader() {
         </Link>
       </div>
 
-      <div className="flex items-center gap-2 shrink-0">
-        <button
-          type="button"
-          onClick={cycleTheme}
-          title={themeMeta.label}
-          aria-label={`${themeMeta.label} — tap to change`}
-          className="mobile-header-chip w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-sm text-white/70"
-        >
-          <span aria-hidden="true">{themeMeta.icon}</span>
-        </button>
-        <Link
-          href="/account"
-          data-tutorial-id="profile"
-          className="mobile-header-chip w-8 h-8 rounded-full overflow-hidden bg-white/5 border border-white/10 flex items-center justify-center"
-        >
-          {user?.profile_url ? (
-            <img src={user.profile_url} alt="" className="w-full h-full object-cover" />
-          ) : (
-            <span className="font-head font-bold text-xs text-white/50">
-              {(user?.username || '?').slice(0, 1).toUpperCase()}
-            </span>
-          )}
-        </Link>
-      
-      </div>
     </header>
 
-    {user?.is_admin && createPortal(
+    {user && createPortal(
         <>
           {/* Backdrop -- click to close */}
           <div
             role="presentation"
             onClick={() => setDrawerOpen(false)}
-            className={`lg:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity duration-200 ${
+            className={`md:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity duration-200 ${
               drawerOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
             }`}
           />
 
           {/* Slide-in drawer with the same adminNav the desktop Sidebar uses */}
           <aside
-            className={`lg:hidden fixed left-0 top-0 bottom-0 z-50 w-72 max-w-[80vw] mobile-drawer flex flex-col glass rounded-r-3xl shadow-glass-lg p-4 pt-5 border-r border-white/10 transition-transform duration-300 ease-out ${
+            className={`md:hidden fixed left-0 top-0 bottom-0 z-50 w-72 max-w-[80vw] mobile-drawer flex flex-col glass rounded-r-3xl shadow-glass-lg p-4 pt-5 border-r border-white/10 transition-transform duration-300 ease-out ${
               drawerOpen ? 'translate-x-0' : '-translate-x-full'
             }`}
             aria-hidden={!drawerOpen}
@@ -203,6 +173,27 @@ export default function MobileHeader() {
             )}
             </div>
 
+            <div className="shrink-0 pt-3 mt-2 border-t border-white/10">
+              <div className="theme-toggle mb-3" role="group" aria-label="Choose theme">
+                {[
+                  { value: 'midnight', icon: '☾', label: 'Midnight theme' },
+                  { value: 'light', icon: '☀', label: 'Light theme' },
+                  { value: 'system', icon: '◐', label: 'Match system' },
+                ].map(item => (
+                  <button
+                    key={item.value}
+                    type="button"
+                    title={item.label}
+                    aria-label={item.label}
+                    aria-pressed={theme === item.value}
+                    className={theme === item.value ? 'is-active' : ''}
+                    onClick={() => setTheme(item.value)}
+                  >
+                    <span aria-hidden="true">{item.icon}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
             <Link href="/account" onClick={() => setDrawerOpen(false)} className="mobile-drawer-profile shrink-0 pt-3 mt-2 border-t border-white/10 flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-full shrink-0 overflow-hidden bg-white/5 border border-white/10 flex items-center justify-center">
                 {user?.profile_url ? (

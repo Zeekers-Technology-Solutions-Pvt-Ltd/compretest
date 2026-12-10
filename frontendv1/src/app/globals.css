@@ -1564,7 +1564,8 @@ img, video { height: auto; }
 /* Wide tables scroll inside themselves on phones/small tablets instead of
    pushing the whole page sideways. */
 @media (max-width: 1023px) {
-  main table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .table-wrap table { min-width: 38rem; }
 }
 /* Pages: roomier gutters between phone and desktop, readable line lengths on
    very large screens. */
@@ -1694,3 +1695,57 @@ img, video { height: auto; }
   .tutorial-actions { gap: 0.5rem; }
   .tutorial-btn { min-height: 2.5rem; }
 }
+
+/* ═══ Responsive pass: 768px shell breakpoint, tighter rhythm, scroll cues ═══ */
+.page-wrap { gap: 1rem; }
+@media (min-width: 640px) { .page-wrap { gap: 1.25rem; } }
+@media (min-width: 1024px) { .page-wrap { gap: 1.5rem; } }
+.page-wrap > .page-header { margin-bottom: 0 !important; }
+.page-wrap .tabs-scroll { margin-bottom: 0; }
+.page-wrap > .mb-6, .page-wrap > .mb-8 { margin-bottom: 0 !important; }
+
+/* Tablet shell (768-1023): slimmer sidebar so content keeps room */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .app-sidebar { width: 15.5rem; }
+  .app-main { padding-left: 17.25rem !important; }
+  .stats-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)) !important; }
+}
+
+/* Horizontal scroll cues: edge shadow appears only on the side that has more */
+.scroll-x, [role="tablist"], .table-wrap {
+  --edge: var(--bg);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 45%, transparent) transparent;
+  background-image:
+    linear-gradient(to right, var(--edge) 30%, transparent),
+    linear-gradient(to left, var(--edge) 30%, transparent),
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--accent) 35%, transparent), transparent),
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--accent) 35%, transparent), transparent);
+  background-position: left center, right center, left center, right center;
+  background-size: 44px 100%, 44px 100%, 14px 100%, 14px 100%;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
+.table-wrap { --edge: var(--card); }
+[role="tablist"]::-webkit-scrollbar, .scroll-x::-webkit-scrollbar, .table-wrap::-webkit-scrollbar { height: 4px; }
+[role="tablist"]::-webkit-scrollbar-thumb, .scroll-x::-webkit-scrollbar-thumb, .table-wrap::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 4px; }
+
+/* No double borders: a .table-wrap inside a .card is just the scroller */
+.card > .table-wrap, .glass-panel > .table-wrap {
+  border: 0 !important; border-radius: 0 !important; background-color: transparent !important; box-shadow: none !important;
+}
+:root[data-theme="light"] .card > .table-wrap,
+:root[data-theme="light"] .glass-panel > .table-wrap { border: 0 !important; background-color: transparent !important; }
+.card:has(> .table-wrap), .glass-panel:has(> .table-wrap) { overflow: hidden; }
+.table-wrap table { border-collapse: collapse; }
+.table-wrap thead th { background-clip: padding-box; }
+.table-wrap tbody tr:last-child td { border-bottom: 0 !important; }
+
+/* Cards in a stat grid never bleed past the gutters on narrow phones */
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.75rem; }
+  .stat-card { padding: 0.85rem 0.9rem; }
+  .app-main { overflow-x: clip; }
+}
+.page-wrap > * { min-width: 0; }

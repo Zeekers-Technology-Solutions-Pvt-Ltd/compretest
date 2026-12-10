@@ -210,7 +210,7 @@ export default function Sidebar() {
   }, [pathname])
 
   return (
-    <aside className="app-sidebar hidden lg:flex fixed left-4 top-4 bottom-4 w-64 z-40 flex-col glass-panel p-4 animate-fade-up">
+    <aside className="app-sidebar hidden md:flex fixed left-4 top-4 bottom-4 w-64 z-40 flex-col glass-panel p-4 animate-fade-up">
       <div className="sidebar-header shrink-0 px-1 pb-4 mb-3 flex items-center gap-3">
         <img src="/logo-icon.png" alt="Compretest" width="44" height="44" className="sidebar-logo shrink-0" />
         <div className="min-w-0">
