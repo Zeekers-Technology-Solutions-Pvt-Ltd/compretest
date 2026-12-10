@@ -1820,3 +1820,14 @@ img, video { height: auto; }
     cursor: not-allowed !important;
   }
 }
+
+/* ── Users page filters: search + organization same size, chips below ── */
+.users-filters { display: flex; flex-direction: column; gap: 0.75rem; }
+.users-filters-row { display: flex; gap: 0.75rem; align-items: stretch; flex-wrap: wrap; }
+.users-filters-row .users-search { flex: 1 1 280px; min-width: 0; max-width: none; height: 3rem; }
+.users-filters-row .platform-scope-select { flex: 1 1 280px; min-width: 0; }
+.users-filters-row .platform-scope-select .custom-select-trigger { height: 3rem; min-height: 3rem; }
+@media (min-width: 900px) {
+  .users-filters-row .users-search { flex: 1 1 0; }
+  .users-filters-row .platform-scope-select { flex: 1 1 0; }
+}

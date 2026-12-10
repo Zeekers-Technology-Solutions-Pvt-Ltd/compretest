@@ -46,8 +46,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'CompreTest — Online Assessment Platform',
-    template: '%s | CompreTest',
+    default: 'CompreTest · Online Assessment Platform',
+    template: '%s · CompreTest',
   },
   description: 'Online assessment platform for exams, quizzes and free practice tests.',
 }

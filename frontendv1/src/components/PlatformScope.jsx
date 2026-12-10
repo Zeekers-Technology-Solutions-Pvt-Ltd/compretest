@@ -53,8 +53,7 @@ export function usePlatformScope() {
     if (!isSuperAdmin) return null
     return (
       <Select
-        label="Organization"
-        className="min-w-[190px]"
+        className="platform-scope-select"
         value={value}
         onChange={setValue}
         options={[

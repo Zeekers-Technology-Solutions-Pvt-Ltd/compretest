@@ -11,7 +11,7 @@ export const metadata = {
     canonical: appUrl('/exams'),
   },
   openGraph: {
-    title: 'Free Online Mock Tests & Practice Exams | CompreTest',
+    title: 'Free Online Mock Tests & Practice Exams · CompreTest',
     description:
       "Practice for India's top entrance and government recruitment exams with free online mock tests and previous year papers.",
     url: appUrl('/exams'),

@@ -300,12 +300,12 @@ export default function AdminUsers() {
 
   return (
     <div className="page-wrap">
-      <div className="page-header fade-up flex flex-wrap items-end justify-between gap-3">
+      <div className="page-header fade-up">
         <div>
           <h1 className="page-title">Users</h1>
           <p className="page-sub">All registered accounts on the platform</p>
         </div>
-        <div className="flex gap-2 flex-wrap">
+        <div className="flex gap-2 flex-wrap" style={{ marginTop: '0.75rem' }}>
           <button className="btn btn-ghost" onClick={downloadTemplate} disabled={downloadingTemplate}>
             {downloadingTemplate ? <Spinner sm /> : 'Download Excel Template'}
           </button>
@@ -324,7 +324,7 @@ export default function AdminUsers() {
 
       {importResult && <ImportResultPanel result={importResult} onDismiss={() => setImportResult(null)} />}
 
-      <div className="stats-grid fade-up-1" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', marginBottom: '2rem' }}>
+      <div className="stats-grid fade-up-1" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))' }}>
         <div className="stat-card" style={{ borderLeft: '3px solid var(--blue)' }}>
           <div className="stat-label">Total Users</div>
           <div className="stat-value" style={{ color: 'var(--blue)' }}>{users.length}</div>
@@ -347,10 +347,13 @@ export default function AdminUsers() {
         </div>
       </div>
 
-      <div className="fade-up-2 flex flex-wrap items-center gap-3" style={{ marginBottom: '1.25rem' }}>
-        <input className="input" placeholder="Search by username or email..."
-          value={search} onChange={e => setSearch(e.target.value)} style={{ maxWidth: 400 }} />
-        <div className="flex gap-2">
+      <div className="users-filters fade-up-2">
+        <div className="users-filters-row">
+          <input className="input users-search" placeholder="Search by username or email..."
+            value={search} onChange={e => setSearch(e.target.value)} />
+          {scopeControl}
+        </div>
+        <div className="flex gap-2 flex-wrap">
           {[
             ['all', 'All'],
             ['student', 'Students'],
@@ -367,7 +370,6 @@ export default function AdminUsers() {
             </button>
           ))}
         </div>
-        {scopeControl}
       </div>
 
       <div className="card fade-up-3" style={{ padding: 0 }}>
