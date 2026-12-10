@@ -71,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             signed-in user's organization has a custom logo -- mirrors the
             same #app-favicon <link> the old index.html shipped with. */}
         <link rel="icon" id="app-favicon" type="image/png" href="/logo.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </head>
       <body className="min-h-full font-sans">
         <Providers>{children}</Providers>

@@ -54,9 +54,9 @@ export function AuthProvider({ children }) {
   const logout = () => {
     loggingOutRef.current = true
     localStorage.removeItem('token')
-    setToken(null)
-    setUser(null)
-    router.push('/')
+    // Full navigation: tears the protected shell down in one step instead of
+    // re-rendering it empty (which flashed the loader / shook the layout).
+    window.location.replace('/login')
   }
 
   // Applies an already-fetched Token payload ({ access_token, user })

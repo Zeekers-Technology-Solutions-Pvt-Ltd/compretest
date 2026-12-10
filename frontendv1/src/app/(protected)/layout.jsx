@@ -43,7 +43,7 @@ export default function ProtectedLayout({ children }) {
       <div className="min-h-screen">
         <Sidebar />
         <MobileHeader />
-        <main className="min-h-screen px-4 pt-4 pb-24 lg:pl-[17.5rem] lg:pr-4 lg:pt-4 lg:pb-4">
+        <main className="app-main min-h-screen px-4 pt-6 pb-24 lg:pl-[18.5rem] lg:pr-8 lg:pt-10 lg:pb-10">
           <ErrorBoundary resetKey={pathname}>{children}</ErrorBoundary>
         </main>
         <BottomNav />

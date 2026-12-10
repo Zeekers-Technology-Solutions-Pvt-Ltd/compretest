@@ -1,5 +1,7 @@
 'use client'
 
+import React from 'react'
+
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
@@ -156,6 +158,17 @@ export function NavIcon({ name, className = '' }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">{iconPaths[name] || iconPaths.dashboard}</svg>
 }
 
+const NAV_GROUPS = {
+  '/dashboard': 'Overview',
+  '/admin': 'Overview',
+  '/admin/organization': 'Workspace',
+  '/admin/platform/organizations': 'Workspace',
+  '/admin/quizzes': 'Assessments',
+  '/admin/ai-questions': 'AI Tools',
+  '/admin/results': 'Insights',
+  '/admin/analytics': 'Insights',
+}
+
 export default function Sidebar() {
   const { user, logout } = useAuth()
   const { theme, setTheme } = useTheme()
@@ -170,10 +183,12 @@ export default function Sidebar() {
   // We track whether there's still hidden content under the visible area.
   const navRef = useRef(null)
   const [moreBelow, setMoreBelow] = useState(false)
+  const [moreAbove, setMoreAbove] = useState(false)
   const updateMore = useCallback(() => {
     const el = navRef.current
     if (!el) return
     setMoreBelow(el.scrollHeight - el.scrollTop - el.clientHeight > 8)
+    setMoreAbove(el.scrollTop > 8)
   }, [])
   useEffect(() => {
     const el = navRef.current
@@ -196,17 +211,13 @@ export default function Sidebar() {
 
   return (
     <aside className="app-sidebar hidden lg:flex fixed left-4 top-4 bottom-4 w-64 z-40 flex-col glass-panel p-4 animate-fade-up">
-      <div className="sidebar-header shrink-0 px-2 pt-2 pb-5 border-b border-white/10 mb-4 flex items-center gap-2.5">
-        {user?.organization_logo_url && (
-          <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-white border border-slate-200 flex items-center justify-center p-1">
-            <img src={user.organization_logo_url} alt="" className="max-w-full max-h-full object-contain" />
-          </div>
-        )}
+      <div className="sidebar-header shrink-0 px-1 pb-4 mb-3 flex items-center gap-3">
+        <img src="/logo-icon.png" alt="Compretest" width="44" height="44" className="sidebar-logo shrink-0" />
         <div className="min-w-0">
-          <h1 className="font-head font-extrabold text-xl tracking-tight text-white truncate">
+          <h1 className="font-head font-extrabold text-xl tracking-tight text-white truncate leading-tight">
             Compre<span className="text-accent-400">Test</span>
           </h1>
-          <div className="text-xs text-white/40 mt-1 truncate">
+          <div className="text-[0.7rem] text-white/40 mt-0.5 truncate">
             {!user?.is_admin
               ? 'Student workspace'
               : user.role === 'super_admin' ? 'Platform admin workspace'
@@ -215,6 +226,14 @@ export default function Sidebar() {
           </div>
         </div>
       </div>
+      {user?.organization_logo_url && (
+        <div className="sidebar-org shrink-0 mb-3 flex items-center gap-2.5 px-2.5 py-2 rounded-xl">
+          <div className="w-8 h-8 rounded-md overflow-hidden shrink-0 bg-white border border-slate-200 flex items-center justify-center p-0.5">
+            <img src={user.organization_logo_url} alt="" className="max-w-full max-h-full object-contain" />
+          </div>
+          <span className="text-xs font-semibold text-white/70 truncate">{user.organization_name || 'Organization'}</span>
+        </div>
+      )}
 
       {/* Only this middle section scrolls -- header/footer above and below
           stay pinned (shrink-0), so on a short laptop viewport a long nav
@@ -224,6 +243,7 @@ export default function Sidebar() {
           child won't shrink below its content height and overflow-y-auto
           has nothing to do. */}
       <div className="relative flex-1 min-h-0 flex flex-col">
+      {moreAbove && <div className="sidebar-less-fade" aria-hidden="true" />}
       <nav ref={navRef} className="sidebar-nav-scroll flex-1 min-h-0 overflow-y-auto flex flex-col gap-1 pr-1">
         {(() => {
           // Pick the longest matching `to` as the active item, not every
@@ -236,11 +256,16 @@ export default function Sidebar() {
           const activeTo = [...nav]
             .sort((a, b) => b.to.length - a.to.length)
             .find(i => pathname === i.to || pathname.startsWith(i.to + '/'))?.to
+          let lastGroup = null
           return nav.map(item => {
           const active = item.to === activeTo
+          const group = NAV_GROUPS[item.to]
+          const showGroup = group && group !== lastGroup
+          if (group) lastGroup = group
           return (
+            <React.Fragment key={item.to}>
+            {showGroup && <div className="sidebar-group-label">{group}</div>}
             <Link
-              key={item.to}
               href={item.to}
               data-tutorial-id={navTutorialIdByPath[item.to]}
               data-active={active ? 'true' : undefined}
@@ -253,6 +278,7 @@ export default function Sidebar() {
               <span className="sidebar-nav-icon shrink-0"><NavIcon name={item.icon} /></span>
               <span className="truncate">{item.label}</span>
             </Link>
+            </React.Fragment>
           )
           })
         })()}
@@ -312,9 +338,10 @@ export default function Sidebar() {
             <div className="truncate">{user?.email}</div>
           </div>
         </div>
-        {/* <button className="btn btn-ghost w-full justify-start gap-2" onClick={logout}>
-          <span>↩</span> Logout
-        </button> */}
+        <button type="button" className="sidebar-logout" onClick={logout}>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" /></svg>
+          Log out
+        </button>
       </div>
     </aside>
   )

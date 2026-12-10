@@ -91,7 +91,7 @@ export default function MobileHeader() {
           </div>
         )}
         <span className="font-head font-extrabold text-base tracking-tight text-white whitespace-nowrap">
-          Compre<span className="text-accent-400">Test</span>
+          <img src="/logo-icon.png" alt="" width="28" height="28" style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: 8 }} />Compre<span className="text-accent-400">Test</span>
         </span>
         </Link>
       </div>
@@ -143,7 +143,7 @@ export default function MobileHeader() {
           >
             <div className="shrink-0 flex items-center justify-between pb-4 mb-3 border-b border-white/10">
               <span className="font-head font-extrabold text-lg tracking-tight" style={{ color: 'var(--text)' }}>
-                Compre<span className="text-accent-400">Test</span>
+                <img src="/logo-icon.png" alt="" width="28" height="28" style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: 8 }} />Compre<span className="text-accent-400">Test</span>
               </span>
               <button
                 type="button"

@@ -1469,7 +1469,7 @@ export default function QuestionBank({ onBack }) {
           marginBottom: '1.25rem',
         }}
       >
-        <div className="card" style={{ padding: '1rem' }}>
+        <div className="stat-card" style={{ borderLeft: '3px solid var(--accent)' }}>
           <div
             style={{
               color: 'var(--text3)',
@@ -1492,7 +1492,7 @@ export default function QuestionBank({ onBack }) {
           </div>
         </div>
 
-        <div className="card" style={{ padding: '1rem' }}>
+        <div className="stat-card" style={{ borderLeft: '3px solid var(--blue)' }}>
           <div
             style={{
               color: 'var(--text3)',

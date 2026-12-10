@@ -81,7 +81,7 @@ export default function Login() {
     <div className="auth-page">
       <div className="auth-bg" />
       <div className="auth-card fade-up">
-        <div className="auth-logo">Compre<span>Test</span></div>
+        <div className="auth-logo"><img src="/logo-icon.png" alt="" width="56" height="56" style={{ display: 'block', margin: '0 auto 0.5rem' }} />Compre<span>Test</span></div>
         <div className="auth-subtitle">Sign in to continue learning</div>
 
         {error && <div className="auth-error" role="alert" aria-live="assertive">{error}</div>}
