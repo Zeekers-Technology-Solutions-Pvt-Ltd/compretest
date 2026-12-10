@@ -41,9 +41,13 @@ export default function MobileHeader() {
   const navRef = useRef(null)
   const [moreBelow, setMoreBelow] = useState(false)
   const [moreAbove, setMoreAbove] = useState(false)
+  const scrollTimer = useRef(null)
   const updateMore = useCallback(() => {
     const el = navRef.current
     if (!el) return
+    el.classList.add('is-scrolling')
+    clearTimeout(scrollTimer.current)
+    scrollTimer.current = setTimeout(() => el.classList.remove('is-scrolling'), 900)
     setMoreBelow(el.scrollHeight - el.scrollTop - el.clientHeight > 8)
     setMoreAbove(el.scrollTop > 8)
   }, [])
@@ -73,7 +77,7 @@ export default function MobileHeader() {
           aria-expanded={drawerOpen}
           className="mobile-menu-btn shrink-0"
         >
-          <svg viewBox="300 220 1000 760" width="20" height="15" fill="currentColor" aria-hidden="true">
+          <svg viewBox="300 220 1000 760" width="24" height="18" fill="currentColor" aria-hidden="true">
             <rect x="307" y="231" width="985" height="82" rx="41" />
             <rect x="636" y="559" width="656" height="82" rx="41" />
             <rect x="417" y="887" width="875" height="82" rx="41" />

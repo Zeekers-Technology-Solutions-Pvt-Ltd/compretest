@@ -11,12 +11,12 @@ import { useTheme } from '../context/ThemeContext'
 export const userNav = [
   { to: '/dashboard', icon: 'dashboard', label: 'Dashboard' },
   { to: '/quizzes', icon: 'clipboard', label: 'Quizzes' },
-  { to: '/mock-exam', icon: 'info', label: 'Mock Exam' },
-  { to: '/live', icon: 'bolt', label: 'Live Quiz' },
+  { to: '/mock-exam', icon: 'timer', label: 'Mock Exam' },
+  { to: '/live', icon: 'live', label: 'Live Quiz' },
   { to: '/groups', icon: 'users', label: 'My Groups' },
   { to: '/results', icon: 'trophy', label: 'Results' },
-  { to: '/progress', icon: 'analytics', label: 'My Progress' },
-  { to: '/analysis', icon: 'chart', label: 'My Analysis' },
+  { to: '/progress', icon: 'trend', label: 'My Progress' },
+  { to: '/analysis', icon: 'pie', label: 'My Analysis' },
   { to: '/ai-practice', icon: 'sparkle', label: 'AI Practice' },
   { to: '/account', icon: 'user', label: 'Account' },
 ]
@@ -30,7 +30,7 @@ export const userNav = [
 export const userNavMobile = [
   { to: '/dashboard', icon: 'dashboard', label: 'Home' },
   { to: '/quizzes', icon: 'clipboard', label: 'Quizzes' },
-  { to: '/live', icon: 'bolt', label: 'Live' },
+  { to: '/live', icon: 'live', label: 'Live' },
   { to: '/groups', icon: 'users', label: 'Groups' },
   { to: '/results', icon: 'trophy', label: 'Results' },
   // { to: '/account', icon: '👤', label: 'Account' },
@@ -38,25 +38,25 @@ export const userNavMobile = [
 
 const adminNav = [
   { to: '/admin', icon: 'dashboard', label: 'Dashboard' },
-  { to: '/admin/quizzes', icon: 'clipboard', label: 'Manage Quizzes' },
-  { to: '/admin/question-bank', icon: 'file', label: 'Question Bank' },
-  { to: '/admin/question-sets', icon: 'file', label: 'Question Sets' },
+  { to: '/admin/quizzes', icon: 'quizzes', label: 'Manage Quizzes' },
+  { to: '/admin/question-bank', icon: 'database', label: 'Question Bank' },
+  { to: '/admin/question-sets', icon: 'layers', label: 'Question Sets' },
   // Authors the Course/Course-Outcome/Syllabus structure the two AI tools
   // below map generated questions onto -- see app/routers/courses.py.
-  { to: '/admin/courses', icon: 'building', label: 'Course Management' },
-  { to: '/admin/ai-questions', icon: 'bolt', label: 'AI Question Generator' },
-  { to: '/admin/ai-chat', icon: 'bolt', label: 'AI Question Chat' },
+  { to: '/admin/courses', icon: 'book', label: 'Course Management' },
+  { to: '/admin/ai-questions', icon: 'sparkle', label: 'AI Question Generator' },
+  { to: '/admin/ai-chat', icon: 'chat', label: 'AI Question Chat' },
   // Upload a model paper for an exam (CAT/NEET/TNPSC/...), let Gemini work
   // out its structure, then generate a brand-new paper in that pattern and
   // download it as a print-ready Word/PDF -- see app/routers/paper_templates.py.
-  { to: '/admin/exams', icon: 'file', label: 'My Exams' },
-  { to: '/admin/paper-builder', icon: 'file', label: 'Exam Paper Builder' },
-  { to: '/admin/results', icon: 'chart', label: 'Results' },
+  { to: '/admin/exams', icon: 'calendar', label: 'My Exams' },
+  { to: '/admin/paper-builder', icon: 'paperEdit', label: 'Exam Paper Builder' },
+  { to: '/admin/results', icon: 'trophy', label: 'Results' },
   { to: '/admin/analytics', icon: 'analytics', label: 'Analytics' },
   { to: '/admin/groups', icon: 'users', label: 'Groups' },
-  { to: '/admin/grading', icon: 'file', label: 'Grading Queue' },
-  { to: '/admin/users', icon: 'user', label: 'Users' },
-  { to: '/admin/live', icon: 'bolt', label: 'Live Quiz' },
+  { to: '/admin/grading', icon: 'grading', label: 'Grading Queue' },
+  { to: '/admin/users', icon: 'idcard', label: 'Users' },
+  { to: '/admin/live', icon: 'live', label: 'Live Quiz' },
   { to: '/account', icon: 'user', label: 'Account' },
 ]
 
@@ -74,8 +74,8 @@ export const orgAdminItem = { to: '/admin/organization', icon: 'building', label
 // adminNav below as well.
 export const superAdminItems = [
   { to: '/admin/platform/organizations', icon: 'building', label: 'Organizations' },
-  { to: '/admin/platform/students', icon: 'users', label: 'Public Students' },
-  { to: '/admin/platform/exams', icon: 'file', label: 'Exam Catalog' },
+  { to: '/admin/platform/students', icon: 'cap', label: 'Public Students' },
+  { to: '/admin/platform/exams', icon: 'library', label: 'Exam Catalog' },
   { to: '/admin/platform/papers', icon: 'file', label: 'Papers' },
     { to: '/admin/groups', icon: 'users', label: 'Groups' },
 
@@ -140,6 +140,21 @@ export const navTutorialIdByPath = {
 }
 
 const iconPaths = {
+  quizzes: <><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4.5V3h6v1.5M9 13l2 2 4-4" /></>,
+  database: <><ellipse cx="12" cy="5.5" rx="7" ry="2.8" /><path d="M5 5.5v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6M5 11.5v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6" /></>,
+  layers: <><path d="m12 3 9 5-9 5-9-5z" /><path d="m3 12.5 9 5 9-5M3 16.5l9 5 9-5" /></>,
+  book: <><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z" /><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6" /></>,
+  chat: <><path d="M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z" /><path d="M8.5 10h7M8.5 13h4" /></>,
+  calendar: <><rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M8 3v4M16 3v4M3.5 10h17" /></>,
+  paperEdit: <><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4" /><path d="M14 3v5h5v2M9 13h4" /><path d="m13 20 1-3.5 6-6 2.5 2.5-6 6z" /></>,
+  grading: <><path d="M4 6h11M4 11h7M4 16h5" /><path d="m14 16 2.5 2.5L21 13" /></>,
+  idcard: <><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="11" r="2" /><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M15 10h3M15 14h3" /></>,
+  live: <><circle cx="12" cy="12" r="2" /><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2" /></>,
+  cap: <><path d="m12 4 10 5-10 5L2 9z" /><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v5" /></>,
+  library: <><path d="M4 4v16M9 4v16" /><rect x="13" y="4" width="3.5" height="16" rx=".8" /><path d="m19 5.5 2.5 13.5" /></>,
+  timer: <><circle cx="12" cy="13.5" r="7.5" /><path d="M12 9.5v4l2.5 1.5M9.5 3h5" /></>,
+  trend: <><path d="m3 17 6-6 4 4 8-8" /><path d="M15 7h6v6" /></>,
+  pie: <><path d="M12 3v9h9" /><path d="M20.5 15A9 9 0 1 1 9 3.5" /></>,
   dashboard: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
   clipboard: <><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h3" /></>,
   bolt: <path d="m13 2-9 12h7l-1 8 9-12h-7z" />,
@@ -184,9 +199,13 @@ export default function Sidebar() {
   const navRef = useRef(null)
   const [moreBelow, setMoreBelow] = useState(false)
   const [moreAbove, setMoreAbove] = useState(false)
+  const scrollTimer = useRef(null)
   const updateMore = useCallback(() => {
     const el = navRef.current
     if (!el) return
+    el.classList.add('is-scrolling')
+    clearTimeout(scrollTimer.current)
+    scrollTimer.current = setTimeout(() => el.classList.remove('is-scrolling'), 900)
     setMoreBelow(el.scrollHeight - el.scrollTop - el.clientHeight > 8)
     setMoreAbove(el.scrollTop > 8)
   }, [])
