@@ -200,12 +200,16 @@ export default function Sidebar() {
   const [moreBelow, setMoreBelow] = useState(false)
   const [moreAbove, setMoreAbove] = useState(false)
   const scrollTimer = useRef(null)
-  const updateMore = useCallback(() => {
+  const markScrolling = useCallback(() => {
     const el = navRef.current
     if (!el) return
     el.classList.add('is-scrolling')
     clearTimeout(scrollTimer.current)
     scrollTimer.current = setTimeout(() => el.classList.remove('is-scrolling'), 900)
+  }, [])
+  const updateMore = useCallback(() => {
+    const el = navRef.current
+    if (!el) return
     setMoreBelow(el.scrollHeight - el.scrollTop - el.clientHeight > 8)
     setMoreAbove(el.scrollTop > 8)
   }, [])
@@ -214,15 +218,17 @@ export default function Sidebar() {
     if (!el) return
     updateMore()
     el.addEventListener('scroll', updateMore, { passive: true })
+    el.addEventListener('scroll', markScrolling, { passive: true })
     window.addEventListener('resize', updateMore)
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateMore) : null
     ro?.observe(el)
     return () => {
       el.removeEventListener('scroll', updateMore)
+      el.removeEventListener('scroll', markScrolling)
       window.removeEventListener('resize', updateMore)
       ro?.disconnect()
     }
-  }, [updateMore, nav.length])
+  }, [updateMore, markScrolling, nav.length])
   // Keep the current page's menu item visible when navigating.
   useEffect(() => {
     navRef.current?.querySelector('[data-active="true"]')?.scrollIntoView({ block: 'nearest' })

@@ -45,12 +45,18 @@ export default function MobileHeader() {
   const updateMore = useCallback(() => {
     const el = navRef.current
     if (!el) return
-    el.classList.add('is-scrolling')
-    clearTimeout(scrollTimer.current)
-    scrollTimer.current = setTimeout(() => el.classList.remove('is-scrolling'), 900)
     setMoreBelow(el.scrollHeight - el.scrollTop - el.clientHeight > 8)
     setMoreAbove(el.scrollTop > 8)
   }, [])
+  const onNavScroll = useCallback(() => {
+    const el = navRef.current
+    if (el) {
+      el.classList.add('is-scrolling')
+      clearTimeout(scrollTimer.current)
+      scrollTimer.current = setTimeout(() => el.classList.remove('is-scrolling'), 900)
+    }
+    updateMore()
+  }, [updateMore])
   useEffect(() => {
     if (!drawerOpen) return
     const id = setTimeout(updateMore, 60)
@@ -136,7 +142,7 @@ export default function MobileHeader() {
                 Scroll up
               </button>
             )}
-            <nav ref={navRef} onScroll={updateMore} className="sidebar-nav-scroll flex-1 min-h-0 overflow-y-auto flex flex-col gap-1.5 pr-1">
+            <nav ref={navRef} onScroll={onNavScroll} className="sidebar-nav-scroll flex-1 min-h-0 overflow-y-auto flex flex-col gap-1.5 pr-1">
               {(() => {
                 // Same longest-prefix active check as Sidebar.jsx -- see the
                 // comment there. Dashboard's to ('/admin') is a prefix of

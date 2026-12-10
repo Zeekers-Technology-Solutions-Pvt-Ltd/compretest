@@ -1799,3 +1799,24 @@ img, video { height: auto; }
 @media (max-height: 560px) and (orientation: landscape) {
   .auth-page { align-items: flex-start; padding-top: 1rem; }
 }
+
+/* ── Sidebar scrollbar v2: width stays constant (no reflow); thumb only tinted while scrolling ── */
+.sidebar-nav-scroll { scrollbar-width: thin !important; scrollbar-color: transparent transparent !important; }
+.sidebar-nav-scroll.is-scrolling { scrollbar-color: color-mix(in srgb, var(--accent) 40%, transparent) transparent !important; }
+.sidebar-nav-scroll::-webkit-scrollbar { width: 5px; }
+
+/* ── Custom cursor (precise pointers only) ── */
+@media (pointer: fine) {
+  * {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M5 3l15 8.2-6.4 1.9 4.1 7.1-3 1.7-4.1-7.1L5 20.5z' fill='%234f46e5' stroke='white' stroke-width='1.6' stroke-linejoin='round'/></svg>") 5 3, auto !important;
+  }
+  :is(a, button, summary, select, label[for], [role="button"], [role="tab"], .btn, .cursor-pointer, .quick-action, input[type="checkbox"], input[type="radio"], input[type="range"], input[type="submit"], input[type="button"]) {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><circle cx='16' cy='16' r='9' fill='%234f46e5' fill-opacity='0.14' stroke='white' stroke-width='5'/><circle cx='16' cy='16' r='9' fill='none' stroke='%234f46e5' stroke-width='2.5'/><circle cx='16' cy='16' r='2.6' fill='%234f46e5'/></svg>") 16 16, pointer !important;
+  }
+  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]), textarea, [contenteditable="true"], [contenteditable=""]) {
+    cursor: text !important;
+  }
+  :is(button, input, select, textarea, .btn)[disabled], :is(button, input, select, textarea):disabled, [aria-disabled="true"] {
+    cursor: not-allowed !important;
+  }
+}
