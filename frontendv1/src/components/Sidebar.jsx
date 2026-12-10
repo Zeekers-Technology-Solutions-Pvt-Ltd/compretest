@@ -243,7 +243,12 @@ export default function Sidebar() {
           child won't shrink below its content height and overflow-y-auto
           has nothing to do. */}
       <div className="relative flex-1 min-h-0 flex flex-col">
-      {moreAbove && <div className="sidebar-less-fade" aria-hidden="true" />}
+      {moreAbove && (
+        <button type="button" className="sidebar-more-btn sidebar-less-btn" onClick={() => navRef.current?.scrollBy({ top: -160, behavior: 'smooth' })} aria-label="Show previous menu options">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6" /></svg>
+          Scroll up
+        </button>
+      )}
       <nav ref={navRef} className="sidebar-nav-scroll flex-1 min-h-0 overflow-y-auto flex flex-col gap-1 pr-1">
         {(() => {
           // Pick the longest matching `to` as the active item, not every

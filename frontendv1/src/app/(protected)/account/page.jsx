@@ -44,16 +44,14 @@ function ProfileCard({ user, token, toast, updateUser }) {
   const avatarSrc = preview || user?.profile_url
 
   return (
-    <div className="glass-panel fade-up w-full p-6">
-      <div className="text-xs text-white/40 font-semibold tracking-wide uppercase mb-4">
-        Profile
-      </div>
-      <div className="flex items-center gap-5 flex-wrap">
-        <div className="relative w-[88px] h-[88px] rounded-full shrink-0 overflow-hidden bg-white/[0.04] border border-white/10 flex items-center justify-center">
+    <div className="profile-card fade-up w-full">
+      <div className="profile-banner" aria-hidden="true" />
+      <div className="profile-body">
+        <div className="profile-avatar">
           {avatarSrc ? (
             <img src={avatarSrc} alt="Profile" className="w-full h-full object-cover" />
           ) : (
-            <span className="font-head font-bold text-2xl text-white/40">
+            <span className="font-head font-bold text-3xl">
               {(user?.username || '?').slice(0, 1).toUpperCase()}
             </span>
           )}
@@ -64,18 +62,19 @@ function ProfileCard({ user, token, toast, updateUser }) {
           )}
         </div>
 
-        {/* min-w-0 lets the email truncate instead of forcing the row to
-            overflow/wrap awkwardly on narrower columns. */}
-        <div className="flex-1 min-w-0">
-          <div className="font-semibold text-lg leading-tight truncate">{user?.username}</div>
-          <div className="text-sm text-white/40 truncate">{user?.email}</div>
+        <div className="profile-info">
+          <div className="profile-name">{user?.username}</div>
+          <div className="profile-email">{user?.email}</div>
+          {user?.role && (
+            <span className="profile-role">{String(user.role).replace(/_/g, ' ')}</span>
+          )}
+        </div>
 
-          <div className="flex items-center gap-3 flex-wrap mt-3">
-            <button className="btn btn-ghost btn-sm" onClick={pickFile} disabled={uploading}>
-              {user?.profile_url ? 'Change picture' : 'Upload picture'}
-            </button>
-            <span className="text-xs text-white/40">JPEG, PNG, WEBP or GIF · up to 5MB</span>
-          </div>
+        <div className="profile-actions">
+          <button className="btn btn-ghost btn-sm" onClick={pickFile} disabled={uploading}>
+            {user?.profile_url ? 'Change picture' : 'Upload picture'}
+          </button>
+          <span className="profile-hint">JPEG, PNG, WEBP or GIF, up to 5MB</span>
         </div>
 
         <input
@@ -188,27 +187,9 @@ export default function Account() {
               <span>Show tutorial</span>
             </button>
 
-            <button
-              onClick={logout}
-              aria-label="Logout"
-              className="
-                w-full
-                px-5 py-3
-                rounded-xl
-                flex items-center justify-center gap-2
-                bg-red-500/15
-                border border-red-500/30
-                text-red-400
-                hover:bg-red-500/25
-                hover:text-red-300
-                active:scale-95
-                transition-all
-                duration-200
-                font-medium
-              "
-            >
-              <span>↩</span>
-              <span>Logout</span>
+            <button onClick={logout} aria-label="Logout" className="logout-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" /></svg>
+              <span>Log out</span>
             </button>
           </div>
         </div>

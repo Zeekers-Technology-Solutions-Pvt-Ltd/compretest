@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -35,28 +35,25 @@ export default function MobileHeader() {
   const pathname = usePathname()
   const [drawerOpen, setDrawerOpen] = useState(false)
 
-  // Auto-hide on scroll-down, reappear on scroll-up (or near the top of
-  // the page) -- a fixed header otherwise permanently sits on top of
-  // whatever content is scrolled up underneath it, which on a phone-sized
-  // viewport can cover a real chunk of the screen for as long as you're
-  // scrolling. An 8px threshold ignores tiny scroll jitter (e.g. iOS
-  // rubber-band bounce) so it doesn't flicker hidden/shown on every pixel.
-  const [hidden, setHidden] = useState(false)
-  const lastY = useRef(0)
+  // Header stays visible at all times (no auto-hide).
+  const hidden = false
 
-  useEffect(() => {
-    lastY.current = window.scrollY
-    const onScroll = () => {
-      const y = window.scrollY
-      const diff = y - lastY.current
-      if (y < 40) setHidden(false)
-      else if (diff > 8) setHidden(true)
-      else if (diff < -8) setHidden(false)
-      lastY.current = y
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+  // Drawer scroll cues, same behaviour as the desktop sidebar.
+  const navRef = useRef(null)
+  const [moreBelow, setMoreBelow] = useState(false)
+  const [moreAbove, setMoreAbove] = useState(false)
+  const updateMore = useCallback(() => {
+    const el = navRef.current
+    if (!el) return
+    setMoreBelow(el.scrollHeight - el.scrollTop - el.clientHeight > 8)
+    setMoreAbove(el.scrollTop > 8)
   }, [])
+  useEffect(() => {
+    if (!drawerOpen) return
+    const id = setTimeout(updateMore, 60)
+    window.addEventListener('resize', updateMore)
+    return () => { clearTimeout(id); window.removeEventListener('resize', updateMore) }
+  }, [drawerOpen, updateMore])
 
   const cycleTheme = () => {
     const idx = themes.indexOf(theme)
@@ -67,7 +64,7 @@ export default function MobileHeader() {
 
   return (
     <>
-    <header className={`lg:hidden sticky top-0 z-40 flex items-center justify-between gap-3 px-4 h-14 glass border-b border-white/10 transform-gpu transition-transform duration-300 ease-out ${(hidden && !drawerOpen) ? '-translate-y-full' : 'translate-y-0'}`}>
+    <header className={`lg:hidden sticky top-0 z-40 mobile-topbar flex items-center justify-between gap-3 px-4 h-14 glass border-b border-white/10 transform-gpu transition-transform duration-300 ease-out ${(hidden && !drawerOpen) ? '-translate-y-full' : 'translate-y-0'}`}>
       <div className="flex items-center gap-2 min-w-0">
         {user?.is_admin && (
           <button
@@ -136,7 +133,7 @@ export default function MobileHeader() {
 
           {/* Slide-in drawer with the same adminNav the desktop Sidebar uses */}
           <aside
-            className={`lg:hidden fixed left-0 top-0 bottom-0 z-50 w-72 max-w-[80vw] flex flex-col glass rounded-r-3xl shadow-glass-lg p-4 pt-5 border-r border-white/10 transition-transform duration-300 ease-out ${
+            className={`lg:hidden fixed left-0 top-0 bottom-0 z-50 w-72 max-w-[80vw] mobile-drawer flex flex-col glass rounded-r-3xl shadow-glass-lg p-4 pt-5 border-r border-white/10 transition-transform duration-300 ease-out ${
               drawerOpen ? 'translate-x-0' : '-translate-x-full'
             }`}
             aria-hidden={!drawerOpen}
@@ -158,7 +155,14 @@ export default function MobileHeader() {
               </button>
             </div>
 
-            <nav className="flex-1 min-h-0 overflow-y-auto  z-100 flex flex-col gap-1.5 pr-1">
+            <div className="relative flex-1 min-h-0 flex flex-col">
+            {moreAbove && (
+              <button type="button" className="sidebar-more-btn sidebar-less-btn" onClick={() => navRef.current?.scrollBy({ top: -160, behavior: 'smooth' })} aria-label="Show previous menu options">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6" /></svg>
+                Scroll up
+              </button>
+            )}
+            <nav ref={navRef} onScroll={updateMore} className="sidebar-nav-scroll flex-1 min-h-0 overflow-y-auto flex flex-col gap-1.5 pr-1">
               {(() => {
                 // Same longest-prefix active check as Sidebar.jsx -- see the
                 // comment there. Dashboard's to ('/admin') is a prefix of
@@ -188,8 +192,18 @@ export default function MobileHeader() {
                 })
               })()}
             </nav>
+            {moreBelow && (
+              <>
+                <div className="sidebar-more-fade" aria-hidden="true" />
+                <button type="button" className="sidebar-more-btn" onClick={() => navRef.current?.scrollBy({ top: 160, behavior: 'smooth' })} aria-label="Show more menu options">
+                  More options
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+              </>
+            )}
+            </div>
 
-            <div className="shrink-0 pt-3 mt-2 border-t border-white/10 flex items-center gap-2.5">
+            <Link href="/account" onClick={() => setDrawerOpen(false)} className="mobile-drawer-profile shrink-0 pt-3 mt-2 border-t border-white/10 flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-full shrink-0 overflow-hidden bg-white/5 border border-white/10 flex items-center justify-center">
                 {user?.profile_url ? (
                   <img src={user.profile_url} alt="" className="w-full h-full object-cover" />
@@ -203,7 +217,7 @@ export default function MobileHeader() {
                 <div className="font-semibold truncate" style={{ color: 'var(--text2)' }}>{user?.username}</div>
                 <div className="truncate" style={{ color: 'var(--text3)' }}>{user?.email}</div>
               </div>
-            </div>
+            </Link>
           </aside>
         </>,
         document.body
