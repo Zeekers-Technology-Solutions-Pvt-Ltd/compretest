@@ -1749,3 +1749,26 @@ img, video { height: auto; }
   .app-main { overflow-x: clip; }
 }
 .page-wrap > * { min-width: 0; }
+
+/* ── Scrollbars hidden on tab rows / tables (edge shadow shows when more) ── */
+.scroll-x, [role="tablist"], .table-wrap { scrollbar-width: none !important; -ms-overflow-style: none; }
+.scroll-x::-webkit-scrollbar, [role="tablist"]::-webkit-scrollbar, .table-wrap::-webkit-scrollbar { display: none !important; height: 0 !important; }
+.scroll-x, [role="tablist"], .table-wrap {
+  background-image:
+    linear-gradient(to right, var(--edge) 30%, transparent),
+    linear-gradient(to left, var(--edge) 30%, transparent),
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--accent) 14%, transparent), transparent),
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--accent) 14%, transparent), transparent) !important;
+  background-size: 44px 100%, 44px 100%, 12px 100%, 12px 100% !important;
+}
+
+/* Mobile menu button: matches the UI accent */
+.mobile-menu-btn {
+  width: 2.5rem; height: 2.5rem; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 0.85rem; color: var(--accent);
+  background: var(--accent-dim); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  cursor: pointer; transition: background-color 160ms ease, transform 120ms ease;
+}
+.mobile-menu-btn:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.mobile-menu-btn:active { transform: scale(0.94); }
+.mobile-drawer .sidebar-header { border-bottom: 1px solid var(--border); }

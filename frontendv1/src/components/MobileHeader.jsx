@@ -1,12 +1,12 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
-import { NavIcon, getAdminNav, navTutorialIdByPath, userNav } from './Sidebar'
+import { NavIcon, getAdminNav, navTutorialIdByPath, userNav, NAV_GROUPS } from './Sidebar'
 
 // Icon/label per theme value -- kept in sync with the desktop Sidebar's
 // theme-toggle button group (same THEMES order/meaning, see
@@ -36,7 +36,6 @@ export default function MobileHeader() {
   const [drawerOpen, setDrawerOpen] = useState(false)
 
   // Header stays visible at all times (no auto-hide).
-  const hidden = false
 
   // Drawer scroll cues, same behaviour as the desktop sidebar.
   const navRef = useRef(null)
@@ -59,35 +58,28 @@ export default function MobileHeader() {
 
   return (
     <>
-    <header className={`md:hidden sticky top-0 z-40 mobile-topbar flex items-center justify-start gap-3 px-5 h-14 glass border-b border-white/10 transform-gpu transition-transform duration-300 ease-out ${(hidden && !drawerOpen) ? '-translate-y-full' : 'translate-y-0'}`}>
-      <div className="flex items-center gap-2 min-w-0">
-        {user && (
-          <button
-            type="button"
-            onClick={() => {
-              setDrawerOpen(true)
-            }}
-            aria-label="Open admin menu"
-            aria-expanded={drawerOpen}
-            className="mobile-header-chip w-9 h-9 -ml-0.5 rounded-xl flex items-center justify-center shrink-0 bg-white/5 border border-white/10 text-white/80 transition-colors duration-150 hover:bg-white/10 hover:text-white active:scale-95"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-4 h-4" aria-hidden="true">
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-        )}
-        <Link href={user?.is_admin ? '/admin' : '/dashboard'} className="flex items-center gap-2 min-w-0">
-        {user?.organization_logo_url && (
-          <div className="w-7 h-7 rounded-md overflow-hidden shrink-0 bg-white border border-slate-200 flex items-center justify-center p-0.5">
-            <img src={user.organization_logo_url} alt="" className="max-w-full max-h-full object-contain" />
-          </div>
-        )}
+    <header className={`md:hidden sticky top-0 z-40 mobile-topbar flex items-center justify-between gap-3 px-5 h-14 glass border-b border-white/10 transform-gpu`}>
+      <Link href={user?.is_admin ? '/admin' : '/dashboard'} className="flex items-center gap-2 min-w-0">
+        <img src="/logo-icon.png" alt="" width="30" height="30" style={{ display: 'block' }} />
         <span className="font-head font-extrabold text-base tracking-tight text-white whitespace-nowrap">
-          <img src="/logo-icon.png" alt="" width="28" height="28" style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: 8 }} />Compre<span className="text-accent-400">Test</span>
+          Compre<span className="text-accent-400">Test</span>
         </span>
-        </Link>
-      </div>
-
+      </Link>
+      {user && (
+        <button
+          type="button"
+          onClick={() => setDrawerOpen(true)}
+          aria-label="Open menu"
+          aria-expanded={drawerOpen}
+          className="mobile-menu-btn shrink-0"
+        >
+          <svg viewBox="300 220 1000 760" width="20" height="15" fill="currentColor" aria-hidden="true">
+            <rect x="307" y="231" width="985" height="82" rx="41" />
+            <rect x="636" y="559" width="656" height="82" rx="41" />
+            <rect x="417" y="887" width="875" height="82" rx="41" />
+          </svg>
+        </button>
+      )}
     </header>
 
     {user && createPortal(
@@ -108,15 +100,23 @@ export default function MobileHeader() {
             }`}
             aria-hidden={!drawerOpen}
           >
-            <div className="shrink-0 flex items-center justify-between pb-4 mb-3 border-b border-white/10">
-              <span className="font-head font-extrabold text-lg tracking-tight" style={{ color: 'var(--text)' }}>
-                <img src="/logo-icon.png" alt="" width="28" height="28" style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: 8 }} />Compre<span className="text-accent-400">Test</span>
-              </span>
+            <div className="sidebar-header shrink-0 flex items-center gap-3 px-1 pb-4 mb-3">
+              <img src="/logo-icon.png" alt="Compretest" width="40" height="40" className="sidebar-logo shrink-0" />
+              <div className="min-w-0 flex-1">
+                <div className="font-head font-extrabold text-lg tracking-tight leading-tight truncate" style={{ color: 'var(--text)' }}>
+                  Compre<span className="text-accent-400">Test</span>
+                </div>
+                <div className="text-[0.7rem] mt-0.5 truncate" style={{ color: 'var(--text3)' }}>
+                  {!user?.is_admin ? 'Student workspace'
+                    : user.role === 'super_admin' ? 'Platform admin workspace'
+                    : user.role === 'admin' ? 'Organization admin workspace' : 'Manager workspace'}
+                </div>
+              </div>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Close menu"
-                className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/5"
+                className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/5 shrink-0"
                 style={{ color: 'var(--text3)' }}
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-4 h-4" aria-hidden="true">
@@ -140,11 +140,16 @@ export default function MobileHeader() {
                 const activeTo = [...adminNavItems]
                   .sort((a, b) => b.to.length - a.to.length)
                   .find(i => pathname === i.to || pathname.startsWith(i.to + '/'))?.to
+                let lastGroup = null
                 return adminNavItems.map(item => {
                 const active = item.to === activeTo
+                const group = NAV_GROUPS[item.to]
+                const showGroup = group && group !== lastGroup
+                if (group) lastGroup = group
                 return (
+                  <React.Fragment key={item.to}>
+                  {showGroup && <div className="sidebar-group-label">{group}</div>}
                   <Link
-                    key={item.to}
                     href={item.to}
                     onClick={() => setDrawerOpen(false)}
                     data-tutorial-id={navTutorialIdByPath[item.to]}
@@ -158,6 +163,7 @@ export default function MobileHeader() {
                     <span className="sidebar-nav-icon shrink-0"><NavIcon name={item.icon} /></span>
                     <span className="truncate">{item.label}</span>
                   </Link>
+                  </React.Fragment>
                 )
                 })
               })()}

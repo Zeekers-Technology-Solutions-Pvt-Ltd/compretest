@@ -158,7 +158,7 @@ export function NavIcon({ name, className = '' }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">{iconPaths[name] || iconPaths.dashboard}</svg>
 }
 
-const NAV_GROUPS = {
+export const NAV_GROUPS = {
   '/dashboard': 'Overview',
   '/admin': 'Overview',
   '/admin/organization': 'Workspace',
