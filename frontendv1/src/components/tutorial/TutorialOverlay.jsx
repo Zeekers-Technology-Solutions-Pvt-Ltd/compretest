@@ -107,6 +107,7 @@ export default function TutorialOverlay() {
   const { isOpen, currentStep, stepIndex, steps, isFirst, isLast, next, back, skip } =
     useTutorial()
   const [rect, setRect] = useState(null)
+  const tooltipRef = useRef(null)
 
   // Which step's measurement is currently "in flight", plus the pending
   // settle-timeout for it. Needed because a scrolled-to target isn't
@@ -215,6 +216,27 @@ export default function TutorialOverlay() {
     return () => window.removeEventListener('keydown', onKey)
   }, [isOpen, next, back, skip])
 
+  // Final safety net: whatever the placement math says, measure the real card
+  // and nudge it back inside the viewport (tall targets, short screens).
+  useLayoutEffect(() => {
+    const el = tooltipRef.current
+    if (!el) return
+    el.style.marginTop = '0px'
+    el.style.marginLeft = '0px'
+    const b = el.getBoundingClientRect()
+    const vw = window.innerWidth
+    const vh = window.innerHeight
+    const M = 12
+    let dy = 0
+    let dx = 0
+    if (b.top < M) dy = M - b.top
+    else if (b.bottom > vh - M) dy = vh - M - b.bottom
+    if (b.left < M) dx = M - b.left
+    else if (b.right > vw - M) dx = vw - M - b.right
+    if (dy) el.style.marginTop = `${dy}px`
+    if (dx) el.style.marginLeft = `${dx}px`
+  }, [rect, stepIndex, isOpen])
+
   if (!isOpen || !currentStep) return null
 
   const hasTarget = !!rect
@@ -250,7 +272,7 @@ export default function TutorialOverlay() {
         )}
       </svg>
 
-      <div className="tutorial-tooltip glass-panel" style={tooltipStyle}>
+      <div ref={tooltipRef} className="tutorial-tooltip glass-panel" style={tooltipStyle}>
         <div className="tutorial-tooltip-header">
           <span className="tutorial-step-count">{stepIndex + 1} / {steps.length}</span>
           <button className="tutorial-close" onClick={skip} aria-label="Close tutorial">×</button>
@@ -284,7 +306,7 @@ export default function TutorialOverlay() {
 // can be shorter/narrower, clamping just needs to keep it from running
 // off-screen, not be pixel-exact.
 const TOOLTIP_WIDTH = 320
-const TOOLTIP_HEIGHT = 220
+const TOOLTIP_HEIGHT = 260
 const EDGE_MARGIN = 12
 
 function computeTooltipPosition(rect, placement = 'bottom') {

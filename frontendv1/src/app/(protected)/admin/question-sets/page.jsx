@@ -108,10 +108,10 @@ function SectionCard({
     onChange({ ...section, rules: section.rules.filter((_, idx) => idx !== i) })
 
   return (
-    <div className="card" style={{ padding: '0.875rem' }}>
+    <div className="qs-section">
       <div
-        className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto]"
-        style={{ gap: '0.625rem', alignItems: 'end', marginBottom: '0.75rem' }}
+        className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] qs-section-row"
+        style={{ alignItems: 'end' }}
       >
         <div className="input-group">
           <label className="input-label">Section name</label>
@@ -146,9 +146,10 @@ function SectionCard({
         )}
 
         <button
-          className="btn btn-ghost btn-sm"
+          className="btn btn-ghost btn-sm qs-icon-btn"
           onClick={onRemove}
           disabled={!removable}
+          aria-label="Remove section"
           style={{ opacity: removable ? 1 : 0.4 }}
         ><EmojiIcon value="🗑️" /></button>
       </div>
@@ -617,65 +618,47 @@ export default function AdminQuestionSets({ onBack }) {
   return (
     <div className="page-wrap">
       {/* HEADER */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '1rem',
-          marginBottom: '1.5rem',
-          flexWrap: 'wrap',
-        }}
-      >
+      <div className="page-header fade-up">
         {onBack && (
-          <button className="btn btn-ghost btn-sm" onClick={onBack}>
-            ← Back
-          </button>
+          <div>
+            <button className="btn btn-ghost btn-sm" onClick={onBack}>
+              ← Back
+            </button>
+          </div>
         )}
-
         <div>
-          <h1 className="page-title" style={{ marginBottom: 0 }}>
-            Question Sets
-          </h1>
-          <p className="page-sub" style={{ marginTop: '0.25rem' }}>
-            Generate non-overlapping exam sets from the Question Bank, review
-            them, and publish as quizzes.
+          <h1 className="page-title">Question Sets</h1>
+          <p className="page-sub">
+            Generate non-overlapping exam sets from the Question Bank, review them, and publish as quizzes.
           </p>
         </div>
-
-        <div style={{ marginLeft: 'auto' }}>
+        <div className="page-header-actions">
           <TourButton steps={questionSetsTutorialSteps} storageKey="cm_question_sets_tour_seen_v1" />
         </div>
       </div>
 
       {/* GENERATE FORM */}
-      <div className="card" data-tutorial-id="qs-generate-form" style={{ padding: '1.25rem', marginBottom: '1.5rem' }}>
-        <h3 style={{ marginTop: 0, fontFamily: 'var(--font-head)' }}>
-          Generate Sets
-        </h3>
-
-        <div style={{ marginBottom: '0.75rem' }}>
-          <Select
-            label="Course"
-            value={courseId}
-            onChange={setCourseId}
-            options={courseOptions}
-          />
+      <div className="card qs-form fade-up-1" data-tutorial-id="qs-generate-form">
+        <div className="qs-form-head">
+          <h3 className="qs-form-title">Generate Sets</h3>
+          <p className="qs-form-sub">Choose a category, how many sets you need, and the rules each set should follow.</p>
         </div>
 
-        <div
-          className="grid grid-cols-1 sm:grid-cols-[2fr_1fr]"
-          style={{
-            gap: '0.75rem',
-            marginBottom: '1rem',
-          }}
-        >
+        <div className="qs-form-grid">
+          <div className="qs-span-2">
+            <Select
+              label="Course"
+              value={courseId}
+              onChange={setCourseId}
+              options={courseOptions}
+            />
+          </div>
           <Select
             label="Bank category"
             value={bankCategory}
             onChange={setBankCategory}
             options={categories.map(value => ({ value, label: value }))}
           />
-
           <div className="input-group">
             <label className="input-label">Number of sets</label>
             <input
@@ -689,19 +672,12 @@ export default function AdminQuestionSets({ onBack }) {
           </div>
         </div>
 
-        <div
-          style={{
-            fontSize: '0.72rem',
-            color: 'var(--text3)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em',
-            marginBottom: '0.5rem',
-          }}
-        >
-          Sections · {questionsPerSet} question{questionsPerSet === 1 ? '' : 's'} per set
+        <div className="qs-section-label">
+          <span>Sections</span>
+          <span className="qs-pill">{questionsPerSet} question{questionsPerSet === 1 ? '' : 's'} per set</span>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '0.875rem' }}>
+        <div className="qs-sections">
           {sectionsForm.map((section, index) => (
             <SectionCard
               key={section.key}
@@ -716,7 +692,7 @@ export default function AdminQuestionSets({ onBack }) {
           ))}
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="qs-form-actions">
           <button className="btn btn-ghost btn-sm" onClick={addSection}>
             + Add section
           </button>
