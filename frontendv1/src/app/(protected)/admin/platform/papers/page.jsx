@@ -7,6 +7,7 @@ import { useToast } from '../../../../../context/ToastContext'
 import { EmptyState, Loading, Modal, Select, Spinner } from '../../../../../components/Shared'
 import QuestionText, { renderMathText } from '../../../../../components/QuestionText'
 import EmojiIcon from '@/components/EmojiIcon'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
 
 const KEYS = ['A', 'B', 'C', 'D', 'E', 'F']
 const DIFFICULTIES = ['easy', 'medium', 'hard']
@@ -406,7 +407,7 @@ function QuestionReviewCard({ q, index, paper, token, toast, onChanged }) {
   }
 
   const reject = async () => {
-    if (!window.confirm('Reject and permanently discard this question?')) return
+    if (!await appConfirm('Reject and permanently discard this question?')) return
     setBusy(true)
     try {
       await api.rejectPaperQuestion(token, paper.id, q.id)
@@ -704,7 +705,7 @@ function PaperDetail({ token, toast, paper, exams, onPaperChanged, onDeleted }) 
   const doDiscardDrafts = async () => {
     const draftCount = (questions || []).filter(q => q.status === 'draft').length
     if (!draftCount) return toast('No draft questions to discard', 'error')
-    if (!window.confirm(
+    if (!await appConfirm(
       `Discard all ${draftCount} draft question(s) for this paper? Already-approved questions are never touched. ` +
       `Do this right before re-parsing (e.g. with "Use page images" on) to fix a bad extraction.`
     )) return
@@ -724,7 +725,7 @@ function PaperDetail({ token, toast, paper, exams, onPaperChanged, onDeleted }) 
     const confirmMessage = force
       ? `Permanently delete this paper AND every batch/question it produced (${draftCount} draft, ${approvedCount} approved)? This cannot be undone.`
       : `Delete this paper ingestion record? Only possible if it hasn't produced any draft questions yet.`
-    if (!window.confirm(confirmMessage)) return
+    if (!await appConfirm(confirmMessage)) return
     setDeleting(true)
     try {
       await api.deletePaper(token, paper.id, force)
@@ -743,7 +744,7 @@ function PaperDetail({ token, toast, paper, exams, onPaperChanged, onDeleted }) 
       // kick in for exactly that 409 case, and only offer to retry with
       // force once, so a genuine/unexpected error still surfaces normally.
       if (!force && err.status === 409) {
-        if (window.confirm(
+        if (await appConfirm(
           `${err.message}
 
 This paper has no visible draft/approved questions left, but still has ` +

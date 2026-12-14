@@ -7,6 +7,7 @@ import { useToast } from '../../../context/ToastContext'
 import { Loading, Spinner } from '../../../components/Shared'
 import GroupChat from '../../../components/GroupChat'
 import EmojiIcon from '@/components/EmojiIcon'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
 
 // Student-facing "which group(s) am I in" view -- read-only counterpart
 // of the admin Groups page (AdminGroups.jsx). Each group lists its full
@@ -76,7 +77,7 @@ export default function Groups() {
   }
 
   const leave = async (group) => {
-    if (!window.confirm(`Leave "${group.name}"? You'll lose access to tests assigned to this group.`)) return
+    if (!await appConfirm(`Leave "${group.name}"? You'll lose access to tests assigned to this group.`)) return
     setBusyId(group.id)
     try {
       await api.leaveOpenGroup(token, group.id)

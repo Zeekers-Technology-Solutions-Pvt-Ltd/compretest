@@ -11,6 +11,7 @@ import QuestionText, { MathText } from '../../../../components/QuestionText'
 import TourButton from '../../../../components/tutorial/TourButton'
 import { aiChatTutorialSteps } from '../../../../components/tutorial/aiChatTutorialSteps'
 import { api } from '../../../../api'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
 
 const KEYS = ['A', 'B', 'C', 'D']
 const K_LEVELS = ['K1', 'K2', 'K3', 'K4', 'K5']
@@ -329,7 +330,7 @@ export default function AdminAiChat() {
   }
 
   const deleteConversation = async (id) => {
-    const confirmed = window.confirm('Delete this conversation? Its chat history will be permanently removed (any generated questions stay in the Question Bank workflow).')
+    const confirmed = await appConfirm('Delete this conversation? Its chat history will be permanently removed (any generated questions stay in the Question Bank workflow).')
     if (!confirmed) return
     try {
       await api.deleteAiChatConversation(token, id)

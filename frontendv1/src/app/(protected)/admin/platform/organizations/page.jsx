@@ -6,6 +6,7 @@ import { api } from '../../../../../api'
 import { useAuth } from '../../../../../context/AuthContext'
 import { useToast } from '../../../../../context/ToastContext'
 import { Loading, Modal, Spinner } from '../../../../../components/Shared'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
 
 const emptyForm = {
   name: '', slug: '', description: '',
@@ -163,7 +164,7 @@ export default function PlatformOrganizations() {
 
   const toggleStatus = async (org) => {
     const suspending = org.status !== 'suspended'
-    if (suspending && !window.confirm(
+    if (suspending && !await appConfirm(
       `Suspend ${org.name}? Every admin, manager, and student in it is blocked from logging in. ` +
       `and signed out on their next request. Until you reactivate it. No data is deleted.`
     )) return

@@ -688,8 +688,10 @@ async def delete_student(
     if user_id == current_user.id:
         raise HTTPException(400, "You can't delete your own account")
     user = await _get_visible_user_or_404(db, user_id, current_user)
-    if user.is_admin:
-        raise HTTPException(400, "Admin accounts can't be deleted from Student Management")
+    if user.role == UserRole.SUPER_ADMIN:
+        raise HTTPException(400, "Super admin accounts can't be deleted")
+    if user.is_admin and current_user.role != UserRole.SUPER_ADMIN:
+        raise HTTPException(403, "Only a super admin can delete admin accounts")
     try:
         await db.delete(user)
         await db.commit()

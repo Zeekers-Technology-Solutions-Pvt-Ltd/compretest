@@ -5,6 +5,7 @@ import { api } from '../api'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import { Spinner } from './Shared'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
 
 // Group chat panel -- talks to app/routers/group_chat.py. Used on the
 // student Groups page (and reusable on the admin page). Plain polling:
@@ -172,7 +173,7 @@ export default function GroupChat({ groupId, onDisabled }) {
   }
 
   const remove = async (message) => {
-    if (!window.confirm('Delete this message?')) return
+    if (!await appConfirm('Delete this message?')) return
     try {
       await api.deleteGroupChatMessage(token, groupId, message.id)
       setMessages(prev => prev.filter(m => m.id !== message.id))

@@ -251,15 +251,6 @@ export default function Sidebar() {
           </div>
         </div>
       </div>
-      {user?.organization_logo_url && (
-        <div className="sidebar-org shrink-0 mb-3 flex items-center gap-2.5 px-2.5 py-2 rounded-xl">
-          <div className="w-8 h-8 rounded-md overflow-hidden shrink-0 bg-white border border-slate-200 flex items-center justify-center p-0.5">
-            <img src={user.organization_logo_url} alt="" className="max-w-full max-h-full object-contain" />
-          </div>
-          <span className="text-xs font-semibold text-white/70 truncate">{user.organization_name || 'Organization'}</span>
-        </div>
-      )}
-
       {/* Only this middle section scrolls -- header/footer above and below
           stay pinned (shrink-0), so on a short laptop viewport a long nav
           list (admin has ~11 items) scrolls internally instead of pushing
@@ -357,6 +348,8 @@ export default function Sidebar() {
           >
             {user?.profile_url ? (
               <img src={user.profile_url} alt="" className="w-full h-full object-cover" />
+            ) : user?.organization_logo_url ? (
+              <img src={user.organization_logo_url} alt="" className="w-full h-full object-contain bg-white p-0.5" />
             ) : (
               <span className="font-head font-bold text-sm text-white/50">
                 {(user?.username || '?').slice(0, 1).toUpperCase()}

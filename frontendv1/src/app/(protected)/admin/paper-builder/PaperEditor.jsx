@@ -7,6 +7,8 @@ import QuestionEditor, { questionTypeLabel, fromExisting, toPayload } from '../.
 import QuestionText, { renderMathText } from '../../../../components/QuestionText'
 import { api } from '../../../../api'
 import EmojiIcon from '@/components/EmojiIcon'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
+import NativeSelect from '@/components/NativeSelect'
 
 // ─────────────────────────────────────────────────────────────────────────
 // Paper editor -- a Canva-style workspace for a generated paper.
@@ -345,11 +347,11 @@ export default function PaperEditor({ token, toast, batchId, onClose, exportButt
     setSel({ type: 'section', key })
   }
 
-  const removeSection = (key) => {
+  const removeSection = async (key) => {
     const sec = stateRef.current.sections.find(s => s.key === key)
     if (!sec) return
     if (stateRef.current.sections.length === 1) return toast('A paper needs at least one section', 'error')
-    if (sec.questions.length && !window.confirm(`Remove "${sec.name}"? Its ${sec.questions.length} question(s) move to "Unassigned" and are not printed.`)) return
+    if (sec.questions.length && !await appConfirm(`Remove "${sec.name}"? Its ${sec.questions.length} question(s) move to "Unassigned" and are not printed.`)) return
     commit(d => ({ ...d, sections: d.sections.filter(s => s.key !== key), pool: [...d.pool, ...sec.questions] }))
     setSel({ type: 'meta' })
   }
@@ -386,7 +388,7 @@ export default function PaperEditor({ token, toast, batchId, onClose, exportButt
   }
 
   const deleteQuestion = async (q) => {
-    if (!window.confirm('Delete this question permanently?')) return
+    if (!await appConfirm('Delete this question permanently?')) return
     try {
       await api.deleteAiDraft(token, q.id)
       past.current = past.current.map(s => dropQ(s, q.id))
@@ -689,7 +691,7 @@ export default function PaperEditor({ token, toast, batchId, onClose, exportButt
 
   // ── properties panel ────────────────────────────────────────────────────
   const moveSelect = (qid, fromKey) => (
-    <select
+    <NativeSelect
       className="input"
       value=""
       onChange={e => { if (e.target.value) moveQuestion(qid, e.target.value, null) }}
@@ -697,7 +699,7 @@ export default function PaperEditor({ token, toast, batchId, onClose, exportButt
       <option value="">Move to another section…</option>
       {sections.filter(s => s.key !== fromKey).map(s => <option key={s.key} value={s.key}>{s.name || 'Untitled section'}</option>)}
       {fromKey !== POOL && <option value={POOL}>Unassigned (not printed)</option>}
-    </select>
+    </NativeSelect>
   )
 
   const renderProps = () => {
@@ -966,8 +968,8 @@ export default function PaperEditor({ token, toast, batchId, onClose, exportButt
       {/* top bar */}
       <div className="card" style={{ padding: '0.65rem 0.75rem', position: 'sticky', top: 0, zIndex: 20 }}>
         <div className="flex items-center gap-2">
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => {
-            if (dirty && !window.confirm('You have unsaved layout changes. Leave without saving?')) return
+          <button type="button" className="btn btn-ghost btn-sm" onClick={async () => {
+            if (dirty && !await appConfirm('You have unsaved layout changes. Leave without saving?')) return
             onClose()
           }}>←</button>
           <div style={{ flex: 1, minWidth: 0 }}>

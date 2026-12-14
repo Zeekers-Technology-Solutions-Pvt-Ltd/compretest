@@ -1,3 +1,4 @@
+import logging
 import re
 import secrets
 from datetime import timedelta
@@ -59,7 +60,11 @@ def _send_otp_email(background_tasks: BackgroundTasks, to_email: str, to_name: s
         try:
             email_client.send_email_verification_otp(to_email, to_name, otp, OTP_EXPIRE_MINUTES)
         except Exception:
-            pass
+            # Never fail the request, but never hide it either: a silent
+            # failure here is exactly why "no code arrived" was undiagnosable.
+            logging.getLogger("uvicorn.error").exception(
+                "Could not send verification code to %s (check SMTP_* settings in .env)", to_email
+            )
     background_tasks.add_task(_send)
 
 
@@ -84,11 +89,34 @@ async def _user_out_with_org_logo(user: User, db: AsyncSession) -> UserOut:
 
 @router.post("/register", response_model=UserOut, status_code=201)
 async def register(data: UserCreate, background_tasks: BackgroundTasks, db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(User).where(
+    existing = (await db.execute(select(User).where(
         (User.username == data.username) | (User.email == data.email)
-    ))
-    if result.scalar_one_or_none():
-        raise HTTPException(status_code=400, detail="Username or email already exists")
+    ))).scalars().all()
+    email_owner = next((u for u in existing if u.email == data.email), None)
+    username_owner = next((u for u in existing if u.username == data.username), None)
+
+    # A previous sign-up that never finished verifying (typo, lost email...) must
+    # not lock the person out: refresh that pending account and send a new code.
+    if (
+        email_owner is not None
+        and not email_owner.is_email_verified
+        and email_owner.organization_id is None
+        and (username_owner is None or username_owner.id == email_owner.id)
+    ):
+        email_owner.name = data.name
+        email_owner.username = data.username
+        email_owner.hashed_password = hash_password(data.password)
+        otp = _set_new_otp(email_owner)
+        db.add(email_owner)
+        await db.commit()
+        await db.refresh(email_owner)
+        _send_otp_email(background_tasks, email_owner.email, email_owner.name, otp)
+        return email_owner
+
+    if email_owner is not None:
+        raise HTTPException(status_code=400, detail="An account with this email already exists. Please sign in instead.")
+    if username_owner is not None:
+        raise HTTPException(status_code=400, detail="That username is already taken. Please choose another one.")
 
     user = User(
         name=data.name,
@@ -260,9 +288,9 @@ async def resend_otp(data: EmailOtpResendRequest, background_tasks: BackgroundTa
     result = await db.execute(select(User).where(User.email == data.email))
     user = result.scalar_one_or_none()
     if not user:
-        raise HTTPException(status_code=404, detail="No account found with that email")
+        raise HTTPException(status_code=404, detail="We could not find a sign-up for this email. Please create an account first.")
     if user.is_email_verified:
-        raise HTTPException(status_code=400, detail="This email is already verified")
+        raise HTTPException(status_code=400, detail="This email is already registered and verified. Please sign in.")
 
     if user.email_otp_last_sent_at:
         elapsed = (now_ist_naive() - user.email_otp_last_sent_at).total_seconds()

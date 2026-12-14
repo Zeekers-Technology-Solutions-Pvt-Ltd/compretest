@@ -6,6 +6,8 @@ import { useAuth } from '../../../../../context/AuthContext'
 import { useToast } from '../../../../../context/ToastContext'
 import Link from 'next/link'
 import { EmptyState, Loading, Modal, Spinner } from '../../../../../components/Shared'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
+import NativeSelect from '@/components/NativeSelect'
 
 const CATEGORIES = [
   { value: 'education', label: 'Education (JEE, NEET, CUET, GATE…)' },
@@ -15,7 +17,7 @@ const CATEGORIES = [
 // Exam.category is a SQLAlchemy Enum (see ExamCategoryEnum in
 // app/models/exam.py). It serializes to its plain value ("education"),
 // but normalize defensively so a stringified "ExamCategoryEnum.education"
-// from any serializer quirk still matches the <select> options below
+// from any serializer quirk still matches the <NativeSelect> options below
 // instead of silently rendering an empty category.
 const normCategory = (c) => String(c || '').split('.').pop()
 
@@ -72,9 +74,9 @@ function NewExamModal({ token, toast, onClose, onCreated }) {
         </div>
         <div>
           <label className="input-label">Category</label>
-          <select className="input" value={form.category} onChange={set('category')}>
+          <NativeSelect className="input" value={form.category} onChange={set('category')}>
             {CATEGORIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
-          </select>
+          </NativeSelect>
         </div>
         <div className="flex justify-end gap-2 mt-2">
           <button type="button" className="btn btn-ghost" onClick={onClose}>Cancel</button>
@@ -145,7 +147,7 @@ function SubjectsSection({ token, toast, exam, onExamUpdated }) {
   }
 
   const removeSubject = async (s) => {
-    if (!window.confirm(`Delete the "${s.name}" subject? Quizzes tagged to it keep existing, they just lose the tag.`)) return
+    if (!await appConfirm(`Delete the "${s.name}" subject? Quizzes tagged to it keep existing, they just lose the tag.`)) return
     setBusyId(s.id)
     try {
       await api.deleteExamSubject(token, exam.id, s.id)
@@ -382,7 +384,7 @@ function ExamEditor({ token, toast, exam, onExamUpdated, onDeleted }) {
   }
 
   const remove = async () => {
-    if (!window.confirm(
+    if (!await appConfirm(
       `Delete ${exam.name} and its subjects? It disappears from the public catalog. ` +
       `Quizzes tagged to it are kept. They just lose the tag.`
     )) return
@@ -440,9 +442,9 @@ function ExamEditor({ token, toast, exam, onExamUpdated, onDeleted }) {
         </div>
         <div>
           <label className="input-label">Category</label>
-          <select className="input" value={form.category} onChange={set('category')}>
+          <NativeSelect className="input" value={form.category} onChange={set('category')}>
             {CATEGORIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
-          </select>
+          </NativeSelect>
         </div>
         <div>
           <label className="input-label">Order index</label>

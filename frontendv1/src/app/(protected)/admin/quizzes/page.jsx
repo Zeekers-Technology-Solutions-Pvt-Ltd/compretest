@@ -16,6 +16,7 @@ import { usePlatformScope } from '../../../../components/PlatformScope'
 import TourButton from '../../../../components/tutorial/TourButton'
 import { manageQuizzesListTutorialSteps, manageQuizzesDetailTutorialSteps } from '../../../../components/tutorial/manageQuizzesTutorialSteps'
 import EmojiIcon from '@/components/EmojiIcon'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
 
 // Falls back to the current origin when NEXT_PUBLIC_APP_URL isn't set.
 const FRONTEND_BASE = (process.env.NEXT_PUBLIC_APP_URL || (typeof window !== 'undefined' ? window.location.origin : '')).replace(/\/*$/, '/')
@@ -308,7 +309,7 @@ export function QuizDetail({ quiz, token, toast, onBack, onUpdated }) {
   }
 
   const deleteQ = async (qId) => {
-    if (!window.confirm('Delete this question from the bank entirely? It will be removed from every quiz it appears in, not just this one.')) return
+    if (!await appConfirm('Delete this question from the bank entirely? It will be removed from every quiz it appears in, not just this one.')) return
     setDeleting(qId)
     try { await api.deleteQuestion(token, qId); toast('Question deleted', 'success'); setQuestions(qs => qs.filter(q => q.id !== qId)) }
     catch (e) { toast(e.message, 'error') }
@@ -967,35 +968,11 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
       onClose={onClose}
       size="wide"
     >
-      <div className="space-y-5">
+      <div className="quiz-form space-y-5">
 
-        {/* =====================================================
-            HEADER
-        ====================================================== */}
-
-        <div className="border-b border-[var(--border)] pb-4">
-
-          <div className="flex items-center gap-3">
-
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg3)] text-lg"><EmojiIcon value="📝" /></div>
-
-            <div>
-              <h2 className="font-[var(--font-head)] text-base font-bold text-[var(--text)]">
-                {editQuiz
-                  ? 'Edit Quiz'
-                  : 'Create New Quiz'}
-              </h2>
-
-              <p className="mt-0.5 text-xs text-[var(--text3)]">
-                Configure quiz details, availability,
-                questions and student behaviour.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-
+        <p className="quiz-form-intro">
+          {editQuiz ? 'Update this quiz.' : 'Set up a new quiz.'} Configure details, availability, questions and student behaviour.
+        </p>
 
         {/* =====================================================
             TABS + CONTENT
@@ -1043,7 +1020,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
                 <div className="flex items-center gap-2">
 
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg3)] text-sm">
-                    ℹ️
+                    <EmojiIcon value="ℹ️" />
                   </div>
 
                   <div>
@@ -2306,7 +2283,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
             FOOTER
         ====================================================== */}
 
-        <div className="sticky bottom-0 -mx-7 -mb-7 flex flex-col-reverse gap-3 border-t border-[var(--border)] bg-[var(--bg1,#0d0e13)]/95 px-7 py-5 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
+        <div className="quiz-form-footer">
 
           <p className="text-[11px] text-[var(--text3)]">
             {editQuiz
@@ -2756,7 +2733,7 @@ export default function AdminQuizzes() {
 }
 
   const deleteQuiz = async (id) => {
-    if (!window.confirm('Delete this quiz and all its questions?')) return
+    if (!await appConfirm('Delete this quiz and all its questions?')) return
     setDeleting(id)
     try { await api.deleteQuiz(token, id); toast('Quiz deleted', 'success'); setQuizzes(qs => qs.filter(q => q.id !== id)) }
     catch (e) { toast(e.message, 'error') }

@@ -20,6 +20,7 @@ import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import { Loading, EmptyState, Spinner, Select, DiffBadge, SubjectTag } from './Shared'
 import QuestionText, { MathText } from './QuestionText'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 const MARK_CORRECT = 4
@@ -209,7 +210,7 @@ function RunStage({ token, questions, minutes, negative, onDone }) {
     if (submitted.current) return
     if (!auto) {
       const unanswered = questions.length - Object.keys(answersRef.current).length
-      if (unanswered > 0 && !window.confirm(`${unanswered} question${unanswered === 1 ? ' is' : 's are'} unanswered. Submit anyway?`)) return
+      if (unanswered > 0 && !await appConfirm(`${unanswered} question${unanswered === 1 ? ' is' : 's are'} unanswered. Submit anyway?`)) return
     }
     submitted.current = true
     flushTime()
@@ -435,8 +436,8 @@ export default function SelfQuiz({ preselected = null, onClose }) {
 
   const titles = { pick: 'Self-generated quiz', setup: 'Quiz setup', run: 'Quiz in progress', result: 'Your result' }
 
-  const requestClose = () => {
-    if (stage === 'run' && !window.confirm('Leave the quiz? Your answers so far will be lost.')) return
+  const requestClose = async () => {
+    if (stage === 'run' && !await appConfirm('Leave the quiz? Your answers so far will be lost.')) return
     onClose?.(stage === 'result')
   }
 

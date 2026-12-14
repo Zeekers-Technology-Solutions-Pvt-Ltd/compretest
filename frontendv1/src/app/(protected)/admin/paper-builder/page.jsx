@@ -10,6 +10,7 @@ import QuestionText, { renderMathText } from '../../../../components/QuestionTex
 import { api } from '../../../../api'
 import PaperEditor from './PaperEditor'
 import EmojiIcon from '@/components/EmojiIcon'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
 
 const DIFFICULTIES = ['easy', 'medium', 'hard']
 const K_LEVELS = ['K1', 'K2', 'K3', 'K4', 'K5', 'K6']
@@ -535,7 +536,7 @@ function StructureEditor({ template, token, toast, onSaved, cm }) {
   }
 
   const reanalyze = async () => {
-    if (!window.confirm('Re-read the uploaded file with Gemini? This REPLACES the current structure. Any manual edits will be lost.')) return
+    if (!await appConfirm('Re-read the uploaded file with Gemini? This REPLACES the current structure. Any manual edits will be lost.')) return
     setReanalyzing(true)
     try {
       const updated = await api.reanalyzePaperTemplate(token, template.id)
@@ -1041,7 +1042,7 @@ function BatchHistory({ token, toast, batches, onChanged, onEdit }) {
   const [deletingId, setDeletingId] = useState(null)
 
   const deleteBatch = async (b) => {
-    if (!window.confirm(`Delete "${b.subject}" (${b.generated_count} questions)? Draft questions in it will be removed. This can't be undone.`)) return
+    if (!await appConfirm(`Delete "${b.subject}" (${b.generated_count} questions)? Draft questions in it will be removed. This can't be undone.`)) return
     setDeletingId(b.id)
     try {
       await api.discardAiBatch(token, b.id)
@@ -1107,7 +1108,7 @@ function TemplateDetail({ template, token, toast, exams, batches, onTemplateChan
   }
 
   const doDelete = async () => {
-    if (!window.confirm(`Delete "${template.name}"? Papers already generated from it are kept.`)) return
+    if (!await appConfirm(`Delete "${template.name}"? Papers already generated from it are kept.`)) return
     setDeleting(true)
     try {
       await api.deletePaperTemplate(token, template.id)

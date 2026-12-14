@@ -10,6 +10,8 @@ import { usePlatformScope } from '../../../../components/PlatformScope'
 import { useAuth } from '../../../../context/AuthContext'
 import { useToast } from '../../../../context/ToastContext'
 import { Loading, Modal, Spinner } from '../../../../components/Shared'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
+import NativeSelect from '@/components/NativeSelect'
 
 const emptyForm = { name: '', username: '', email: '', password: '', role: 'student' }
 
@@ -73,10 +75,10 @@ function StudentModal({ student, canCreateManager, isSuperAdmin, orgs, defaultOr
         {!editing && isSuperAdmin && (
           <div>
             <label className="input-label">Organization</label>
-            <select className="input" value={form.organization_id} onChange={set('organization_id')}>
+            <NativeSelect className="input" value={form.organization_id} onChange={set('organization_id')}>
               <option value="" disabled>Select an organization…</option>
               {orgs.map(org => <option key={org.id} value={org.id}>{org.name}</option>)}
-            </select>
+            </NativeSelect>
             {orgs.length === 0 && (
               <p className="text-xs text-white/35 mt-1.5">No organizations yet. Onboard one from Platform → Organizations first.</p>
             )}
@@ -85,10 +87,10 @@ function StudentModal({ student, canCreateManager, isSuperAdmin, orgs, defaultOr
         {!editing && canCreateManager && (
           <div>
             <label className="input-label">Role</label>
-            <select className="input" value={form.role} onChange={set('role')}>
+            <NativeSelect className="input" value={form.role} onChange={set('role')}>
               <option value="student">Student</option>
               <option value="manager">Manager</option>
-            </select>
+            </NativeSelect>
           </div>
         )}
         <div>
@@ -233,8 +235,8 @@ export default function AdminUsers() {
 
   const deleteUser = async (u) => {
     const isManager = u.role === 'manager'
-    const label = isManager ? 'manager' : 'student'
-    if (!window.confirm(`Delete ${label} "${u.username}"? This can't be undone.`)) return
+    const label = u.role === 'admin' ? 'admin' : isManager ? 'manager' : 'student'
+    if (!await appConfirm(`Delete ${label} "${u.username}"? This can't be undone.`)) return
     setDeletingId(u.id)
     try {
       if (isManager) {
@@ -402,7 +404,9 @@ export default function AdminUsers() {
                     </td>
                     <td style={{ color: 'var(--text3)', fontSize: '0.875rem' }}>{u.email}</td>
                     <td>
-                      {u.role === 'admin'
+                      {u.role === 'super_admin'
+                        ? <span style={{ padding: '0.2rem 0.625rem', borderRadius: 999, fontSize: '0.72rem', fontWeight: 600, background: 'rgba(79,70,229,0.12)', color: 'var(--accent)' }}>Super Admin</span>
+                        : u.role === 'admin'
                         ? <span style={{ padding: '0.2rem 0.625rem', borderRadius: 999, fontSize: '0.72rem', fontWeight: 600, background: 'rgba(251,191,36,0.1)', color: 'var(--yellow)' }}>Admin</span>
                         : u.role === 'manager'
                         ? <span style={{ padding: '0.2rem 0.625rem', borderRadius: 999, fontSize: '0.72rem', fontWeight: 600, background: 'rgba(167,139,250,0.12)', color: 'var(--purple, #a78bfa)' }}>Manager</span>
@@ -420,9 +424,9 @@ export default function AdminUsers() {
                       {u.created_at ? new Date(u.created_at).toLocaleDateString() : '—'}
                     </td>
                     <td>
-                      {u.role !== 'admin' && (u.role !== 'manager' || canCreateManager) && (
+                      {u.role !== 'super_admin' && (u.role !== 'admin' || me?.role === 'super_admin') && (u.role !== 'manager' || canCreateManager) && (
                         <div className="flex gap-2 justify-end">
-                          <button className="btn btn-ghost btn-sm" onClick={() => setModal(u)}>Edit</button>
+                          {u.role !== 'admin' && <button className="btn btn-ghost btn-sm" onClick={() => setModal(u)}>Edit</button>}
                           <button
                             className="btn btn-danger btn-sm"
                             onClick={() => deleteUser(u)}

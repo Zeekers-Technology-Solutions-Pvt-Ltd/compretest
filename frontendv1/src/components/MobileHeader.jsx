@@ -214,6 +214,8 @@ export default function MobileHeader() {
               <div className="w-9 h-9 rounded-full shrink-0 overflow-hidden bg-white/5 border border-white/10 flex items-center justify-center">
                 {user?.profile_url ? (
                   <img src={user.profile_url} alt="" className="w-full h-full object-cover" />
+                ) : user?.organization_logo_url ? (
+                  <img src={user.organization_logo_url} alt="" className="w-full h-full object-contain bg-white p-0.5" />
                 ) : (
                   <span className="font-head font-bold text-sm text-white/50">
                     {(user?.username || '?').slice(0, 1).toUpperCase()}

@@ -8,6 +8,7 @@ import { Loading, Spinner, CopyButton, Select } from '../../../../components/Sha
 import TourButton from '../../../../components/tutorial/TourButton'
 import { groupsTutorialSteps } from '../../../../components/tutorial/groupsTutorialSteps'
 import GroupChat from '../../../../components/GroupChat'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
 
 export default function AdminGroups() {
   const { token } = useAuth()
@@ -77,7 +78,7 @@ export default function AdminGroups() {
   }
 
   const renameGroup = async (group) => {
-    const name = window.prompt('New group name', group.name)
+    const name = await appPrompt('New group name', group.name)
     if (!name || !name.trim()) return
     try {
       await api.updateGroup(token, group.id, { name })
@@ -90,7 +91,7 @@ export default function AdminGroups() {
 
   const toggleOpen = async (group) => {
     const makeOpen = !group.is_open
-    if (makeOpen && !window.confirm(
+    if (makeOpen && !await appConfirm(
       `Make "${group.name}" an open group? Every signed-in user. Including self-registered accounts. Will see it on their Groups page and can join it themselves.`
     )) return
     try {
@@ -114,7 +115,7 @@ export default function AdminGroups() {
   }
 
   const deleteGroup = async (group) => {
-    if (!window.confirm(`Delete group "${group.name}"?`)) return
+    if (!await appConfirm(`Delete group "${group.name}"?`)) return
     try {
       await api.deleteGroup(token, group.id)
       toast('Group deleted', 'success')
@@ -150,7 +151,7 @@ export default function AdminGroups() {
   }
 
   const regenerateInvite = async (group) => {
-    if (!window.confirm('The old invite link and QR code will stop working immediately. Continue?')) return
+    if (!await appConfirm('The old invite link and QR code will stop working immediately. Continue?')) return
     try {
       const maxUses = Number(maxUsesDraft[group.id]) || undefined
       const invite = await api.regenerateGroupInvite(token, group.id, maxUses)

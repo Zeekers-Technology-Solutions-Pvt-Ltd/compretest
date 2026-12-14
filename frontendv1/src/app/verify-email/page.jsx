@@ -20,14 +20,31 @@ export default function VerifyEmail() {
   const { setSession } = useAuth()
   const toast = useToast()
   const router = useRouter()
-  const [email, setEmail] = useState(() =>
-    typeof window === 'undefined' ? '' : (new URLSearchParams(window.location.search).get('email') || '')
-  )
+  // Email comes from the sign-up / sign-in step (query string, or the copy we
+  // keep in sessionStorage so a refresh does not lose it). When we already
+  // know it, the person only has to type the code.
+  const [email, setEmail] = useState(() => {
+    if (typeof window === 'undefined') return ''
+    return new URLSearchParams(window.location.search).get('email')
+      || sessionStorage.getItem('pending_verify_email')
+      || ''
+  })
+  const [editingEmail, setEditingEmail] = useState(false)
   const [otp, setOtp] = useState('')
   const [loading, setLoading] = useState(false)
   const [resending, setResending] = useState(false)
   const [error, setError] = useState('')
   const [cooldown, setCooldown] = useState(0)
+
+  useEffect(() => {
+    if (email) sessionStorage.setItem('pending_verify_email', email)
+  }, [email])
+
+  // A code was just sent by the previous step, so start the resend timer.
+  useEffect(() => {
+    if (email && typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('sent') === '1') setCooldown(30)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     if (cooldown <= 0) return
@@ -43,6 +60,7 @@ export default function VerifyEmail() {
       const data = await api.verifyEmail(email, otp)
       // Same Token shape as login()/loginWithGoogle() -- apply it directly
       // instead of sending them back to /login to sign in a second time.
+      sessionStorage.removeItem('pending_verify_email')
       setSession(data)
       toast('Email verified!', 'success')
       router.replace(data.user.is_admin ? '/admin' : '/dashboard')
@@ -80,16 +98,26 @@ export default function VerifyEmail() {
 
         {error && <div className="auth-error">{error}</div>}
 
-        <p className="text-sm text-white/50 -mt-3 mb-5 text-center">
-          We sent a 6-digit code to your email. Enter it below to activate your account.
-        </p>
+        {email && !editingEmail ? (
+          <div className="verify-sent">
+            <p>We sent a 6-digit code to</p>
+            <strong>{email}</strong>
+            <button type="button" className="verify-change" onClick={() => setEditingEmail(true)}>Use a different email</button>
+          </div>
+        ) : (
+          <p className="text-sm text-white/50 -mt-3 mb-5 text-center">
+            Enter your email and the 6-digit code we sent you to activate your account.
+          </p>
+        )}
 
         <form onSubmit={submit} className="flex flex-col gap-4">
-          <div className="input-group">
-            <label className="input-label">Email</label>
-            <input className="input" type="email" placeholder="you@example.com" value={email}
-              onChange={e => setEmail(e.target.value)} required />
-          </div>
+          {(!email || editingEmail) && (
+            <div className="input-group">
+              <label className="input-label">Email</label>
+              <input className="input" type="email" placeholder="you@example.com" value={email}
+                onChange={e => setEmail(e.target.value)} required />
+            </div>
+          )}
           <div className="input-group">
             <label className="input-label">Verification code</label>
             <input
@@ -121,7 +149,7 @@ export default function VerifyEmail() {
         </div>
 
         <div className="auth-switch">
-          Wrong email? <Link href="/register">Start over</Link>
+          Wrong email? <Link href="/register" onClick={() => sessionStorage.removeItem('pending_verify_email')}>Start over</Link>
         </div>
       </div>
     </div>

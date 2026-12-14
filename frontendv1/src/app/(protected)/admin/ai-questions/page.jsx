@@ -13,6 +13,7 @@ import TourButton from '../../../../components/tutorial/TourButton'
 import { aiQuestionsTutorialSteps } from '../../../../components/tutorial/aiQuestionsTutorialSteps'
 import { api } from '../../../../api'
 import EmojiIcon from '@/components/EmojiIcon'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
 
 const KEYS = ['A', 'B', 'C', 'D']
 const DIFFICULTIES = ['easy', 'medium', 'hard']
@@ -175,7 +176,7 @@ function DraftRow({ q, token, toast, onChanged, onEdit }) {
   }
 
   const remove = async () => {
-    const confirmed = window.confirm('Delete this draft question? This cannot be undone.')
+    const confirmed = await appConfirm('Delete this draft question? This cannot be undone.')
     if (!confirmed) return
     setBusy(true)
     try {
@@ -678,7 +679,7 @@ export default function AdminAiQuestions() {
 
   const discardBatch = async () => {
     if (!activeBatch) return
-    const confirmed = window.confirm('Discard this batch? Every draft question still awaiting review will be permanently deleted. Already-approved questions are kept.')
+    const confirmed = await appConfirm('Discard this batch? Every draft question still awaiting review will be permanently deleted. Already-approved questions are kept.')
     if (!confirmed) return
     setDiscardingBatch(true)
     try {

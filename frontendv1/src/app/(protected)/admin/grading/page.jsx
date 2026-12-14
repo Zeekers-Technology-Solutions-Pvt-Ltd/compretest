@@ -7,6 +7,7 @@ import { useToast } from '../../../../context/ToastContext'
 import { Loading, Spinner } from '../../../../components/Shared'
 import QuestionText, { MathText } from '../../../../components/QuestionText'
 import EmojiIcon from '@/components/EmojiIcon'
+import NativeSelect from '@/components/NativeSelect'
 
 function formatAnswer(value) {
   if (value === null || value === undefined || value === '') return 'No answer'
@@ -266,7 +267,7 @@ function GradeAttempt({ attemptId, token, toast, onBack, onGraded }) {
               <div style={{ fontSize: '0.72rem', color: 'var(--text3)', marginBottom: '0.3rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 Correction level
               </div>
-              <select
+              <NativeSelect
                 className="input"
                 value={leniency}
                 onChange={e => setLeniency(e.target.value)}
@@ -274,7 +275,7 @@ function GradeAttempt({ attemptId, token, toast, onBack, onGraded }) {
                 <option value="liberal">Liberal. Generous partial credit</option>
                 <option value="strict">Strict. Normal exam rigor</option>
                 <option value="hard">Hard. Very strict, precise answers only</option>
-              </select>
+              </NativeSelect>
             </div>
             <button className="btn btn-primary w-full" onClick={runAiGrade} disabled={aiGrading || summary?.editable === 0}>
               {aiGrading ? <Spinner sm /> : 'AI Grade Essay Answers'}

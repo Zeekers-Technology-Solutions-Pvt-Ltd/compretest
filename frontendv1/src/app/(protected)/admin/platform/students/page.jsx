@@ -5,6 +5,7 @@ import { api } from '../../../../../api'
 import { useAuth } from '../../../../../context/AuthContext'
 import { useToast } from '../../../../../context/ToastContext'
 import { Loading, Spinner } from '../../../../../components/Shared'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
 
 // Self-registered students only -- role === 'student' AND no
 // organization_id (see GET /superadmin/students in
@@ -52,7 +53,7 @@ export default function PlatformPublicStudents() {
 
   const toggleActive = async (student) => {
     const deactivating = student.is_active
-    if (deactivating && !window.confirm(
+    if (deactivating && !await appConfirm(
       `Deactivate ${student.username}? They're signed out on their next request and can't log back in until reactivated. ` +
       `Their attempts and results are kept.`
     )) return

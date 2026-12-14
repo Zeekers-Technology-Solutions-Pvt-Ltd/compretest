@@ -7,6 +7,8 @@ import { useToast } from '../../../../context/ToastContext'
 import { Loading, Spinner } from '../../../../components/Shared'
 import TourButton from '../../../../components/tutorial/TourButton'
 import { courseManagementTutorialSteps } from '../../../../components/tutorial/courseManagementTutorialSteps'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
+import NativeSelect from '@/components/NativeSelect'
 
 // Course Management — authoring UI for the academic-mapping (OBE)
 // structure: Course -> CourseOutcome (CO1, CO2, ...) and Course ->
@@ -110,7 +112,7 @@ export default function AdminCourses() {
 
   const renameCourse = async () => {
     if (!detail) return
-    const name = window.prompt('Course name', detail.name)
+    const name = await appPrompt('Course name', detail.name)
     if (!name || !name.trim()) return
     try {
       const updated = await api.updateCourse(token, detail.id, { name: name.trim() })
@@ -124,7 +126,7 @@ export default function AdminCourses() {
 
   const editCourseCode = async () => {
     if (!detail) return
-    const code = window.prompt('Course code (optional)', detail.code || '')
+    const code = await appPrompt('Course code (optional)', detail.code || '')
     if (code === null) return
     try {
       const updated = await api.updateCourse(token, detail.id, { code: code.trim() || null })
@@ -138,7 +140,7 @@ export default function AdminCourses() {
 
   const editCourseDescription = async () => {
     if (!detail) return
-    const description = window.prompt('Course description (optional)', detail.description || '')
+    const description = await appPrompt('Course description (optional)', detail.description || '')
     if (description === null) return
     try {
       const updated = await api.updateCourse(token, detail.id, { description: description.trim() || null })
@@ -151,7 +153,7 @@ export default function AdminCourses() {
 
   const deleteCourse = async () => {
     if (!detail) return
-    if (!window.confirm(`Delete course "${detail.name}"? This also deletes its outcomes and syllabus (units/topics). Questions already tagged with this course's data keep their labels.`)) return
+    if (!await appConfirm(`Delete course "${detail.name}"? This also deletes its outcomes and syllabus (units/topics). Questions already tagged with this course's data keep their labels.`)) return
     try {
       await api.deleteCourse(token, detail.id)
       toast('Course deleted', 'success')
@@ -185,9 +187,9 @@ export default function AdminCourses() {
   }
 
   const editOutcome = async (outcome) => {
-    const code = window.prompt('Outcome code', outcome.code)
+    const code = await appPrompt('Outcome code', outcome.code)
     if (!code || !code.trim()) return
-    const description = window.prompt('Outcome description (optional)', outcome.description || '')
+    const description = await appPrompt('Outcome description (optional)', outcome.description || '')
     if (description === null) return
     try {
       const updated = await api.updateCourseOutcome(token, detail.id, outcome.id, {
@@ -202,7 +204,7 @@ export default function AdminCourses() {
   }
 
   const deleteOutcome = async (outcome) => {
-    if (!window.confirm(`Delete outcome "${outcome.code}"?`)) return
+    if (!await appConfirm(`Delete outcome "${outcome.code}"?`)) return
     try {
       const updated = await api.deleteCourseOutcome(token, detail.id, outcome.id)
       setDetail(updated)
@@ -235,7 +237,7 @@ export default function AdminCourses() {
   }
 
   const editUnit = async (unit) => {
-    const title = window.prompt('Unit title', unit.title)
+    const title = await appPrompt('Unit title', unit.title)
     if (!title || !title.trim()) return
     try {
       const updated = await api.updateSyllabusUnit(token, detail.id, unit.id, { title: title.trim() })
@@ -247,7 +249,7 @@ export default function AdminCourses() {
   }
 
   const deleteUnit = async (unit) => {
-    if (!window.confirm(`Delete "${unit.title}"? This also deletes its topics.`)) return
+    if (!await appConfirm(`Delete "${unit.title}"? This also deletes its topics.`)) return
     try {
       const updated = await api.deleteSyllabusUnit(token, detail.id, unit.id)
       setDetail(updated)
@@ -310,7 +312,7 @@ export default function AdminCourses() {
   }
 
   const editTopic = async (unit, topic) => {
-    const title = window.prompt('Topic title', topic.title)
+    const title = await appPrompt('Topic title', topic.title)
     if (!title || !title.trim()) return
     try {
       const updated = await api.updateSyllabusTopic(token, detail.id, unit.id, topic.id, { title: title.trim() })
@@ -322,7 +324,7 @@ export default function AdminCourses() {
   }
 
   const deleteTopic = async (unit, topic) => {
-    if (!window.confirm(`Delete topic "${topic.title}"?`)) return
+    if (!await appConfirm(`Delete topic "${topic.title}"?`)) return
     try {
       const updated = await api.deleteSyllabusTopic(token, detail.id, unit.id, topic.id)
       setDetail(updated)
@@ -740,7 +742,7 @@ export default function AdminCourses() {
                               <button className="text-white/35 hover:text-white/80" title="Move up" onClick={() => reorderPreviewTopic(unitIdx, topicIdx, -1)}>↑</button>
                               <button className="text-white/35 hover:text-white/80" title="Move down" onClick={() => reorderPreviewTopic(unitIdx, topicIdx, 1)}>↓</button>
                               {importPreview.length > 1 && (
-                                <select
+                                <NativeSelect
                                   className="input py-1.5 text-xs w-auto"
                                   value={unitIdx}
                                   onChange={e => moveTopicToUnit(unitIdx, topicIdx, Number(e.target.value))}
@@ -749,7 +751,7 @@ export default function AdminCourses() {
                                   {importPreview.map((u2, i2) => (
                                     <option key={i2} value={i2}>Unit {u2.unit_no}</option>
                                   ))}
-                                </select>
+                                </NativeSelect>
                               )}
                               <button className="text-white/35 hover:text-rose-300" onClick={() => removePreviewTopic(unitIdx, topicIdx)}>×</button>
                             </div>

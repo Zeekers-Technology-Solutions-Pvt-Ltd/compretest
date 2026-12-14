@@ -43,7 +43,8 @@ export default function Register() {
     try {
       await api.register(form)
       toast('Account created! Check your email for a verification code.', 'success')
-      router.push(`/verify-email?email=${encodeURIComponent(form.email)}`)
+      sessionStorage.setItem('pending_verify_email', form.email)
+      router.push(`/verify-email?email=${encodeURIComponent(form.email)}&sent=1`)
     } catch (e) {
       setError(e.message)
     } finally {

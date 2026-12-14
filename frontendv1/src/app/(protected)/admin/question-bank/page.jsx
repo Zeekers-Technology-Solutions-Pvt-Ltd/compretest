@@ -25,6 +25,7 @@ import QuestionText, { MathText } from '../../../../components/QuestionText'
 import { api } from '../../../../api'
 import { usePlatformScope } from '../../../../components/PlatformScope'
 import EmojiIcon from '@/components/EmojiIcon'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
 
 const KEYS = ['A', 'B', 'C', 'D']
 
@@ -329,7 +330,7 @@ function QuestionBankModal({
 }
 
 // ============================================================
-// MPCASHEWS IMPORT MODAL
+// NEET TEST LIBRARY IMPORT MODAL
 // ============================================================
 // Two-step flow: preview (no-write, GET .../import/mpcashews/preview)
 // lets the admin see what a real import would do to their bank before
@@ -496,15 +497,19 @@ function MpcashewsImportModal({ token, toast, onClose, onImported }) {
   const importableCount = preview ? preview.to_create + preview.to_update : 0
 
   return (
-    <Modal title="NEET Questions " onClose={onClose} size="wide">
+    <Modal title="Import NEET Tests" onClose={onClose} size="wide">
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <p style={{ margin: 0, fontSize: '0.85rem', lineHeight: 1.5, color: 'var(--text3)' }}>
+          Bring ready-made NEET practice questions into your Question Bank. Search the NEET test library, preview
+          what will be added, then import. Optionally tag every imported question with a category.
+        </p>
         {/* SEARCH / TEST ID */}
         <div
           className="grid grid-cols-1 sm:grid-cols-3"
           style={{ gap: '0.75rem', alignItems: 'start' }}
         >
           <div className="input-group" style={{ position: 'relative' }}>
-            <label className="input-label">Search mpcashews tests</label>
+            <label className="input-label">Search NEET test library</label>
 
             {selectedTest ? (
               <div
@@ -617,7 +622,7 @@ function MpcashewsImportModal({ token, toast, onClose, onImported }) {
                     className="input"
                     value={testId}
                     onChange={e => setTestId(e.target.value)}
-                    placeholder="mpcashews test ID, e.g. 8784866"
+                    placeholder="Test ID, e.g. 8784866"
                     disabled={previewing || importing}
                     style={{ marginTop: '0.375rem' }}
                   />
@@ -638,12 +643,12 @@ function MpcashewsImportModal({ token, toast, onClose, onImported }) {
           </div>
 
           <div className="input-group">
-            <label className="input-label">Course ID override (optional)</label>
+            <label className="input-label">Course ID (optional)</label>
             <input
               className="input"
               value={courseId}
               onChange={e => setCourseId(e.target.value)}
-              placeholder="Defaults to server config"
+              placeholder="Uses the default course"
               disabled={previewing || importing}
             />
           </div>
@@ -1119,7 +1124,7 @@ export default function QuestionBank({ onBack }) {
 
   // DELETE QUESTION
   const deleteQuestion = async id => {
-    const confirmed = window.confirm(
+    const confirmed = await appConfirm(
       'Delete this question permanently? This will remove it from every quiz that uses it.'
     )
 
@@ -1168,7 +1173,7 @@ export default function QuestionBank({ onBack }) {
     const ids = [...selected]
     if (!ids.length) return
 
-    const confirmed = window.confirm(
+    const confirmed = await appConfirm(
       `Delete ${ids.length} question${ids.length === 1 ? '' : 's'} permanently? This will remove ${
         ids.length === 1 ? 'it' : 'them'
       } from every quiz that uses ${ids.length === 1 ? 'it' : 'them'}.`
@@ -1444,7 +1449,7 @@ export default function QuestionBank({ onBack }) {
           </button>
 
           <button className="btn btn-ghost" onClick={() => setShowMpcashewsImport(true)}>
-            ⇩ NEET
+            Import NEET tests
           </button>
 
           {selected.size > 0 && (

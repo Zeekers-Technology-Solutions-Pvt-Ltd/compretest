@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { Modal, Spinner, Loading } from './Shared'
 import EmojiIcon from '@/components/EmojiIcon'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
 
 // Admin CRUD for the org's Assessment Type list (CAT1, CAT2, OCR, MODEL,
 // TERMINAL, ...) -- see app/models/assessment_type.py /
@@ -51,7 +52,7 @@ export default function AssessmentTypeManagerModal({ token, toast, onClose, onCh
   }
 
   const renameType = async (t) => {
-    const name = window.prompt('Assessment type name', t.name)
+    const name = await appPrompt('Assessment type name', t.name)
     if (name === null || !name.trim() || name.trim().toUpperCase() === t.name) return
     setBusyId(t.id)
     try {
@@ -66,7 +67,7 @@ export default function AssessmentTypeManagerModal({ token, toast, onClose, onCh
   }
 
   const deleteType = async (t) => {
-    if (!window.confirm(`Delete assessment type "${t.name}"? Questions/batches already tagged with it keep their label.`)) return
+    if (!await appConfirm(`Delete assessment type "${t.name}"? Questions/batches already tagged with it keep their label.`)) return
     setBusyId(t.id)
     try {
       await api.deleteAssessmentType(token, t.id)

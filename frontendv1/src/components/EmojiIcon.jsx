@@ -51,7 +51,9 @@ const P = {
   calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   ban: '<circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 14.14 14.14"/>',
   briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  timer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 3h5"/>',
   zap: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/>',
   arrow: '<path d="M5 12h14M12 5l7 7-7 7"/>',
 }
 
@@ -65,7 +67,7 @@ const MAP = {
   '✉': 'mail', '✏': 'pencil', '✍': 'pencil', '🗑': 'trash', '⚙': 'sliders', '🔁': 'refresh',
   '🔄': 'refresh', '🔗': 'link', '🎥': 'video', '📤': 'upload', '💬': 'message', '🖼': 'image',
   '🔑': 'key', '🏷': 'tag', '✨': 'sparkles', '🧠': 'sparkles', '🤖': 'cpu', '💡': 'bulb',
-  '🗓': 'calendar', '🚫': 'ban', '💼': 'briefcase', '⚡': 'zap', '🚀': 'arrow', '💪': 'zap',
+  '🗓': 'calendar', '🚫': 'ban', '💼': 'briefcase', '⚡': 'zap', '🚀': 'arrow', 'ℹ': 'info', '🔔': 'alert', '🧾': 'fileText', '⏱': 'timer', '🕒': 'timer', '💪': 'zap',
 }
 
 export default function EmojiIcon({ value, size = '1em', className = '', style }) {

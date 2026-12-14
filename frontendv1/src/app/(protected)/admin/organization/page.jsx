@@ -12,6 +12,7 @@ import RichTextEditor from '../../../../components/RichTextEditor'
 import TourButton from '../../../../components/tutorial/TourButton'
 import { organizationTutorialSteps } from '../../../../components/tutorial/organizationTutorialSteps'
 import EmojiIcon from '@/components/EmojiIcon'
+import { appConfirm, appPrompt } from '@/components/AppDialog'
 
 // ── Org profile card ────────────────────────────────────────────────────────
 function OrgProfileCard({ org, token, toast, onSaved, onLogoChanged }) {
@@ -72,60 +73,51 @@ function OrgProfileCard({ org, token, toast, onSaved, onLogoChanged }) {
   }
 
   return (
-    <form onSubmit={submit} className="card fade-up flex flex-col gap-5 w-full">
-      <div>
-        <h2 className="font-head font-bold text-lg">Organization Profile</h2>
-        <p className="text-sm text-white/45 mt-1">Visible to every manager and student in your organization.</p>
-      </div>
-
-      <div>
-        <label className="input-label">Logo</label>
-        <div className="flex items-center gap-4">
-          <div
-            style={{
-              width: 64, height: 64, borderRadius: '16px', overflow: 'hidden', flexShrink: 0,
-              // Solid, theme-independent background — a logo (usually made
-              // for a light backdrop) needs to stay legible on every theme,
-              // not just fade into whatever near-transparent tint the
-              // surrounding page happens to be using.
-              background: '#ffffff', border: '1px solid rgba(15,23,42,0.12)',
-              boxShadow: '0 6px 16px rgba(0,0,0,0.18)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center', padding: org.logo_url ? 7 : 0,
-            }}
-          >
+    <form onSubmit={submit} className="org-profile fade-up">
+      <div className="profile-banner" aria-hidden="true" />
+      <div className="org-profile-body">
+        <div className="org-logo-row">
+          <div className="org-logo-box">
             {org.logo_url ? (
-              <img src={org.logo_url} alt="Organization logo" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+              <img src={org.logo_url} alt="Organization logo" />
             ) : (
-              <span className="font-head font-bold" style={{ color: 'rgba(15,23,42,0.35)' }}>{(org.name || '?').charAt(0).toUpperCase()}</span>
+              <span className="font-head font-bold text-2xl">{(org.name || '?').charAt(0).toUpperCase()}</span>
             )}
           </div>
-          <div className="flex gap-2">
-            <label className="btn btn-ghost btn-sm" style={{ cursor: uploadingLogo ? 'not-allowed' : 'pointer' }}>
-              {uploadingLogo ? <Spinner sm /> : (org.logo_url ? 'Replace' : 'Upload logo')}
-              <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={pickLogo} disabled={uploadingLogo} style={{ display: 'none' }} />
-            </label>
-            {org.logo_url && (
-              <button type="button" className="btn btn-ghost btn-sm" onClick={removeLogo} disabled={uploadingLogo}>
-                Remove
-              </button>
-            )}
+          <div className="org-logo-actions">
+            <div className="flex gap-2 flex-wrap">
+              <label className="btn btn-ghost btn-sm" style={{ cursor: uploadingLogo ? 'not-allowed' : 'pointer' }}>
+                {uploadingLogo ? <Spinner sm /> : (org.logo_url ? 'Replace logo' : 'Upload logo')}
+                <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={pickLogo} disabled={uploadingLogo} style={{ display: 'none' }} />
+              </label>
+              {org.logo_url && (
+                <button type="button" className="btn btn-ghost btn-sm" onClick={removeLogo} disabled={uploadingLogo}>
+                  Remove
+                </button>
+              )}
+            </div>
+            <span className="org-hint">JPEG, PNG, WEBP or GIF, up to 5MB. Shown in the sidebar for everyone in your organization.</span>
           </div>
         </div>
-        <p className="text-xs text-white/35 mt-1.5">JPEG, PNG, WEBP or GIF, up to 5MB. Shown in the sidebar for everyone in your organization.</p>
-      </div>
 
-      <div>
-        <label className="input-label">Name</label>
-        <input className="input" value={form.name} onChange={set('name')} placeholder="Organization name" />
-      </div>
-      <div>
-        <label className="input-label">Description</label>
-        <textarea className="input" rows={3} value={form.description} onChange={set('description')} placeholder="Optional description" />
-      </div>
-      <div className="flex justify-end">
-        <button type="submit" className="btn btn-primary" disabled={saving || !dirty}>
-          {saving ? <Spinner sm /> : 'Save Changes'}
-        </button>
+        <div className="qs-form-head">
+          <h2 className="qs-form-title">Organization Profile</h2>
+          <p className="qs-form-sub">Visible to every manager and student in your organization.</p>
+        </div>
+
+        <div className="input-group">
+          <label className="input-label">Name</label>
+          <input className="input" value={form.name} onChange={set('name')} placeholder="Organization name" />
+        </div>
+        <div className="input-group">
+          <label className="input-label">Description</label>
+          <textarea className="input" rows={3} value={form.description} onChange={set('description')} placeholder="Optional description" />
+        </div>
+        <div className="qs-form-actions" style={{ justifyContent: 'flex-end' }}>
+          <button type="submit" className="btn btn-primary" disabled={saving || !dirty}>
+            {saving ? <Spinner sm /> : 'Save Changes'}
+          </button>
+        </div>
       </div>
     </form>
   )
@@ -248,7 +240,7 @@ function OrgEmailSettingsCard({ token, toast }) {
   }
 
   const clearPassword = async () => {
-    if (!window.confirm("Clear the stored app password? Email will fall back to the platform's default sender until you set a new one.")) return
+    if (!await appConfirm("Clear the stored app password? Email will fall back to the platform's default sender until you set a new one.")) return
     setSaving(true)
     try {
       const updated = await api.updateOrgEmailSettings(token, { smtp_password: '' })
