@@ -1956,3 +1956,12 @@ body { overflow-x: clip; }
 @media (max-width: 480px) { .org-profile-body { padding: 0 1.1rem 1.1rem; } }
 .quiz-form-footer { --sheet-pad-x: 1.25rem; --sheet-pad-b: 1.25rem; }
 @media (min-width: 640px) { .quiz-form-footer { --sheet-pad-x: 1.5rem; --sheet-pad-b: 1.5rem; } }
+
+/* ── Question Bank: image panel in the add / edit dialog ── */
+.qb-images { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.qb-image-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.qb-image-preview { max-height: 120px; max-width: 220px; object-fit: contain; border-radius: 0.75rem; border: 1px solid var(--border); background: #fff; padding: 4px; }
+.qb-option-images { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.6rem; }
+.qb-option-image { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; padding: 0.6rem 0.75rem; border-radius: 0.9rem; background: var(--bg3); border: 1px solid var(--border); }
+.qb-option-image img { height: 36px; width: 36px; object-fit: contain; border-radius: 0.5rem; background: #fff; border: 1px solid var(--border); }
+.qb-option-key { width: 1.5rem; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.5rem; font-size: 0.72rem; font-weight: 700; color: var(--accent); background: var(--accent-dim); }

@@ -295,14 +295,63 @@ function QuestionBankModal({
   categories,
   onClose,
   onSaved,
+  onRefresh,
 }) {
+  const [current, setCurrent] = useState(editQ)
+  const [pendingFile, setPendingFile] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const optionKeys = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']
+
+  const applyResult = res => {
+    setCurrent(c => ({ ...c, ...res }))
+    onRefresh?.()
+  }
+
+  const uploadImage = async (file, optionIndex = null) => {
+    if (!file || !current?.id) return
+    setBusy(true)
+    try {
+      const res = optionIndex === null
+        ? await api.uploadQuestionImage(token, current.id, file)
+        : await api.uploadOptionImage(token, current.id, optionIndex, file)
+      applyResult(res)
+      toast('Image uploaded', 'success')
+    } catch (error) {
+      toast(error.message || 'Image upload failed', 'error')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const removeImage = async (optionIndex = null) => {
+    setBusy(true)
+    try {
+      const res = optionIndex === null
+        ? await api.removeQuestionImage(token, current.id)
+        : await api.removeOptionImage(token, current.id, optionIndex)
+      applyResult(res)
+      toast('Image removed', 'success')
+    } catch (error) {
+      toast(error.message || 'Could not remove image', 'error')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const submit = async payload => {
     try {
       if (editQ) {
         await api.updateQuestion(token, editQ.id, payload)
         toast('Question updated!', 'success')
       } else {
-        await api.addBankQuestion(token, payload)
+        const created = await api.addBankQuestion(token, payload)
+        if (pendingFile && created?.id) {
+          try {
+            await api.uploadQuestionImage(token, created.id, pendingFile)
+          } catch (error) {
+            toast(error.message || 'Question saved, but the image could not be uploaded', 'error')
+          }
+        }
         toast('Question created!', 'success')
       }
 
@@ -311,6 +360,8 @@ function QuestionBankModal({
       toast(error.message || 'Unable to save question', 'error')
     }
   }
+
+  const options = current?.options || []
 
   return (
     <Modal
@@ -325,6 +376,61 @@ function QuestionBankModal({
         toast={toast}
         categories={categories}
       />
+
+      <div className="qb-images">
+        <div className="qs-section-label"><span>Images</span><span className="qs-pill">Optional</span></div>
+        {editQ ? (
+          <>
+            <div className="qb-image-row">
+              {current?.image_url && <img src={current.image_url} alt="Question" className="qb-image-preview" />}
+              <div className="flex gap-2 flex-wrap">
+                <label className="btn btn-ghost btn-sm">
+                  {current?.image_url ? 'Replace question image' : 'Upload question image'}
+                  <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" style={{ display: 'none' }} disabled={busy}
+                    onChange={e => { uploadImage(e.target.files?.[0]); e.target.value = '' }} />
+                </label>
+                {current?.image_url && (
+                  <button type="button" className="btn btn-ghost btn-sm" disabled={busy} onClick={() => removeImage()}>Remove</button>
+                )}
+              </div>
+            </div>
+            {options.length > 0 && (
+              <div className="qb-option-images">
+                {options.map((_, index) => (
+                  <div key={index} className="qb-option-image">
+                    <span className="qb-option-key">{optionKeys[index] || index + 1}</span>
+                    {current?.option_images?.[index] && <img src={current.option_images[index]} alt={`Option ${optionKeys[index]}`} />}
+                    <label className="btn btn-ghost btn-sm">
+                      {current?.option_images?.[index] ? 'Replace' : 'Add image'}
+                      <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" style={{ display: 'none' }} disabled={busy}
+                        onChange={e => { uploadImage(e.target.files?.[0], index); e.target.value = '' }} />
+                    </label>
+                    {current?.option_images?.[index] && (
+                      <button type="button" className="btn btn-ghost btn-sm" disabled={busy} onClick={() => removeImage(index)}>Remove</button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+            <p className="qs-help">Image changes are saved straight away. JPEG, PNG, WEBP or GIF.</p>
+          </>
+        ) : (
+          <>
+            <div className="qb-image-row">
+              {pendingFile && <img src={URL.createObjectURL(pendingFile)} alt="Selected" className="qb-image-preview" />}
+              <div className="flex gap-2 flex-wrap">
+                <label className="btn btn-ghost btn-sm">
+                  {pendingFile ? 'Change question image' : 'Choose question image'}
+                  <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" style={{ display: 'none' }}
+                    onChange={e => { setPendingFile(e.target.files?.[0] || null); e.target.value = '' }} />
+                </label>
+                {pendingFile && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setPendingFile(null)}>Remove</button>}
+              </div>
+            </div>
+            <p className="qs-help">The image uploads when you save. To add images to individual options, save the question, then open it with Edit.</p>
+          </>
+        )}
+      </div>
     </Modal>
   )
 }
@@ -1359,15 +1465,7 @@ export default function QuestionBank({ onBack }) {
   return (
     <div className="page-wrap">
       {/* HEADER */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '1rem',
-          marginBottom: '1.5rem',
-          flexWrap: 'wrap',
-        }}
-      >
+      <div className="page-header fade-up">
         {onBack && (
           <button className="btn btn-ghost btn-sm" onClick={onBack}>
             ← Back
@@ -1375,24 +1473,12 @@ export default function QuestionBank({ onBack }) {
         )}
 
         <div>
-          <h1 className="page-title" style={{ marginBottom: 0 }}>
-            Question Bank
-          </h1>
-          <p className="page-sub" style={{ marginTop: '0.25rem' }}>
-            All questions created by you
-          </p>
+          <h1 className="page-title">Question Bank</h1>
+          <p className="page-sub">All questions created by you</p>
         </div>
 
         {/* ACTIONS */}
-        <div
-          style={{
-            marginLeft: 'auto',
-            display: 'flex',
-            gap: '0.75rem',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-          }}
-        >
+        <div className="page-header-actions">
           <TourButton steps={questionBankTutorialSteps} storageKey="cm_question_bank_tour_seen_v1" />
 
           <div
@@ -1448,9 +1534,12 @@ export default function QuestionBank({ onBack }) {
             + Add Question
           </button>
 
-          <button className="btn btn-ghost" onClick={() => setShowMpcashewsImport(true)}>
-            Import NEET tests
-          </button>
+          <a className="btn btn-ghost" href="/admin/ai-questions">Generate with AI</a>
+          {process.env.NEXT_PUBLIC_ENABLE_NEET_IMPORT === 'true' && (
+            <button className="btn btn-ghost" onClick={() => setShowMpcashewsImport(true)}>
+              Import NEET tests (experimental)
+            </button>
+          )}
 
           {selected.size > 0 && (
             <button
@@ -1889,6 +1978,7 @@ export default function QuestionBank({ onBack }) {
             setShowAdd(false)
             setEditQ(null)
           }}
+          onRefresh={loadQuestions}
           onSaved={() => {
             setShowAdd(false)
             setEditQ(null)
