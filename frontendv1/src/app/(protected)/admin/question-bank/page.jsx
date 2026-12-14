@@ -247,7 +247,7 @@ function QuestionSummary({ q }) {
           fontStyle: 'italic',
         }}
       >
-        Free-text response — graded manually.
+        Free-text response. Graded manually.
       </div>
     )
   }

@@ -123,7 +123,7 @@ function AttemptsModal({ quizId, quizTitle, token, onClose }) {
   }, [quizId])
 
   return (
-    <Modal title={`Attempts — ${quizTitle}`} onClose={onClose}>
+    <Modal title={`Attempts · ${quizTitle}`} onClose={onClose}>
       {loading ? <Loading /> : attempts.length === 0
         ? <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--text3)' }}>No attempts yet.</div>
         : <div className="table-wrap">
@@ -252,7 +252,7 @@ function QuestionSummary({ q }) {
   if (type === 'essay') {
     return (
       <div style={{ fontSize: '0.8rem', color: 'var(--text3)', fontStyle: 'italic' }}>
-        Free-text response — graded manually.
+        Free-text response. Graded manually.
       </div>
     )
   }
@@ -474,7 +474,7 @@ export function QuizDetail({ quiz, token, toast, onBack, onUpdated }) {
           <button className="btn btn-primary btn-sm" disabled={!selectedGroupId || assigning} onClick={assignGroup}>{assigning ? 'Assigning…' : 'Assign'}</button>
         </div>
         {assignments.length === 0
-          ? <div style={{ color: 'var(--text3)', fontSize: '0.8rem', marginTop: '0.75rem' }}>No group restriction — all signed-in users can access this quiz.</div>
+          ? <div style={{ color: 'var(--text3)', fontSize: '0.8rem', marginTop: '0.75rem' }}>No group restriction. All signed-in users can access this quiz.</div>
           : <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.75rem' }}>
               {assignments.map(a => {
                 const fullGroup = groups.find(g => g.id === a.group_id)
@@ -487,7 +487,7 @@ export function QuizDetail({ quiz, token, toast, onBack, onUpdated }) {
                     </span>
                     <span style={{ fontSize: '0.78rem', color: 'var(--text3)' }}>
                       {memberNames.length === 0
-                        ? 'No students in this group yet — assigning it grants no one access.'
+                        ? 'No students in this group yet. Assigning it grants no one access.'
                         : `${memberNames.length} student${memberNames.length === 1 ? '' : 's'}: ${memberNames.join(', ')}`}
                     </span>
                   </div>
@@ -512,7 +512,7 @@ export function QuizDetail({ quiz, token, toast, onBack, onUpdated }) {
       {questions.length === 0
         ? <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text3)' }}>
           <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}><EmojiIcon value="📝" /></div>
-          No questions yet — add the first one!
+          No questions yet. Add the first one!
         </div>
         : <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
           {questions.map((q, i) => (
@@ -565,7 +565,7 @@ export function QuizDetail({ quiz, token, toast, onBack, onUpdated }) {
                   <button className="btn btn-ghost btn-sm" disabled={i === 0} onClick={() => moveQuestion(i, i - 1)} aria-label="Move question up">↑</button>
                   <button className="btn btn-ghost btn-sm" disabled={i === questions.length - 1} onClick={() => moveQuestion(i, i + 1)} aria-label="Move question down">↓</button>
                   <button className="btn btn-ghost btn-sm" onClick={() => setEditQ(q)}>Edit</button>
-                  <button className="btn btn-ghost btn-sm" onClick={() => unlinkQ(q.id)} disabled={unlinking === q.id} title="Remove from this quiz only — keeps it in the bank">
+                  <button className="btn btn-ghost btn-sm" onClick={() => unlinkQ(q.id)} disabled={unlinking === q.id} title="Remove from this quiz only. Keeps it in the bank">
                     {unlinking === q.id ? <Spinner sm /> : 'Remove'}
                   </button>
                   <button className="btn btn-danger btn-sm" onClick={() => deleteQ(q.id)} disabled={deleting === q.id} title="Delete from the bank entirely" style={{ gridColumn: '1 / -1' }}>
@@ -1120,7 +1120,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
                 <div className="input-group">
 
                   <label className="input-label">
-                    Before You Begin — custom notes
+                    Before You Begin. Custom notes
                   </label>
 
                   <textarea
@@ -1385,7 +1385,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
                   {form.audience === 'public_catalog' && (
                     <div className="rounded-xl border border-[var(--border)] bg-[var(--bg3)] p-3 space-y-3">
                       <p className="text-xs font-medium text-[var(--text2)]">
-                        Listed publicly on /exams once this quiz is Ready — no group or student roster applies.
+                        Listed publicly on /exams once this quiz is Ready. No group or student roster applies.
                       </p>
                       <Select
                         label="Exam"
@@ -1397,11 +1397,11 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
                       <Select
                         label="Subject"
                         value={form.exam_subject_id}
-                        placeholder={form.exam_id ? 'Whole exam — no single subject' : 'Pick an exam first'}
+                        placeholder={form.exam_id ? 'Whole exam. No single subject' : 'Pick an exam first'}
                         disabled={!form.exam_id}
                         onChange={value => setForm(prev => ({ ...prev, exam_subject_id: value }))}
                         options={[
-                          { value: '', label: 'Whole exam — no single subject' },
+                          { value: '', label: 'Whole exam. No single subject' },
                           ...(examDetail?.subjects || []).map(s => ({ value: s.id, label: s.name })),
                         ]}
                       />
@@ -1419,7 +1419,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
                           type="number"
                           value={form.year}
                           onChange={f('year')}
-                          placeholder="e.g. 2025 — used by the previous-years filter"
+                          placeholder="e.g. 2025. Used by the previous-years filter"
                         />
                       </div>
                     </div>
@@ -1447,10 +1447,10 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
                         <Select
                           label="Subject (optional)"
                           value={form.exam_subject_id}
-                          placeholder="Whole exam — no single subject"
+                          placeholder="Whole exam. No single subject"
                           onChange={value => setForm(prev => ({ ...prev, exam_subject_id: value }))}
                           options={[
-                            { value: '', label: 'Whole exam — no single subject' },
+                            { value: '', label: 'Whole exam. No single subject' },
                             ...(examDetail?.subjects || []).map(s => ({ value: s.id, label: s.name })),
                           ]}
                         />
@@ -1932,7 +1932,7 @@ function QuizFormModal({ editQuiz, token, toast, onClose, onSaved, subjects, onA
 
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 mb-4">
                 {[
-                  { value: 'easy', label: 'Easy', desc: 'Minimal friction — no camera, no fullscreen. Tab switches are just logged.' },
+                  { value: 'easy', label: 'Easy', desc: 'Minimal friction. No camera, no fullscreen. Tab switches are just logged.' },
                   { value: 'strict', label: 'Strict', desc: 'Camera + fullscreen required, low tolerance, all detections on.' },
                   { value: 'manual', label: 'Manual', desc: 'Set every check below yourself.' },
                 ].map(opt => (
@@ -2471,7 +2471,7 @@ function PublicLinkModal({ quiz, token, toast, onClose, onUpdated }) {
   const link = slug ? `${FRONTEND_BASE}public/${slug}` : ''
 
   return (
-    <Modal title={`Public Link — ${quiz.title}`} onClose={onClose}>
+    <Modal title={`Public Link · ${quiz.title}`} onClose={onClose}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <p style={{ fontSize: '0.85rem', color: 'var(--text3)' }}>
           Anyone with this link can take the quiz without an account. They'll enter their name (and
@@ -2576,7 +2576,7 @@ function SendLinkModal({ quiz, token, toast, onClose }) {
   }
 
   return (
-    <Modal title={`Send Test Link — ${quiz.title}`} onClose={onClose} size="large">
+    <Modal title={`Send Test Link · ${quiz.title}`} onClose={onClose} size="large">
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <p style={{ fontSize: '0.85rem', color: 'var(--text3)' }}>
           Emails a direct link to take this quiz to whichever students you select below, right now.
@@ -2783,7 +2783,7 @@ export default function AdminQuizzes() {
         </div>
       </div>
 
-      <div className="flex gap-2 fade-up-1" data-tutorial-id="quizzes-filters" style={{ marginBottom: '1.5rem', flexWrap: 'wrap' }}>
+      <div className="filters-grid fade-up-1" data-tutorial-id="quizzes-filters" style={{ marginBottom: '1.5rem' }}>
         <Select label="Subject" value={filterSubject} onChange={setFilterSubject} className="min-w-[150px]" options={['All', ...subjects].map(value => ({ value, label: value }))} />
         <Select label="Difficulty" value={filterDiff} onChange={setFilterDiff} className="min-w-[145px]" options={['All', ...DIFFS].map(value => ({ value, label: value === 'All' ? value : value[0].toUpperCase() + value.slice(1) }))} />
         <Select label="Type" value={filterType} onChange={setFilterType} className="min-w-[135px]" options={['All', ...QUIZ_TYPES].map(value => ({ value, label: value === 'All' ? value : value[0].toUpperCase() + value.slice(1) }))} />
@@ -2889,7 +2889,7 @@ export default function AdminQuizzes() {
           {pageCount > 1 && (
             <div className="flex items-center justify-between gap-3 flex-wrap" style={{ padding: '0.875rem 1rem', borderTop: '1px solid var(--border)' }}>
               <span style={{ fontSize: '0.78rem', color: 'var(--text3)' }}>
-                Page {page} of {pageCount} — showing {pageQuizzes.length} of {quizzes.length}
+                Page {page} of {pageCount}. Showing {pageQuizzes.length} of {quizzes.length}
               </span>
               <div className="flex items-center gap-1.5">
                 <button className="btn btn-ghost btn-sm" onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}>← Prev</button>

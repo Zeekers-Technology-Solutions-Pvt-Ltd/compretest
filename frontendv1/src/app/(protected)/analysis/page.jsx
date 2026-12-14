@@ -173,7 +173,7 @@ export default function StudentAnalysis() {
     <div className="page-wrap">
       <div className="page-header fade-up">
         <h1 className="page-title">My Analysis</h1>
-        <p className="page-sub">A complete look across every test you&apos;ve taken — subjects, topics, question types, and where to focus next.</p>
+        <p className="page-sub">A complete look across every test you&apos;ve taken. Subjects, topics, question types, and where to focus next.</p>
       </div>
 
       {!has_data ? (

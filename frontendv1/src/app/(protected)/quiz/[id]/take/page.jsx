@@ -421,7 +421,7 @@ export default function TakeQuiz() {
 
       toast(
         err.message ||
-          'Time is up — your test was submitted automatically.',
+          'Time is up. Your test was submitted automatically.',
         'info'
       )
 
@@ -889,7 +889,7 @@ export default function TakeQuiz() {
                 if (!detectorErrorNotifiedRef.current) {
                   detectorErrorNotifiedRef.current = true
                   toast(
-                    'Camera detection is temporarily unavailable — retrying automatically.',
+                    'Camera detection is temporarily unavailable. Retrying automatically.',
                     'info'
                   )
                 }

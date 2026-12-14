@@ -170,7 +170,7 @@ export default function AdminMonitor() {
 
     ws.onclose = () => {
       setConnected(false)
-      setStatusMsg('Disconnected — reconnecting in 3 s…')
+      setStatusMsg('Disconnected. Reconnecting in 3 s…')
       reconnectRef.current = setTimeout(connect, 3000)
     }
 

@@ -26,7 +26,7 @@ export const studentTutorialSteps = [
   {
     id: 'dashboard',
     title: 'Your Dashboard',
-    body: "This is your home base — a quick overview of your recent activity and results.",
+    body: "This is your home base. A quick overview of your recent activity and results.",
     placement: 'bottom',
     skipIfMissing: true,
   },
@@ -40,7 +40,7 @@ export const studentTutorialSteps = [
   {
     id: 'join-live-quiz',
     title: 'Join a Live Quiz',
-    body: 'Joining a live quiz is easy — enter the code, tap a shared link, or scan a QR code.',
+    body: 'Joining a live quiz is easy. Enter the code, tap a shared link, or scan a QR code.',
     placement: 'bottom',
     skipIfMissing: true,
   },
@@ -68,7 +68,7 @@ export const studentTutorialSteps = [
   {
     id: 'profile',
     title: 'Account & Profile',
-    body: 'Update your name or photo, change your password, and switch the app theme — all from here.',
+    body: 'Update your name or photo, change your password, and switch the app theme. All from here.',
     placement: 'right',
     skipIfMissing: true,
   },

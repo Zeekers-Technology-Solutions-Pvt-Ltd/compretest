@@ -84,7 +84,7 @@ function OnboardOrgModal({ token, toast, onClose, onCreated }) {
         <div className="question-editor-section">
           <div className="question-editor-section-title">
             <span>First Organization Admin</span>
-            <small>Created together with the org — they add their own managers and students afterwards</small>
+            <small>Created together with the org. They add their own managers and students afterwards</small>
           </div>
           <div className="question-editor-grid question-editor-grid-2">
             <div>
@@ -105,7 +105,7 @@ function OnboardOrgModal({ token, toast, onClose, onCreated }) {
             </div>
           </div>
           <p className="text-xs text-white/35 mt-2">
-            Share these credentials with the organization — there is no invite email for this first account.
+            Share these credentials with the organization. There is no invite email for this first account.
           </p>
         </div>
 
@@ -164,8 +164,8 @@ export default function PlatformOrganizations() {
   const toggleStatus = async (org) => {
     const suspending = org.status !== 'suspended'
     if (suspending && !window.confirm(
-      `Suspend ${org.name}? Every admin, manager, and student in it is blocked from logging in — ` +
-      `and signed out on their next request — until you reactivate it. No data is deleted.`
+      `Suspend ${org.name}? Every admin, manager, and student in it is blocked from logging in. ` +
+      `and signed out on their next request. Until you reactivate it. No data is deleted.`
     )) return
 
     setBusyId(org.id)

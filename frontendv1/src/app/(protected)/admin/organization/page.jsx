@@ -268,7 +268,7 @@ function OrgEmailSettingsCard({ token, toast }) {
     setTestResult(null)
     try {
       await api.testOrgEmailSettings(token, testEmail.trim())
-      toast('Test email sent — check the inbox', 'success')
+      toast('Test email sent. Check the inbox', 'success')
       setTestResult('ok')
     } catch (err) {
       toast(err.message, 'error')
@@ -316,7 +316,7 @@ function OrgEmailSettingsCard({ token, toast }) {
         <div className="question-editor-section">
           <div className="question-editor-section-title">
             <span className="inline-flex items-center gap-1.5"><LockIcon /> Authentication</span>
-            <small>Login credentials for that mailbox — the password is encrypted at rest and never shown again</small>
+            <small>Login credentials for that mailbox. The password is encrypted at rest and never shown again</small>
           </div>
           <div className="question-editor-grid question-editor-grid-2">
             <div>
@@ -329,7 +329,7 @@ function OrgEmailSettingsCard({ token, toast }) {
                 className="input"
                 value={form.smtp_password}
                 onChange={set('smtp_password')}
-                placeholder={settings?.password_set ? '•••••••• set — leave blank to keep' : 'App password'}
+                placeholder={settings?.password_set ? '•••••••• set. Leave blank to keep' : 'App password'}
               />
             </div>
           </div>
@@ -548,7 +548,7 @@ function EmailTemplateEditor({ token, toast, tpl, onSaved }) {
       // Sends whatever is currently SAVED (not these unsaved edits) --
       // save first if you want the test to reflect in-progress changes.
       await api.testEmailTemplate(token, tpl.template_key, testEmail.trim())
-      toast('Test email sent — check the inbox', 'success')
+      toast('Test email sent. Check the inbox', 'success')
       setTestResult('ok')
     } catch (err) {
       toast(err.message, 'error')
@@ -631,7 +631,7 @@ function EmailTemplateEditor({ token, toast, tpl, onSaved }) {
                     onMouseDown={e => { e.preventDefault(); insertPlaceholder(`{${v}}`) }}
                     className="tag"
                     style={{ cursor: 'grab' }}
-                    title={`Drag into the email below, or click to insert at your cursor — {${v}}`}
+                    title={`Drag into the email below, or click to insert at your cursor · {${v}}`}
                   >
                     {placeholderLabel(v)}
                   </button>
@@ -639,7 +639,7 @@ function EmailTemplateEditor({ token, toast, tpl, onSaved }) {
               </div>
             )}
             <p className="text-xs text-white/35 mb-2">
-              Drag a placeholder into the email, or click one to drop it in at your cursor — it's swapped for the real value when the email is sent.
+              Drag a placeholder into the email, or click one to drop it in at your cursor. It's swapped for the real value when the email is sent.
             </p>
 
             <div ref={rteContainerRef}>

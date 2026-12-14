@@ -91,11 +91,11 @@ export default function AdminGroups() {
   const toggleOpen = async (group) => {
     const makeOpen = !group.is_open
     if (makeOpen && !window.confirm(
-      `Make "${group.name}" an open group? Every signed-in user — including self-registered accounts — will see it on their Groups page and can join it themselves.`
+      `Make "${group.name}" an open group? Every signed-in user. Including self-registered accounts. Will see it on their Groups page and can join it themselves.`
     )) return
     try {
       await api.updateGroup(token, group.id, { is_open: makeOpen })
-      toast(makeOpen ? 'Group is now open — anyone can join' : 'Group is now private', 'success')
+      toast(makeOpen ? 'Group is now open. Anyone can join' : 'Group is now private', 'success')
       load()
     } catch (e) {
       toast(e.message, 'error')
@@ -162,7 +162,7 @@ export default function AdminGroups() {
         delete next[group.id]
         return next
       })
-      toast('Invite link regenerated — the old link no longer works', 'success')
+      toast('Invite link regenerated. The old link no longer works', 'success')
     } catch (e) {
       toast(e.message, 'error')
     }
@@ -253,7 +253,7 @@ export default function AdminGroups() {
               <span>
                 <span className="text-white/85 font-medium">Open group</span>
                 <span className="block text-xs text-white/40 mt-0.5">
-                  Anyone signed in — including self-registered users — can find and join it themselves (e.g. NEET2026).
+                  Anyone signed in. Including self-registered users. Can find and join it themselves (e.g. NEET2026).
                 </span>
               </span>
             </label>

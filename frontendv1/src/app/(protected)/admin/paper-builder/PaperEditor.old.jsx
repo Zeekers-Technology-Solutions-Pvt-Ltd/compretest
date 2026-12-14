@@ -385,7 +385,7 @@ export default function PaperEditor({ token, toast, batchId, onClose, exportButt
           <div className="text-xs text-white/45 mt-2.5 mb-2">
             {s.questions.length} question{s.questions.length === 1 ? '' : 's'} generated
             {s.choice === 'either_or' && s.questions.length > 1
-              ? ` — students answer ${answerable(s)} (one from each OR pair, e.g. ${labelFor(s, si, 0)} OR ${labelFor(s, si, 1)})`
+              ? `. Students answer ${answerable(s)} (one from each OR pair, e.g. ${labelFor(s, si, 0)} OR ${labelFor(s, si, 1)})`
               : ''}
             {' '}· {answerable(s) * (Number(s.marks) || 0)} marks
           </div>
@@ -393,7 +393,7 @@ export default function PaperEditor({ token, toast, batchId, onClose, exportButt
           <div className="flex flex-col gap-2">
             {s.questions.length === 0 && (
               <div className="text-sm text-white/40" style={{ padding: '1rem', border: '1px dashed var(--border)', borderRadius: 10, textAlign: 'center' }}>
-                No questions here yet — drag one in, or add a new question.
+                No questions here yet. Drag one in, or add a new question.
               </div>
             )}
             {s.questions.map((q, qi) => (
@@ -437,7 +437,7 @@ export default function PaperEditor({ token, toast, batchId, onClose, exportButt
           onDrop={e => { e.preventDefault(); if (dragId != null) { moveQuestion(dragId, POOL, null); setDragId(null) } }}
         >
           <div style={{ fontSize: '0.72rem', color: 'var(--text3)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem' }}>
-            Unassigned — {doc.pool.length} question{doc.pool.length === 1 ? '' : 's'} (not printed). Move them into a section or delete them.
+            Unassigned · {doc.pool.length} question{doc.pool.length === 1 ? '' : 's'} (not printed). Move them into a section or delete them.
           </div>
           <div className="flex flex-col gap-2">
             {doc.pool.map((q, qi) => (

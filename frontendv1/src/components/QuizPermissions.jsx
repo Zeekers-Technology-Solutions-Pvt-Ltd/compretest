@@ -489,7 +489,7 @@ export default function QuizPermissions({
           <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
 
             {/* ═══════════════════════════════════════════════════════
-                LEFT — PERMISSIONS
+                LEFT · PERMISSIONS
             ═══════════════════════════════════════════════════════ */}
 
             <section className="border-b border-white/10 p-2 sm:p-8 lg:border-b-0 lg:border-r">
@@ -548,10 +548,10 @@ export default function QuizPermissions({
                     (fsStatus === 'ok'
                       ? (fullscreenSupported
                           ? 'Fullscreen is active.'
-                          : 'Not supported on this device — continuing without it.')
+                          : 'Not supported on this device. Continuing without it.')
                       : (requireFullscreen
                           ? 'Required to prevent switching windows.'
-                          : 'Optional for this test — turn it on if you\'d like fewer distractions.'))
+                          : 'Optional for this test. Turn it on if you\'d like fewer distractions.'))
                   }
                 />
 
@@ -700,7 +700,7 @@ export default function QuizPermissions({
             </section>
 
             {/* ═══════════════════════════════════════════════════════
-                RIGHT — CAMERA / START
+                RIGHT · CAMERA / START
             ═══════════════════════════════════════════════════════ */}
 
             <section className="p-2 sm:p-8">

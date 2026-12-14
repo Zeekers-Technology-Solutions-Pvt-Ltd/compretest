@@ -105,7 +105,7 @@ function AnswerSummary({ q }) {
   }
 
   if (type === 'essay') {
-    return <div style={{ fontSize: '0.8rem', color: 'var(--text3)', fontStyle: 'italic' }}>Free-text response — graded manually.</div>
+    return <div style={{ fontSize: '0.8rem', color: 'var(--text3)', fontStyle: 'italic' }}>Free-text response. Graded manually.</div>
   }
 
   if (type === 'matching') {
@@ -286,7 +286,7 @@ function PublishBatchModal({ batch, token, toast, onClose, onPublished }) {
         </div>
 
         <p style={{ fontSize: '0.78rem', color: 'var(--text3)' }}>
-          Only this batch's already-approved questions are included — any drafts still awaiting
+          Only this batch's already-approved questions are included. Any drafts still awaiting
           review are left out. The quiz is created as a draft; duration, passing percentage, and
           audience can be configured afterwards from Quizzes.
         </p>
@@ -969,7 +969,7 @@ export default function AdminAiQuestions() {
             generating ? (
               <div className="card" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text3)' }}>
                 <Spinner /> 
-                <div style={{ marginTop: '0.75rem' }}>Generating questions live — they'll appear here one by one…</div>
+                <div style={{ marginTop: '0.75rem' }}>Generating questions live. They'll appear here one by one…</div>
               </div>
             ) : (
               <EmptyState icon="🗂️" title="No questions in this batch" />

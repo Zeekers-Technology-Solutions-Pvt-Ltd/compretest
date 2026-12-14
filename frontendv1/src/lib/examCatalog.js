@@ -29,8 +29,8 @@ async function catalogFetch(path) {
 }
 
 export const EXAM_CATEGORIES = [
-  { slug: 'education', label: 'Education Entrance Exams', blurb: 'College & university entrance tests — JEE, NEET, CUET, GATE and more.' },
-  { slug: 'government', label: 'Government Recruitment Exams', blurb: 'Central & state government job exams — TNPSC, UPSC, SSC, IBPS and more.' },
+  { slug: 'education', label: 'Education Entrance Exams', blurb: 'College & university entrance tests · JEE, NEET, CUET, GATE and more.' },
+  { slug: 'government', label: 'Government Recruitment Exams', blurb: 'Central & state government job exams · TNPSC, UPSC, SSC, IBPS and more.' },
 ]
 
 // GET /exams — every active exam, summary shape. Used by the /exams

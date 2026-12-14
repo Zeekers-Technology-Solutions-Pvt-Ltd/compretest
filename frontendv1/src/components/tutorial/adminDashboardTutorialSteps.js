@@ -10,13 +10,13 @@ export const adminDashboardTutorialSteps = [
   {
     id: 'dashboard-stats',
     title: 'Platform Stats',
-    body: 'Live counts across your organization — users, quizzes, active test-takers, attempts, and essay answers waiting to be graded. Refreshes automatically every 20 seconds.',
+    body: 'Live counts across your organization. Users, quizzes, active test-takers, attempts, and essay answers waiting to be graded. Refreshes automatically every 20 seconds.',
     placement: 'bottom',
   },
   {
     id: 'dashboard-quick-actions',
     title: 'Quick Actions',
-    body: 'Jump straight to the pages you use most — Manage Quizzes, the Grading Queue, Users, or the Live Monitor.',
+    body: 'Jump straight to the pages you use most · Manage Quizzes, the Grading Queue, Users, or the Live Monitor.',
     placement: 'right',
   },
   {

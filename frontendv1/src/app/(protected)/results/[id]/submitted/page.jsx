@@ -80,7 +80,7 @@ export default function SubmissionAck() {
           </p>
         ) : (
           <p className="text-white/40 text-sm mt-4">
-            Results for this test aren't shown immediately — check back with your instructor.
+            Results for this test aren't shown immediately. Check back with your instructor.
           </p>
         )}
 

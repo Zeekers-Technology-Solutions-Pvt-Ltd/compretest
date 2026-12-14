@@ -136,7 +136,7 @@ export default function Results() {
         limit={50}
         onLoaded={setAiCount}
         title="AI Practice timed quizzes"
-        subtitle="Timed quizzes you took from AI Practice — score, time and a full review of each."
+        subtitle="Timed quizzes you took from AI Practice. Score, time and a full review of each."
       />
     </div>
   )

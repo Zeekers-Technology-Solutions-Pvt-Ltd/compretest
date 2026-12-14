@@ -117,7 +117,7 @@ function GradeAttempt({ attemptId, token, toast, onBack, onGraded }) {
         return next
       })
       setAiReasoning(prev => ({ ...prev, ...reasoningById }))
-      toast(`AI suggested scores for ${response.items.length} question${response.items.length === 1 ? '' : 's'} — review before saving`, 'success')
+      toast(`AI suggested scores for ${response.items.length} question${response.items.length === 1 ? '' : 's'}. Review before saving`, 'success')
     } catch (e) {
       toast(e.message || 'AI grading failed', 'error')
     } finally {
@@ -271,9 +271,9 @@ function GradeAttempt({ attemptId, token, toast, onBack, onGraded }) {
                 value={leniency}
                 onChange={e => setLeniency(e.target.value)}
               >
-                <option value="liberal">Liberal — generous partial credit</option>
-                <option value="strict">Strict — normal exam rigor</option>
-                <option value="hard">Hard — very strict, precise answers only</option>
+                <option value="liberal">Liberal. Generous partial credit</option>
+                <option value="strict">Strict. Normal exam rigor</option>
+                <option value="hard">Hard. Very strict, precise answers only</option>
               </select>
             </div>
             <button className="btn btn-primary w-full" onClick={runAiGrade} disabled={aiGrading || summary?.editable === 0}>

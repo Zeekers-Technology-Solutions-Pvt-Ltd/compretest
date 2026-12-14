@@ -17,7 +17,7 @@ export const questionSetsTutorialSteps = [
   {
     id: 'qs-batch-tabs',
     title: 'Batches',
-    body: 'Each time you generate, the new sets are grouped into their own batch here — switch between batches to review older runs.',
+    body: 'Each time you generate, the new sets are grouped into their own batch here. Switch between batches to review older runs.',
     placement: 'bottom',
     skipIfMissing: true,
   },
@@ -30,7 +30,7 @@ export const questionSetsTutorialSteps = [
   {
     id: 'qs-set-actions',
     title: 'Publish as a Quiz',
-    body: "Happy with a set? Publish it straight into a draft quiz — you'll set the schedule, duration, and audience afterwards from Manage Quizzes.",
+    body: "Happy with a set? Publish it straight into a draft quiz. You'll set the schedule, duration, and audience afterwards from Manage Quizzes.",
     placement: 'left',
     skipIfMissing: true,
   },

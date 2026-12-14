@@ -134,7 +134,7 @@ export function PreStartCountdown({ startAt, onStart }) {
         <div className="text-4xl mb-3">⏳</div>
         <h2 className="font-head font-bold text-xl text-white/90 mb-2">Get ready…</h2>
         <p className="text-sm text-white/45 mb-7">
-          You're all set. The test will begin automatically the moment the clock hits zero — stay in fullscreen.
+          You're all set. The test will begin automatically the moment the clock hits zero. Stay in fullscreen.
         </p>
         <div className="font-head font-extrabold text-6xl text-accent-300" style={{ fontVariantNumeric: 'tabular-nums' }}>
           {remaining}
@@ -215,7 +215,7 @@ export function MultiMonitorGate({ onReady }) {
           disconnect or disable any additional screens, then try again.
         </p>
         <button className="btn btn-primary w-full" onClick={check}>
-          I've disconnected it — Recheck
+          I've disconnected it · Recheck
         </button>
         <p className="text-xs text-white/30 mt-4">Checking automatically every couple seconds…</p>
       </div>

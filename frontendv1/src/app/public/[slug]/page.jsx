@@ -554,7 +554,7 @@ export default function PublicTakeQuiz() {
               detectorErrorRef.current = true
               if (!detectorErrorNotifiedRef.current) {
                 detectorErrorNotifiedRef.current = true
-                toast('Camera detection is temporarily unavailable — retrying automatically.', 'info')
+                toast('Camera detection is temporarily unavailable. Retrying automatically.', 'info')
               }
               clearTimeout(detectorRetryTimeoutRef.current)
               detectorRetryTimeoutRef.current = setTimeout(() => {

@@ -63,7 +63,7 @@ function NewExamModal({ token, toast, onClose, onCreated }) {
           {effectiveSlug && (
             user?.role === 'super_admin'
               ? <p className="text-xs text-white/35 mt-1.5">Public URL: <b>/exams/{effectiveSlug}</b></p>
-              : <p className="text-xs text-white/35 mt-1.5">Private to your organization — not shown on the public catalog</p>
+              : <p className="text-xs text-white/35 mt-1.5">Private to your organization. Not shown on the public catalog</p>
           )}
         </div>
         <div>
@@ -170,7 +170,7 @@ function SubjectsSection({ token, toast, exam, onExamUpdated }) {
 
       <div className="flex flex-col gap-2 mb-3">
         {subjects.length === 0 && (
-          <p className="text-sm text-white/35">No subjects yet — add the exam's sections below.</p>
+          <p className="text-sm text-white/35">No subjects yet. Add the exam's sections below.</p>
         )}
         {subjects.map(s => (
           editingId === s.id ? (
@@ -268,7 +268,7 @@ function ExamQuizzesSection({ token, toast, exam }) {
     <div className="question-editor-section">
       <div className="question-editor-section-title">
         <span>Practice tests</span>
-        <small>Quizzes published to this exam — live on /exams/{exam.slug} once they're Ready</small>
+        <small>Quizzes published to this exam. Live on /exams/{exam.slug} once they're Ready</small>
       </div>
 
       {loading ? (
@@ -384,7 +384,7 @@ function ExamEditor({ token, toast, exam, onExamUpdated, onDeleted }) {
   const remove = async () => {
     if (!window.confirm(
       `Delete ${exam.name} and its subjects? It disappears from the public catalog. ` +
-      `Quizzes tagged to it are kept — they just lose the tag.`
+      `Quizzes tagged to it are kept. They just lose the tag.`
     )) return
     setDeleting(true)
     try {
@@ -402,7 +402,7 @@ function ExamEditor({ token, toast, exam, onExamUpdated, onDeleted }) {
     <div className="card fade-up flex flex-col gap-5">
       {!canEdit && (
         <div className="p-3 rounded-xl text-sm text-white/60 border-l-[3px] border-amber-400" style={{ background: 'rgba(251,191,36,0.06)' }}>
-          Shared platform exam — read only. Create your own exam to customise it for your organization.
+          Shared platform exam. Read only. Create your own exam to customise it for your organization.
         </div>
       )}
       <fieldset disabled={!canEdit} className="flex flex-col gap-5" style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>

@@ -32,14 +32,14 @@ export const questionBankTutorialSteps = [
   {
     id: 'qb-list',
     title: 'Your Question Bank',
-    body: 'Every question you create or import lives here, reusable across any quiz — see the full answer key, tags, and explanation at a glance.',
+    body: 'Every question you create or import lives here, reusable across any quiz. See the full answer key, tags, and explanation at a glance.',
     placement: 'top',
     skipIfMissing: true,
   },
   {
     id: 'qb-row-actions',
     title: 'Edit or Delete',
-    body: 'Edit a question in place, or delete it — deleting removes it from every quiz that currently uses it.',
+    body: 'Edit a question in place, or delete it. Deleting removes it from every quiz that currently uses it.',
     placement: 'left',
     skipIfMissing: true,
   },

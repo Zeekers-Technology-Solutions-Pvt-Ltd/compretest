@@ -426,7 +426,7 @@ export default function AdminResults() {
     return (
       <div className="page-wrap">
         {/* Sticky so it stays reachable while scrolling through a long
-            question list — offset below the fixed mobile header (h-14) on
+            question list. Offset below the fixed mobile header (h-14) on
             small screens, just below the page's own top padding on desktop. */}
         <button className="btn btn-ghost btn-sm mb-4 sticky top-16 md:top-4 z-30 backdrop-blur-md shadow-lg" onClick={() => setDetail(null)}>← Back</button>
         <div className="card">
@@ -440,7 +440,7 @@ export default function AdminResults() {
           <div className="grid gap-4">
             {(detail.questions || []).length === 0 ? (
               <div className="glass-panel p-4 text-sm text-white/45">
-                This attempt has no questions recorded — the quiz's question bank/pool was likely empty when it was taken.
+                This attempt has no questions recorded. The quiz's question bank/pool was likely empty when it was taken.
               </div>
             ) : detail.questions.map((question, idx) => {
               const seconds = detail.question_times?.[String(question.id)]
@@ -588,7 +588,7 @@ export default function AdminResults() {
         <Modal title={`Send result email${selected.size > 1 ? ` to ${selected.size} students` : ''}`} onClose={() => !sending && setEmailModalOpen(false)} size="large">
           <div className="grid gap-4">
             <p className="text-xs text-white/40">
-              Placeholders are filled in per student when sent: {'{{name}}'}, {'{{quiz}}'}, {'{{score}}'}, {'{{max_points}}'}, {'{{percentage}}'}, {'{{passing_percentage}}'}, {'{{status}}'}. Edit the text below before sending — this is exactly what each recipient will get.
+              Placeholders are filled in per student when sent: {'{{name}}'}, {'{{quiz}}'}, {'{{score}}'}, {'{{max_points}}'}, {'{{percentage}}'}, {'{{passing_percentage}}'}, {'{{status}}'}. Edit the text below before sending. This is exactly what each recipient will get.
             </p>
             <div>
               <label className="input-label">Subject</label>

@@ -27,7 +27,7 @@ export const courseManagementTutorialSteps = [
   {
     id: 'course-mgmt-list',
     title: 'Manage Multiple Courses',
-    body: 'Every course you create shows up here. Click any course to select it and edit its details on the right — you can manage as many courses as you like this way.',
+    body: 'Every course you create shows up here. Click any course to select it and edit its details on the right. You can manage as many courses as you like this way.',
     placement: 'right',
   },
   {
@@ -47,7 +47,7 @@ export const courseManagementTutorialSteps = [
   {
     id: 'course-mgmt-syllabus-import',
     title: 'Import / Parse Syllabus',
-    body: 'Paste your full syllabus text and this will automatically detect units and topics for you — optionally using AI to refine the extraction. Nothing saves until you review the preview.',
+    body: 'Paste your full syllabus text and this will automatically detect units and topics for you. Optionally using AI to refine the extraction. Nothing saves until you review the preview.',
     placement: 'left',
     skipIfMissing: true,
   },

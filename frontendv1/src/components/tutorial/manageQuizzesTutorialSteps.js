@@ -15,7 +15,7 @@ export const manageQuizzesListTutorialSteps = [
   {
     id: 'quizzes-new-btn',
     title: 'Create a Quiz',
-    body: 'Start a new quiz here. You will set its title, subject, schedule, question behaviour, proctoring and scoring rules in a tabbed form — you can add questions afterwards.',
+    body: 'Start a new quiz here. You will set its title, subject, schedule, question behaviour, proctoring and scoring rules in a tabbed form. You can add questions afterwards.',
     placement: 'bottom',
   },
   {
@@ -39,7 +39,7 @@ export const manageQuizzesDetailTutorialSteps = [
   {
     id: 'quiz-detail-add-question',
     title: 'Add a Question',
-    body: 'Build a question from scratch here — multiple choice, multiple select, true/false, short answer, essay, or matching.',
+    body: 'Build a question from scratch here. Multiple choice, multiple select, true/false, short answer, essay, or matching.',
     placement: 'left',
   },
   {
@@ -51,7 +51,7 @@ export const manageQuizzesDetailTutorialSteps = [
   {
     id: 'quiz-detail-import-csv',
     title: 'Bulk Import',
-    body: 'Importing a lot of questions at once? Upload a CSV or Excel file here — grab the template first with "Download Excel Template" to get the exact columns expected.',
+    body: 'Importing a lot of questions at once? Upload a CSV or Excel file here. Grab the template first with "Download Excel Template" to get the exact columns expected.',
     placement: 'bottom',
   },
   {

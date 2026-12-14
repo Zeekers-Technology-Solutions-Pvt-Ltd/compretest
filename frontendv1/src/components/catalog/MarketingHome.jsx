@@ -58,7 +58,7 @@ export default function MarketingHome() {
       <section className="fade-up-1">
         <div className="mb-6 text-center">
           <h2 className="font-head font-bold text-2xl mb-2">Explore Exams</h2>
-          <p className="text-white/40 text-sm">Choose your exam to get started — no sign-up needed to browse.</p>
+          <p className="text-white/40 text-sm">Choose your exam to get started. No sign-up needed to browse.</p>
         </div>
 
         {EXAM_CATEGORIES.map((cat) => {

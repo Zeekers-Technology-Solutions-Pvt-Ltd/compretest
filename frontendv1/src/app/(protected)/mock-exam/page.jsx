@@ -98,7 +98,7 @@ export default function MockExamGuide() {
             mode="Easy"
             badgeClass="badge-blue"
             title="Easy mode"
-            tagline="Minimal friction — good for practice and low-stakes tests."
+            tagline="Minimal friction. Good for practice and low-stakes tests."
             points={[
               'No camera required',
               'No fullscreen requirement',
@@ -110,7 +110,7 @@ export default function MockExamGuide() {
             mode="Strict"
             badgeClass="badge-hard"
             title="Strict mode"
-            tagline="Full integrity checks — used for formal or high-stakes tests."
+            tagline="Full integrity checks. Used for formal or high-stakes tests."
             points={[
               'Camera and fullscreen are required to start',
               'Your face is checked against your enrolled photo',
@@ -120,7 +120,7 @@ export default function MockExamGuide() {
           />
         </div>
         <p className="text-xs text-white/30 mt-4 fade-up-2">
-          A few tests use a custom mix of these settings instead of a preset — <span className="badge-gray">Custom</span> on the test card means it's a mix, not the standard Easy or Strict setup.
+          A few tests use a custom mix of these settings instead of a preset · <span className="badge-gray">Custom</span> on the test card means it's a mix, not the standard Easy or Strict setup.
         </p>
       </div>
 

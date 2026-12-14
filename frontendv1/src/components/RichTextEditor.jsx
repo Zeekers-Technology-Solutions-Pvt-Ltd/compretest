@@ -282,8 +282,8 @@ export default function RichTextEditor({ value, onChange, placeholder = 'Write t
       )}
 
       <p style={{ fontSize: '0.7rem', color: 'var(--text3)', marginTop: '0.3rem' }}>
-        Formatting is sanitized before it's shown to students — scripts and unsafe links are stripped automatically.
-        Click an inserted image to resize or remove it — drag it to reposition within the text.
+        Formatting is sanitized before it's shown to students. Scripts and unsafe links are stripped automatically.
+        Click an inserted image to resize or remove it. Drag it to reposition within the text.
       </p>
     </div>
   )

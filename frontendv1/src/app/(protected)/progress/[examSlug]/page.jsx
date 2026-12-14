@@ -85,7 +85,7 @@ export default function ExamInsights() {
       </nav>
 
       <div className="page-header fade-up">
-        <h1 className="page-title">{exam.name} — Weak Areas</h1>
+        <h1 className="page-title">{exam.name} · Weak Areas</h1>
         <p className="page-sub">Based on every {exam.name} test you&apos;ve submitted</p>
       </div>
 

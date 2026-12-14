@@ -36,7 +36,7 @@ export default function PlatformLayout({ children }) {
     <div className="page-wrap">
       <div className="page-header fade-up">
         <h1 className="page-title">Platform</h1>
-        <p className="page-sub">Super Admin — organizations, public accounts, and the shared exam catalog</p>
+        <p className="page-sub">Manage organizations, public accounts, and the shared exam catalog</p>
       </div>
 
       <div

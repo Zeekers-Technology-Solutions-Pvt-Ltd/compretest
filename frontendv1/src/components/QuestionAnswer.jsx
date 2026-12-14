@@ -204,7 +204,7 @@ function HiddenAnswerReview({ q, given, type, skipped }) {
       <div className="flex flex-col gap-2">
         <div className="option-btn cursor-default" style={{ alignItems: 'flex-start' }}>
           <span className="flex-1 min-w-0 leading-relaxed whitespace-pre-wrap">
-            {given && String(given).trim() ? given : <span className="text-white/30 italic">No answer — Skipped</span>}
+            {given && String(given).trim() ? given : <span className="text-white/30 italic">No answer · Skipped</span>}
           </span>
         </div>
         {type === 'short_answer' && note}
@@ -287,7 +287,7 @@ export function AnswerReview({ q, given, showAnswers = true }) {
       <div className="flex flex-col gap-2 text-sm">
         <div className={`option-btn cursor-default ${stateClass}`}>
           <span className="flex-1 leading-normal">
-            {given && String(given).trim() ? given : <span className="text-white/30 italic">No answer — Skipped</span>}
+            {given && String(given).trim() ? given : <span className="text-white/30 italic">No answer · Skipped</span>}
           </span>
           {status === 'correct' && <span className="ml-auto text-[0.72rem] text-emerald-300 font-bold whitespace-nowrap">✓ Correct</span>}
           {status === 'wrong' && <span className="ml-auto text-[0.72rem] text-rose-400 font-bold whitespace-nowrap">✗ Wrong</span>}
@@ -329,7 +329,7 @@ export function AnswerReview({ q, given, showAnswers = true }) {
           return (
             <div key={i} className={`option-btn cursor-default ${stateClass}`}>
               <span className="flex-1 leading-normal">
-                {item} → {!rowSkipped ? (right[chosenIdx] ?? '—') : <span className="text-white/30 italic">No answer — Skipped</span>}
+                {item} → {!rowSkipped ? (right[chosenIdx] ?? '—') : <span className="text-white/30 italic">No answer · Skipped</span>}
               </span>
               {isCorrect
                 ? <span className="ml-auto text-[0.72rem] text-emerald-300 font-bold whitespace-nowrap">✓ Correct</span>

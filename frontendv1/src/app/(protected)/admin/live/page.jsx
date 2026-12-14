@@ -38,7 +38,7 @@ function MyChannelsPanel({ token,link, userId, toast, onRejoined,onCopy, refresh
         // the store entirely, so it won't show up here regardless).
         setChannels(list.filter(c => c.admin_user_id === userId))
       })
-      .catch(() => { /* silent — this panel is a convenience, not critical path */ })
+      .catch(() => { /* silent. This panel is a convenience, not critical path */ })
       .finally(() => !cancelled && setLoading(false))
     return () => { cancelled = true }
   }, [token, userId, refreshTick])
@@ -165,10 +165,10 @@ function CreateChannelForm({ token, toast, onCreated }) {
           value={scoringMode}
           onChange={setScoringMode}
           options={[
-            { value: 'fixed', label: 'Fixed — the same marks for every correct answer, regardless of speed' },
-            { value: 'time_bonus', label: 'Time bonus — marks increased by 10% for every second answered early, up to 100% extra' },
-            { value: 'time_penalty', label: 'Time penalty — marks reduced by 10% for every second of delay' },
-            { value: 'neet', label: 'NEET style — flat +1 for correct, −1 for wrong, no time weighting' },
+            { value: 'fixed', label: 'Fixed. The same marks for every correct answer, regardless of speed' },
+            { value: 'time_bonus', label: 'Time bonus. Marks increased by 10% for every second answered early, up to 100% extra' },
+            { value: 'time_penalty', label: 'Time penalty. Marks reduced by 10% for every second of delay' },
+            { value: 'neet', label: 'NEET style. Flat +1 for correct, −1 for wrong, no time weighting' },
           ]}
         />
         <Select
@@ -176,8 +176,8 @@ function CreateChannelForm({ token, toast, onCreated }) {
           value={String(showLeaderboard)}
           onChange={value => setShowLeaderboard(value === 'true')}
           options={[
-            { value: 'true', label: 'Yes — participants see live rankings + final results' },
-            { value: 'false', label: 'No — only the host sees the leaderboard' },
+            { value: 'true', label: 'Yes. Participants see live rankings + final results' },
+            { value: 'false', label: 'No. Only the host sees the leaderboard' },
           ]}
         />
         <button className="btn btn-primary w-full" onClick={create} disabled={creating}>
@@ -407,7 +407,7 @@ function HostRoom({ socket,link, channel, token,onCopy, toast, onReset }) {
           </div>
           {quizState === 'in_progress' && (
             <span className="flex items-center gap-1 text-xs text-accent-300">
-              <span className="live-dot" /> LIVE — Q{question ? question.index + 1 : '?'}/{question?.total ?? '?'}
+              <span className="live-dot" /> LIVE · Q{question ? question.index + 1 : '?'}/{question?.total ?? '?'}
             </span>
           )}
           {quizState === 'finished' && <span className="badge badge-gray">Finished</span>}

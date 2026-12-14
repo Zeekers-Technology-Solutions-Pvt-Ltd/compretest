@@ -100,7 +100,7 @@ function NewPaperModal({ token, toast, exams, onClose, onCreated }) {
         <Select label="Exam" value={examId} onChange={v => { setExamId(v); setExamSubjectId('') }} options={examOptions} placeholder="Select exam" />
         {examId && (
           <Select
-            label="Subject (optional — leave blank for a combined/mock booklet)"
+            label="Subject (optional. Leave blank for a combined/mock booklet)"
             value={examSubjectId}
             onChange={setExamSubjectId}
             options={subjectOptions}
@@ -155,10 +155,10 @@ const IN_FLIGHT_STATUSES = new Set(['discovered', 'fetching', 'parsing'])
 
 function AutoImportProgress({ status }) {
   const STEPS = {
-    discovered: 'Found on official source — waiting to download…',
+    discovered: 'Found on official source. Waiting to download…',
     fetching: 'Downloading official PDF…',
     parsing: 'Extracting & parsing questions…',
-    fetched: 'Fetched — parsing next…',
+    fetched: 'Fetched. Parsing next…',
     parsed: 'Done',
     failed: 'Failed',
   }
@@ -184,7 +184,7 @@ function AutoImportPanel({ token, toast, sources, onImported }) {
     setBusy(true)
     try {
       const result = await api.startAutoImport(token, Number(examId), Number(year))
-      toast(`Found ${result.papers.length} paper(s) — fetching & parsing in the background`, 'success')
+      toast(`Found ${result.papers.length} paper(s). Fetching & parsing in the background`, 'success')
       onImported(result.papers)
     } catch (err) {
       toast(err.message, 'error')
@@ -212,7 +212,7 @@ function AutoImportPanel({ token, toast, sources, onImported }) {
       </form>
       <p className="text-xs text-white/40" style={{ marginTop: '0.5rem' }}>
         Finds the official paper(s) from the exam's own website, downloads and validates the PDF,
-        then extracts & parses questions in the background — nothing is auto-approved; review as usual below.
+        then extracts & parses questions in the background. Nothing is auto-approved; review as usual below.
       </p>
     </div>
   )
@@ -264,7 +264,7 @@ function AnswerKeyModal({ token, toast, paper, onClose, onApplied }) {
   const unusable = entries.filter(e => !/^[A-Fa-f]$/.test(e.option))
 
   const submit = async () => {
-    if (!entries.length) return toast('Nothing to apply — paste an answer key first', 'error')
+    if (!entries.length) return toast('Nothing to apply. Paste an answer key first', 'error')
     setBusy(true)
     try {
       const result = await api.applyPaperAnswerKey(token, paper.id, entries)
@@ -284,7 +284,7 @@ function AnswerKeyModal({ token, toast, paper, onClose, onApplied }) {
     <Modal title="Apply Official Answer Key" onClose={onClose} size="large">
       <div className="flex flex-col gap-3">
         <p className="text-sm text-white/45">
-          One entry per line, as <code>subject number option</code> — e.g. <code>Physics 3 B</code>.
+          One entry per line, as <code>subject number option</code>. E.g. <code>Physics 3 B</code>.
           Include the subject for a combined booklet: every subject restarts numbering at 1, so a bare
           number is ambiguous and will be left unmatched rather than guessed.
         </p>
@@ -320,7 +320,7 @@ function AnswerKeyModal({ token, toast, paper, onClose, onApplied }) {
           <div className="p-3 bg-amber-400/10 border border-amber-400/25 rounded-xl text-xs text-amber-200">
             Multiple-correct (<code>A, C</code>), integer (<code>105</code>) and range (<code>[1.15 to 1.25]</code>)
             answers can't be stored as a single correct option yet. They'll be sent but left unmatched and
-            flagged for review — never truncated to a first letter.
+            flagged for review. Never truncated to a first letter.
           </div>
         )}
 
@@ -530,7 +530,7 @@ function QuestionReviewCard({ q, index, paper, token, toast, onChanged }) {
           </div>
           {q.correct_option == null && (
             <p style={{ fontSize: '0.76rem', color: 'var(--red, #f87171)', marginTop: '0.5rem' }}>
-              No correct answer set yet — required before this question can be approved.
+              No correct answer set yet. Required before this question can be approved.
             </p>
           )}
 
@@ -556,7 +556,7 @@ function QuestionReviewCard({ q, index, paper, token, toast, onChanged }) {
           </div>
 
           <div className="question-options">
-            <label className="input-label">Options — select the correct one</label>
+            <label className="input-label">Options. Select the correct one</label>
             {form.options.map((opt, i) => (
               <div key={i} className="question-option-row">
                 <button
@@ -711,7 +711,7 @@ function PaperDetail({ token, toast, paper, exams, onPaperChanged, onDeleted }) 
     setDiscardingDrafts(true)
     try {
       const result = await api.discardPaperDrafts(token, paper.id)
-      toast(`Discarded ${result.discarded_count} draft question(s) — now re-parse`, 'success')
+      toast(`Discarded ${result.discarded_count} draft question(s). Now re-parse`, 'success')
       await loadQuestions()
     } catch (err) {
       toast(err.message, 'error')
@@ -846,7 +846,7 @@ This paper has no visible draft/approved questions left, but still has ` +
 
         {(paper.status === 'fetched' || paper.status === 'parsed' || paper.status === 'parsing') && (
           <div className="flex flex-col gap-2 pt-2 border-t border-white/10">
-            <label className="input-label">Allowed chapters (comma or newline separated — parsed questions are only ever tagged with a chapter from this list; anything else comes back blank and flagged for review)</label>
+            <label className="input-label">Allowed chapters (comma or newline separated. Parsed questions are only ever tagged with a chapter from this list; anything else comes back blank and flagged for review)</label>
             <textarea
               className="input"
               rows={2}
@@ -856,8 +856,8 @@ This paper has no visible draft/approved questions left, but still has ` +
             />
             <label className="flex items-center gap-2 text-sm text-white/70" style={{ cursor: 'pointer' }}>
               <input type="checkbox" checked={forcePageImages} onChange={e => setForcePageImages(e.target.checked)} />
-              Use page images for every page (recommended for equation-heavy papers — JEE/NEET math, physics,
-              chemistry — where symbols/exponents/fractions can come out scrambled from text-only extraction;
+              Use page images for every page (recommended for equation-heavy papers: JEE/NEET math, physics,
+              chemistry. Where symbols/exponents/fractions can come out scrambled from text-only extraction;
               costs one extra image per page but reads notation directly off the rendered page)
             </label>
             <button className="btn btn-primary btn-sm self-end" onClick={doParse} disabled={parsing}>

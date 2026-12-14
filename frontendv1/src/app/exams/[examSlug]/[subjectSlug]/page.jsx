@@ -57,7 +57,7 @@ export default async function ExamSubjectPage({ params }) {
         <h1 className="font-head font-extrabold text-2xl md:text-3xl mb-2">
           {exam.name} {subject.name} Practice Tests
         </h1>
-        <p className="text-white/50">Free {subject.name} mock questions for {exam.name} — attempt online, no sign-up needed.</p>
+        <p className="text-white/50">Free {subject.name} mock questions for {exam.name}. Attempt online, no sign-up needed.</p>
       </header>
 
       {quizzes.length > 0 ? (
@@ -65,7 +65,7 @@ export default async function ExamSubjectPage({ params }) {
           <PaginatedQuizGrid quizzes={quizzes} />
         </div>
       ) : (
-        <p className="text-white/40">{subject.name} practice tests for {exam.name} are on the way — check back soon.</p>
+        <p className="text-white/40">{subject.name} practice tests for {exam.name} are on the way. Check back soon.</p>
       )}
 
       <div className="mt-10 fade-up-2">

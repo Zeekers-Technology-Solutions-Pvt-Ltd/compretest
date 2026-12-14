@@ -228,7 +228,7 @@ export default function Groups() {
             <div className="fade-up">
               <h2 className="font-head font-bold text-lg mb-1">Open groups</h2>
               <p className="text-sm text-white/40 mb-3">
-                Anyone can join these — once you're in, tests assigned to the group show up in your Quizzes.
+                Anyone can join these. Once you're in, tests assigned to the group show up in your Quizzes.
               </p>
               <div className="grid gap-3 sm:grid-cols-2">
                 {joinable.map(group => (

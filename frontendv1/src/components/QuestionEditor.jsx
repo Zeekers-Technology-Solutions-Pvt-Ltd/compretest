@@ -465,7 +465,7 @@ export default function QuestionEditor({ initial, onSubmit, onCancel, toast, cat
 
         {form.question_type === 'essay' && (
         <div className="p-3 bg-white/[0.04] rounded-xl text-[0.85rem] text-white/60 border-l-[3px] border-accent-400 leading-relaxed">
-          Essay questions collect a free-text response and are always graded manually — they're excluded
+          Essay questions collect a free-text response and are always graded manually. They're excluded
           from the automatic score.
         </div>
       )}
@@ -575,8 +575,8 @@ function OptionsEditor({ form, setOpt, addOpt, removeOpt, mode, onPick, onToggle
       <div className="flex justify-between items-center mb-2">
         <label className="input-label">
           {surveyActive
-            ? 'Options — no correct answer needed for a survey question'
-            : `Options — ${mode === 'single' ? 'click the letter to mark the correct answer' : 'check every correct answer'}`}
+            ? 'Options. No correct answer needed for a survey question'
+            : `Options · ${mode === 'single' ? 'click the letter to mark the correct answer' : 'check every correct answer'}`}
         </label>
         <button type="button" className="btn btn-ghost btn-sm" onClick={addOpt}>+ Add option</button>
       </div>

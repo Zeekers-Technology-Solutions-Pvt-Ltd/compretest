@@ -88,7 +88,7 @@ function AnswerSummary({ q }) {
   }
 
   if (type === 'essay') {
-    return <div style={{ fontSize: '0.76rem', color: 'var(--text3)', fontStyle: 'italic' }}>Free-text response — graded manually.</div>
+    return <div style={{ fontSize: '0.76rem', color: 'var(--text3)', fontStyle: 'italic' }}>Free-text response. Graded manually.</div>
   }
 
   if (type === 'matching') {
@@ -346,9 +346,9 @@ export default function AdminAiChat() {
     <div className="page-wrap">
       <div style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', flexWrap: 'wrap' }}>
         <div>
-          <h1 className="page-title" style={{ marginBottom: 0 }}>AI Question Generator — Chat</h1>
+          <h1 className="page-title" style={{ marginBottom: 0 }}>AI Question Chat</h1>
           <p className="page-sub" style={{ marginTop: '0.25rem' }}>
-            Ask for questions in plain English, then keep refining them by chatting — "make question 3 harder",
+            Ask for questions in plain English, then keep refining them by chatting: "make question 3 harder",
             "delete question 7", "generate 5 more true/false" all just work.
           </p>
         </div>
@@ -391,7 +391,7 @@ export default function AdminAiChat() {
         <div className="card ai-chat-chat" data-tutorial-id="ai-chat-panel" style={{ padding: '1rem', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
           <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', paddingRight: '0.25rem' }}>
             {loadingConv ? <Loading /> : messages.length === 0 ? (
-              <EmptyState icon="✨" title="Start a new batch" sub={'Try: "Generate 10 medium Python questions about decorators — 6 multiple choice and 4 true/false."'} />
+              <EmptyState icon="✨" title="Start a new batch" sub={'Try: "Generate 10 medium Python questions about decorators · 6 multiple choice and 4 true/false."'} />
             ) : (
               <>
                 {messages.map(m => <MessageBubble key={m.id} msg={m} />)}

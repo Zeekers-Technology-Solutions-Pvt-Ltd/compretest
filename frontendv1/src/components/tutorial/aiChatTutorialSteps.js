@@ -10,13 +10,13 @@ export const aiChatTutorialSteps = [
   {
     id: 'ai-chat-conversations',
     title: 'Conversations',
-    body: 'Every chat is saved here so you can pick up where you left off — start a new one anytime with "+ New chat".',
+    body: 'Every chat is saved here so you can pick up where you left off. Start a new one anytime with "+ New chat".',
     placement: 'right',
   },
   {
     id: 'ai-chat-panel',
     title: 'Chat Naturally',
-    body: 'Ask for questions in plain English — "Generate 10 medium Python questions about decorators" — then keep refining with follow-ups like "make question 3 harder" or "delete question 7".',
+    body: 'Ask for questions in plain English · "Generate 10 medium Python questions about decorators". Then keep refining with follow-ups like "make question 3 harder" or "delete question 7".',
     placement: 'right',
   },
   {

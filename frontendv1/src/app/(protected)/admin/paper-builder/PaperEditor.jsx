@@ -1028,7 +1028,7 @@ export default function PaperEditor({ token, toast, batchId, onClose, exportButt
               {renderHeader()}
               {sections.map((s, si) => renderSection(s, si))}
               <div style={{ marginTop: 24, textAlign: 'center', fontSize: 11, color: '#777' }}>
-                — End of paper — (Preview is one continuous page; the PDF/Word file adds page breaks.)
+                — End of paper · (Preview is one continuous page; the PDF/Word file adds page breaks.)
               </div>
             </div>
           </div>

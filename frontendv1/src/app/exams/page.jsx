@@ -6,7 +6,7 @@ import EmojiIcon from '@/components/EmojiIcon'
 export const metadata = {
   title: 'Free Online Mock Tests & Practice Exams',
   description:
-    "Practice for India's top entrance and government recruitment exams — JEE, NEET, CUET, GATE, TNPSC, UPSC, SSC, IBPS and more — with free online mock tests and previous year papers.",
+    "Practice for India's top entrance and government recruitment exams: JEE, NEET, CUET, GATE, TNPSC, UPSC, SSC, IBPS and more. With free online mock tests and previous year papers.",
   alternates: {
     canonical: appUrl('/exams'),
   },

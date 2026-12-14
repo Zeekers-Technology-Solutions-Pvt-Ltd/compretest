@@ -376,12 +376,12 @@ function LiveQuestionCard({ question, locked, onAnswer, order }) {
 
       {locked && (
         <div style={{ marginTop: '1rem', textAlign: 'center', fontSize: '0.8rem', color: 'var(--text3)' }}>
-          Answers locked — the correct answer will be revealed in the review after the quiz.
+          Answers locked. The correct answer will be revealed in the review after the quiz.
         </div>
       )}
       {submitted && !locked && (
         <div style={{ marginTop: '1rem', textAlign: 'center', fontSize: '0.8rem', color: 'var(--text3)' }}>
-          Answer submitted — waiting for the round to end…
+          Answer submitted. Waiting for the round to end…
         </div>
       )}
     </div>
@@ -480,7 +480,7 @@ function ExplainCard({ q, isAdmin, onPrev, onNext, order }) {
           {type === 'short_answer' && (q.expected_answers?.length > 0) && (
             <div>Accepted answers: {q.expected_answers.join(', ')}</div>
           )}
-          {type === 'essay' && <div>Manually reviewed — not auto-scored.</div>}
+          {type === 'essay' && <div>Manually reviewed. Not auto-scored.</div>}
         </div>
       )}
 

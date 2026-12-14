@@ -68,7 +68,7 @@ export default function BulkQuestionEditor({ questions, token, toast, onClose, o
       toast(`Updated ${questions.length} question${questions.length === 1 ? '' : 's'}`, 'success')
       onSaved()
     } else {
-      toast(`Updated ${questions.length - failures.length}/${questions.length} — ${failures.length} failed`, 'error')
+      toast(`Updated ${questions.length - failures.length}/${questions.length} · ${failures.length} failed`, 'error')
     }
   }
 
@@ -78,7 +78,7 @@ export default function BulkQuestionEditor({ questions, token, toast, onClose, o
         <div style={{ fontSize: '0.82rem', color: 'var(--text3)' }}>
           Turn on only the fields you want to change. Anything left off keeps each question's current value.
           {surveyCount > 0 && (
-            <> {surveyCount} of these {surveyCount === 1 ? 'is' : 'are'} survey question{surveyCount === 1 ? '' : 's'} — points won't be changed for {surveyCount === 1 ? 'it' : 'them'}.</>
+            <> {surveyCount} of these {surveyCount === 1 ? 'is' : 'are'} survey question{surveyCount === 1 ? '' : 's'}. Points won't be changed for {surveyCount === 1 ? 'it' : 'them'}.</>
           )}
         </div>
 

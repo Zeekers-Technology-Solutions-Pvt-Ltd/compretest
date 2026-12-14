@@ -78,7 +78,7 @@ function StudentModal({ student, canCreateManager, isSuperAdmin, orgs, defaultOr
               {orgs.map(org => <option key={org.id} value={org.id}>{org.name}</option>)}
             </select>
             {orgs.length === 0 && (
-              <p className="text-xs text-white/35 mt-1.5">No organizations yet — onboard one from Platform → Organizations first.</p>
+              <p className="text-xs text-white/35 mt-1.5">No organizations yet. Onboard one from Platform → Organizations first.</p>
             )}
           </div>
         )}
@@ -147,7 +147,7 @@ function ImportResultPanel({ result, onDismiss }) {
       {errors.length > 0 && (
         <div style={{ marginBottom: created.length ? '0.75rem' : 0 }}>
           <div style={{ fontSize: '0.8rem', color: 'var(--text3)', marginBottom: '0.375rem' }}>
-            {created.length > 0 ? 'Some rows were skipped:' : 'Fix these rows and re-upload — nothing was created:'}
+            {created.length > 0 ? 'Some rows were skipped:' : 'Fix these rows and re-upload. Nothing was created:'}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
             {errors.map((err, i) => (
@@ -160,7 +160,7 @@ function ImportResultPanel({ result, onDismiss }) {
       {needsManualPassword.length > 0 && (
         <div>
           <div style={{ fontSize: '0.8rem', color: 'var(--text3)', marginBottom: '0.375rem' }}>
-            Email couldn't be sent for these — share the password manually:
+            Email couldn't be sent for these. Share the password manually:
           </div>
           <div className="table-wrap">
             <table>
@@ -191,7 +191,7 @@ export default function AdminUsers() {
   // this narrows it to one organization, or to the self-registered
   // (org-less) accounts. Empty string for any other role, so the cache
   // key and request are exactly what they were before.
-  const { scopeControl, applyScope, scopeKey, isSuperAdmin, orgName, orgs } = usePlatformScope()
+  const { scopeControl, applyScope, scopeKey, isSuperAdmin, orgName, orgs } = usePlatformScope({ label: null })
   const scopeQuery = (() => {
     const params = applyScope(new URLSearchParams())
     return params.toString() ? `?${params}` : ''

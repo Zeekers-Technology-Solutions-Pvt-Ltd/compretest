@@ -23,7 +23,7 @@ const allAdminSteps = [
   {
     id: 'admin-dashboard',
     title: 'Admin Dashboard',
-    body: 'Your overview — recent activity, quiz stats, and results at a glance.',
+    body: 'Your overview. Recent activity, quiz stats, and results at a glance.',
     placement: 'bottom',
     skipIfMissing: true,
   },
@@ -45,7 +45,7 @@ const allAdminSteps = [
   {
     id: 'question-bank',
     title: 'Question Bank',
-    body: 'Your reusable pool of questions — build quizzes faster by pulling from here.',
+    body: 'Your reusable pool of questions. Build quizzes faster by pulling from here.',
     placement: 'bottom',
     skipIfMissing: true,
   },
@@ -59,7 +59,7 @@ const allAdminSteps = [
   {
     id: 'course-management',
     title: 'Course Management',
-    body: 'Define courses and course outcomes — the AI tools below map generated questions onto these.',
+    body: 'Define courses and course outcomes. The AI tools below map generated questions onto these.',
     placement: 'bottom',
     skipIfMissing: true,
   },
@@ -122,7 +122,7 @@ const allAdminSteps = [
   {
     id: 'profile',
     title: 'Account & Profile',
-    body: 'Update your name or photo, change your password, and switch the app theme — all from here.',
+    body: 'Update your name or photo, change your password, and switch the app theme. All from here.',
     placement: 'right',
     skipIfMissing: true,
   },

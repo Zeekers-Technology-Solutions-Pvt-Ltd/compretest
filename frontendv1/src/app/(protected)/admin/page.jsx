@@ -92,7 +92,7 @@ export default function AdminDashboard() {
       <div className="page-header fade-up flex justify-between items-start gap-3">
         <div>
           <h1 className="page-title">Admin Dashboard</h1>
-          <p className="page-sub">Platform overview — stats refresh every 20 s</p>
+          <p className="page-sub">Platform overview. Stats refresh every 20 seconds.</p>
         </div>
         <TourButton steps={adminDashboardTutorialSteps} storageKey="cm_admin_dashboard_tour_seen_v1" />
       </div>

@@ -174,7 +174,7 @@ function SectionCard({
           marginBottom: '0.5rem',
         }}
       >
-        Rules — {total} question{total === 1 ? '' : 's'} per set
+        Rules · {total} question{total === 1 ? '' : 's'} per set
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem', marginBottom: '0.625rem' }}>
@@ -273,7 +273,7 @@ function PublishModal({ set, token, toast, onClose, onPublished }) {
         </div>
 
         <p style={{ fontSize: '0.78rem', color: 'var(--text3)' }}>
-          The quiz is created as a draft — duration, passing percentage, and
+          The quiz is created as a draft. Duration, passing percentage, and
           audience can be configured afterwards from Quizzes.
         </p>
 
@@ -698,7 +698,7 @@ export default function AdminQuestionSets({ onBack }) {
             marginBottom: '0.5rem',
           }}
         >
-          Sections — {questionsPerSet} question{questionsPerSet === 1 ? '' : 's'} per set
+          Sections · {questionsPerSet} question{questionsPerSet === 1 ? '' : 's'} per set
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '0.875rem' }}>

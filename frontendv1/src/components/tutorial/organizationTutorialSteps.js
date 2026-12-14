@@ -20,7 +20,7 @@ export const organizationTutorialSteps = [
   {
     id: 'org-profile-logo',
     title: 'Profile & Logo',
-    body: 'Set your organization name and description, and upload a logo — it shows up in the sidebar for every manager and student in your organization.',
+    body: 'Set your organization name and description, and upload a logo. It shows up in the sidebar for every manager and student in your organization.',
     placement: 'bottom',
     skipIfMissing: true,
   },
@@ -34,7 +34,7 @@ export const organizationTutorialSteps = [
   {
     id: 'org-email-templates',
     title: 'Email Templates',
-    body: 'Customize the subject and body of the quiz invite, submission acknowledgement, and result emails — drag placeholders like {student_name} straight into the text.',
+    body: 'Customize the subject and body of the quiz invite, submission acknowledgement, and result emails. Drag placeholders like {student_name} straight into the text.',
     placement: 'top',
     skipIfMissing: true,
   },

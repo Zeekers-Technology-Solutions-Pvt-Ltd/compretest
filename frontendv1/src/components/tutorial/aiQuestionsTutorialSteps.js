@@ -18,7 +18,7 @@ export const aiQuestionsTutorialSteps = [
   {
     id: 'ai-gen-types',
     title: 'Question Types',
-    body: 'Choose one or more question types — the batch is distributed evenly across whichever types you select.',
+    body: 'Choose one or more question types. The batch is distributed evenly across whichever types you select.',
     placement: 'top',
   },
   {
@@ -38,7 +38,7 @@ export const aiQuestionsTutorialSteps = [
   {
     id: 'ai-batch-questions',
     title: 'Approve Individually',
-    body: "Each generated question can be edited, deleted, or approved one at a time — only approved questions ever show up in the Question Bank.",
+    body: "Each generated question can be edited, deleted, or approved one at a time. Only approved questions ever show up in the Question Bank.",
     placement: 'top',
     skipIfMissing: true,
   },

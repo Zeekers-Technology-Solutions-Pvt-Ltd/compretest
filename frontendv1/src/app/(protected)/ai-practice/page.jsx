@@ -60,7 +60,7 @@ function fmtSecs(s) {
 function speedInsight(t) {
   if (!t || t.tracked < 5 || t.avg_correct_seconds == null || t.avg_wrong_seconds == null) return null
   if (t.avg_wrong_seconds < t.avg_correct_seconds * 0.7) {
-    return 'You answer wrong questions noticeably faster than the ones you get right — you may be rushing or guessing. Try slowing down a little.'
+    return 'You answer wrong questions noticeably faster than the ones you get right. You may be rushing or guessing. Try slowing down a little.'
   }
   if (t.avg_wrong_seconds > t.avg_correct_seconds * 1.4) {
     return 'You spend much longer on questions you end up getting wrong. When you are stuck, mark it, move on and come back if time is left.'
@@ -126,7 +126,7 @@ function QuestionCard({ q, token, toast, onAnswered, onDeleted, selected, onTogg
     try {
       await api.reportStudentAiQuestion(token, q.id)
       setReported(true)
-      toast('Thanks — this question has been flagged', 'success')
+      toast('Thanks. This question has been flagged', 'success')
     } catch (e) {
       toast(e.message || 'Could not report this question', 'error')
     }
@@ -172,7 +172,7 @@ function QuestionCard({ q, token, toast, onAnswered, onDeleted, selected, onTogg
           Exam likelihood: {q.likelihood_label} ({q.exam_likelihood}%)
         </span>
         {q.syllabus_status === 'beyond_syllabus' && (
-          <span className="badge-medium" title="This question goes beyond the NEET syllabus — useful for stretch practice, unlikely to appear as-is">Beyond syllabus</span>
+          <span className="badge-medium" title="This question goes beyond the NEET syllabus. Useful for stretch practice, unlikely to appear as-is">Beyond syllabus</span>
         )}
         {q.repeat_count > 0 && (
           <span className="badge-medium" title="How many times the AI wrote this same (or a near-identical) question again for you">
@@ -396,7 +396,7 @@ export default function AiPractice() {
       setOptions(o => ({ ...o, quota: res.quota }))
       const extra = []
       if (res.generated_count < res.requested_count) {
-        extra.push(`Generated ${res.generated_count} of ${res.requested_count} — ${res.dropped_count} didn't pass the quality checks.`)
+        extra.push(`Generated ${res.generated_count} of ${res.requested_count} · ${res.dropped_count} didn't pass the quality checks.`)
       }
       setNotes([...(res.notes || []), ...extra])
       // Jump back to the unfiltered list so the new questions are visible.
@@ -441,7 +441,7 @@ export default function AiPractice() {
     <div className="page-wrap">
       <div className="page-header fade-up">
         <h1 className="page-title">AI Practice</h1>
-        <p className="page-sub">Generate NEET practice questions by subject, chapter and difficulty — then answer them and see where you stand.</p>
+        <p className="page-sub">Generate NEET practice questions by subject, chapter and difficulty. Then answer them and see where you stand.</p>
       </div>
 
       {/* Overview */}
@@ -518,9 +518,9 @@ export default function AiPractice() {
           <button className="btn btn-primary" onClick={generate} disabled={generating || !subject || overQuota || remaining <= 0}>
             {generating ? <><Spinner sm /> Generating…</> : 'Generate'}
           </button>
-          {generating && <span className="text-xs meta-text">Writing and double-checking each question — this can take up to a minute.</span>}
+          {generating && <span className="text-xs meta-text">Writing and double-checking each question. This can take up to a minute.</span>}
           {!generating && remaining <= 0 && <span className="text-xs meta-text">Daily limit reached. It frees up gradually over the next 24 hours.</span>}
-          {!generating && remaining > 0 && overQuota && <span className="text-xs meta-text">Only {remaining} question{remaining === 1 ? '' : 's'} left today — pick a smaller number.</span>}
+          {!generating && remaining > 0 && overQuota && <span className="text-xs meta-text">Only {remaining} question{remaining === 1 ? '' : 's'} left today. Pick a smaller number.</span>}
         </div>
 
         {notes.length > 0 && (

@@ -27,7 +27,7 @@ import { Select } from './Shared'
 //   ... applyScope(params) before building the query string ...
 //   useEffect(() => { load() }, [otherFilters, scopeKey])
 //   ... render {scopeControl} in the filter bar (null for non-super-admins)
-export function usePlatformScope() {
+export function usePlatformScope({ label = 'Organization' } = {}) {
   const { user, token } = useAuth()
   const isSuperAdmin = user?.role === 'super_admin'
   const [value, setValue] = useState('all') // 'all' | 'public' | <org id as string>
@@ -53,7 +53,8 @@ export function usePlatformScope() {
     if (!isSuperAdmin) return null
     return (
       <Select
-        className="platform-scope-select"
+        label={label || undefined}
+        className="platform-scope-select min-w-[190px]"
         value={value}
         onChange={setValue}
         options={[
@@ -63,7 +64,7 @@ export function usePlatformScope() {
         ]}
       />
     )
-  }, [isSuperAdmin, value, orgs])
+  }, [isSuperAdmin, value, orgs, label])
 
   // Stable dependency for a page's reload effect -- changes only when the
   // selection actually changes. `orgs`/`orgName` are handed back too so a

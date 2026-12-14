@@ -16,7 +16,7 @@ const K_LEVELS = ['K1', 'K2', 'K3', 'K4', 'K5', 'K6']
 const KEYS = ['A', 'B', 'C', 'D', 'E', 'F']
 
 const STATUS_LABELS = {
-  uploaded: 'Uploaded — needs structure',
+  uploaded: 'Uploaded. Needs structure',
   analyzed: 'Ready',
   failed: 'Analysis failed',
 }
@@ -135,7 +135,7 @@ function NewTemplateModal({ token, toast, exams, onClose, onCreated }) {
         const template = await api.uploadPaperTemplate(token, Number(examId), name.trim(), file)
         toast(
           template.status === 'analyzed'
-            ? 'Uploaded — Gemini worked out the structure, review it below'
+            ? 'Uploaded · Gemini worked out the structure, review it below'
             : `Uploaded, but analysis didn't finish: ${template.error_message || 'fill the structure in by hand'}`,
           template.status === 'analyzed' ? 'success' : 'info',
         )
@@ -146,7 +146,7 @@ function NewTemplateModal({ token, toast, exams, onClose, onCreated }) {
           name: name.trim(),
           structure: { sections: [{ name: 'Section 1' }] },
         })
-        toast('Template created — fill in the sections', 'success')
+        toast('Template created. Fill in the sections', 'success')
         onCreated(template)
       }
     } catch (err) {
@@ -171,13 +171,13 @@ function NewTemplateModal({ token, toast, exams, onClose, onCreated }) {
         <Select label="Exam" value={examId} onChange={setExamId} options={examOptions} placeholder="Select exam" />
 
         <div className="input-group">
-          <label className="input-label">Name {mode === 'upload' && '(optional — defaults to the file name)'}</label>
+          <label className="input-label">Name {mode === 'upload' && '(optional. Defaults to the file name)'}</label>
           <input className="input" value={name} onChange={e => setName(e.target.value)} placeholder="e.g. CAT 2025 official pattern" />
         </div>
 
         {mode === 'upload' ? (
           <div className="input-group">
-            <label className="input-label">Model paper (PDF, Word .docx, or .txt — max 25 MB)</label>
+            <label className="input-label">Model paper (PDF, Word .docx, or .txt. Max 25 MB)</label>
             <input
               className="input"
               type="file"
@@ -191,7 +191,7 @@ function NewTemplateModal({ token, toast, exams, onClose, onCreated }) {
           </div>
         ) : (
           <p className="text-xs text-white/40">
-            Starts with one empty section — add the rest and fill in question counts/marks after creating it.
+            Starts with one empty section. Add the rest and fill in question counts/marks after creating it.
             Useful when there's no Gemini key configured, or you already know the pattern by heart.
           </p>
         )}
@@ -535,7 +535,7 @@ function StructureEditor({ template, token, toast, onSaved, cm }) {
   }
 
   const reanalyze = async () => {
-    if (!window.confirm('Re-read the uploaded file with Gemini? This REPLACES the current structure — any manual edits will be lost.')) return
+    if (!window.confirm('Re-read the uploaded file with Gemini? This REPLACES the current structure. Any manual edits will be lost.')) return
     setReanalyzing(true)
     try {
       const updated = await api.reanalyzePaperTemplate(token, template.id)
@@ -578,7 +578,7 @@ function StructureEditor({ template, token, toast, onSaved, cm }) {
       </div>
 
       <div style={{ fontSize: '0.72rem', color: 'var(--text3)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-        Sections — {totalQuestions} question{totalQuestions === 1 ? '' : 's'} total
+        Sections · {totalQuestions} question{totalQuestions === 1 ? '' : 's'} total
       </div>
 
       <div className="flex flex-col gap-3">
@@ -614,7 +614,7 @@ function StructureEditor({ template, token, toast, onSaved, cm }) {
 
             <div className="mt-3 pt-3" style={{ borderTop: '1px solid var(--border)' }}>
               <div style={{ fontSize: '0.72rem', color: 'var(--text3)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem' }}>
-                Rules — {sectionTotal(sec)} question{sectionTotal(sec) === 1 ? '' : 's'} in this section{sec.choice === 'either_or' ? ` — students answer ${sectionAnswered(sec)} (one from each OR pair: ${(sec.label_prefix || String.fromCharCode(65 + (secIndex % 26)))}1 OR ${(sec.label_prefix || String.fromCharCode(65 + (secIndex % 26)))}2, …)` : ''}
+                Rules · {sectionTotal(sec)} question{sectionTotal(sec) === 1 ? '' : 's'} in this section{sec.choice === 'either_or' ? `. Students answer ${sectionAnswered(sec)} (one from each OR pair: ${(sec.label_prefix || String.fromCharCode(65 + (secIndex % 26)))}1 OR ${(sec.label_prefix || String.fromCharCode(65 + (secIndex % 26)))}2, …)` : ''}
               </div>
               <div className="flex flex-col gap-2">
                 {sec.rules.map((rule, ri) => (
@@ -1266,7 +1266,7 @@ export default function AdminPaperBuilder() {
         <h1 className="page-title" style={{ marginBottom: 0 }}>Exam Paper Builder</h1>
         <p className="page-sub" style={{ marginTop: '0.25rem' }}>
           Upload a model question paper (or describe its pattern by hand), then generate brand-new papers
-          that follow the same structure — download them as a print-ready Word or PDF file.
+          that follow the same structure. Download them as a print-ready Word or PDF file.
         </p>
       </div>
 
@@ -1290,7 +1290,7 @@ export default function AdminPaperBuilder() {
           title={(templates || []).length ? 'No patterns for this exam' : 'No exam patterns yet'}
           sub={(templates || []).length
             ? 'Switch the filter above, or create one here.'
-            : 'Upload a model question paper — Gemini will work out its structure so you can generate new papers in the same pattern.'}
+            : 'Upload a model question paper · Gemini will work out its structure so you can generate new papers in the same pattern.'}
           action={<button className="btn btn-primary" onClick={() => setShowNew(true)}>+ New Exam Pattern</button>}
         />
       ) : (

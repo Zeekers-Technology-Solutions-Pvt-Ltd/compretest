@@ -303,7 +303,7 @@ export default function AdminCourses() {
       setTopicForm(prev => ({ ...prev, [unitId]: '' }))
       toast(added === 1 ? 'Topic added' : `${added} topics added`, 'success')
     } catch (e) {
-      toast(added > 0 ? `Added ${added} of ${titles.length} topics — ${e.message}` : e.message, 'error')
+      toast(added > 0 ? `Added ${added} of ${titles.length} topics · ${e.message}` : e.message, 'error')
     } finally {
       setAddingTopicFor(null)
     }
@@ -370,9 +370,9 @@ export default function AdminCourses() {
       setImportUsedAi(!!res.used_ai)
       setNewTopicDraft({})
       if (res.used_ai !== importUseAi && importUseAi) {
-        toast('AI parsing was unavailable — showing deterministic parsing instead', 'error')
+        toast('AI parsing was unavailable. Showing deterministic parsing instead', 'error')
       } else {
-        toast('Syllabus parsed — review the preview below', 'success')
+        toast('Syllabus parsed. Review the preview below', 'success')
       }
     } catch (e) {
       toast(e.message, 'error')
@@ -451,7 +451,7 @@ export default function AdminCourses() {
         topics: u.topics.filter(t => t.selected && t.title.trim()).map(t => t.title.trim()),
       }))
       .filter(u => u.title)
-    if (units.length === 0) return toast('Nothing to save — check at least one topic', 'error')
+    if (units.length === 0) return toast('Nothing to save. Check at least one topic', 'error')
     setImportSaving(true)
     try {
       const updated = await api.saveSyllabus(token, detail.id, units)
@@ -491,7 +491,7 @@ export default function AdminCourses() {
           <input className="input mb-3" data-tutorial-id="course-mgmt-search" placeholder="Search courses" value={search} onChange={e => setSearch(e.target.value)} />
           <div data-tutorial-id="course-mgmt-list">
             {loading ? <Loading /> : filteredCourses.length === 0 ? (
-              <div className="text-sm text-white/40 text-center py-6">No courses yet — create one above.</div>
+              <div className="text-sm text-white/40 text-center py-6">No courses yet. Create one above.</div>
             ) : (
               <div className="grid gap-1.5">
                 {filteredCourses.map(course => (
@@ -663,7 +663,7 @@ export default function AdminCourses() {
             <div className="flex justify-between items-start gap-3 mb-4">
               <div>
                 <h3 className="font-head text-xl font-bold">Import / Parse Syllabus</h3>
-                <p className="text-sm text-white/45 mt-1">Paste the full syllabus text below. This detects units and semantically extracts topics — nothing is saved until you review the preview and click Save Syllabus.</p>
+                <p className="text-sm text-white/45 mt-1">Paste the full syllabus text below. This detects units and semantically extracts topics. Nothing is saved until you review the preview and click Save Syllabus.</p>
               </div>
               <button className="btn btn-ghost btn-sm" onClick={closeImport} disabled={importLoading || importSaving}>Close</button>
             </div>

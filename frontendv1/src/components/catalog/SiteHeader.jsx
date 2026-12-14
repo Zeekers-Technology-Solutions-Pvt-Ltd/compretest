@@ -52,23 +52,24 @@ export default function SiteHeader() {
       className="sticky top-0 z-40 backdrop-blur-xl border-b"
       style={{ background: 'color-mix(in srgb, var(--bg) 85%, transparent)', borderColor: 'var(--border)' }}
     >
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        <Link href="/" className="font-head font-extrabold text-lg shrink-0 heading-text">
-          Compre<span style={{ color: 'var(--accent)' }}>Test</span>
+      <div className="site-header-inner max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+        <Link href="/" className="site-brand font-head font-extrabold text-lg shrink-0 heading-text" aria-label="CompreTest home">
+          <img src="/logo-icon.png" alt="" width="32" height="32" />
+          <span className="site-brand-text">Compre<span style={{ color: 'var(--accent)' }}>Test</span></span>
         </Link>
 
-        <nav className="flex items-center gap-1 flex-1" ref={wrapRef}>
+        <nav className="site-nav flex items-center gap-1 flex-1 min-w-0" ref={wrapRef}>
           <div className="relative">
             <button
               className="btn btn-ghost !bg-transparent !border-none"
               onClick={() => setExamsOpen(o => !o)}
               aria-expanded={examsOpen}
             >
-              Practice Tests <span className="meta-text">{examsOpen ? '▴' : '▾'}</span>
+              <span className="site-nav-long">Practice Tests</span><span className="site-nav-short">Exams</span> <span className="meta-text">{examsOpen ? '▴' : '▾'}</span>
             </button>
 
             {examsOpen && (
-              <div className="absolute top-full left-0 mt-2 w-[min(90vw,640px)] rounded-3xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-6 shadow-glass-lg backdrop-blur-2xl" style={{ background: 'var(--bg2)', border: '1px solid var(--border2)' }}>
+              <div className="site-menu fixed sm:absolute left-3 right-3 sm:right-auto sm:left-0 top-[4.25rem] sm:top-full sm:mt-2 sm:w-[min(90vw,640px)] rounded-3xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-6 shadow-glass-lg backdrop-blur-2xl" style={{ background: 'var(--bg2)', border: '1px solid var(--border2)' }}>
                 {EXAM_CATEGORIES.map((cat) => {
                   const list = (exams || []).filter(e => e.category === cat.slug)
                   return (
@@ -108,18 +109,18 @@ export default function SiteHeader() {
           </div>
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="site-actions flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={cycleTheme}
             title={themeMeta.label}
-            aria-label={`${themeMeta.label} — click to change`}
+            aria-label={`${themeMeta.label}. Click to change`}
             className="site-theme-btn"
           >
             <span aria-hidden="true">{themeMeta.icon}</span>
           </button>
-          <Link href="/login" className="btn btn-ghost">Sign In</Link>
-          <Link href="/register" className="btn btn-primary">Sign Up</Link>
+          <Link href="/login" className="btn btn-ghost site-btn">Sign In</Link>
+          <Link href="/register" className="btn btn-primary site-btn">Sign Up</Link>
         </div>
       </div>
     </header>
