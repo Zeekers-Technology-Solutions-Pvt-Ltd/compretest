@@ -17,6 +17,17 @@ import React, { createContext, useContext, useState, useCallback, useEffect, use
 
 const DEFAULT_STORAGE_KEY = 'cm_student_tutorial_seen_v1'
 
+// Role-specific sidebar items (Organization, Grading Queue, Users...) don't all
+// exist for every account. Drop those steps up front so the counter is honest
+// and the tour never flashes past a step that has nothing to show.
+function presentSteps(all) {
+  if (typeof document === 'undefined') return all
+  const kept = all.filter(
+    s => !s.skipIfMissing || document.querySelector(`[data-tutorial-id="${s.id}"]`),
+  )
+  return kept.length ? kept : all
+}
+
 const TutorialContext = createContext(null)
 
 function readSeen(storageKey) {
@@ -64,7 +75,8 @@ export function TutorialProvider({ steps, autoStart, storageKey = DEFAULT_STORAG
   // main tour, never whatever page tour ran most recently.
   const [activeTour, setActiveTour] = useState(null) // { steps, storageKey } | null
 
-  const effectiveSteps = activeTour ? activeTour.steps : steps
+  const [mainSteps, setMainSteps] = useState(null)
+  const effectiveSteps = activeTour ? activeTour.steps : (mainSteps || steps)
   const effectiveStorageKey = activeTour ? activeTour.storageKey : storageKey
 
   useEffect(() => {
@@ -73,6 +85,7 @@ export function TutorialProvider({ steps, autoStart, storageKey = DEFAULT_STORAG
       // small delay lets the dashboard render first so target elements exist
       const t = setTimeout(() => {
         setActiveTour(null)
+        setMainSteps(presentSteps(steps))
         setStepIndex(0)
         setIsOpen(true)
       }, 500)
@@ -85,9 +98,10 @@ export function TutorialProvider({ steps, autoStart, storageKey = DEFAULT_STORAG
 
   const startTutorial = useCallback(() => {
     setActiveTour(null)
+    setMainSteps(presentSteps(steps))
     setStepIndex(0)
     setIsOpen(true)
-  }, [])
+  }, [steps])
 
   // Explicitly (re)launches an arbitrary page-scoped tour -- e.g. a page's
   // "Take a tour" button. Always starts it, even if already seen.
@@ -121,6 +135,7 @@ export function TutorialProvider({ steps, autoStart, storageKey = DEFAULT_STORAG
     setIsOpen(false)
     if (markSeen) writeSeen(effectiveStorageKey)
     setActiveTour(null)
+    setMainSteps(null)
   }, [effectiveStorageKey])
 
   const next = useCallback(() => {

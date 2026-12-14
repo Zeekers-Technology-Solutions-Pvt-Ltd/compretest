@@ -1262,15 +1262,15 @@ export default function AdminPaperBuilder() {
 
   return (
     <div className="page-wrap">
-      <div style={{ marginBottom: '1.5rem' }}>
-        <h1 className="page-title" style={{ marginBottom: 0 }}>Exam Paper Builder</h1>
-        <p className="page-sub" style={{ marginTop: '0.25rem' }}>
+      <div className="page-header fade-up">
+        <h1 className="page-title">Exam Paper Builder</h1>
+        <p className="page-sub">
           Upload a model question paper (or describe its pattern by hand), then generate brand-new papers
           that follow the same structure. Download them as a print-ready Word or PDF file.
         </p>
       </div>
 
-      <div className="fade-up flex flex-wrap items-center justify-between gap-3" style={{ marginBottom: '1.25rem' }}>
+      <div className="fade-up flex flex-wrap items-center justify-between gap-3">
         <div className="flex gap-2 flex-wrap">
           <button type="button" className={`btn btn-sm ${examFilter === 'all' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setExamFilter('all')}>
             All exams

@@ -701,27 +701,37 @@ export default function AdminAiQuestions() {
 
   return (
     <div className="page-wrap">
-      <div style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', flexWrap: 'wrap' }}>
+      <div className="page-header fade-up">
         <div>
-          <h1 className="page-title" style={{ marginBottom: 0 }}>AI Question Generator</h1>
-          <p className="page-sub" style={{ marginTop: '0.25rem' }}>
-            Generate a batch of draft questions with Gemini, review each one, then approve the ones worth keeping —
-            only approved questions show up in the Question Bank.
+          <h1 className="page-title">AI Question Generator</h1>
+          <p className="page-sub">
+            Generate a batch of draft questions with Gemini, review each one, then approve the ones worth keeping.
+            Only approved questions show up in the Question Bank.
           </p>
         </div>
-        <TourButton steps={aiQuestionsTutorialSteps} storageKey="cm_ai_questions_tour_seen_v1" />
+        <div className="page-header-actions">
+          <TourButton steps={aiQuestionsTutorialSteps} storageKey="cm_ai_questions_tour_seen_v1" />
+        </div>
       </div>
 
       {/* GENERATE FORM */}
-      <div className="card" data-tutorial-id="ai-gen-form" style={{ padding: '1.25rem', marginBottom: '1.5rem' }}>
-        <h3 style={{ marginTop: 0, fontFamily: 'var(--font-head)' }}>Generate Questions</h3>
+      <div className="card qs-form fade-up-1" data-tutorial-id="ai-gen-form">
+        <div className="qs-form-head qs-form-head-row">
+          <div>
+            <h3 className="qs-form-title">Generate Questions</h3>
+            <p className="qs-form-sub">Pick a course, difficulty and question types. Gemini drafts the batch for you to review.</p>
+          </div>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setManageTypesOpen(true)}>
+            Manage assessment types
+          </button>
+        </div>
 
         {/* Neither Course Outcome nor K-Level is picked at the top level --
             a course maps to several COs, and question sets commonly mix
             K-Levels within one paper, so there's no single sensible default
             for the whole batch. Both are chosen per-row in the Unit/Topic
             allocation table below instead. */}
-        <div className="ai-q-toprow">
+        <div className="ai-q-toprow qs-form-grid-3">
           <Select
             label="Course"
             value={courseId}
@@ -744,12 +754,6 @@ export default function AdminAiQuestions() {
           />
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '0.875rem', marginTop: '-0.5rem' }}>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setManageTypesOpen(true)}>
-            Manage assessment types
-          </button>
-        </div>
-
         {/* UNIT / TOPIC / CO ALLOCATION -- leave empty for a plain generation
             using the count/marks fields below. Add rows to split the batch
             across specific units/topics/COs, each with its own question
@@ -757,13 +761,12 @@ export default function AdminAiQuestions() {
             marks from Unit 1, plus 6 CO2 questions worth 1 mark from Unit 3,
             in a single Generate click -- mirrors a real CAT paper's mixed
             CO1/CO2/CO3 layout instead of dumping every question under one CO). */}
-        <div style={{ fontSize: '0.72rem', color: 'var(--text3)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>
-          Unit / topic / CO allocation (optional)
-        </div>
-        <div style={{ fontSize: '0.76rem', color: 'var(--text3)', marginBottom: '0.5rem' }}>
-          Give a row a Tag to pull these questions into a Question Set later -- Tag is the same
-          field Question Sets' "Unit tag" rule matches against, so it doesn't have to match the
-          Topic name exactly.
+        <div className="qs-block">
+          <div className="qs-section-label"><span>Unit / topic / CO allocation</span><span className="qs-pill">Optional</span></div>
+          <p className="qs-help">
+            Give a row a Tag to pull these questions into a Question Set later. The Tag is the same field
+            the Unit tag rule in Question Sets matches against, so it does not have to match the Topic name exactly.
+          </p>
         </div>
 
         {rules.length > 0 && (
@@ -858,17 +861,15 @@ export default function AdminAiQuestions() {
             whatever rows are already there -- it's always right where the
             admin's eyes already are, whether the list is empty or has ten
             rows in it. */}
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '1rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
           <button type="button" className="btn btn-ghost btn-sm" onClick={addRule} disabled={!courseId}>
             + Add unit / topic
           </button>
         </div>
 
-        <div style={{ fontSize: '0.72rem', color: 'var(--text3)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem' }}>
-          Question types (distributed evenly across the batch)
-        </div>
+        <div className="qs-section-label"><span>Question types</span><span className="qs-pill">Distributed evenly across the batch</span></div>
 
-        <div data-tutorial-id="ai-gen-types" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
+        <div data-tutorial-id="ai-gen-types" className="qs-chip-row">
           {QUESTION_TYPES.map(t => (
             <button
               key={t.value}
@@ -881,7 +882,7 @@ export default function AdminAiQuestions() {
           ))}
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <div className="qs-form-actions" style={{ justifyContent: 'flex-end' }}>
           <button className="btn btn-primary" onClick={generate} disabled={generating}>
             {generating ? <Spinner sm /> : 'Generate Questions'}
           </button>

@@ -344,15 +344,17 @@ export default function AdminAiChat() {
 
   return (
     <div className="page-wrap">
-      <div style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', flexWrap: 'wrap' }}>
+      <div className="page-header fade-up">
         <div>
-          <h1 className="page-title" style={{ marginBottom: 0 }}>AI Question Chat</h1>
-          <p className="page-sub" style={{ marginTop: '0.25rem' }}>
+          <h1 className="page-title">AI Question Chat</h1>
+          <p className="page-sub">
             Ask for questions in plain English, then keep refining them by chatting: "make question 3 harder",
             "delete question 7", "generate 5 more true/false" all just work.
           </p>
         </div>
-        <TourButton steps={aiChatTutorialSteps} storageKey="cm_ai_chat_tour_seen_v1" />
+        <div className="page-header-actions">
+          <TourButton steps={aiChatTutorialSteps} storageKey="cm_ai_chat_tour_seen_v1" />
+        </div>
       </div>
 
       <div className="ai-chat-grid">

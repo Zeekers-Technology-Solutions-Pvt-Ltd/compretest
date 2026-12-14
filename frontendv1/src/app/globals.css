@@ -1897,3 +1897,21 @@ body { overflow-x: clip; }
 .qs-icon-btn:not(:disabled):hover { background: rgba(239, 68, 68, 0.1); color: #dc2626; border-color: rgba(239, 68, 68, 0.35); }
 .qs-form-actions { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding-top: 1rem; border-top: 1px solid var(--border); }
 @media (max-width: 480px) { .qs-form { padding: 1.1rem; } .qs-form-actions > * { flex: 1 1 100%; } }
+
+/* ═══ Single source of vertical rhythm: page-wrap gap only (no double spacing) ═══ */
+.page-wrap > * { margin-bottom: 0 !important; }
+
+/* ═══ AI Question Generator form ═══ */
+.qs-form-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1rem; flex-wrap: wrap; }
+.qs-form-grid-3 { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 0 !important; }
+@media (min-width: 640px) { .qs-form-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .qs-form-grid-3 { grid-template-columns: 2fr 1fr 1fr; } }
+.qs-block { display: flex; flex-direction: column; gap: 0.4rem; }
+.qs-help { margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--text3); }
+.qs-chip-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.qs-form .ai-q-rule-row { padding: 1rem; border-radius: 1.1rem; background: var(--bg3); gap: 0.75rem; }
+.qs-form .ai-q-rule-row .input, .qs-form .ai-q-rule-row .custom-select-trigger { background: var(--card); }
+@media (min-width: 640px) and (max-width: 1100px) {
+  .qs-form .ai-q-rule-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+.qs-form > * { min-width: 0; }
