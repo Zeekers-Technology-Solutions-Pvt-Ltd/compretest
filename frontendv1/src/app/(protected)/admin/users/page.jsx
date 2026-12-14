@@ -47,7 +47,7 @@ function StudentModal({ student, canCreateManager, isSuperAdmin, orgs, defaultOr
         const payload = { name: form.name.trim(), username: form.username.trim(), email: form.email.trim() }
         if (form.password.trim()) payload.password = form.password.trim()
         await api.updateStudent(token, student.id, payload)
-        toast('Student updated', 'success')
+        toast('User updated', 'success')
       } else {
         await api.createStudent(token, {
           name: form.name.trim(),
@@ -424,18 +424,27 @@ export default function AdminUsers() {
                       {u.created_at ? new Date(u.created_at).toLocaleDateString() : '—'}
                     </td>
                     <td>
-                      {u.role !== 'super_admin' && (u.role !== 'admin' || me?.role === 'super_admin') && (u.role !== 'manager' || canCreateManager) && (
-                        <div className="flex gap-2 justify-end">
-                          {u.role !== 'admin' && <button className="btn btn-ghost btn-sm" onClick={() => setModal(u)}>Edit</button>}
-                          <button
-                            className="btn btn-danger btn-sm"
-                            onClick={() => deleteUser(u)}
-                            disabled={deletingId === u.id}
-                          >
-                            {deletingId === u.id ? <Spinner sm /> : 'Delete'}
-                          </button>
-                        </div>
-                      )}
+                      {(() => {
+                        const isSelf = u.id === me?.id
+                        const isSuper = u.role === 'super_admin'
+                        const canEdit = !isSuper && (u.role !== 'admin' || me?.role === 'super_admin' || isSelf) && (u.role !== 'manager' || canCreateManager)
+                        const canDelete = canEdit && !isSelf
+                        if (!canEdit) return null
+                        return (
+                          <div className="flex gap-2 justify-end">
+                            <button className="btn btn-ghost btn-sm" onClick={() => setModal(u)}>Edit</button>
+                            {canDelete && (
+                              <button
+                                className="btn btn-danger btn-sm"
+                                onClick={() => deleteUser(u)}
+                                disabled={deletingId === u.id}
+                              >
+                                {deletingId === u.id ? <Spinner sm /> : 'Delete'}
+                              </button>
+                            )}
+                          </div>
+                        )
+                      })()}
                     </td>
                   </tr>
                 ))
