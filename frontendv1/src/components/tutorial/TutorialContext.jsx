@@ -142,6 +142,7 @@ export function TutorialProvider({ steps, autoStart, storageKey = DEFAULT_STORAG
     isOpen,
     stepIndex,
     currentStep: effectiveSteps[stepIndex],
+    isPageTour: !!activeTour,
     isFirst: stepIndex === 0,
     isLast: stepIndex === effectiveSteps.length - 1,
     startTutorial,

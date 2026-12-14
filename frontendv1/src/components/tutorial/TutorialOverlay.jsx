@@ -104,7 +104,7 @@ function isFullyVisible(el) {
 }
 
 export default function TutorialOverlay() {
-  const { isOpen, currentStep, stepIndex, steps, isFirst, isLast, next, back, skip } =
+  const { isOpen, currentStep, stepIndex, steps, isFirst, isLast, isPageTour, next, back, skip } =
     useTutorial()
   const [rect, setRect] = useState(null)
   const tooltipRef = useRef(null)
@@ -125,73 +125,74 @@ export default function TutorialOverlay() {
   // after a re-render and must not act on a stale step index.
   const nextRef = useRef(next)
   const isLastRef = useRef(isLast)
+  const isPageTourRef = useRef(isPageTour)
   useEffect(() => {
     nextRef.current = next
     isLastRef.current = isLast
+    isPageTourRef.current = isPageTour
   })
+
+  const [missing, setMissing] = useState(false)
 
   const recompute = useCallback(() => {
     if (!currentStep) return
     const stepId = currentStep.id
     pendingIdRef.current = stepId
     if (timeoutRef.current) clearTimeout(timeoutRef.current)
+    setMissing(false)
+
+    const locate = () =>
+      findVisibleTarget(stepId) ||
+      (currentStep.fallbackId ? findVisibleTarget(currentStep.fallbackId) : null)
+
+    // Measure now, then once more after entrance animations (fade-up etc.)
+    // have settled, so the ring never sits on a stale, mid-animation box.
+    const place = el => {
+      if (pendingIdRef.current !== stepId) return
+      if (!isFullyVisible(el)) el.scrollIntoView({ block: 'center', behavior: 'auto' })
+      setRect(rectFromElement(el))
+      timeoutRef.current = setTimeout(() => {
+        if (pendingIdRef.current !== stepId) return
+        const again = locate()
+        if (again) setRect(rectFromElement(again))
+      }, 380)
+    }
 
     requestAnimationFrame(() => {
-      const el = findVisibleTarget(stepId)
-      if (!el) {
-        if (pendingIdRef.current !== stepId) return
+      if (pendingIdRef.current !== stepId) return
+      const el = locate()
+      if (el) {
+        place(el)
+        return
+      }
 
-        if (!currentStep.skipIfMissing) {
-          setRect(null)
+      // Not on screen. Give a freshly-mounting target a very short grace
+      // period, then NEVER leave the user waiting: either skip a role-specific
+      // item that does not exist at all (main sidebar tour only), or show the
+      // step as a centered card so every step is always readable.
+      setRect(null)
+      let attempts = 0
+      const poll = () => {
+        if (pendingIdRef.current !== stepId) return
+        const retryEl = locate()
+        if (retryEl) {
+          place(retryEl)
           return
         }
-
-        // Give the target a grace period in case it just hasn't mounted yet
-        // (data still loading), polling a few times. Only if it truly never
-        // appears is the step skipped -- and a missing FINAL step is shown
-        // as a centered card instead of skipping, because skipping past the
-        // end closed (and marked as seen) the whole tour by itself.
-        setRect(null)
-        let attempts = 0
-        const poll = () => {
-          if (pendingIdRef.current !== stepId) return
-          const retryEl = findVisibleTarget(stepId)
-          if (retryEl) {
-            setRect(rectFromElement(retryEl))
-            return
-          }
-          attempts += 1
-          if (attempts < NOT_FOUND_MAX_RETRIES) {
-            timeoutRef.current = setTimeout(poll, NOT_FOUND_RETRY_MS)
-            return
-          }
-          if (!isLastRef.current) nextRef.current()
+        attempts += 1
+        if (attempts < 3) {
+          timeoutRef.current = setTimeout(poll, 150)
+          return
         }
-        timeoutRef.current = setTimeout(poll, NOT_FOUND_RETRY_MS)
-        return
+        const existsInDom = !!document.querySelector(`[data-tutorial-id="${stepId}"]`)
+        const desktop = (window.innerWidth || 0) >= 768
+        if (!isPageTourRef.current && currentStep.skipIfMissing && !existsInDom && desktop && !isLastRef.current) {
+          nextRef.current()
+          return
+        }
+        setMissing(true)
       }
-
-      const alreadyVisible = isFullyVisible(el)
-
-      if (alreadyVisible) {
-        // No scrolling needed -- this measurement is already accurate.
-        if (pendingIdRef.current === stepId) setRect(rectFromElement(el))
-        return
-      }
-
-      // Show an immediate (slightly stale) rect so the overlay isn't
-      // empty while the smooth scroll plays out, then correct it once
-      // the scroll has actually settled.
-      if (pendingIdRef.current === stepId) setRect(rectFromElement(el))
-      el.scrollIntoView({ block: 'center', behavior: 'smooth' })
-
-      timeoutRef.current = setTimeout(() => {
-        // A newer step has since taken over -- this stale callback must
-        // never win the race and overwrite its rect.
-        if (pendingIdRef.current !== stepId) return
-        const settledEl = findVisibleTarget(stepId)
-        if (settledEl) setRect(rectFromElement(settledEl))
-      }, SCROLL_SETTLE_MS)
+      timeoutRef.current = setTimeout(poll, 120)
     })
   }, [currentStep])
 
@@ -279,6 +280,9 @@ export default function TutorialOverlay() {
         </div>
         <h3 className="tutorial-title">{currentStep.title}</h3>
         <p className="tutorial-body">{currentStep.body}</p>
+        {missing && currentStep.missingHint && (
+          <p className="tutorial-hint">{currentStep.missingHint}</p>
+        )}
 
         <div className="tutorial-progress">
           {steps.map((_, i) => (

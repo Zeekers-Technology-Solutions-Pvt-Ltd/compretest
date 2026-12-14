@@ -19,7 +19,8 @@ export const questionSetsTutorialSteps = [
     title: 'Batches',
     body: 'Each time you generate, the new sets are grouped into their own batch here. Switch between batches to review older runs.',
     placement: 'bottom',
-    skipIfMissing: true,
+    fallbackId: 'qs-list',
+    missingHint: 'Batches appear here after you generate your first sets.',
   },
   {
     id: 'qs-list',
@@ -32,6 +33,7 @@ export const questionSetsTutorialSteps = [
     title: 'Publish as a Quiz',
     body: "Happy with a set? Publish it straight into a draft quiz. You'll set the schedule, duration, and audience afterwards from Manage Quizzes.",
     placement: 'left',
-    skipIfMissing: true,
+    fallbackId: 'qs-list',
+    missingHint: 'Publish buttons appear on each set once sets are generated.',
   },
 ]
