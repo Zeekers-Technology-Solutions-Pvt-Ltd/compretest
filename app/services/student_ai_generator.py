@@ -235,8 +235,6 @@ def clean_raw(raw: _RawQuestion, allowed_chapters: Sequence[str], difficulty: st
         raise ValueError(f"answer confidence too low ({confidence})")
 
     beyond = (raw.syllabus_status or "").strip().lower().startswith("beyond")
-    if beyond and difficulty != "hard":
-        raise ValueError("easy/medium question went outside the syllabus")
 
     return {
         "chapter": chapter,

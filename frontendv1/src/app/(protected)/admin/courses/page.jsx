@@ -55,6 +55,10 @@ export default function AdminCourses() {
     try {
       const list = await api.adminCourses(token)
       setCourses(list)
+      if (list.length > 0 && !selectedId) {
+        setSelectedId(list[0].id)
+        loadDetail(list[0].id)
+      }
     } catch (e) {
       toast(e.message, 'error')
     } finally {
@@ -489,26 +493,34 @@ export default function AdminCourses() {
               {creatingCourse ? <Spinner sm /> : 'Create Course'}
             </button>
           </div>
-          <div className="divider" />
+          <hr className="my-4 border-0 border-t border-[var(--border2)]" />
           <input className="input mb-3" data-tutorial-id="course-mgmt-search" placeholder="Search courses" value={search} onChange={e => setSearch(e.target.value)} />
           <div data-tutorial-id="course-mgmt-list">
             {loading ? <Loading /> : filteredCourses.length === 0 ? (
-              <div className="text-sm text-white/40 text-center py-6">No courses yet. Create one above.</div>
+              <div className="text-sm meta-text text-center py-6">No courses yet. Create one above.</div>
             ) : (
-              <div className="grid gap-1.5">
-                {filteredCourses.map(course => (
-                  <button
-                    key={course.id}
-                    onClick={() => selectCourse(course)}
-                    className={`text-left px-3.5 py-2.5 rounded-2xl text-sm font-medium transition-all duration-200 border
-                      ${selectedId === course.id
-                        ? 'bg-white/[0.09] text-white shadow-inner-glass border-white/10'
-                        : 'text-white/60 hover:text-white/90 hover:bg-white/[0.05] border-transparent'}`}
-                  >
-                    <div>{course.name}</div>
-                    {course.code && <div className="text-xs text-white/35 mt-0.5">{course.code}</div>}
-                  </button>
-                ))}
+              <div className="grid gap-2">
+                {filteredCourses.map(course => {
+                  const active = selectedId === course.id
+                  return (
+                    <button
+                      key={course.id}
+                      type="button"
+                      onClick={() => selectCourse(course)}
+                      className={`w-full text-left px-3.5 py-3 rounded-2xl text-sm font-medium transition-all duration-200 border ${
+                        active
+                          ? 'border-[var(--accent)] bg-[var(--accent-dim)] text-[var(--text)] shadow-sm ring-1 ring-[var(--accent)]/40'
+                          : 'border-[var(--border2)] bg-[var(--bg3)]/40 text-[var(--text2)] hover:border-[var(--accent)]/50 hover:bg-[var(--card2)] hover:text-[var(--text)]'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold">{course.name}</span>
+                        {active && <span className="w-2 h-2 rounded-full bg-[var(--accent)] shrink-0" />}
+                      </div>
+                      {course.code && <div className="text-xs meta-text mt-0.5">{course.code}</div>}
+                    </button>
+                  )
+                })}
               </div>
             )}
           </div>

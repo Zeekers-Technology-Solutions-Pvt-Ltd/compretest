@@ -115,10 +115,10 @@ export default function Result() {
   )
 
   const pct = data.total > 0 ? Math.round((data.score / data.total) * 100) : 0
-  const grade = pct >= 80 ? { label: 'Excellent!', color: '#a5b4fc',  emoji: '🏆' }
-    : pct >= 60          ? { label: 'Good Job!',   color: '#a5b4fc',    emoji: '👍' }
-    : pct >= 40          ? { label: 'Keep Trying',  color: '#fbbf24', emoji: '💪' }
-    :                      { label: 'Needs Work',   color: '#f87171',    emoji: '📚' }
+  const grade = pct >= 80 ? { label: 'Excellent!', color: '#059669',  emoji: '🏆' }
+    : pct >= 60          ? { label: 'Good Job!',   color: '#4f46e5',    emoji: '👍' }
+    : pct >= 40          ? { label: 'Keep Trying',  color: '#d97706', emoji: '💪' }
+    :                      { label: 'Needs Work',   color: '#dc2626',    emoji: '📚' }
 
   const shown = filtered.slice(0, visible)
   const remaining = filtered.length - shown.length
@@ -141,38 +141,36 @@ export default function Result() {
     <div className="page-wrap max-w-[760px]">
 
       {/* ── Score hero ── */}
-      <div className="glass-panel fade-up text-center p-6 sm:p-10 mb-8">
+      <div className="surface fade-up text-center p-6 sm:p-10 mb-8">
         <div className="text-4xl mb-2"><EmojiIcon value={grade.emoji} size="1.2em" /></div>
         <div className="font-head text-2xl font-extrabold mb-1" style={{ color: grade.color }}>
           {grade.label}
         </div>
         <div className="flex justify-center my-6">
-          <div className="score-ring" style={{ borderColor: grade.color, boxShadow: `0 0 30px ${grade.color}40` }}>
+          <div className="score-ring" style={{ borderColor: grade.color, boxShadow: `0 0 32px ${grade.color}45`, background: 'var(--bg3)' }}>
             <div className="score-num" style={{ color: grade.color }}>{pct}%</div>
-            <div className="score-label">score</div>
+            <div className="score-label font-semibold">score</div>
           </div>
         </div>
-        <div className="text-white/60 text-base">
-          You scored <b className="text-white/90">{data.score}</b> out of <b className="text-white/90">{data.total}</b> questions
+        <div className="body-text text-base font-medium">
+          You scored <b className="heading-text">{data.score}</b> out of <b className="heading-text">{data.total}</b> questions
         </div>
         {data.show_results && data.max_points > 0 && (
-          <div className="mt-1 text-sm text-white/50">
-            Marks: <b className="text-white/80">{data.obtained_points}</b> / {data.max_points}
+          <div className="mt-1.5 text-sm body-text">
+            Marks: <b className="heading-text">{data.obtained_points}</b> / {data.max_points}
           </div>
         )}
         {data.percentile != null && (
-          <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-sm">
-            <span className="text-white/60">You scored better than</span>
-            <span className="font-head font-bold text-accent-400">{data.percentile}%</span>
-            <span className="text-white/60">of test-takers</span>
+          <div className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--accent-dim)] border border-[var(--accent)]/30 text-sm">
+            <span className="body-text">You scored better than</span>
+            <span className="font-head font-extrabold text-[var(--accent)]">{data.percentile}%</span>
+            <span className="body-text">of test-takers</span>
           </div>
         )}
-        <div className="mt-2 text-[0.8rem] text-white/40">
+        <div className="mt-2.5 text-xs meta-text">
           Submitted: {new Date(data.submitted_at).toLocaleString()}
         </div>
 
-        {/* Actions live up here too: with 180 questions the bottom of the
-            page is a very long way down. */}
         <div className="mt-6 flex flex-col sm:flex-row gap-2 justify-center">
           <button className="btn btn-ghost btn-sm" onClick={() => router.push('/results')}>← All Results</button>
           <button className="btn btn-ghost btn-sm" onClick={() => router.push('/analysis')}>My Analysis</button>
@@ -182,28 +180,40 @@ export default function Result() {
 
       {Array.isArray(data.questions) && data.questions.length > 0 && (
       <div className="fade-up-1 mb-4">
-        <h2 className="font-head font-bold mb-3">Question Review</h2>
+        <h2 className="font-head font-bold mb-3 heading-text">Question Review</h2>
 
-        {/* Sticky toolbar: filter chips + jump-to-question grid */}
-        <div className="glass-panel p-3 mb-4 sticky top-2 z-30">
+        {/* Sticky toolbar: solid filled surface in both dark and light mode */}
+        <div className="rounded-3xl border border-[var(--accent)]/40 bg-[var(--bg2)] p-3 mb-4 sticky top-2 z-30 shadow-2xl">
           <div className="flex items-center gap-2">
             <div className="flex flex-1 gap-2 overflow-x-auto pb-0.5 sidebar-nav-scroll">
-              {availableFilters.map(f => (
-                <button
-                  key={f.key}
-                  type="button"
-                  className={`chip ${filter === f.key ? 'is-active' : ''}`}
-                  onClick={() => changeFilter(f.key)}
-                >
-                  {f.label} <span className="ml-1 opacity-70">{counts[f.key] || 0}</span>
-                </button>
-              ))}
+              {availableFilters.map(f => {
+                const isActive = filter === f.key
+                return (
+                  <button
+                    key={f.key}
+                    type="button"
+                    onClick={() => changeFilter(f.key)}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all border shrink-0 ${
+                      isActive
+                        ? 'border-[var(--accent)] bg-[var(--accent-dim)] text-[var(--accent)] shadow-sm'
+                        : 'border-[var(--border)] bg-[var(--bg3)] text-[var(--text2)] hover:text-[var(--text)] hover:border-[var(--border2)]'
+                    }`}
+                  >
+                    <span>{f.label}</span>
+                    <span className="opacity-80">{counts[f.key] || 0}</span>
+                  </button>
+                )
+              })}
             </div>
             <button
               type="button"
-              className="btn btn-ghost btn-sm shrink-0"
               onClick={() => setShowJump(v => !v)}
               aria-expanded={showJump}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all border shrink-0 ${
+                showJump
+                  ? 'border-[var(--accent)] bg-[var(--accent-dim)] text-[var(--accent)]'
+                  : 'border-[var(--border2)] bg-[var(--bg3)] text-[var(--text)] hover:border-[var(--accent)]/50'
+              }`}
             >
               {showJump ? '✕ Close' : '# Jump to'}
             </button>

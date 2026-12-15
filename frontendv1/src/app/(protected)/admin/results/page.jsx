@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import * as XLSX from 'xlsx'
 import { api } from '../../../../api'
 import { useAuth } from '../../../../context/AuthContext'
@@ -69,22 +70,22 @@ function groupByType(events) {
 function EventTypeGroup({ group, renderItem, showSeverity }) {
   const [open, setOpen] = useState(false)
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.03] overflow-hidden">
+    <div className="rounded-2xl border border-[var(--border2)] bg-[var(--card)] overflow-hidden shadow-sm">
       <button
         type="button"
         onClick={() => setOpen(o => !o)}
-        className="w-full flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-sm text-left transition-colors hover:bg-white/[0.04]"
+        className="w-full flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm text-left transition-colors hover:bg-[var(--bg3)]"
       >
-        <span className="capitalize font-medium">{group.type.replaceAll('_', ' ')}</span>
-        <span className="flex items-center gap-2 text-white/45 text-xs">
+        <span className="capitalize font-semibold heading-text">{group.type.replaceAll('_', ' ')}</span>
+        <span className="flex items-center gap-2.5 meta-text text-xs">
           {showSeverity && <span className={`badge ${SEVERITY_BADGE[group.severity] || 'badge-gray'}`}>{group.severity}</span>}
-          {group.totalScore > 0 && <span className="font-mono text-white/60">{Math.round(group.totalScore)} pts</span>}
+          {group.totalScore > 0 && <span className="font-mono font-semibold text-[var(--text2)]">{Math.round(group.totalScore)} pts</span>}
           <span>{group.totalOccurrences} occurrence{group.totalOccurrences === 1 ? '' : 's'}</span>
-          <span className="text-white/30">{open ? '▲ hide times' : '▼ show times'}</span>
+          <span className="font-medium text-[var(--accent)]">{open ? '▲ hide times' : '▼ show times'}</span>
         </span>
       </button>
       {open && (
-        <div className="border-t border-white/10 px-3 py-2 grid gap-1.5 bg-black/10">
+        <div className="border-t border-[var(--border)] px-4 py-3 grid gap-2.5 bg-[var(--bg3)]/50">
           {group.items
             .slice()
             .sort((a, b) => new Date(a.started_at || a.created_at) - new Date(b.started_at || b.created_at))
@@ -156,19 +157,36 @@ function EvidenceGallery({ token, evidence }) {
           </button>
         ))}
       </div>
-      {lightbox && (
+      {lightbox && typeof document !== 'undefined' && createPortal(
         <div
-          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-6"
+          className="fixed inset-0 z-[9999] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
           onClick={() => setLightbox(null)}
         >
-          <div className="max-w-3xl w-full">
-            <img src={urls[lightbox.id]} alt={lightbox.event_type} className="w-full rounded-lg" />
-            <div className="mt-2 text-sm text-white/70 flex justify-between flex-wrap gap-2">
-              <span className="capitalize">{(lightbox.event_type || lightbox.evidence_type).replaceAll('_', ' ')}</span>
+          <div
+            className="max-w-3xl w-full rounded-3xl border border-[var(--border2)] bg-[var(--bg2)] p-4 sm:p-5 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <div className="text-base font-head font-bold heading-text capitalize">
+                {(lightbox.event_type || lightbox.evidence_type).replaceAll('_', ' ')}
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightbox(null)}
+                className="btn btn-ghost btn-sm"
+                aria-label="Close image preview"
+              >
+                ✕ Close
+              </button>
+            </div>
+            <img src={urls[lightbox.id]} alt={lightbox.event_type} className="w-full max-h-[72vh] object-contain rounded-2xl border border-[var(--border)] bg-black/40" />
+            <div className="mt-3 text-xs meta-text flex justify-between flex-wrap gap-2">
+              <span>Captured webcam evidence</span>
               <span>{new Date(lightbox.captured_at).toLocaleString()}</span>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   )
@@ -311,6 +329,14 @@ export default function AdminResults() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.search])
 
+  useEffect(() => {
+    const onPopState = () => {
+      setDetail(null)
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
   const openDetail = async (id) => {
     setDetail(null)
     setActivity([])
@@ -318,6 +344,7 @@ export default function AdminResults() {
     setIntegrityEvents([])
     setEvidence([])
     try {
+      window.history.pushState({ resultDetail: id }, '')
       setDetail(await api.adminAttemptResult(token, id))
       setActivityLoading(true)
       const [attemptActivity, integrityResult, integrityEventResult, evidenceResult] = await Promise.all([
@@ -428,7 +455,7 @@ export default function AdminResults() {
         {/* Sticky so it stays reachable while scrolling through a long
             question list. Offset below the fixed mobile header (h-14) on
             small screens, just below the page's own top padding on desktop. */}
-        <button className="btn btn-ghost btn-sm mb-4 sticky top-16 md:top-4 z-30 backdrop-blur-md shadow-lg" onClick={() => setDetail(null)}>← Back</button>
+
         <div className="card">
           <h2 className="font-head text-xl font-bold mb-2">{detail.quiz_title}</h2>
           {/* AttemptResult (see app/routers/admin.py:admin_attempt_result)
@@ -446,7 +473,7 @@ export default function AdminResults() {
               const seconds = detail.question_times?.[String(question.id)]
               const status = detail.answer_status?.[String(question.id)]
               return (
-                <div key={question.id} className="glass-panel p-4">
+                <div key={question.id} className="surface p-4">
                   <div className="mb-2 flex justify-between items-center text-xs text-white/40">
                     <span>Q{idx + 1} · {question.question_type}</span>
                     <div className="flex items-center gap-3">
@@ -473,13 +500,13 @@ export default function AdminResults() {
           <div className="mt-8">
             <h3 className="font-head text-lg font-semibold mb-3">Integrity review</h3>
             {!integrity ? (
-              <div className="glass-panel p-4 text-sm text-white/45">No consent-based integrity session was recorded for this attempt.</div>
+              <div className="surface p-4 text-sm meta-text">No consent-based integrity session was recorded for this attempt.</div>
             ) : (
-              <div className="glass-panel p-4">
-                <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="surface p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
                   <div>
-                    <div className="font-medium">Risk signal: <span className="capitalize">{integrity.risk_level}</span></div>
-                    <div className="text-xs text-white/45 mt-1">Score {Math.round(integrity.current_risk_score)}/100 · review signal only, not a cheating decision.</div>
+                    <div className="font-head font-bold text-base heading-text">Risk signal: <span className="capitalize">{integrity.risk_level}</span></div>
+                    <div className="text-xs meta-text mt-1">Score {Math.round(integrity.current_risk_score)}/100 · review signal only, not a cheating decision.</div>
                   </div>
                   <span className={`badge ${integrity.risk_level === 'high' ? 'badge-hard' : integrity.risk_level === 'medium' ? 'badge-medium' : integrity.risk_level === 'low' ? 'badge-blue' : 'badge-gray'}`}>{integrity.risk_level}</span>
                 </div>
@@ -518,14 +545,17 @@ export default function AdminResults() {
                     key={group.type}
                     group={group}
                     renderItem={(ev) => (
-                      <div key={ev.id} className="text-xs text-white/50">
-                        <div className="flex flex-wrap justify-between gap-2">
-                          <span>{new Date(ev.created_at).toLocaleTimeString()}</span>
-                          {ev.risk_weight > 0 && <span>{Math.round(ev.risk_weight)} pts</span>}
+                      <div key={ev.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-xs">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono font-semibold heading-text">{new Date(ev.created_at).toLocaleTimeString()}</span>
+                          {ev.metadata && Object.keys(ev.metadata).length > 0 && Object.entries(ev.metadata).map(([k, v]) => (
+                            <span key={k} className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--bg3)] px-2 py-0.5 text-[11px] text-[var(--text2)]">
+                              <span className="opacity-70 capitalize">{k.replace(/_/g, ' ')}:</span>
+                              <span className="font-semibold heading-text">{typeof v === 'boolean' ? (v ? 'Yes' : 'No') : String(v)}</span>
+                            </span>
+                          ))}
                         </div>
-                        {ev.metadata && Object.keys(ev.metadata).length > 0 && (
-                          <pre className="mt-1 whitespace-pre-wrap break-words text-white/35">{JSON.stringify(ev.metadata, null, 2)}</pre>
-                        )}
+                        {ev.risk_weight > 0 && <span className="font-mono font-semibold text-rose-400">+{Math.round(ev.risk_weight)} pts</span>}
                       </div>
                     )}
                   />

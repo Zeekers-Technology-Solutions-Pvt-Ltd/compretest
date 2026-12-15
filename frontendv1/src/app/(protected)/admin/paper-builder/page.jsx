@@ -1295,8 +1295,11 @@ export default function AdminPaperBuilder() {
           action={<button className="btn btn-primary" onClick={() => setShowNew(true)}>+ New Exam Pattern</button>}
         />
       ) : (
-        <div className="grid gap-5 md:grid-cols-[300px_minmax(0,1fr)]">
-          <div className="card fade-up-1 flex flex-col gap-1.5" style={{ alignSelf: 'start', maxHeight: '75vh', overflowY: 'auto' }}>
+        <div className="grid gap-5 md:grid-cols-[320px_minmax(0,1fr)]">
+          <div className="surface p-3 fade-up-1 flex flex-col gap-2" style={{ alignSelf: 'start', maxHeight: '75vh', overflowY: 'auto' }}>
+            <div className="px-2 pt-1 pb-1.5 text-[11px] font-semibold uppercase tracking-wider meta-text border-b border-[var(--border)]">
+              Exam Patterns ({visible.length})
+            </div>
             {visible.map(t => {
               const active = t.id === selectedId
               const exam = exams.find(e => e.id === t.exam_id)
@@ -1305,19 +1308,24 @@ export default function AdminPaperBuilder() {
                   key={t.id}
                   type="button"
                   onClick={() => setSelectedId(t.id)}
-                  className="text-left"
-                  style={{
-                    padding: '0.65rem 0.75rem', borderRadius: 12, cursor: 'pointer',
-                    background: active ? 'var(--accent-dim)' : 'transparent',
-                    border: `1px solid ${active ? 'rgba(110,231,183,0.25)' : 'transparent'}`,
-                  }}
+                  className={`w-full text-left px-3.5 py-3 rounded-2xl border transition-all duration-200 ${
+                    active
+                      ? 'border-[var(--accent)] bg-[var(--accent-dim)] shadow-sm ring-1 ring-[var(--accent)]/35'
+                      : 'border-[var(--border2)] bg-[var(--bg3)]/40 hover:border-[var(--accent)]/50 hover:bg-[var(--card2)]'
+                  }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span style={{ fontWeight: 600, color: active ? 'var(--accent)' : 'var(--text)' }}>{t.name}</span>
-                    <span className={statusBadgeClass(t.status)} style={{ flexShrink: 0 }}>{t.status}</span>
+                    <span className={`font-head font-bold text-sm truncate ${active ? 'text-[var(--accent)]' : 'heading-text'}`}>
+                      {t.name}
+                    </span>
+                    <span className={`${statusBadgeClass(t.status)} shrink-0`}>{t.status}</span>
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text3)', marginTop: 2 }}>
-                    {exam?.name} · {t.section_count} section{t.section_count === 1 ? '' : 's'} · {t.question_count} Qs
+                  <div className="flex items-center gap-1.5 text-xs meta-text mt-1.5">
+                    {exam?.name && <span className="font-semibold text-[var(--text2)]">{exam.name}</span>}
+                    {exam?.name && <span>·</span>}
+                    <span>{t.section_count} section{t.section_count === 1 ? '' : 's'}</span>
+                    <span>·</span>
+                    <span>{t.question_count} Qs</span>
                   </div>
                 </button>
               )

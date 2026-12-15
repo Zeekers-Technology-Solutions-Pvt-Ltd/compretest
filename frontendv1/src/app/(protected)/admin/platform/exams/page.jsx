@@ -583,8 +583,11 @@ export default function PlatformExams() {
           action={<button className="btn btn-primary" onClick={() => setShowNew(true)}>+ New Exam</button>}
         />
       ) : (
-        <div className="grid gap-5 md:grid-cols-[300px_minmax(0,1fr)]">
-          <div className="card fade-up-1 flex flex-col gap-1.5" style={{ alignSelf: 'start', maxHeight: '70vh', overflowY: 'auto' }}>
+        <div className="grid gap-5 md:grid-cols-[320px_minmax(0,1fr)]">
+          <div className="surface p-3 fade-up-1 flex flex-col gap-2" style={{ alignSelf: 'start', maxHeight: '72vh', overflowY: 'auto' }}>
+            <div className="px-2 pt-1 pb-1.5 text-[11px] font-semibold uppercase tracking-wider meta-text border-b border-[var(--border)]">
+              Exams ({visible.length})
+            </div>
             {visible.map(e => {
               const active = e.id === selectedId
               return (
@@ -592,23 +595,27 @@ export default function PlatformExams() {
                   key={e.id}
                   type="button"
                   onClick={() => setSelectedId(e.id)}
-                  className="text-left"
-                  style={{
-                    padding: '0.65rem 0.75rem', borderRadius: 12, cursor: 'pointer',
-                    background: active ? 'var(--accent-dim)' : 'transparent',
-                    border: `1px solid ${active ? 'rgba(110,231,183,0.25)' : 'transparent'}`,
-                  }}
+                  className={`w-full text-left px-3.5 py-3 rounded-2xl border transition-all duration-200 ${
+                    active
+                      ? 'border-[var(--accent)] bg-[var(--accent-dim)] shadow-sm ring-1 ring-[var(--accent)]/35'
+                      : 'border-[var(--border2)] bg-[var(--bg3)]/40 hover:border-[var(--accent)]/50 hover:bg-[var(--card2)]'
+                  }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span style={{ fontWeight: 600, color: active ? 'var(--accent)' : 'var(--text)' }}>{e.name}</span>
-                    <span className="flex items-center gap-1">
+                    <span className={`font-head font-bold text-sm truncate ${active ? 'text-[var(--accent)]' : 'heading-text'}`}>
+                      {e.name}
+                    </span>
+                    <span className="flex items-center gap-1 shrink-0">
                       {e.organization_id == null && !isSuper && <span className="badge-gray">Shared</span>}
                       {e.organization_id != null && isSuper && <span className="badge-gray">Org</span>}
-                      {!e.is_active && <span className="badge-gray">Hidden</span>}
+                      {!e.is_active ? <span className="badge-gray">Hidden</span> : <span className="badge-blue capitalize">{normCategory(e.category)}</span>}
                     </span>
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text3)', marginTop: 2 }}>
-                    /{e.slug} · {normCategory(e.category)}
+                  {e.full_name && (
+                    <div className="text-xs body-text truncate mt-1">{e.full_name}</div>
+                  )}
+                  <div className="text-[11px] font-mono meta-text mt-1">
+                    /{e.slug}
                   </div>
                 </button>
               )

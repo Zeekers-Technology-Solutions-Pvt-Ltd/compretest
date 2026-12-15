@@ -344,26 +344,31 @@ async def generate(
     db: AsyncSession = Depends(get_db),
     user: User = Depends(get_student_ai_user),
 ):
-    subject = canonical_subject(data.subject)
-    if subject is None:
-        raise HTTPException(400, f"Unknown subject. Choose one of: {', '.join(NEET_SYLLABUS)}")
-
     notes: List[str] = []
     chapter: Optional[str] = None
-    if data.chapter:
-        chapter = canonical_chapter(subject, data.chapter)
-        if chapter is None:
-            raise HTTPException(400, f"'{data.chapter}' is not a {subject} chapter. See GET /student/ai/options")
+    if data.custom_topic and data.custom_topic.strip():
+        subject = canonical_subject(data.subject) or "General"
+        chapter = data.custom_topic.strip()
         chapters = [chapter]
+        notes.append(f"Custom topic focus: {chapter}.")
     else:
-        chapters = list(NEET_SYLLABUS[subject])
-        if data.focus_weak_areas:
-            weak = await _weak_chapters(db, user, subject)
-            if weak:
-                chapters = weak
-                notes.append("Focused on your weak chapters: " + ", ".join(weak) + ".")
-            else:
-                notes.append("No weak chapters found yet, so questions cover the whole subject.")
+        subject = canonical_subject(data.subject)
+        if subject is None:
+            raise HTTPException(400, f"Unknown subject. Choose one of: {', '.join(NEET_SYLLABUS)}")
+        if data.chapter:
+            chapter = canonical_chapter(subject, data.chapter)
+            if chapter is None:
+                raise HTTPException(400, f"'{data.chapter}' is not a {subject} chapter. See GET /student/ai/options")
+            chapters = [chapter]
+        else:
+            chapters = list(NEET_SYLLABUS[subject])
+            if data.focus_weak_areas:
+                weak = await _weak_chapters(db, user, subject)
+                if weak:
+                    chapters = weak
+                    notes.append("Focused on your weak chapters: " + ", ".join(weak) + ".")
+                else:
+                    notes.append("No weak chapters found yet, so questions cover the whole subject.")
 
     quota = await _quota(db, user.id)
     if data.count > quota.remaining:

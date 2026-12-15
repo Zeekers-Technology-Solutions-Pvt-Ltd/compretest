@@ -236,6 +236,8 @@ export default function AiPractice() {
   // Generator form
   const [subject, setSubject] = useState('')
   const [chapter, setChapter] = useState('')
+  const [customTopic, setCustomTopic] = useState('')
+  const [practiceMode, setPracticeMode] = useState('custom')
   const [difficulty, setDifficulty] = useState('medium')
   const [count, setCount] = useState(5)
   const [focusWeak, setFocusWeak] = useState(false)
@@ -385,12 +387,19 @@ export default function AiPractice() {
     setGenerating(true)
     setNotes([])
     try {
+      const trimmedTopic = practiceMode === 'custom' ? customTopic.trim() : ''
+      if (practiceMode === 'custom' && !trimmedTopic) {
+        toast('Enter a topic, subject, or prompt first', 'error')
+        setGenerating(false)
+        return
+      }
       const res = await api.generateStudentAi(token, {
-        subject,
+        subject: practiceMode === 'custom' ? (subject || 'General') : subject,
         difficulty,
-        chapter: chapter || null,
+        chapter: trimmedTopic ? null : (chapter || null),
+        custom_topic: trimmedTopic || null,
         count,
-        focus_weak_areas: focusWeak && !chapter,
+        focus_weak_areas: focusWeak && !chapter && !trimmedTopic,
         avoid_repeats: avoidRepeats,
       })
       setOptions(o => ({ ...o, quota: res.quota }))
@@ -441,7 +450,7 @@ export default function AiPractice() {
     <div className="page-wrap">
       <div className="page-header fade-up">
         <h1 className="page-title">AI Practice</h1>
-        <p className="page-sub">Generate NEET practice questions by subject, chapter and difficulty. Then answer them and see where you stand.</p>
+        <p className="page-sub">Practice any subject, course topic, or custom prompt with AI-generated questions tailored to your difficulty level.</p>
       </div>
 
       {/* Overview */}
@@ -467,28 +476,71 @@ export default function AiPractice() {
       <section className="surface p-5 flex flex-col gap-4 fade-up-1">
         <h2 className="font-head font-bold text-base heading-text">Generate questions</h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Select label="Subject" value={subject} options={subjectOptions} onChange={changeSubject} disabled={generating} />
-          <Select label={chapters.length ? `Chapter (optional) · ${chapters.length} available` : 'Chapter (optional)'} value={chapter} options={chapterOptions} onChange={setChapter} disabled={generating} />
+        <div className="flex flex-col gap-3 rounded-2xl border border-[var(--border2)] bg-[var(--bg3)]/40 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wide meta-text">What do you want to practice?</span>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => setPracticeMode('custom')}
+                disabled={generating}
+                className={`btn btn-sm ${practiceMode === 'custom' ? 'btn-primary' : 'btn-ghost'}`}
+              >
+                Custom Topic / Prompt
+              </button>
+              <button
+                type="button"
+                onClick={() => setPracticeMode('course')}
+                disabled={generating}
+                className={`btn btn-sm ${practiceMode === 'course' ? 'btn-primary' : 'btn-ghost'}`}
+              >
+                Course Subjects
+              </button>
+            </div>
+          </div>
+
+          {practiceMode === 'custom' ? (
+            <div className="input-group !mb-0">
+              <label className="input-label">Enter any topic, course subject, keyword, or prompt</label>
+              <input
+                type="text"
+                className="input"
+                placeholder="e.g. SQL Joins & Normalization, Operating Systems Deadlocks, Thermodynamics, React Hooks..."
+                value={customTopic}
+                onChange={e => setCustomTopic(e.target.value)}
+                disabled={generating}
+              />
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Select label="Subject" value={subject} options={subjectOptions} onChange={changeSubject} disabled={generating} />
+              <Select label={chapters.length ? `Topic / Chapter (optional) · ${chapters.length} available` : 'Topic / Chapter (optional)'} value={chapter} options={chapterOptions} onChange={setChapter} disabled={generating} />
+            </div>
+          )}
         </div>
 
         <div>
           <label className="input-label">Difficulty</label>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            {diffMeta.map(d => (
-              <button
-                key={d.level}
-                type="button"
-                onClick={() => setDifficulty(d.level)}
-                disabled={generating}
-                className={`text-left rounded-xl border p-3 transition-all duration-200 ${
-                  difficulty === d.level ? 'border-accent-400/60 bg-white/[0.08]' : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06]'
-                }`}
-              >
-                <div className="text-sm font-semibold heading-text">{d.label}</div>
-                <div className="text-xs meta-text mt-1">{d.description}</div>
-              </button>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {diffMeta.map(d => {
+              const selected = difficulty === d.level
+              return (
+                <button
+                  key={d.level}
+                  type="button"
+                  onClick={() => setDifficulty(d.level)}
+                  disabled={generating}
+                  className={`w-full text-left rounded-2xl p-4 transition-all duration-200 ${
+                    selected
+                      ? 'border-2 border-[var(--accent)] bg-[var(--accent-dim)] shadow-sm'
+                      : 'border border-[var(--border2)] bg-[var(--card)] hover:border-[var(--accent)]/50 hover:bg-[var(--bg3)]/50'
+                  }`}
+                >
+                  <div className={`text-sm font-head font-bold ${selected ? 'text-[var(--accent)]' : 'heading-text'}`}>{d.label}</div>
+                  <div className="text-xs meta-text mt-1 leading-relaxed">{d.description}</div>
+                </button>
+              )
+            })}
           </div>
         </div>
 

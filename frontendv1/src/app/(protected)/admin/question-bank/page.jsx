@@ -1565,6 +1565,20 @@ export default function QuestionBank({ onBack }) {
       </div>
 
       {/* STATISTICS */}
+      {bankImportResult && (
+        <div style={{ marginBottom: '1.25rem' }}>
+          <ImportResult
+            title={bankImportResult.inserted > 0 ? `Imported ${bankImportResult.inserted} question${bankImportResult.inserted === 1 ? '' : 's'}` : 'Import blocked'}
+            subtitle={bankImportResult.errors.length
+              ? (bankImportResult.inserted > 0 ? `${bankImportResult.errors.length} row${bankImportResult.errors.length === 1 ? ' was' : 's were'} skipped. Details below.` : 'No questions were added. Fix the rows below and upload again.')
+              : 'All rows were added to your Question Bank.'}
+            errors={bankImportResult.errors}
+            successCount={bankImportResult.inserted}
+            onDismiss={() => setBankImportResult(null)}
+          />
+        </div>
+      )}
+
       <div
         style={{
           display: 'grid',
@@ -1574,17 +1588,6 @@ export default function QuestionBank({ onBack }) {
         }}
       >
         <div className="stat-card" style={{ borderLeft: '3px solid var(--accent)' }}>
-          {bankImportResult && (
-        <ImportResult
-          title={bankImportResult.inserted > 0 ? `Imported ${bankImportResult.inserted} question${bankImportResult.inserted === 1 ? '' : 's'}` : 'Import blocked'}
-          subtitle={bankImportResult.errors.length
-            ? (bankImportResult.inserted > 0 ? `${bankImportResult.errors.length} row${bankImportResult.errors.length === 1 ? ' was' : 's were'} skipped. Details below.` : 'No questions were added. Fix the rows below and upload again.')
-            : 'All rows were added to your Question Bank.'}
-          errors={bankImportResult.errors}
-          successCount={bankImportResult.inserted}
-          onDismiss={() => setBankImportResult(null)}
-        />
-      )}
 
       <div
             style={{

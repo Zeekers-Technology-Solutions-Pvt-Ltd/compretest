@@ -857,11 +857,18 @@ export default function TakeQuiz() {
               proctoringSessionId,
               blob
             )
-            .then(() => {
-              // A frame succeeded -- clear any earlier failure state so a
-              // transient detector hiccup doesn't keep suppressing frames
-              // after it's actually recovered.
+            .then((res) => {
               detectorErrorRef.current = false
+              const alerts = {
+                phone_detected: 'Proctoring alert: Mobile phone detected in camera frame.',
+                multiple_faces: 'Proctoring alert: Multiple faces detected in camera frame.',
+                face_not_detected: 'Proctoring alert: Your face is not visible — please look at the screen.',
+                unknown_face: 'Proctoring alert: Face does not match your enrolled photo.',
+              }
+              const confirmed = Array.isArray(res?.confirmed_events) ? res.confirmed_events : []
+              confirmed.forEach((evt) => {
+                if (alerts[evt]) toast(alerts[evt], 'error')
+              })
             })
             .catch((error) => {
               if (error.status === 503) {
@@ -1085,6 +1092,7 @@ export default function TakeQuiz() {
       metadata
     ) => {
       if (!attempt) return
+      toast('Proctoring alert: Please keep your eyes on the exam screen.', 'error')
 
       api.recordAttemptEvent(
         token,

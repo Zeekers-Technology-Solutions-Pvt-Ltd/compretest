@@ -23,7 +23,7 @@ export const FULLSCREEN_STYLE_TAG = `
   }
   body.quiz-active main {
     margin: 0 !important;
-    padding: 0 !important;
+    padding: 2rem 1rem 1.5rem !important;
     max-width: 100% !important;
   }
 `
@@ -253,19 +253,20 @@ export function QuitDialog({ onStay, onQuit, submitting }) {
 // Shown briefly whenever the student switches away from the tab. Auto
 // dismisses after TAB_COUNTDOWN_SECS — this is a warning, not a block; the
 // actual violation is logged to the backend by the caller.
-export function TabSwitchOverlay({ count, countdown }) {
+export function TabSwitchOverlay({ count, countdown, title = 'Tab switch detected', message = 'Leaving the quiz tab is recorded as a proctoring event.', maxViolations = 3 }) {
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-space-950/85 backdrop-blur-lg p-4 pointer-events-none animate-[fadeUp_0.2s_ease-out]">
-      <div className="glass-panel w-full max-w-sm p-7 text-center shadow-glass-lg">
-        <div className="text-3xl mb-3"><EmojiIcon value="👀" /></div>
-        <h2 className="font-head font-bold text-lg text-rose-300 mb-2">Tab switch detected</h2>
-        <p className="text-sm text-white/50 mb-1">
-          Leaving the quiz tab is recorded as a proctoring event.
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/85 backdrop-blur-lg p-4 animate-[fadeUp_0.2s_ease-out]">
+      <div className="glass-panel w-full max-w-sm p-7 text-center shadow-glass-lg border border-rose-500/30">
+        <div className="text-3xl mb-3"><EmojiIcon value="⚠️" /></div>
+        <h2 className="font-head font-bold text-lg text-rose-300 mb-2">{title}</h2>
+        <p className="text-sm text-white/70 mb-2">
+          {message}
         </p>
-        <p className="text-xs text-white/40 mb-4">
-          Violation{count > 1 ? 's' : ''} this attempt: <b className="text-rose-300">{count}</b>
+        <p className="text-xs text-white/50 mb-4">
+          Violation{count > 1 ? 's' : ''} this attempt: <b className="text-rose-300">{count} / {maxViolations}</b>
+          {count >= maxViolations ? ' — Auto-submitting exam…' : ' (auto-submits at limit)'}
         </p>
-        <div className="text-xs text-white/30">Resuming in {countdown}s…</div>
+        <div className="text-xs text-white/40">Resuming in {countdown}s…</div>
       </div>
     </div>
   )

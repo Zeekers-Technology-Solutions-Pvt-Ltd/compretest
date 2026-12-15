@@ -819,7 +819,7 @@ export default function QuizPermissions({
                       <button
                         type="button"
                         onClick={captureFace}
-                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-bold text-black shadow-lg transition-all hover:scale-[1.01] hover:bg-white/90 active:scale-[0.99] sm:rounded-2xl sm:px-5 sm:py-3.5 sm:text-sm"
+                        className="btn btn-primary w-full justify-center py-3 text-sm font-bold shadow-lg"
                       >
                         <EmojiIcon value="📸" />
                         Capture photo
@@ -841,7 +841,7 @@ export default function QuizPermissions({
                         <button
                           type="button"
                           onClick={confirmFace}
-                          className="rounded-xl bg-white px-3 py-2 text-xs font-bold text-black transition-all hover:bg-white/90 sm:rounded-2xl sm:px-4 sm:py-3.5 sm:text-sm"
+                          className="btn btn-primary justify-center py-3 text-sm font-bold"
                         >
                           ✓ Use photo
                         </button>
@@ -969,7 +969,7 @@ export default function QuizPermissions({
                     type="button"
                     onClick={onReady}
                     disabled={!canProceed}
-                    className="group flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-black shadow-xl transition-all duration-200 hover:scale-[1.01] hover:bg-white/90 active:scale-[0.99] sm:gap-3 sm:rounded-2xl sm:px-5 sm:py-4 sm:text-sm"
+                    className="btn btn-primary group w-full justify-center py-3.5 text-sm font-bold shadow-xl"
                   >
                     <span><EmojiIcon value="🚀" /></span>
                     Start Quiz

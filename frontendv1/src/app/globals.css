@@ -1711,23 +1711,26 @@ img, video { height: auto; }
   .stats-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)) !important; }
 }
 
-/* Horizontal scroll cues: edge shadow appears only on the side that has more */
+/* Horizontal scroll cues: only on mobile/tablet where tables/tabs actually scroll */
 .scroll-x, [role="tablist"], .table-wrap {
-  --edge: var(--bg);
   overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--accent) 45%, transparent) transparent;
-  background-image:
-    linear-gradient(to right, var(--edge) 30%, transparent),
-    linear-gradient(to left, var(--edge) 30%, transparent),
-    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--accent) 35%, transparent), transparent),
-    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--accent) 35%, transparent), transparent);
-  background-position: left center, right center, left center, right center;
-  background-size: 44px 100%, 44px 100%, 14px 100%, 14px 100%;
-  background-repeat: no-repeat;
-  background-attachment: local, local, scroll, scroll;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none;
 }
-.table-wrap { --edge: var(--card); }
+@media (max-width: 1023px) {
+  .scroll-x, [role="tablist"], .table-wrap {
+    --edge: var(--bg2);
+    background-image:
+      linear-gradient(to right, var(--edge) 25%, transparent),
+      linear-gradient(to left, var(--edge) 25%, transparent),
+      radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--accent) 22%, transparent), transparent),
+      radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+    background-position: left center, right center, left center, right center;
+    background-size: 28px 100%, 28px 100%, 10px 100%, 10px 100%;
+    background-repeat: no-repeat;
+    background-attachment: local, local, scroll, scroll;
+  }
+}
 [role="tablist"]::-webkit-scrollbar, .scroll-x::-webkit-scrollbar, .table-wrap::-webkit-scrollbar { height: 4px; }
 [role="tablist"]::-webkit-scrollbar-thumb, .scroll-x::-webkit-scrollbar-thumb, .table-wrap::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 4px; }
 
@@ -1753,14 +1756,7 @@ img, video { height: auto; }
 /* ── Scrollbars hidden on tab rows / tables (edge shadow shows when more) ── */
 .scroll-x, [role="tablist"], .table-wrap { scrollbar-width: none !important; -ms-overflow-style: none; }
 .scroll-x::-webkit-scrollbar, [role="tablist"]::-webkit-scrollbar, .table-wrap::-webkit-scrollbar { display: none !important; height: 0 !important; }
-.scroll-x, [role="tablist"], .table-wrap {
-  background-image:
-    linear-gradient(to right, var(--edge) 30%, transparent),
-    linear-gradient(to left, var(--edge) 30%, transparent),
-    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--accent) 14%, transparent), transparent),
-    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--accent) 14%, transparent), transparent) !important;
-  background-size: 44px 100%, 44px 100%, 12px 100%, 12px 100% !important;
-}
+
 
 /* Mobile menu button: matches the UI accent */
 .mobile-menu-btn {

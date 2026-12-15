@@ -76,7 +76,7 @@ def analyze_frame(raw: bytes) -> dict:
     cv2, yolo = _models()
     rgb = np.asarray(image)
     face_count = _count_faces(cv2, rgb)
-    result = yolo.predict(source=rgb, verbose=False, conf=float(os.getenv("PHONE_CONFIDENCE_THRESHOLD", "0.60")))[0]
+    result = yolo.predict(source=rgb, verbose=False, conf=float(os.getenv("PHONE_CONFIDENCE_THRESHOLD", "0.28")))[0]
     names = result.names
     person_count = 0
     phone_confidence = 0.0

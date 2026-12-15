@@ -502,25 +502,40 @@ function ExplainCard({ q, isAdmin, onPrev, onNext, order }) {
 
 function LeaderboardCard({ scores, finished }) {
   return (
-    <div className="card fade-up" style={{ maxWidth: 480, margin: '2rem auto' }}>
-      <h2 style={{ fontFamily: 'var(--font-head)', fontWeight: 700, marginBottom: '1rem' }}>
-        {finished ? 'Final results' : 'Leaderboard'}
-      </h2>
-      <ol style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', paddingLeft: 0, listStyle: 'none' }}>
+    <div className="surface fade-up w-full max-w-2xl mx-auto p-6 my-4">
+      <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-[var(--border)]">
+        <div>
+          <h2 className="font-head text-xl font-bold heading-text">
+            {finished ? 'Final results' : 'Live Leaderboard'}
+          </h2>
+          <p className="text-xs meta-text mt-0.5">{scores.length} participant{scores.length === 1 ? '' : 's'}</p>
+        </div>
+        {finished && <span className="badge-blue">Completed</span>}
+      </div>
+      <ol className="flex flex-col gap-2.5 pl-0 list-none">
         {scores.map((s, i) => (
-          <li key={s.username} style={{
-            display: 'flex', justifyContent: 'space-between', padding: '0.5rem 0.75rem',
-            background: i === 0 && finished ? 'rgba(251,191,36,0.1)' : 'var(--bg3)',
-            border: `1px solid ${i === 0 && finished ? 'rgba(251,191,36,0.3)' : 'var(--border)'}`,
-            borderRadius: 6,
-          }}>
-            <span>{i + 1}. {s.username}</span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <li
+            key={s.username}
+            className="flex items-center justify-between gap-4 px-4 py-3 rounded-2xl border transition-colors"
+            style={{
+              background: i === 0 && finished ? 'rgba(251,191,36,0.10)' : 'var(--bg3)',
+              borderColor: i === 0 && finished ? 'rgba(251,191,36,0.35)' : 'var(--border)',
+            }}
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-head font-bold shrink-0 bg-[var(--card2)] border border-[var(--border)]">
+                {i + 1}
+              </span>
+              <span className="font-medium truncate heading-text">{s.username}</span>
+            </div>
+            <div className="flex items-center gap-4 shrink-0">
               {typeof s.correct_answers === 'number' && (
-                <span style={{ fontSize: '0.75rem', color: 'var(--text3)' }}>{s.correct_answers} correct</span>
+                <span className="text-xs meta-text">{s.correct_answers} correct</span>
               )}
-              <span style={{ fontFamily: 'var(--font-head)', fontWeight: 700 }}>{s.score}</span>
-            </span>
+              <span className="font-head font-bold text-base px-2.5 py-0.5 rounded-lg bg-[var(--accent-dim)] text-[var(--accent)]">
+                {s.score} pts
+              </span>
+            </div>
           </li>
         ))}
       </ol>

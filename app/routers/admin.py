@@ -3136,8 +3136,9 @@ async def admin_list_exams(
 
 @router.post("/exams", response_model=ExamDetailOut, status_code=201)
 async def create_exam(data: ExamCreate, db: AsyncSession = Depends(get_db), current_user: User = Depends(get_admin_user)):
-    if data.category not in (ExamCategoryEnum.education.value, ExamCategoryEnum.government.value):
-        raise HTTPException(400, "category must be 'education' or 'government'")
+    valid_categories = {e.value for e in ExamCategoryEnum}
+    if data.category not in valid_categories:
+        raise HTTPException(400, f"Invalid category '{data.category}'")
     slug = data.slug.strip().lower()
     if not slug:
         raise HTTPException(400, "slug is required")
@@ -3196,8 +3197,8 @@ async def update_exam(exam_id: int, data: ExamUpdate, db: AsyncSession = Depends
         raise HTTPException(404, "Exam not found")
     _assert_exam_editable(exam, current_user)
     updates = data.model_dump(exclude_none=True)
-    if "category" in updates and updates["category"] not in (ExamCategoryEnum.education.value, ExamCategoryEnum.government.value):
-        raise HTTPException(400, "category must be 'education' or 'government'")
+    if "category" in updates and updates["category"] not in {e.value for e in ExamCategoryEnum}:
+        raise HTTPException(400, f"Invalid category '{updates['category']}'")
     if "slug" in updates:
         slug = updates["slug"].strip().lower()
         if not slug:

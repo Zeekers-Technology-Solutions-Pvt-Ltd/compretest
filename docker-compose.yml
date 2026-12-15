@@ -99,15 +99,12 @@ services:
     container_name: compretest-nginx
     restart: unless-stopped
     ports:
-      - "80:80"
-      - "443:443"
+      - "127.0.0.1:8085:80"
     environment:
       DOMAIN: ${DOMAIN:?Set DOMAIN in .env (e.g. compretest.zeekerstech.com)}
     volumes:
       # nginx's image renders *.template files with the env vars above.
       - ./nginx/compretest.conf:/etc/nginx/templates/default.conf.template:ro
-      - ./certbot/conf:/etc/letsencrypt:ro
-      - ./certbot/www:/var/www/certbot:ro
     depends_on:
       - frontend
       - backend

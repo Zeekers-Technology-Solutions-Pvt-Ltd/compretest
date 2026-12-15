@@ -17,6 +17,7 @@ class StudentAIGenerateRequest(BaseModel):
     # One chapter from the catalog (GET /student/ai/options). Leave empty to
     # cover the whole subject.
     chapter: Optional[str] = None
+    custom_topic: Optional[str] = Field(default=None, max_length=200)
     count: int = Field(default=5, ge=1, le=10)
     # Aim the questions at the chapters this student is weakest in (from
     # their quiz history + earlier AI practice). Ignored if `chapter` is set.

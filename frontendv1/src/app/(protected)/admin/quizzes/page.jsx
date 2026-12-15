@@ -2382,30 +2382,34 @@ function RowActions({ quiz, onQuestions, onAttempts, onPublicLink, onSendLink, o
       {open && menuPos && createPortal(
         <div
           ref={menuRef}
-          className="fixed z-[999] w-48 rounded-xl border border-[var(--border)] bg-[var(--bg2)] shadow-lg py-1"
+          className="fixed z-[999] w-52 rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-[0_18px_44px_rgba(15,23,42,0.16)] py-1.5 overflow-hidden"
           style={{ top: menuPos.top, left: menuPos.left }}
         >
           <button
-            className="w-full text-left px-3 py-2 text-sm text-[var(--text2)] hover:bg-[var(--bg3)]"
+            type="button"
+            className="block w-full px-4 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors"
             onClick={() => { setOpen(false); onAttempts() }}
           >
             Attempts
           </button>
           <button
-            className="w-full text-left px-3 py-2 text-sm text-[var(--text2)] hover:bg-[var(--bg3)]"
+            type="button"
+            className="block w-full px-4 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors"
             onClick={() => { setOpen(false); onPublicLink() }}
           >
             {quiz.is_public ? 'Public link (on)' : 'Public link'}
           </button>
           <button
-            className="w-full text-left px-3 py-2 text-sm text-[var(--text2)] hover:bg-[var(--bg3)]"
+            type="button"
+            className="block w-full px-4 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors"
             onClick={() => { setOpen(false); onSendLink() }}
           >
             Send link to students
           </button>
-          <div className="my-1 border-t border-[var(--border)]" />
+          <div className="my-1 border-t border-slate-200" />
           <button
-            className="w-full text-left px-3 py-2 text-sm text-rose-400 hover:bg-rose-500/10 disabled:opacity-50"
+            type="button"
+            className="block w-full px-4 py-2.5 text-left text-sm font-medium text-rose-600 hover:bg-rose-50 transition-colors disabled:opacity-50"
             onClick={() => { setOpen(false); onDelete() }}
             disabled={deleting}
           >

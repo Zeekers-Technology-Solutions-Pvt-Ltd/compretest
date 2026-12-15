@@ -388,13 +388,13 @@ export default function QuestionEditor({ initial, onSubmit, onCancel, toast, cat
 
       {/* ── type-specific body ── */}
       <div className="question-editor-section">
-        <div className="question-editor-section-title" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div>
-            <span>Answer setup</span>
-            <small>Set the expected answer and scoring behaviour</small>
+        <div className="question-editor-section-title flex flex-col items-center text-center gap-2 pb-3 mb-3 border-b border-[var(--border)]">
+          <div className="flex flex-col items-center gap-0.5">
+            <span className="font-head font-bold text-base heading-text">Answer setup</span>
+            <small className="text-xs meta-text">Set the expected answer and scoring behaviour</small>
           </div>
           {SURVEY_ELIGIBLE_TYPES.includes(form.question_type) && (
-            <label className="question-editor-check" style={{ margin: 0 }}>
+            <label className="question-editor-check justify-center" style={{ margin: 0 }}>
               <input type="checkbox" className="switch-input" checked={form.is_survey} onChange={e => toggleSurvey(e.target.checked)} />
               Survey question (not scored)
             </label>

@@ -556,6 +556,9 @@ export default function TakeQuiz() {
   ])
 
 
+  const MAX_PROCTORING_VIOLATIONS = 3
+  const submitRef = useRef(null)
+  const [violationInfo, setViolationInfo] = useState({ title: 'Tab switch detected', message: 'Leaving the quiz tab is recorded as a proctoring event.' })
   const focusLostRef = useRef(false)
 
   const dismissTabOverlay = useCallback(() => {
@@ -567,6 +570,33 @@ export default function TakeQuiz() {
     )
     focusLostRef.current = false
   }, [])
+
+  const triggerViolation = useCallback((title, message) => {
+    tabCountRef.current += 1
+    const nextCount = tabCountRef.current
+    setTabCount(nextCount)
+    setViolationInfo({ title, message })
+    setTabOverlay(true)
+    setTabCountdown(TAB_COUNTDOWN_SECS)
+    clearInterval(tabTimerRef.current)
+
+    if (nextCount >= MAX_PROCTORING_VIOLATIONS) {
+      toast('Maximum proctoring violations reached. Submitting exam automatically.', 'error')
+      setTimeout(() => {
+        submitRef.current?.()
+      }, 1500)
+      return
+    }
+
+    let remaining = TAB_COUNTDOWN_SECS
+    tabTimerRef.current = setInterval(() => {
+      remaining -= 1
+      setTabCountdown(remaining)
+      if (remaining <= 0) {
+        dismissTabOverlay()
+      }
+    }, 1000)
+  }, [dismissTabOverlay, toast])
 
   const handleFocusLoss = useCallback((reason) => {
     if (!ready || !quiz?.proctoring?.tab_switch_detect) return
@@ -869,11 +899,20 @@ export default function TakeQuiz() {
               proctoringSessionId,
               blob
             )
-            .then(() => {
-              // A frame succeeded -- clear any earlier failure state so a
-              // transient detector hiccup doesn't keep suppressing frames
-              // after it's actually recovered.
+            .then((res) => {
               detectorErrorRef.current = false
+              const alerts = {
+                phone_detected: ['Mobile phone detected', 'Mobile phones are prohibited during this exam. Put your phone away immediately.'],
+                multiple_faces: ['Multiple faces detected', 'Only you may be visible in the camera frame during the exam.'],
+                face_not_detected: ['Face not visible', 'Your face left the camera frame. Sit centered in front of your camera.'],
+                unknown_face: ['Face mismatch detected', 'The face in frame does not match your enrolled verification photo.'],
+              }
+              const confirmed = Array.isArray(res?.confirmed_events) ? res.confirmed_events : []
+              confirmed.forEach((evt) => {
+                if (alerts[evt]) {
+                  triggerViolation(alerts[evt][0], alerts[evt][1])
+                }
+              })
             })
             .catch((error) => {
               if (error.status === 503) {
@@ -1097,6 +1136,7 @@ export default function TakeQuiz() {
       metadata
     ) => {
       if (!attempt) return
+      toast('Proctoring alert: Please keep your eyes on the exam screen.', 'error')
 
       api.recordAttemptEvent(
         token,
@@ -1346,6 +1386,10 @@ export default function TakeQuiz() {
     ]
   )
 
+  useEffect(() => {
+    submitRef.current = submit
+  }, [submit])
+
   // NOTE: risk-score polling (GET /proctoring/sessions/:id/risk) has been
   // removed from the student-facing client entirely -- no periodic risk
   // request is made from this page anymore, and there is no client-side
@@ -1454,6 +1498,9 @@ export default function TakeQuiz() {
     value
   ) => {
     setAnswers((previous) => {
+      const prevVal = previous[q.id]
+      const hadPrevious = prevVal !== undefined && prevVal !== null && prevVal !== ''
+      const actuallyChanged = hadPrevious && JSON.stringify(prevVal) !== JSON.stringify(value)
       const next = {
         ...previous,
         [q.id]: value,
@@ -1465,19 +1512,21 @@ export default function TakeQuiz() {
         current
       )
 
-      api.recordAttemptEvent(
-        token,
-        attempt.id,
-        {
-          event_type:
-            'answer_changed',
-          metadata: {
-            question_id: q.id,
-            question_type:
-              q.question_type,
-          },
-        }
-      ).catch(() => {})
+      if (actuallyChanged) {
+        api.recordAttemptEvent(
+          token,
+          attempt.id,
+          {
+            event_type:
+              'answer_changed',
+            metadata: {
+              question_id: q.id,
+              question_type:
+                q.question_type,
+            },
+          }
+        ).catch(() => {})
+      }
 
       api.saveAttemptProgress(
         token,
@@ -1639,8 +1688,7 @@ export default function TakeQuiz() {
     // Fullscreen/camera-permission itself still has to be re-granted each
     // reload (the browser doesn't persist that across page loads), just
     // not the actual photo capture + upload step.
-    const faceEnrollRequired = !!proctoring.camera && !!proctoring.face_identity
-    const alreadyEnrolled = loadFaceEnrolled(user?.id, id)
+    const faceEnrollRequired = !!proctoring.camera
     return (
       <QuizPermissions
         onReady={() => {
@@ -1657,7 +1705,7 @@ export default function TakeQuiz() {
         onIntegrityConsentChange={
           setIntegrityConsent
         }
-        enableFaceEnroll={faceEnrollRequired && !alreadyEnrolled}
+        enableFaceEnroll={faceEnrollRequired}
         token={token}
       />
     )
@@ -1766,6 +1814,9 @@ export default function TakeQuiz() {
         <TabSwitchOverlay
           count={tabCount}
           countdown={tabCountdown}
+          title={violationInfo.title}
+          message={violationInfo.message}
+          maxViolations={MAX_PROCTORING_VIOLATIONS}
         />
       )}
 

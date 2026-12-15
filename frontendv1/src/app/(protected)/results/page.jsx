@@ -72,19 +72,19 @@ export default function Results() {
             <div className="flex flex-col gap-3 md:hidden fade-up-2">
               {results.map(r => {
                 const pct = r.total > 0 ? Math.round((r.score / r.total) * 100) : null
-                const colorCls = pct == null ? 'text-white/40' : pct >= 80 ? 'text-accent-400' : pct >= 60 ? 'text-[#a5b4fc]' : pct >= 40 ? 'text-amber-400' : 'text-rose-400'
+                const colorCls = pct == null ? 'meta-text' : pct >= 80 ? 'text-emerald-500 dark:text-emerald-400' : pct >= 60 ? 'text-indigo-600 dark:text-indigo-400' : pct >= 40 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400'
                 return (
-                  <div key={r.id} className="glass-panel p-4 flex flex-col gap-2 cursor-pointer" onClick={() => router.push(`/results/${r.id}`)}>
+                  <div key={r.id} className="surface p-4 flex flex-col gap-2 cursor-pointer" onClick={() => router.push(`/results/${r.id}`)}>
                     <div className="flex justify-between items-start gap-2">
-                      <div className="font-medium text-sm text-white/90 min-w-0 break-words">{r.quiz_title}</div>
-                      <span className={`font-head font-bold text-lg shrink-0 ${colorCls}`}>{pct != null ? `${pct}%` : '—'}</span>
+                      <div className="font-semibold text-sm heading-text min-w-0 break-words">{r.quiz_title}</div>
+                      <span className={`font-head font-extrabold text-lg shrink-0 ${colorCls}`}>{pct != null ? `${pct}%` : '—'}</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <DiffBadge level={r.difficulty} />
-                      <span className="text-xs text-white/40">{r.score}/{r.total} · {new Date(r.submitted_at).toLocaleDateString()}</span>
+                      <span className="text-xs font-medium meta-text">{r.score}/{r.total} · {new Date(r.submitted_at).toLocaleDateString()}</span>
                     </div>
                     {r.percentile != null && (
-                      <div className="text-xs text-white/50">Better than <b className="text-white/80">{r.percentile}%</b> of test-takers</div>
+                      <div className="text-xs meta-text">Better than <b className="heading-text">{r.percentile}%</b> of test-takers</div>
                     )}
                   </div>
                 )
@@ -92,7 +92,7 @@ export default function Results() {
             </div>
 
             {/* Desktop: full table */}
-            <div className="card fade-up-2 hidden md:block">
+            <div className="surface p-0 overflow-hidden fade-up-2 hidden md:block">
               <div className="table-wrap">
                 <table>
                   <thead>
@@ -107,15 +107,15 @@ export default function Results() {
                   <tbody>
                     {results.map(r => {
                       const pct = r.total > 0 ? Math.round((r.score / r.total) * 100) : null
-                      const colorCls = pct == null ? 'text-white/40' : pct >= 80 ? 'text-accent-400' : pct >= 60 ? 'text-[#a5b4fc]' : pct >= 40 ? 'text-amber-400' : 'text-rose-400'
+                      const colorCls = pct == null ? 'meta-text' : pct >= 80 ? 'text-emerald-500 dark:text-emerald-400' : pct >= 60 ? 'text-indigo-600 dark:text-indigo-400' : pct >= 40 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400'
                       return (
                         <tr key={r.id} className="cursor-pointer" onClick={() => router.push(`/results/${r.id}`)}>
-                          <td className="font-medium">{r.quiz_title}</td>
+                          <td className="font-semibold heading-text">{r.quiz_title}</td>
                           <td><DiffBadge level={r.difficulty} /></td>
-                          <td className="font-head font-bold">{r.score}/{r.total}</td>
-                          <td><span className={`font-head font-bold ${colorCls}`}>{pct != null ? `${pct}%` : '—'}</span></td>
-                          <td>{r.percentile != null ? <span className="font-head font-bold text-white/80">{r.percentile}<span className="text-white/40 text-xs">th</span></span> : <span className="text-white/30">—</span>}</td>
-                          <td>{new Date(r.submitted_at).toLocaleDateString()}</td>
+                          <td className="font-head font-bold heading-text">{r.score}/{r.total}</td>
+                          <td><span className={`font-head font-extrabold ${colorCls}`}>{pct != null ? `${pct}%` : '—'}</span></td>
+                          <td>{r.percentile != null ? <span className="font-head font-bold heading-text">{r.percentile}<span className="meta-text text-xs">th</span></span> : <span className="meta-text">—</span>}</td>
+                          <td className="meta-text">{new Date(r.submitted_at).toLocaleDateString()}</td>
                           <td>
                             <button className="btn btn-ghost btn-sm"
                               onClick={e => { e.stopPropagation(); router.push(`/results/${r.id}`) }}>
