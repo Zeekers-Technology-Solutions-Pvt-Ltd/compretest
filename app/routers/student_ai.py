@@ -22,8 +22,8 @@ Every question carries:
 The correct option and explanation are only returned after the student
 answers (or asks to reveal), so a fresh question never leaks its answer.
 
-Access: role == student and NOT part of an organization (i.e. self-registered).
-Set STUDENT_AI_ALLOW_ORG_STUDENTS=true to open it to org students too.
+Access: any student account. Set STUDENT_AI_ALLOW_ORG_STUDENTS=false to limit it
+to self-registered (non-organization) students only.
 Daily cap: STUDENT_AI_DAILY_LIMIT questions per rolling 24h (default 30).
 """
 import logging
@@ -71,7 +71,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/student/ai", tags=["Student AI Practice"])
 
 DAILY_LIMIT = int(os.getenv("STUDENT_AI_DAILY_LIMIT", "30"))
-ALLOW_ORG_STUDENTS = os.getenv("STUDENT_AI_ALLOW_ORG_STUDENTS", "false").strip().lower() in ("1", "true", "yes")
+ALLOW_ORG_STUDENTS = os.getenv("STUDENT_AI_ALLOW_ORG_STUDENTS", "true").strip().lower() in ("1", "true", "yes")
 GENERATING_HOLD_MINUTES = 10   # a "generating" batch older than this is treated as crashed, not as reserved quota
 MAX_WEAK_CHAPTERS = 5
 WEAK_ACCURACY_BELOW = 50.0

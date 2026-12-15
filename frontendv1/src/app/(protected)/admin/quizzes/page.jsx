@@ -467,26 +467,31 @@ export function QuizDetail({ quiz, token, toast, onBack, onUpdated }) {
         </div>
       </div>
 
-      <div className="card" data-tutorial-id="quiz-detail-groups" style={{ marginBottom: '1rem', padding: '1rem' }}>
-        <div style={{ fontWeight: 650, marginBottom: '0.75rem' }}>Assigned groups</div>
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'end' }}>
-          <Select label="Assign to group" value={selectedGroupId} onChange={setSelectedGroupId}
-            options={[{ value: '', label: 'Select a group…' }, ...groups.filter(g => !assignments.some(a => a.group_id === g.id)).map(g => ({ value: String(g.id), label: g.name }))]} />
-          <button className="btn btn-primary btn-sm" disabled={!selectedGroupId || assigning} onClick={assignGroup}>{assigning ? 'Assigning…' : 'Assign'}</button>
+      <div className="card qs-form" data-tutorial-id="quiz-detail-groups" style={{ marginBottom: '1rem' }}>
+        <div className="qs-form-head">
+          <h3 className="qs-form-title">Assigned groups</h3>
+          <p className="qs-form-sub">Limit this quiz to specific groups. With no group assigned, every signed-in user can access it.</p>
+        </div>
+        <div className="assign-row">
+          <div className="assign-select">
+            <Select label="Assign to group" value={selectedGroupId} onChange={setSelectedGroupId}
+              options={[{ value: '', label: 'Select a group…' }, ...groups.filter(g => !assignments.some(a => a.group_id === g.id)).map(g => ({ value: String(g.id), label: g.name }))]} />
+          </div>
+          <button className="btn btn-primary" disabled={!selectedGroupId || assigning} onClick={assignGroup}>{assigning ? 'Assigning…' : 'Assign'}</button>
         </div>
         {assignments.length === 0
-          ? <div style={{ color: 'var(--text3)', fontSize: '0.8rem', marginTop: '0.75rem' }}>No group restriction. All signed-in users can access this quiz.</div>
-          : <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.75rem' }}>
+          ? <div className="qs-help">No group restriction. All signed-in users can access this quiz.</div>
+          : <div className="assign-list">
               {assignments.map(a => {
                 const fullGroup = groups.find(g => g.id === a.group_id)
                 const memberNames = (fullGroup?.members || []).map(m => m.name || m.username)
                 return (
-                  <div key={a.id} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', flexWrap: 'wrap' }}>
-                    <span className="badge badge-gray" style={{ display: 'inline-flex', gap: '0.4rem', alignItems: 'center' }}>
+                  <div key={a.id} className="assign-item">
+                    <span className="assign-chip">
                       {a.group_name}
-                      <button type="button" aria-label={`Remove ${a.group_name}`} onClick={() => removeAssignment(a.id)} style={{ border: 0, background: 'transparent', color: 'inherit', cursor: 'pointer' }}>×</button>
+                      <button type="button" aria-label={`Remove ${a.group_name}`} onClick={() => removeAssignment(a.id)}>×</button>
                     </span>
-                    <span style={{ fontSize: '0.78rem', color: 'var(--text3)' }}>
+                    <span className="qs-help">
                       {memberNames.length === 0
                         ? 'No students in this group yet. Assigning it grants no one access.'
                         : `${memberNames.length} student${memberNames.length === 1 ? '' : 's'}: ${memberNames.join(', ')}`}
@@ -570,7 +575,7 @@ export function QuizDetail({ quiz, token, toast, onBack, onUpdated }) {
                     {unlinking === q.id ? <Spinner sm /> : 'Remove'}
                   </button>
                   <button className="btn btn-danger btn-sm" onClick={() => deleteQ(q.id)} disabled={deleting === q.id} title="Delete from the bank entirely" style={{ gridColumn: '1 / -1' }}>
-                    {deleting === q.id ? <Spinner sm /> : 'Del'}
+                    {deleting === q.id ? <Spinner sm /> : 'Delete'}
                   </button>
                 </div>
               </div>

@@ -79,7 +79,16 @@ async def enroll_face(file: UploadFile = File(...), db: AsyncSession = Depends(g
         raise HTTPException(503, str(exc)) from exc
     except FaceQualityError as exc:
         raise HTTPException(400, str(exc)) from exc
-    return await face_service.enroll_candidate(db, current_user.id, embedding, quality)
+    try:
+        return await face_service.enroll_candidate(db, current_user.id, embedding, quality)
+    except (face_service.EncryptionKeyMissing, ValueError) as exc:
+        # An unset / malformed FACE_EMBEDDING_KEY used to surface as a bare 500
+        # ("Upload failed"). Say what is actually wrong.
+        raise HTTPException(
+            500,
+            "Face verification is not configured correctly on the server (FACE_EMBEDDING_KEY is missing or invalid). "
+            "Please contact your administrator.",
+        ) from exc
 
 
 @router.post("/face/verify", response_model=FaceVerifyOut)

@@ -601,11 +601,14 @@ async def create_student(
         raise HTTPException(403, "Only an organization admin can create manager accounts")
     if len(data.password) < 6:
         raise HTTPException(400, "Password must be at least 6 characters")
+    # Emails are matched case-insensitively, so an address already used by an
+    # organization account can never be re-used for another (e.g. public) one.
+    data.email = data.email.strip().lower()
     existing = await db.execute(select(User).where(
-        (User.username == data.username) | (User.email == data.email)
+        (User.username == data.username) | (func.lower(User.email) == data.email)
     ))
-    if existing.scalar_one_or_none():
-        raise HTTPException(400, "Username or email already exists")
+    if existing.scalars().first():
+        raise HTTPException(400, "A user with this username or email already exists")
 
     if current_user.role == UserRole.SUPER_ADMIN:
         if not data.organization_id:
@@ -745,6 +748,52 @@ async def download_student_import_template(_=Depends(get_admin_user)):
     )
 
 
+class _TabularRows(list):
+    """Rows (list of dicts) read from an uploaded CSV or Excel file."""
+    fieldnames: list = []
+
+
+async def _read_tabular_upload(file: UploadFile) -> "_TabularRows":
+    """Read an uploaded .csv or .xlsx into dict rows keyed by the header row,
+    so every bulk import accepts either format with the same column names."""
+    raw = await file.read()
+    name = (file.filename or "").lower()
+    if name.endswith((".xlsx", ".xlsm")) or raw[:2] == b"PK":
+        try:
+            from openpyxl import load_workbook
+        except ImportError:
+            raise HTTPException(500, "Excel import is not available on this server yet. Please upload a CSV file.")
+        try:
+            workbook = load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
+            sheet = workbook.active
+            iterator = sheet.iter_rows(values_only=True)
+            header = next(iterator, None) or []
+        except Exception:
+            raise HTTPException(400, "Could not read this Excel file. Save it as .xlsx and try again.")
+        fields = [str(h).strip() if h is not None else "" for h in header]
+        rows = _TabularRows()
+        for cells in iterator:
+            if cells is None or all(c is None or str(c).strip() == "" for c in cells):
+                continue
+            row = {}
+            for index, value in enumerate(cells):
+                if index >= len(fields) or not fields[index]:
+                    continue
+                if value is None:
+                    row[fields[index]] = ""
+                elif isinstance(value, float) and value.is_integer():
+                    row[fields[index]] = str(int(value))
+                else:
+                    row[fields[index]] = str(value)
+            rows.append(row)
+        rows.fieldnames = [f for f in fields if f]
+        return rows
+    reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="replace")))
+    rows = _TabularRows(reader)
+    rows.fieldnames = list(reader.fieldnames or [])
+    return rows
+
+
 @router.post("/users/import-csv")
 async def import_students_csv(
     file: UploadFile = File(...),
@@ -768,8 +817,7 @@ async def import_students_csv(
     file -- are reported as row errors. Like the question CSV import, if
     any row fails validation nothing is created -- fix the file and
     re-upload rather than ending up with a half-imported roster."""
-    content = (await file.read()).decode("utf-8-sig")
-    reader = csv.DictReader(io.StringIO(content))
+    reader = await _read_tabular_upload(file)
 
     existing_usernames = {u.lower() for u in (await db.execute(select(User.username))).scalars().all()}
     existing_emails = {e.lower() for e in (await db.execute(select(User.email))).scalars().all()}
@@ -2290,8 +2338,7 @@ async def import_quiz_questions_csv(
     )).scalar_one_or_none()
     if not quiz:
         raise HTTPException(404, "Quiz not found")
-    content = (await file.read()).decode("utf-8-sig")
-    reader = csv.DictReader(io.StringIO(content))
+    reader = await _read_tabular_upload(file)
     base_required = {"question", "question_type", "points"}
     errors = []
     rows = []
@@ -2350,8 +2397,7 @@ async def import_bank_questions_csv(
     same CSV shape/validation as import_quiz_questions_csv above, minus
     the QuizQuestion link step. Nothing is created unless every row in
     the file is clean."""
-    content = (await file.read()).decode("utf-8-sig")
-    reader = csv.DictReader(io.StringIO(content))
+    reader = await _read_tabular_upload(file)
     base_required = {"question", "question_type", "points"}
     errors = []
     rows = []

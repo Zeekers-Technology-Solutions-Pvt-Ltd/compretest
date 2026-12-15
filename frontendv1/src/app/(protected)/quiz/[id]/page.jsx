@@ -129,7 +129,7 @@ export default function TestInstructions() {
       )}
 
       <div className="glass-panel p-6 fade-up-2">
-        <h2 className="font-head font-bold text-sm text-white/70 mb-3 uppercase tracking-wide">ℹ️ Before you begin</h2>
+        <h2 className="font-head font-bold text-sm text-white/70 mb-3 uppercase tracking-wide flex items-center gap-2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ color: 'var(--accent)' }}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.5h.01" /></svg>Before you begin</h2>
         <ul className="text-sm text-white/60 leading-relaxed list-disc pl-5 space-y-1.5">
           {/* <li>Your answers are saved automatically as you go — a refresh won't lose your progress.</li> */}
           {/* {data.duration_minutes && <li>The timer is enforced by the server. It keeps running even if you close the tab.</li>}

@@ -78,6 +78,23 @@ async def create_missing_tables() -> None:
     print("✅ Schema ensured from models (create_all)")
 
 
+async def ensure_enum_values() -> None:
+    """create_all never alters an existing Postgres enum, so values added to a
+    Python enum later (exam categories) are appended here. Idempotent."""
+    from sqlalchemy import text
+    from app.database import engine
+    from app.models.exam import ExamCategoryEnum
+
+    try:
+        async with engine.connect() as conn:
+            conn = await conn.execution_options(isolation_level="AUTOCOMMIT")
+            for member in ExamCategoryEnum:
+                await conn.execute(text(f"ALTER TYPE examcategoryenum ADD VALUE IF NOT EXISTS '{member.name}'"))
+        print("✅ Exam category enum up to date")
+    except Exception as exc:  # noqa: BLE001
+        print(f"⚠️  Could not update exam category enum: {exc}")
+
+
 def migrate() -> None:
     if os.path.isfile("alembic.ini") and os.path.isdir("alembic"):
         print("▶ alembic upgrade head")
@@ -85,6 +102,7 @@ def migrate() -> None:
     else:
         print("ℹ️  No alembic/ folder in this image -- creating tables from models.")
         asyncio.run(create_missing_tables())
+    asyncio.run(ensure_enum_values())
 
 
 def seed() -> None:

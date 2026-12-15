@@ -703,7 +703,7 @@ export default function AdminCourses() {
                 </div>
 
                 {importWarnings.length > 0 && (
-                  <div className="rounded-2xl border border-amber-400/20 bg-amber-400/5 p-3 text-xs text-amber-200/90">
+                  <div className="syllabus-warnings">
                     <div className="font-semibold mb-1">Warnings</div>
                     <ul className="list-disc list-inside space-y-0.5">
                       {importWarnings.map((w, i) => <li key={i}>{w}</li>)}

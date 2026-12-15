@@ -12,6 +12,10 @@ import NativeSelect from '@/components/NativeSelect'
 const CATEGORIES = [
   { value: 'education', label: 'Education (JEE, NEET, CUET, GATE…)' },
   { value: 'government', label: 'Government (TNPSC, UPSC, SSC, IBPS…)' },
+  { value: 'school', label: 'School (boards, olympiads, unit tests)' },
+  { value: 'college', label: 'College / University (semester and internal exams)' },
+  { value: 'professional', label: 'Professional (certifications, corporate tests)' },
+  { value: 'other', label: 'Other' },
 ]
 
 // Exam.category is a SQLAlchemy Enum (see ExamCategoryEnum in

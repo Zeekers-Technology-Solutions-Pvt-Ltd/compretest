@@ -6,7 +6,7 @@ from datetime import timedelta
 from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, UploadFile, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import select, func
 from app.database import get_db
 from app.models.user import User, now_ist_naive
 from app.models.organization import Organization
@@ -89,10 +89,11 @@ async def _user_out_with_org_logo(user: User, db: AsyncSession) -> UserOut:
 
 @router.post("/register", response_model=UserOut, status_code=201)
 async def register(data: UserCreate, background_tasks: BackgroundTasks, db: AsyncSession = Depends(get_db)):
+    data.email = data.email.strip().lower()
     existing = (await db.execute(select(User).where(
-        (User.username == data.username) | (User.email == data.email)
+        (User.username == data.username) | (func.lower(User.email) == data.email)
     ))).scalars().all()
-    email_owner = next((u for u in existing if u.email == data.email), None)
+    email_owner = next((u for u in existing if (u.email or '').lower() == data.email), None)
     username_owner = next((u for u in existing if u.username == data.username), None)
 
     # A previous sign-up that never finished verifying (typo, lost email...) must
