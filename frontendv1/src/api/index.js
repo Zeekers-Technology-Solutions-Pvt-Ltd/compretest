@@ -285,6 +285,8 @@ export const api = {
   uploadOptionImage: (token, questionId, optionIndex, file) => upload(token, `/admin/questions/${questionId}/options/${optionIndex}/image`, file),
   removeOptionImage: (token, questionId, optionIndex) => req('DELETE', `/admin/questions/${questionId}/options/${optionIndex}/image`, null, token),
   quizAttempts: (token, quizId) => req('GET', `/admin/quizzes/${quizId}/attempts`, null, token),
+  adminDeleteAttempt: (token, id) => req('DELETE', `/admin/attempts/${id}`, null, token),
+  adminBulkDeleteAttempts: (token, ids) => req('POST', '/admin/attempts/bulk-delete', { ids }, token),
   adminAttempts: (token, params = '') => req('GET', `/admin/attempts${params}`, null, token),
   exportAttempts: async (token, params = '') => {
     const res = await fetch(BASE + `/admin/attempts/export${params}`, {

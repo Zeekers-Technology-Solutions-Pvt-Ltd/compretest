@@ -7,6 +7,7 @@ import { api } from '../../../../api'
 import { useAuth } from '../../../../context/AuthContext'
 import { useToast } from '../../../../context/ToastContext'
 import { Loading, Spinner, Select, Modal } from '../../../../components/Shared'
+import { appConfirm } from '../../../../components/AppDialog'
 import QuestionText from '../../../../components/QuestionText'
 import { AnswerReview } from '../../../../components/QuestionAnswer'
 import TourButton from '../../../../components/tutorial/TourButton'
@@ -151,7 +152,7 @@ function EvidenceGallery({ token, evidence }) {
             ) : (
               <span className="text-xs text-white/30">Unavailable</span>
             )}
-            <span className="absolute bottom-0 inset-x-0 bg-black/60 text-[0.65rem] text-white/80 px-1.5 py-0.5 capitalize truncate">
+            <span className="absolute bottom-0 inset-x-0 px-2 py-1 capitalize truncate font-semibold" style={{ color: '#fff', fontSize: '0.72rem', background: 'linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.55) 70%, transparent)', textShadow: '0 1px 2px rgba(0,0,0,0.6)' }}>
               {(item.event_type || item.evidence_type).replaceAll('_', ' ')}
             </span>
           </button>
@@ -226,6 +227,23 @@ export default function AdminResults() {
       rows.forEach(r => next.add(r.id))
       return next
     })
+  }
+
+  const removeResults = async (ids) => {
+    if (!ids.length) { toast('Select at least one result first', 'error'); return }
+    const ok = await appConfirm(
+      `Delete ${ids.length === 1 ? 'this result' : `${ids.length} results`}? ` +
+      'It will also disappear from the student\'s own Results page, together with its answers and proctoring record. This cannot be undone.'
+    )
+    if (!ok) return
+    try {
+      const res = ids.length === 1 ? await api.adminDeleteAttempt(token, ids[0]) : await api.adminBulkDeleteAttempts(token, ids)
+      toast(`${res.deleted} result${res.deleted === 1 ? '' : 's'} deleted`, 'success')
+      setSelected(new Set())
+      await load()
+    } catch (e) {
+      toast(e.message || 'Could not delete', 'error')
+    }
   }
 
   const openEmailModal = () => {
@@ -587,6 +605,7 @@ export default function AdminResults() {
         <button className="btn btn-ghost" onClick={exportCsv}>Export CSV</button>
         <button className="btn btn-ghost" onClick={exportExcel} disabled={exportingExcel}>{exportingExcel ? <Spinner sm /> : 'Export Excel'}</button>
         <button className="btn btn-ghost" onClick={openEmailModal}>Send Email{selected.size > 0 ? ` (${selected.size})` : ''}</button>
+        <button className="btn btn-danger" onClick={() => removeResults([...selected])} disabled={selected.size === 0}>Delete{selected.size > 0 ? ` (${selected.size})` : ''}</button>
         <button className="btn btn-ghost" onClick={createAccounts} disabled={creatingAccounts}>{creatingAccounts ? <Spinner sm /> : `Create Accounts${selected.size > 0 ? ` (${selected.size})` : ''}`}</button>
         <button className="btn btn-primary" onClick={load}>{loading ? <Spinner sm /> : 'Refresh'}</button>
       </div>
@@ -599,17 +618,20 @@ export default function AdminResults() {
             <th>Attempt</th>
             <th className="cursor-pointer select-none" onClick={() => toggleSort('Score')}>Score{sortIndicator('Score')}</th>
             <th className="cursor-pointer select-none" onClick={() => toggleSort('%')}>%{sortIndicator('%')}</th>
-            <th>Pass</th>
+            <th>Result</th>
+            <th>Integrity</th>
             <th className="cursor-pointer select-none" onClick={() => toggleSort('Duration')}>Duration{sortIndicator('Duration')}</th>
             <th>Started</th>
             <th className="cursor-pointer select-none" onClick={() => toggleSort('Submitted')}>Submitted{sortIndicator('Submitted')}</th>
             <th className="cursor-pointer select-none" onClick={() => toggleSort('Status')}>Status{sortIndicator('Status')}</th>
+            <th></th>
           </tr></thead>
           <tbody>{rows.map(r => (
             <tr key={r.id} className="cursor-pointer" onClick={() => openDetail(r.id)}>
               <td onClick={e => e.stopPropagation()}><input type="checkbox" checked={selected.has(r.id)} onChange={() => toggleRow(r.id)} /></td>
               <td>{r.user?.username || r.guest_name || '—'}{!r.user && (r.guest_name || r.guest_email) ? <span className="badge-gray ml-2">Guest</span> : null}</td>
-              <td>{r.quiz_title || '—'}</td><td>{r.attempt_number}</td><td>{fmtPoints(r.obtained_points) ?? r.score}/{fmtPoints(r.max_points) ?? fmtPoints(r.total_points) ?? r.total}</td><td>{Math.round(r.percentage || 0)}%</td><td>{r.passed == null ? '—' : r.passed ? 'Pass' : 'Fail'}</td><td>{Math.round((r.time_spent_seconds || 0)/60)}m</td><td>{r.started_at ? new Date(r.started_at).toLocaleString() : '—'}</td><td>{r.submitted_at ? new Date(r.submitted_at).toLocaleString() : '—'}</td><td>{r.status}</td>
+              <td>{r.quiz_title || '—'}</td><td>{r.attempt_number}</td><td>{fmtPoints(r.obtained_points) ?? r.score}/{fmtPoints(r.max_points) ?? fmtPoints(r.total_points) ?? r.total}</td><td>{Math.round(r.percentage || 0)}%</td><td><span className={`result-pill ${r.passed == null ? 'is-na' : r.passed ? 'is-pass' : 'is-fail'}`}>{r.passed == null ? 'N/A' : r.passed ? 'Pass' : 'Fail'}</span></td><td>{r.risk_level == null ? <span className="text-xs meta-text">Not proctored</span> : <span className={`risk-pill risk-${r.risk_level}`} title={`Risk score ${Math.round(r.risk_score || 0)}`}>{r.risk_level === 'normal' ? 'Clean' : r.risk_level === 'high' ? 'Malpractice: high' : r.risk_level === 'medium' ? 'Suspicious: medium' : 'Low risk'}</span>}</td><td>{Math.round((r.time_spent_seconds || 0)/60)}m</td><td>{r.started_at ? new Date(r.started_at).toLocaleString() : '—'}</td><td>{r.submitted_at ? new Date(r.submitted_at).toLocaleString() : '—'}</td><td>{r.status}</td>
+              <td onClick={e => e.stopPropagation()}><button className="btn btn-danger btn-sm" onClick={() => removeResults([r.id])}>Delete</button></td>
             </tr>
           ))}</tbody>
         </table>

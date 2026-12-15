@@ -2022,3 +2022,17 @@ input[type="checkbox"].switch-input:focus-visible { outline: 2px solid var(--acc
 .import-row { flex-shrink: 0; padding: 0.05rem 0.5rem; border-radius: 9999px; font-size: 0.7rem; font-weight: 700; color: var(--ir); background: color-mix(in srgb, var(--ir) 12%, transparent); }
 .import-more { color: var(--text3); font-style: italic; }
 .import-result-extra { padding-top: 0.25rem; }
+
+/* Results: pass/fail and integrity pills */
+.result-pill, .risk-pill { display: inline-block; padding: 0.15rem 0.65rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; border: 1px solid transparent; }
+.result-pill.is-pass { color: #047857; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); }
+.result-pill.is-fail { color: #b91c1c; background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.35); }
+.result-pill.is-na { color: var(--text3); background: var(--bg3); border-color: var(--border); }
+.risk-normal { color: #047857; background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); }
+.risk-low { color: #4f46e5; background: var(--accent-dim); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+.risk-medium { color: #b45309; background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); }
+.risk-high { color: #b91c1c; background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.45); }
+:root:not([data-theme="light"]) .result-pill.is-pass, :root:not([data-theme="light"]) .risk-normal { color: #6ee7b7; }
+:root:not([data-theme="light"]) .result-pill.is-fail, :root:not([data-theme="light"]) .risk-high { color: #fca5a5; }
+:root:not([data-theme="light"]) .risk-medium { color: #fcd34d; }
+:root:not([data-theme="light"]) .risk-low { color: #a5b4fc; }

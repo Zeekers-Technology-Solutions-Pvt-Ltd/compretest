@@ -400,6 +400,9 @@ class AttemptActivityOut(BaseModel):
 class AttemptOut(BaseModel):
     id: int
     quiz_id: int
+    # Proctoring summary for admin lists (None when the quiz is not proctored).
+    risk_level: Optional[str] = None
+    risk_score: Optional[float] = None
     user_id: Optional[int] = None
     score: int
     total: int

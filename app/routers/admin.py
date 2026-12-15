@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 from fastapi.responses import StreamingResponse
 from fastapi.concurrency import run_in_threadpool
 from sqlalchemy.ext.asyncio import AsyncSession
+from pydantic import BaseModel
 from sqlalchemy import select, func, or_, asc, desc
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import selectinload
@@ -1301,11 +1302,25 @@ async def all_attempts(
     quizzes = {quiz.id: quiz for quiz in (await db.execute(select(Quiz).where(Quiz.id.in_(quiz_ids)))).scalars().all()} if quiz_ids else {}
     users = {user.id: user for user in (await db.execute(select(User).where(User.id.in_(user_ids)))).scalars().all()} if user_ids else {}
 
+    risk_by_attempt: dict = {}
+    if attempts:
+        from app.models.proctoring import ProctoringSession
+        sessions = (await db.execute(
+            select(ProctoringSession).where(ProctoringSession.attempt_id.in_([a.id for a in attempts]))
+        )).scalars().all()
+        for s in sessions:
+            prev = risk_by_attempt.get(s.attempt_id)
+            if prev is None or (s.current_risk_score or 0) > (prev.current_risk_score or 0):
+                risk_by_attempt[s.attempt_id] = s
+
     enriched = []
     for a in attempts:
         quiz = quizzes.get(a.quiz_id)
         user = users.get(a.user_id)
+        risk = risk_by_attempt.get(a.id)
         enriched.append(AttemptOut(
+            risk_level=(risk.risk_level if risk else None),
+            risk_score=(float(risk.current_risk_score or 0) if risk else None),
             id=a.id, quiz_id=a.quiz_id, user_id=a.user_id,
             score=a.score, total=a.total, submitted=a.submitted,
             started_at=a.started_at, submitted_at=a.submitted_at,
@@ -1322,6 +1337,51 @@ async def all_attempts(
             question_order=a.question_order or [], bookmarks=a.bookmarks or [],
         ))
     return enriched
+
+
+class _BulkDeleteAttempts(BaseModel):
+    ids: List[int]
+
+
+async def _delete_attempts(db: AsyncSession, current_user: User, scope: "PlatformScope", ids: List[int]) -> int:
+    """Delete attempts the caller may manage. The rows are shared with the
+    student's own Results page, so they disappear there too. Answers and
+    proctoring data go with them (ON DELETE CASCADE)."""
+    from sqlalchemy import delete as sa_delete
+    owned = scope_owned(
+        select(QuizAttempt.id).join(Quiz, Quiz.id == QuizAttempt.quiz_id).where(QuizAttempt.id.in_(ids)),
+        Quiz, current_user, scope,
+    )
+    allowed = [row for row in (await db.execute(owned)).scalars().all()]
+    if not allowed:
+        return 0
+    await db.execute(sa_delete(QuizAttempt).where(QuizAttempt.id.in_(allowed)))
+    await db.commit()
+    return len(allowed)
+
+
+@router.delete("/attempts/{attempt_id}")
+async def delete_attempt(
+    attempt_id: int,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_admin_user),
+    scope: PlatformScope = Depends(),
+):
+    if not await _delete_attempts(db, current_user, scope, [attempt_id]):
+        raise HTTPException(404, "Result not found")
+    return {"deleted": 1}
+
+
+@router.post("/attempts/bulk-delete")
+async def bulk_delete_attempts(
+    data: _BulkDeleteAttempts,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_admin_user),
+    scope: PlatformScope = Depends(),
+):
+    if not data.ids:
+        raise HTTPException(400, "No results selected")
+    return {"deleted": await _delete_attempts(db, current_user, scope, data.ids[:500])}
 
 
 @router.get("/attempts/export")
