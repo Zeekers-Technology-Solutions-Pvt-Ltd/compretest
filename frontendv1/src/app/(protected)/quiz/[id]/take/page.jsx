@@ -640,6 +640,24 @@ export default function TakeQuiz() {
       }
     }
 
+    // Same three-strike rule as the camera checks: tab switches and window
+    // blurs count towards it too, and the third one submits the exam.
+    if (tabCountRef.current >= MAX_PROCTORING_VIOLATIONS) {
+      setViolationInfo({
+        title: 'Maximum violations reached',
+        message: 'You left the exam window too many times. Your exam is being submitted automatically.',
+      })
+      setTabOverlay(true)
+      clearInterval(tabTimerRef.current)
+      toast('Maximum proctoring violations reached. Submitting exam automatically.', 'error')
+      setTimeout(() => { submitRef.current?.() }, 1500)
+      return
+    }
+
+    setViolationInfo({
+      title: 'Tab switch detected',
+      message: 'Leaving the quiz tab is recorded as a proctoring event.',
+    })
     setTabOverlay(true)
 
     setTabCountdown(

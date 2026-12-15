@@ -115,10 +115,10 @@ export default function Result() {
   )
 
   const pct = data.total > 0 ? Math.round((data.score / data.total) * 100) : 0
-  const grade = pct >= 80 ? { label: 'Excellent!', color: '#059669',  emoji: '🏆' }
-    : pct >= 60          ? { label: 'Good Job!',   color: '#4f46e5',    emoji: '👍' }
-    : pct >= 40          ? { label: 'Keep Trying',  color: '#d97706', emoji: '💪' }
-    :                      { label: 'Needs Work',   color: '#dc2626',    emoji: '📚' }
+  const grade = pct >= 80 ? { label: 'Excellent', color: '#059669',  emoji: '🏆' }
+    : pct >= 60          ? { label: 'Good',   color: '#4f46e5',    emoji: '👍' }
+    : pct >= 40          ? { label: 'Satisfactory',  color: '#d97706', emoji: '🎯' }
+    :                      { label: 'Needs improvement',   color: '#dc2626',    emoji: '📚' }
 
   const shown = filtered.slice(0, visible)
   const remaining = filtered.length - shown.length
@@ -142,9 +142,9 @@ export default function Result() {
 
       {/* ── Score hero ── */}
       <div className="surface fade-up text-center p-6 sm:p-10 mb-8">
-        <div className="text-4xl mb-2"><EmojiIcon value={grade.emoji} size="1.2em" /></div>
-        <div className="font-head text-2xl font-extrabold mb-1" style={{ color: grade.color }}>
-          {grade.label}
+        <div className="grade-badge" style={{ '--g': grade.color }}>
+          <EmojiIcon value={grade.emoji} size="1.1em" />
+          <span>{grade.label}</span>
         </div>
         <div className="flex justify-center my-6">
           <div className="score-ring" style={{ borderColor: grade.color, boxShadow: `0 0 32px ${grade.color}45`, background: 'var(--bg3)' }}>
@@ -183,7 +183,7 @@ export default function Result() {
         <h2 className="font-head font-bold mb-3 heading-text">Question Review</h2>
 
         {/* Sticky toolbar: solid filled surface in both dark and light mode */}
-        <div className="rounded-3xl border border-[var(--accent)]/40 bg-[var(--bg2)] p-3 mb-4 sticky top-2 z-30 shadow-2xl">
+        <div className="review-toolbar sticky top-2 z-30 mb-4">
           <div className="flex items-center gap-2">
             <div className="flex flex-1 gap-2 overflow-x-auto pb-0.5 sidebar-nav-scroll">
               {availableFilters.map(f => {
@@ -193,11 +193,7 @@ export default function Result() {
                     key={f.key}
                     type="button"
                     onClick={() => changeFilter(f.key)}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all border shrink-0 ${
-                      isActive
-                        ? 'border-[var(--accent)] bg-[var(--accent-dim)] text-[var(--accent)] shadow-sm'
-                        : 'border-[var(--border)] bg-[var(--bg3)] text-[var(--text2)] hover:text-[var(--text)] hover:border-[var(--border2)]'
-                    }`}
+                    className={`review-pill ${isActive ? 'is-active' : ''}`}
                   >
                     <span>{f.label}</span>
                     <span className="opacity-80">{counts[f.key] || 0}</span>
@@ -209,11 +205,7 @@ export default function Result() {
               type="button"
               onClick={() => setShowJump(v => !v)}
               aria-expanded={showJump}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all border shrink-0 ${
-                showJump
-                  ? 'border-[var(--accent)] bg-[var(--accent-dim)] text-[var(--accent)]'
-                  : 'border-[var(--border2)] bg-[var(--bg3)] text-[var(--text)] hover:border-[var(--accent)]/50'
-              }`}
+              className={`review-pill ${showJump ? 'is-active' : ''}`}
             >
               {showJump ? '✕ Close' : '# Jump to'}
             </button>
