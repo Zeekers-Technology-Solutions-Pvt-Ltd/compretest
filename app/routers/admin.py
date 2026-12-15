@@ -789,7 +789,12 @@ async def _read_tabular_upload(file: UploadFile) -> "_TabularRows":
         rows.fieldnames = [f for f in fields if f]
         return rows
     reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="replace")))
-    rows = _TabularRows(reader)
+    # Spreadsheet exports often carry trailing rows that are empty ("", "", "").
+    # They are not data, so they must not surface as "missing required fields".
+    rows = _TabularRows(
+        r for r in reader
+        if any((v or "").strip() for v in r.values() if isinstance(v, str))
+    )
     rows.fieldnames = list(reader.fieldnames or [])
     return rows
 

@@ -17,6 +17,7 @@ import {
   Select,
 } from '../../../../components/Shared'
 
+import ImportResult from '@/components/ImportResult'
 import QuestionEditor, {
   questionTypeLabel,
 } from '../../../../components/QuestionEditor'
@@ -1307,6 +1308,8 @@ export default function QuestionBank({ onBack }) {
   }
 
   // IMPORT CSV / EXCEL
+  const [bankImportResult, setBankImportResult] = useState(null)
+
   const importQuestions = async event => {
     const file = event.target.files?.[0]
     if (!file) return
@@ -1323,12 +1326,17 @@ export default function QuestionBank({ onBack }) {
       let successCount = 0
       let failedCount = 0
 
+      const importErrorsList = []
+      let rowNumber = 1
       for (const row of rows) {
+        rowNumber++
+        if (!row || Object.values(row).every(v => String(v ?? '').trim() === '')) continue
         try {
           const question = parseImportedQuestion(row)
 
           if (!question) {
             failedCount++
+            importErrorsList.push({ row: rowNumber, error: 'Missing question text or options' })
             continue
           }
 
@@ -1337,10 +1345,12 @@ export default function QuestionBank({ onBack }) {
         } catch (error) {
           console.error('Import question error:', error)
           failedCount++
+          importErrorsList.push({ row: rowNumber, error: error.message || 'Could not import this row' })
         }
       }
 
       await loadQuestions()
+      setBankImportResult({ inserted: successCount, errors: importErrorsList })
 
       if (failedCount === 0) {
         toast(
@@ -1564,7 +1574,19 @@ export default function QuestionBank({ onBack }) {
         }}
       >
         <div className="stat-card" style={{ borderLeft: '3px solid var(--accent)' }}>
-          <div
+          {bankImportResult && (
+        <ImportResult
+          title={bankImportResult.inserted > 0 ? `Imported ${bankImportResult.inserted} question${bankImportResult.inserted === 1 ? '' : 's'}` : 'Import blocked'}
+          subtitle={bankImportResult.errors.length
+            ? (bankImportResult.inserted > 0 ? `${bankImportResult.errors.length} row${bankImportResult.errors.length === 1 ? ' was' : 's were'} skipped. Details below.` : 'No questions were added. Fix the rows below and upload again.')
+            : 'All rows were added to your Question Bank.'}
+          errors={bankImportResult.errors}
+          successCount={bankImportResult.inserted}
+          onDismiss={() => setBankImportResult(null)}
+        />
+      )}
+
+      <div
             style={{
               color: 'var(--text3)',
               fontSize: '0.72rem',

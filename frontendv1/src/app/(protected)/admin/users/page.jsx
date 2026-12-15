@@ -12,6 +12,7 @@ import { useToast } from '../../../../context/ToastContext'
 import { Loading, Modal, Spinner } from '../../../../components/Shared'
 import { appConfirm, appPrompt } from '@/components/AppDialog'
 import NativeSelect from '@/components/NativeSelect'
+import ImportResult from '@/components/ImportResult'
 
 const emptyForm = { name: '', username: '', email: '', password: '', role: 'student' }
 
@@ -137,32 +138,20 @@ function ImportResultPanel({ result, onDismiss }) {
     return `Imported ${studentCount} student${studentCount === 1 ? '' : 's'}`
   }
 
+  const skipped = errors.length
+  const title = created.length > 0
+    ? createdLabel()
+    : 'Import blocked'
+  const subtitle = created.length > 0
+    ? (skipped ? `${skipped} row${skipped === 1 ? ' was' : 's were'} skipped. Details below.` : 'All rows were imported. New users can sign in now.')
+    : 'Fix these rows and upload the file again. Nothing was created.'
+
   return (
-    <div className="card fade-up-1" style={{ marginBottom: '1.25rem', padding: '1rem' }}>
-      <div className="flex justify-between items-center" style={{ marginBottom: '0.5rem' }}>
-        <div style={{ fontWeight: 700 }}>
-          {created.length > 0 ? createdLabel() : 'Import blocked'}
-        </div>
-        <button className="btn btn-ghost btn-sm" onClick={onDismiss}>Dismiss</button>
-      </div>
-
-      {errors.length > 0 && (
-        <div style={{ marginBottom: created.length ? '0.75rem' : 0 }}>
-          <div style={{ fontSize: '0.8rem', color: 'var(--text3)', marginBottom: '0.375rem' }}>
-            {created.length > 0 ? 'Some rows were skipped:' : 'Fix these rows and re-upload. Nothing was created:'}
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
-            {errors.map((err, i) => (
-              <div key={i} style={{ fontSize: '0.85rem', color: 'var(--red)' }}>Row {err.row}: {err.error}</div>
-            ))}
-          </div>
-        </div>
-      )}
-
+    <ImportResult title={title} subtitle={subtitle} errors={errors} successCount={created.length} onDismiss={onDismiss}>
       {needsManualPassword.length > 0 && (
-        <div>
-          <div style={{ fontSize: '0.8rem', color: 'var(--text3)', marginBottom: '0.375rem' }}>
-            Email couldn't be sent for these. Share the password manually:
+        <div className="import-result-extra">
+          <div className="import-result-sub" style={{ marginBottom: '0.5rem' }}>
+            Email could not be sent for these users. Share the password with them directly:
           </div>
           <div className="table-wrap">
             <table>
@@ -181,7 +170,7 @@ function ImportResultPanel({ result, onDismiss }) {
           </div>
         </div>
       )}
-    </div>
+    </ImportResult>
   )
 }
 
@@ -262,7 +251,7 @@ export default function AdminUsers() {
     const buf = await file.arrayBuffer()
     const wb = XLSX.read(buf, { type: 'array' })
     const sheet = wb.Sheets[wb.SheetNames[0]]
-    const csv = XLSX.utils.sheet_to_csv(sheet)
+    const csv = XLSX.utils.sheet_to_csv(sheet, { blankrows: false }).split('\n').filter(line => line.replace(/[\s,"]/g, '') !== '').join('\n')
     return new File([csv], file.name.replace(/\.(xlsx|xls)$/i, '.csv'), { type: 'text/csv' })
   }
 

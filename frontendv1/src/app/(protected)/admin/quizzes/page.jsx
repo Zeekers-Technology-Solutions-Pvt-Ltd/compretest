@@ -16,6 +16,7 @@ import { usePlatformScope } from '../../../../components/PlatformScope'
 import TourButton from '../../../../components/tutorial/TourButton'
 import { manageQuizzesListTutorialSteps, manageQuizzesDetailTutorialSteps } from '../../../../components/tutorial/manageQuizzesTutorialSteps'
 import EmojiIcon from '@/components/EmojiIcon'
+import ImportResult from '@/components/ImportResult'
 import { appConfirm, appPrompt } from '@/components/AppDialog'
 
 // Falls back to the current origin when NEXT_PUBLIC_APP_URL isn't set.
@@ -394,7 +395,7 @@ export function QuizDetail({ quiz, token, toast, onBack, onUpdated }) {
     const buf = await file.arrayBuffer()
     const wb = XLSX.read(buf, { type: 'array' })
     const sheet = wb.Sheets[wb.SheetNames[0]]
-    const csv = XLSX.utils.sheet_to_csv(sheet)
+    const csv = XLSX.utils.sheet_to_csv(sheet, { blankrows: false }).split('\n').filter(line => line.replace(/[\s,"]/g, '') !== '').join('\n')
     return new File([csv], file.name.replace(/\.(xlsx|xls)$/i, '.csv'), { type: 'text/csv' })
   }
 
@@ -503,16 +504,12 @@ export function QuizDetail({ quiz, token, toast, onBack, onUpdated }) {
       </div>
 
       {importErrors.length > 0 && (
-        <div className="card mb-4" style={{ borderColor: 'rgba(248,113,113,0.35)' }}>
-          <div style={{ fontWeight: 700, marginBottom: '0.75rem' }}>Import errors</div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', color: 'var(--text2)' }}>
-            {importErrors.map((err, i) => (
-              <div key={i} style={{ fontSize: '0.85rem' }}>
-                Row {err.row}: {err.error}
-              </div>
-            ))}
-          </div>
-        </div>
+        <ImportResult
+          title="Import blocked"
+          subtitle="Fix these rows and upload the file again. Nothing was added."
+          errors={importErrors}
+          onDismiss={() => setImportErrors([])}
+        />
       )}
 
       {questions.length === 0

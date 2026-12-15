@@ -2009,3 +2009,20 @@ input[type="checkbox"].switch-input::after { content: ""; position: absolute; to
 input[type="checkbox"].switch-input:checked { background: var(--accent); }
 input[type="checkbox"].switch-input:checked::after { transform: translateX(1rem); }
 input[type="checkbox"].switch-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ═══ Import result panel ═══ */
+.import-result { --ir: #10b981; margin-bottom: 0.25rem; padding: 1rem 1.1rem; border-radius: 1.25rem; background: var(--card); border: 1.5px solid color-mix(in srgb, var(--ir) 45%, transparent); border-left-width: 5px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07), 0 0 0 4px color-mix(in srgb, var(--ir) 10%, transparent); display: flex; flex-direction: column; gap: 0.85rem; }
+.import-partial { --ir: #d97706; }
+.import-blocked { --ir: #dc2626; }
+.import-result-head { display: flex; align-items: flex-start; gap: 0.75rem; }
+.import-result-icon { width: 2.25rem; height: 2.25rem; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; color: var(--ir); background: color-mix(in srgb, var(--ir) 14%, transparent); }
+.import-result-text { flex: 1; min-width: 0; }
+.import-result-title { font-family: var(--font-head); font-weight: 800; font-size: 1rem; color: var(--text); }
+.import-result-sub { font-size: 0.82rem; color: var(--text3); margin-top: 0.1rem; }
+.import-result-close { width: 1.75rem; height: 1.75rem; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 0.6rem; background: transparent; color: var(--text3); cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
+.import-result-close:hover { background: color-mix(in srgb, var(--ir) 14%, transparent); color: var(--ir); }
+.import-result-errors { margin: 0; padding: 0.4rem; list-style: none; max-height: 14rem; overflow-y: auto; border-radius: 0.9rem; background: var(--bg3); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.15rem; }
+.import-result-errors li { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.4rem 0.6rem; border-radius: 0.6rem; font-size: 0.83rem; color: var(--text2); }
+.import-row { flex-shrink: 0; padding: 0.05rem 0.5rem; border-radius: 9999px; font-size: 0.7rem; font-weight: 700; color: var(--ir); background: color-mix(in srgb, var(--ir) 12%, transparent); }
+.import-more { color: var(--text3); font-style: italic; }
+.import-result-extra { padding-top: 0.25rem; }
