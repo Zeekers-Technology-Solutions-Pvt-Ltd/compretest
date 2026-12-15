@@ -5,7 +5,7 @@ from typing import List, Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 DISCLAIMER = (
-    "Exam likelihood is an AI estimate of how likely this kind of question is to appear in NEET-UG, "
+    "Exam likelihood is an AI estimate of how likely this kind of question is to appear in the exam, "
     "not a guarantee. Answer confidence comes from an automated double-check. "
     "If a question looks wrong, use Report."
 )
@@ -18,6 +18,9 @@ class StudentAIGenerateRequest(BaseModel):
     # cover the whole subject.
     chapter: Optional[str] = None
     custom_topic: Optional[str] = Field(default=None, max_length=200)
+    # Exam the questions are written for (NEET-UG, JEE Main, TNPSC...). Only
+    # NEET-UG has a built-in syllabus; any other exam needs a custom topic.
+    exam: str = Field(default="NEET-UG", min_length=2, max_length=60)
     count: int = Field(default=5, ge=1, le=10)
     # Aim the questions at the chapters this student is weakest in (from
     # their quiz history + earlier AI practice). Ignored if `chapter` is set.

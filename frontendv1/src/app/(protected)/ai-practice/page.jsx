@@ -1,6 +1,6 @@
 'use client'
 
-// AI Practice -- self-registered students generate their own NEET practice
+// AI Practice -- students generate their own practice questions for any exam
 // questions. Backed by app/routers/student_ai.py (GET /student/ai/options,
 // POST /student/ai/generate, GET /student/ai/questions, POST
 // .../questions/{id}/answer|report, DELETE .../questions/{id}, GET
@@ -168,11 +168,11 @@ function QuestionCard({ q, token, toast, onAnswered, onDeleted, selected, onTogg
         <DiffBadge level={q.difficulty} />
         <SubjectTag subject={q.subject} />
         <SubjectTag subject={q.chapter} />
-        <span className={LIKELIHOOD_BADGE[q.likelihood_label] || 'badge-gray'} title="AI estimate of how likely this kind of question is to appear in NEET-UG">
+        <span className={LIKELIHOOD_BADGE[q.likelihood_label] || 'badge-gray'} title="AI estimate of how likely this kind of question is to appear in the exam">
           Exam likelihood: {q.likelihood_label} ({q.exam_likelihood}%)
         </span>
         {q.syllabus_status === 'beyond_syllabus' && (
-          <span className="badge-medium" title="This question goes beyond the NEET syllabus. Useful for stretch practice, unlikely to appear as-is">Beyond syllabus</span>
+          <span className="badge-medium" title="This question goes beyond the syllabus. Useful for stretch practice, unlikely to appear as-is">Beyond syllabus</span>
         )}
         {q.repeat_count > 0 && (
           <span className="badge-medium" title="How many times the AI wrote this same (or a near-identical) question again for you">
@@ -238,6 +238,7 @@ export default function AiPractice() {
   const [chapter, setChapter] = useState('')
   const [customTopic, setCustomTopic] = useState('')
   const [practiceMode, setPracticeMode] = useState('custom')
+  const [exam, setExam] = useState('General practice')
   const [difficulty, setDifficulty] = useState('medium')
   const [count, setCount] = useState(5)
   const [focusWeak, setFocusWeak] = useState(false)
@@ -394,7 +395,8 @@ export default function AiPractice() {
         return
       }
       const res = await api.generateStudentAi(token, {
-        subject: practiceMode === 'custom' ? (subject || 'General') : subject,
+        exam,
+        subject: practiceMode === 'custom' ? (exam === 'NEET-UG' ? (subject || 'General') : exam) : subject,
         difficulty,
         chapter: trimmedTopic ? null : (chapter || null),
         custom_topic: trimmedTopic || null,
@@ -476,6 +478,16 @@ export default function AiPractice() {
       <section className="surface p-5 flex flex-col gap-4 fade-up-1">
         <h2 className="font-head font-bold text-base heading-text">Generate questions</h2>
 
+        <div className="max-w-sm">
+          <Select
+            label="Exam"
+            value={exam}
+            options={(options?.exams || [{ value: 'General practice', label: 'Any other exam or subject' }, { value: 'NEET-UG', label: 'NEET-UG' }]).map(e => ({ value: e.value, label: e.label }))}
+            onChange={v => { setExam(v); if (v !== 'NEET-UG') setPracticeMode('custom') }}
+            disabled={generating}
+          />
+        </div>
+
         <div className="flex flex-col gap-3 rounded-2xl border border-[var(--border2)] bg-[var(--bg3)]/40 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold uppercase tracking-wide meta-text">What do you want to practice?</span>
@@ -488,14 +500,14 @@ export default function AiPractice() {
               >
                 Custom Topic / Prompt
               </button>
-              <button
+              {exam === 'NEET-UG' && <button
                 type="button"
                 onClick={() => setPracticeMode('course')}
                 disabled={generating}
                 className={`btn btn-sm ${practiceMode === 'course' ? 'btn-primary' : 'btn-ghost'}`}
               >
-                Course Subjects
-              </button>
+                NEET Syllabus
+              </button>}
             </div>
           </div>
 
@@ -505,7 +517,7 @@ export default function AiPractice() {
               <input
                 type="text"
                 className="input"
-                placeholder="e.g. SQL Joins & Normalization, Operating Systems Deadlocks, Thermodynamics, React Hooks..."
+                placeholder="e.g. Thermodynamics, Indian Polity, SQL Joins, Quantitative Aptitude, React Hooks..."
                 value={customTopic}
                 onChange={e => setCustomTopic(e.target.value)}
                 disabled={generating}

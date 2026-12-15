@@ -161,7 +161,7 @@ function SetupStage({ questions, onStart, onBack }) {
         <Select label="Time allowed" value={minutes} options={durationOptions} onChange={v => setMinutes(Number(v))} />
         <label className="flex items-center gap-2 text-sm body-text cursor-pointer">
           <input type="checkbox" checked={negative} onChange={e => setNegative(e.target.checked)} />
-          NEET marking: +{MARK_CORRECT} correct, −{MARK_WRONG} wrong
+          Negative marking: +{MARK_CORRECT} correct, −{MARK_WRONG} wrong
         </label>
         <ul className="text-xs meta-text flex flex-col gap-1">
           <li>› The timer starts when you press Start. When it hits zero the quiz is submitted automatically.</li>

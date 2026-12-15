@@ -79,6 +79,7 @@ def build_generation_prompt(
     difficulty: str,
     ask_count: int,
     avoid_texts: Sequence[str],
+    exam: str = "NEET-UG",
 ) -> str:
     chapter_lines = "\n".join(f"- {c}" for c in chapters)
     avoid_block = ""
@@ -123,10 +124,10 @@ Rules:
 - "syllabus_status": "in_syllabus" or "beyond_syllabus".
 {NOTATION_RULES}
 Return only the JSON array described by the response schema. No commentary.
-"""
+""".replace("NEET-UG", exam)
 
 
-def build_verify_prompt(items: Sequence[Dict]) -> str:
+def build_verify_prompt(items: Sequence[Dict], exam: str = "NEET-UG") -> str:
     return f"""
 You are an expert NEET-UG teacher. Solve each multiple-choice question below independently.
 No answer key is given. For each question pick the single best option.
@@ -138,7 +139,7 @@ Questions (JSON):
 {json.dumps(list(items), ensure_ascii=False, indent=1)}
 
 Return only the JSON array described by the response schema. No commentary.
-"""
+""".replace("NEET-UG", exam)
 
 
 # ── Gemini call (same client setup as ai_question_generator) ───────────
@@ -398,6 +399,7 @@ async def generate_student_questions(
     existing: Sequence[Dict] = (),
     avoid_repeats: bool = True,
     repeat_hits: Optional[Dict[int, int]] = None,
+    exam: str = "NEET-UG",
 ) -> Tuple[List[Dict], int, List[str]]:
     """Returns (question dicts ready to store, dropped_count, notes).
     Raises RuntimeError if the generation call itself fails.
@@ -414,7 +416,7 @@ async def generate_student_questions(
     # A few spares, because some get dropped -- more of them when repeats are
     # being filtered out, since a long history makes repeats likelier.
     ask_count = count + max(2, count // 2)
-    prompt = build_generation_prompt(subject, chapters, difficulty, ask_count, avoid_texts)
+    prompt = build_generation_prompt(subject, chapters, difficulty, ask_count, avoid_texts, exam)
     raw_items: List[_RawQuestion] = await run_in_threadpool(_call_gemini_json, prompt, _RawQuestion, 0.9)
 
     notes: List[str] = []
@@ -462,7 +464,7 @@ async def generate_student_questions(
             solve_items = [
                 {"i": n, "question_text": d["text"], "options": d["options"]} for n, d in enumerate(cleaned)
             ]
-            solved = await run_in_threadpool(_call_gemini_json, build_verify_prompt(solve_items), _RawSolve, 0.0)
+            solved = await run_in_threadpool(_call_gemini_json, build_verify_prompt(solve_items, exam), _RawSolve, 0.0)
             solved_by_i = {s.i: s for s in solved}
             verifier_ran = True
             survivors: List[Dict] = []

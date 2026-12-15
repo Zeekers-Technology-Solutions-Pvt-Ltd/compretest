@@ -327,7 +327,18 @@ async def _weak_chapters(db: AsyncSession, user: User, subject: str) -> List[str
 async def get_options(db: AsyncSession = Depends(get_db), user: User = Depends(get_student_ai_user)):
     quota = await _quota(db, user.id)
     return {
-        "exam": "NEET",
+        "exam": "NEET-UG",
+        "exams": [
+            {"value": "NEET-UG", "label": "NEET-UG", "has_syllabus": True},
+            {"value": "JEE Main", "label": "JEE Main", "has_syllabus": False},
+            {"value": "JEE Advanced", "label": "JEE Advanced", "has_syllabus": False},
+            {"value": "TNPSC", "label": "TNPSC", "has_syllabus": False},
+            {"value": "UPSC", "label": "UPSC", "has_syllabus": False},
+            {"value": "SSC", "label": "SSC", "has_syllabus": False},
+            {"value": "GATE", "label": "GATE", "has_syllabus": False},
+            {"value": "CAT", "label": "CAT", "has_syllabus": False},
+            {"value": "General practice", "label": "Any other exam or subject", "has_syllabus": False},
+        ],
         "subjects": [{"name": s, "chapters": chapters} for s, chapters in NEET_SYLLABUS.items()],
         "difficulties": [
             {"level": lvl, "label": g["label"], "description": g["summary"]} for lvl, g in DIFFICULTY_GUIDE.items()
@@ -346,6 +357,9 @@ async def generate(
 ):
     notes: List[str] = []
     chapter: Optional[str] = None
+    exam_name = (data.exam or "NEET-UG").strip()
+    if exam_name != "NEET-UG" and not (data.custom_topic and data.custom_topic.strip()):
+        raise HTTPException(400, f"Enter a topic for {exam_name}. Only NEET-UG has a built-in syllabus.")
     if data.custom_topic and data.custom_topic.strip():
         subject = canonical_subject(data.subject) or "General"
         chapter = data.custom_topic.strip()
@@ -414,6 +428,7 @@ async def generate(
     try:
         items, dropped, gen_notes = await generate_student_questions(
             db,
+            exam=exam_name,
             subject=subject,
             chapters=chapters,
             difficulty=data.difficulty,
