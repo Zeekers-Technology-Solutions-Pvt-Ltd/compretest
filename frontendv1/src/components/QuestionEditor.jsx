@@ -395,7 +395,7 @@ export default function QuestionEditor({ initial, onSubmit, onCancel, toast, cat
           </div>
           {SURVEY_ELIGIBLE_TYPES.includes(form.question_type) && (
             <label className="question-editor-check" style={{ margin: 0 }}>
-              <input type="checkbox" checked={form.is_survey} onChange={e => toggleSurvey(e.target.checked)} />
+              <input type="checkbox" className="switch-input" checked={form.is_survey} onChange={e => toggleSurvey(e.target.checked)} />
               Survey question (not scored)
             </label>
           )}
@@ -419,7 +419,7 @@ export default function QuestionEditor({ initial, onSubmit, onCancel, toast, cat
               mode="multi" onToggle={toggleMultiCorrect} surveyActive={surveyActive} />
             {!surveyActive && (
               <label className="question-editor-check">
-                <input type="checkbox" checked={form.partial_scoring} onChange={e => set('partial_scoring', e.target.checked)} />
+                <input type="checkbox" className="switch-input" checked={form.partial_scoring} onChange={e => set('partial_scoring', e.target.checked)} />
                 Award partial credit for a partially-correct selection
               </label>
             )}
@@ -457,7 +457,7 @@ export default function QuestionEditor({ initial, onSubmit, onCancel, toast, cat
             ))}
           </div>
           <label className="question-editor-check mt-3">
-            <input type="checkbox" checked={form.case_sensitive} onChange={e => set('case_sensitive', e.target.checked)} />
+            <input type="checkbox" className="switch-input" checked={form.case_sensitive} onChange={e => set('case_sensitive', e.target.checked)} />
             Case-sensitive matching
           </label>
         </div>
@@ -532,7 +532,7 @@ export default function QuestionEditor({ initial, onSubmit, onCancel, toast, cat
       </div>
 
       <label className="question-editor-check">
-        <input type="checkbox" checked={form.is_active} onChange={e => set('is_active', e.target.checked)} />
+        <input type="checkbox" className="switch-input" checked={form.is_active} onChange={e => set('is_active', e.target.checked)} />
         Active (shown when the quiz is taken)
       </label>
 
