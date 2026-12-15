@@ -53,7 +53,7 @@ function QuestionPreview({ q }) {
   const type = q.question_type || 'multiple_choice'
 
   return (
-    <div className="card" style={{ padding: '0.875rem' }}>
+    <div className="card qs-form">
       <div style={{ display: 'flex', gap: '0.375rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
         <span className="badge badge-gray">{questionTypeLabel(type)}</span>
         {q.difficulty && <DiffBadge level={q.difficulty} />}
@@ -584,7 +584,7 @@ function StructureEditor({ template, token, toast, onSaved, cm }) {
 
       <div className="flex flex-col gap-3">
         {form.sections.map((sec, secIndex) => (
-          <div key={sec._key} className="card" style={{ padding: '0.875rem' }}>
+          <div key={sec._key} className="qs-section">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
               <div className="input-group">
                 <label className="input-label">Section name</label>
@@ -836,7 +836,7 @@ function GeneratePanel({ template, token, toast, onGenerated, onEditBatch, cm })
       </div>
 
       {/* COURSE / CO / K-LEVEL (paper-wide) */}
-      <div className="card" style={{ padding: '0.875rem' }}>
+      <div className="card qs-form">
         <div style={{ fontSize: '0.72rem', color: 'var(--text3)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem' }}>
           Course mapping (paper-wide)
         </div>

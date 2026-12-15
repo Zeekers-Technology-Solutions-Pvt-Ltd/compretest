@@ -405,29 +405,26 @@ function ExamEditor({ token, toast, exam, onExamUpdated, onDeleted }) {
   }
 
   return (
-    <div className="card fade-up flex flex-col gap-5">
+    <div className="card qs-form fade-up">
       {!canEdit && (
         <div className="p-3 rounded-xl text-sm text-white/60 border-l-[3px] border-amber-400" style={{ background: 'rgba(251,191,36,0.06)' }}>
           Shared platform exam. Read only. Create your own exam to customise it for your organization.
         </div>
       )}
       <fieldset disabled={!canEdit} className="flex flex-col gap-5" style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
-      <div className="flex items-start justify-between gap-3 flex-wrap">
+      <div className="qs-form-head qs-form-head-row">
         <div>
-          <h2 className="font-head font-bold text-lg">{exam.name}</h2>
-          <p className="text-sm text-white/45 mt-1">
+          <h2 className="qs-form-title">{exam.name}</h2>
+          <p className="qs-form-sub">
             {exam.organization_id == null ? `Public page: /exams/${exam.slug}` : 'Private to your organization'}
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setForm(f => ({ ...f, is_active: !f.is_active }))}
-            className={form.is_active ? 'question-type-chip' : 'tag'}
-            style={{ cursor: 'pointer' }}
-          >
-            {form.is_active ? 'Published ✓' : 'Hidden'}
-          </button>
+          <label className="switch">
+            <input type="checkbox" checked={!!form.is_active} onChange={() => setForm(f => ({ ...f, is_active: !f.is_active }))} />
+            <span className="switch-track" aria-hidden="true" />
+            <span className="switch-label">{form.is_active ? 'Published' : 'Hidden'}</span>
+          </label>
         </div>
       </div>
 
@@ -560,7 +557,7 @@ export default function PlatformExams() {
 
   return (
     <>
-      <div className="fade-up flex flex-wrap items-center justify-between gap-3" style={{ marginBottom: '1.25rem' }}>
+      <div className="fade-up flex flex-wrap items-center gap-3">
         <div className="flex gap-2">
           {(isSuper ? [['all', 'All'], ['education', 'Education'], ['government', 'Government']] : []).map(([value, label]) => (
             <button
