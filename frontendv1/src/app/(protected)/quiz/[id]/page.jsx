@@ -24,7 +24,7 @@ function InfoTile({ icon, label, value }) {
 // is presumably already configured the way their institution wants it.
 function ScoringModeChoice({ value, onChange }) {
   const options = [
-    { value: 'negative', title: 'Official NEET pattern', sub: 'Wrong answers lose marks, exactly like the real exam.' },
+    { value: 'negative', title: 'Negative marking', sub: 'Wrong answers lose marks, like the real exam.' },
     { value: 'no_negative', title: 'Practice mode', sub: 'No negative marking -- wrong answers just score zero.' },
   ]
   return (

@@ -20,10 +20,7 @@ const PAGE_SIZE = 12
 
 // Exam tabs shown above the filters. `slug` matches QuizOut.exam_slug
 // (app/schemas/quiz.py); '' means every quiz.
-const EXAM_TABS = [
-  { slug: '', label: 'All Quizzes' },
-  { slug: 'neet', label: 'NEET' },
-]
+const examLabel = slug => String(slug || '').replace(/[-_]+/g, ' ').toUpperCase()
 
 // Page numbers to render: all of them when there are few, otherwise the
 // first, last and a window around the current page with '…' gaps.
@@ -61,6 +58,11 @@ export default function Quizzes() {
   // app/schemas/quiz.py. '' = every quiz.
   const paramExam = searchParams.get('exam') || ''
   const [examFilter, setExamFilter] = useState(paramExam)
+  const EXAM_TABS = useMemo(() => {
+    const slugs = [...new Set((userQuizzes.data || []).map(q => q.exam_slug).filter(Boolean))]
+    if (paramExam && !slugs.includes(paramExam)) slugs.push(paramExam)
+    return [{ slug: '', label: 'All Quizzes' }, ...slugs.map(s => ({ slug: s, label: examLabel(s) }))]
+  }, [userQuizzes.data, paramExam])
   useEffect(() => { setExamFilter(paramExam) }, [paramExam])
   const selectExamTab = (slug) => {
     setExamFilter(slug)
@@ -131,10 +133,10 @@ export default function Quizzes() {
   return (
     <div className="page-wrap">
       <div className="page-header fade-up">
-        <h1 className="page-title">{examFilter === 'neet' ? 'NEET Exam' : 'Browse Quizzes'}</h1>
+        <h1 className="page-title">{examFilter ? `${examLabel(examFilter)} Exam` : 'Browse Quizzes'}</h1>
         <p className="page-sub">
-          {examFilter === 'neet'
-            ? 'NEET-pattern mock tests, in one place'
+          {examFilter
+            ? `${examLabel(examFilter)} mock tests, in one place`
             : 'Filter by subject, difficulty, or proctoring mode'}
         </p>
       </div>
@@ -183,7 +185,7 @@ export default function Quizzes() {
         ? <EmptyState
             icon="🔍"
             title="No quizzes found"
-            sub={examFilter ? 'No NEET-tagged tests are available right now.' : 'Try a different filter.'}
+            sub={examFilter ? `No ${examLabel(examFilter)} tests are available right now.` : 'Try a different filter.'}
           />
         : <>
             <div className="quiz-grid fade-up-2">
