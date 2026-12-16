@@ -40,27 +40,48 @@ export default function Results() {
       </div>
 
       {results.length > 0 && (
-        <div className="stats-grid fade-up-1">
-          <div className="stat-card">
-            <div className="stat-label">Total Attempts</div>
-            <div className="stat-value">{results.length}</div>
-            <div className="stat-sub">Quizzes submitted</div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-label">Avg. Score</div>
-            <div className="stat-value">
-              {avgScore}<span className="text-base text-white/40">%</span>
+        <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 fade-up-1">
+          <div className="surface p-5 flex items-center gap-4">
+            <span className="icon-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+                <rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h3" />
+              </svg>
+            </span>
+            <div className="min-w-0">
+              <div className="text-[0.7rem] font-semibold uppercase tracking-wider meta-text">Total Attempts</div>
+              <div className="font-head font-extrabold text-2xl leading-tight heading-text">{results.length}</div>
+              <div className="text-xs meta-text truncate">Quizzes submitted</div>
             </div>
-            <div className="stat-sub">Across all tests</div>
           </div>
-          <div className="stat-card">
-            <div className="stat-label">Best Score</div>
-            <div className="stat-value text-accent-400">
-              {best}<span className="text-base text-white/40">%</span>
+          <div className="surface p-5 flex items-center gap-4">
+            <span className="icon-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+                <path d="M4 19V5M4 19h16" /><path d="m7 15 4-4 3 2 5-6" />
+              </svg>
+            </span>
+            <div className="min-w-0">
+              <div className="text-[0.7rem] font-semibold uppercase tracking-wider meta-text">Avg. Score</div>
+              <div className="font-head font-extrabold text-2xl leading-tight heading-text">
+                {avgScore}<span className="text-base font-semibold meta-text ml-0.5">%</span>
+              </div>
+              <div className="text-xs meta-text truncate">Across all tests</div>
             </div>
-            <div className="stat-sub">Personal best</div>
           </div>
-        </div>
+          <div className="surface p-5 flex items-center gap-4">
+            <span className="icon-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+                <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3" />
+              </svg>
+            </span>
+            <div className="min-w-0">
+              <div className="text-[0.7rem] font-semibold uppercase tracking-wider meta-text">Best Score</div>
+              <div className="font-head font-extrabold text-2xl leading-tight heading-text" style={{ color: 'var(--accent)' }}>
+                {best}<span className="text-base font-semibold meta-text ml-0.5">%</span>
+              </div>
+              <div className="text-xs meta-text truncate">Personal best</div>
+            </div>
+          </div>
+        </section>
       )}
 
       {results.length === 0

@@ -181,7 +181,7 @@ export function Select({
                 type="button"
                 role="option"
                 aria-selected={active}
-                className={`custom-select-option ${active ? 'is-selected' : ''}`}
+                className={`custom-select-option block w-full ${active ? 'is-selected' : ''}`}
                 onClick={() => {
                   onChange(opt.value)
                   setOpen(false)

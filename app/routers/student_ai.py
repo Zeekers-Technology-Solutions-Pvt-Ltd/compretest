@@ -804,7 +804,7 @@ async def export_questions(
             built.append(pq)
         sections.append(paper_export.PaperSection(name=subject, questions=built))
 
-    doc_title = (title or "").strip() or "NEET Practice Questions"
+    doc_title = (title or "").strip() or "AI Practice Questions"
     doc = paper_export.PaperDocument(
         title=doc_title,
         subtitle="Self-generated practice set",

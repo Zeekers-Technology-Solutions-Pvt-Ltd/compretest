@@ -456,21 +456,49 @@ export default function AiPractice() {
       </div>
 
       {/* Overview */}
-      <section className="stats-grid fade-up-1">
-        <div className="stat-card">
-          <div className="stat-label">Questions left today</div>
-          <div className="stat-value">{quota.remaining}</div>
-          <div className="stat-sub">{quota.used} of {quota.daily_limit} used in the last 24h</div>
+      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 fade-up-1">
+        <div className="surface p-5 flex items-center gap-4">
+          <span className="icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+              <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+            </svg>
+          </span>
+          <div className="min-w-0">
+            <div className="text-[0.7rem] font-semibold uppercase tracking-wider meta-text">Questions left today</div>
+            <div className="font-head font-extrabold text-2xl leading-tight heading-text">{quota.remaining}</div>
+            <div className="text-xs meta-text truncate">{quota.used} of {quota.daily_limit} used in the last 24h</div>
+          </div>
         </div>
-        <div className="stat-card">
-          <div className="stat-label">Generated</div>
-          <div className="stat-value">{stats?.generated ?? '—'}</div>
-          <div className="stat-sub">in your practice set</div>
+        <div className="surface p-5 flex items-center gap-4">
+          <span className="icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+              <rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h3" />
+            </svg>
+          </span>
+          <div className="min-w-0">
+            <div className="text-[0.7rem] font-semibold uppercase tracking-wider meta-text">Generated</div>
+            <div className="font-head font-extrabold text-2xl leading-tight heading-text">{stats?.generated ?? '—'}</div>
+            <div className="text-xs meta-text truncate">in your practice set</div>
+          </div>
         </div>
-        <div className="stat-card">
-          <div className="stat-label">Accuracy</div>
-          <div className="stat-value">{stats?.overall?.accuracy != null ? `${stats.overall.accuracy}%` : '—'}</div>
-          <div className="stat-sub">{stats ? `${stats.overall.correct} of ${stats.overall.attempted} attempted` : ''}</div>
+        <div className="surface p-5 flex items-center gap-4">
+          <span className="icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+              <path d="M4 19V5M4 19h16" /><path d="m7 15 4-4 3 2 5-6" />
+            </svg>
+          </span>
+          <div className="min-w-0">
+            <div className="text-[0.7rem] font-semibold uppercase tracking-wider meta-text">Accuracy</div>
+            <div className="font-head font-extrabold text-2xl leading-tight heading-text">
+              {stats?.overall?.accuracy != null ? (
+                <>
+                  {stats.overall.accuracy}
+                  <span className="text-base font-semibold meta-text ml-0.5">%</span>
+                </>
+              ) : '—'}
+            </div>
+            <div className="text-xs meta-text truncate">{stats ? `${stats.overall.correct} of ${stats.overall.attempted} attempted` : 'Answer questions to track'}</div>
+          </div>
         </div>
       </section>
 
@@ -478,7 +506,7 @@ export default function AiPractice() {
       <section className="surface p-5 flex flex-col gap-4 fade-up-1">
         <h2 className="font-head font-bold text-base heading-text">Generate questions</h2>
 
-        <div className="max-w-sm">
+        <div>
           <Select
             label="Exam"
             value={exam}
@@ -636,21 +664,42 @@ export default function AiPractice() {
           {stats.time && (
             <section className="fade-up-2">
               <h2 className="font-head font-bold text-lg heading-text mb-4">Your speed</h2>
-              <div className="stats-grid">
-                <div className="stat-card">
-                  <div className="stat-label">Avg time per question</div>
-                  <div className="stat-value">{fmtSecs(stats.time.avg_seconds)}</div>
-                  <div className="stat-sub">across {stats.time.tracked} timed answers</div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="surface p-5 flex items-center gap-4">
+                  <span className="icon-chip" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+                      <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+                    </svg>
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[0.7rem] font-semibold uppercase tracking-wider meta-text">Avg time per question</div>
+                    <div className="font-head font-extrabold text-2xl leading-tight heading-text">{fmtSecs(stats.time.avg_seconds)}</div>
+                    <div className="text-xs meta-text truncate">across {stats.time.tracked} timed answers</div>
+                  </div>
                 </div>
-                <div className="stat-card">
-                  <div className="stat-label">When you get it right</div>
-                  <div className="stat-value">{fmtSecs(stats.time.avg_correct_seconds)}</div>
-                  <div className="stat-sub">average time</div>
+                <div className="surface p-5 flex items-center gap-4">
+                  <span className="icon-chip" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+                      <circle cx="12" cy="12" r="9" /><path d="m8.5 12.5 2.5 2.5 4.5-5" />
+                    </svg>
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[0.7rem] font-semibold uppercase tracking-wider meta-text">When you get it right</div>
+                    <div className="font-head font-extrabold text-2xl leading-tight heading-text">{fmtSecs(stats.time.avg_correct_seconds)}</div>
+                    <div className="text-xs meta-text truncate">average time</div>
+                  </div>
                 </div>
-                <div className="stat-card">
-                  <div className="stat-label">When you get it wrong</div>
-                  <div className="stat-value">{fmtSecs(stats.time.avg_wrong_seconds)}</div>
-                  <div className="stat-sub">average time</div>
+                <div className="surface p-5 flex items-center gap-4">
+                  <span className="icon-chip" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+                      <circle cx="12" cy="12" r="9" /><path d="m15 9-6 6M9 9l6 6" />
+                    </svg>
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[0.7rem] font-semibold uppercase tracking-wider meta-text">When you get it wrong</div>
+                    <div className="font-head font-extrabold text-2xl leading-tight heading-text">{fmtSecs(stats.time.avg_wrong_seconds)}</div>
+                    <div className="text-xs meta-text truncate">average time</div>
+                  </div>
                 </div>
               </div>
               {speedInsight(stats.time) && (
@@ -674,26 +723,50 @@ export default function AiPractice() {
               )}
               {stats.time.slowest_chapters.length > 0 && (
                 <>
-                  <h3 className="text-xs font-semibold uppercase tracking-wider meta-text mt-5 mb-3">Slowest chapters</h3>
-                  <div className="card !p-0">
+                  <h2 className="font-head font-bold text-lg heading-text mt-6 mb-4">Slowest chapters</h2>
+                  <div className="surface p-0 overflow-hidden">
                     <div className="table-wrap">
-                      <table>
-                        <thead>
-                          <tr><th>Chapter</th><th>Subject</th><th>Attempted</th><th>Avg time</th><th>Accuracy</th></tr>
-                        </thead>
-                        <tbody>
-                          {stats.time.slowest_chapters.map(c => (
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Chapter</th>
+                          <th>Subject</th>
+                          <th>Attempted</th>
+                          <th>Avg time</th>
+                          <th>Accuracy</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {stats.time.slowest_chapters.map(c => {
+                          const acc = c.accuracy
+                          const accCls = acc == null
+                            ? 'meta-text'
+                            : acc >= 80
+                              ? 'text-emerald-600 dark:text-emerald-400'
+                              : acc >= 60
+                                ? 'text-indigo-600 dark:text-indigo-400'
+                                : 'text-amber-600 dark:text-amber-400'
+                          return (
                             <tr key={`${c.subject}-${c.chapter}`}>
-                              <td className="font-medium">{c.chapter}</td>
-                              <td>{c.subject}</td>
-                              <td>{c.attempted}</td>
-                              <td>{fmtSecs(c.avg_seconds)}</td>
-                              <td>{c.accuracy != null ? `${c.accuracy}%` : '—'}</td>
+                              <td className="font-semibold heading-text">{c.chapter}</td>
+                              <td>
+                                <span className="inline-flex items-center rounded-full border border-[var(--border2)] bg-[var(--bg3)]/70 px-2.5 py-0.5 text-xs font-medium body-text">
+                                  {c.subject}
+                                </span>
+                              </td>
+                              <td className="font-medium body-text">{c.attempted} <span className="text-xs meta-text">q</span></td>
+                              <td className="font-head font-bold heading-text">{fmtSecs(c.avg_seconds)}</td>
+                              <td>
+                                <span className={`font-head font-extrabold ${accCls}`}>
+                                  {acc != null ? `${acc}%` : '—'}
+                                </span>
+                              </td>
                             </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                          )
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
                   </div>
                 </>
               )}
