@@ -10,9 +10,12 @@ import EmojiIcon from '@/components/EmojiIcon'
 
 function InfoTile({ icon, label, value }) {
   return (
-    <div className="glass-panel p-4 flex flex-col gap-1">
-      <div className="text-xs text-white/40 flex items-center gap-1.5"><EmojiIcon value={icon} /> {label}</div>
-      <div className="font-head font-bold text-lg text-white/90">{value}</div>
+    <div className="surface p-4 flex items-center gap-3.5">
+      <span className="icon-chip shrink-0" aria-hidden="true"><EmojiIcon value={icon} /></span>
+      <div className="min-w-0">
+        <div className="text-[0.68rem] font-semibold uppercase tracking-wider meta-text truncate">{label}</div>
+        <div className="font-head font-extrabold text-lg sm:text-xl leading-tight heading-text truncate">{value}</div>
+      </div>
     </div>
   )
 }
@@ -97,7 +100,7 @@ export default function TestInstructions() {
   const showScoringChoice = data.exam_slug === 'neet' && !user?.organization_id && !data.has_in_progress_attempt
 
   return (
-    <div className="page-wrap max-w-[760px]">
+    <div className="page-wrap">
       <div className="page-header fade-up">
         {/* <div className="flex items-center gap-2 mb-1 flex-wrap">
           <DiffBadge level={data.difficulty} />

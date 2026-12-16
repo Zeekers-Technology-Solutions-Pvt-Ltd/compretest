@@ -400,40 +400,65 @@ function HostRoom({ socket,link, channel, token,onCopy, toast, onReset }) {
         <QrFullscreenOverlay link={link} channelCode={channel.code} onClose={() => setQrFullscreen(false)} />
       )}
 
-      <div className="glass-panel fade-up-1 p-6">
-        <div className="flex justify-between items-center mb-3">
-          <div className="text-xs text-white/40 font-semibold tracking-wide uppercase">
-            Connected ({users.length}) · Ready ({readyCount})
+      <div className="surface fade-up-1 p-6">
+        <div className="flex flex-wrap justify-between items-center gap-2 border-b border-[var(--border)] pb-3.5 mb-4">
+          <div className="flex items-center gap-2.5">
+            <span className="text-xs font-head font-bold uppercase tracking-wider heading-text">
+              Participants
+            </span>
+            <span className="inline-flex items-center rounded-full border border-[var(--border2)] bg-[var(--bg3)]/70 px-2.5 py-0.5 text-[0.7rem] font-semibold meta-text">
+              Connected {users.length} · Ready {readyCount}
+            </span>
           </div>
           {quizState === 'in_progress' && (
-            <span className="flex items-center gap-1 text-xs text-accent-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border2)] bg-[var(--accent-dim)] px-3 py-0.5 text-xs font-semibold" style={{ color: 'var(--accent)' }}>
               <span className="live-dot" /> LIVE · Q{question ? question.index + 1 : '?'}/{question?.total ?? '?'}
             </span>
           )}
           {quizState === 'finished' && <span className="badge badge-gray">Finished</span>}
         </div>
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-2">
           {users.map(u => {
             const isReady = u.is_admin || u.ready
+            const initial = (u.username || '?').trim().charAt(0).toUpperCase()
             return (
-              <div key={u.user_id} className="flex justify-between items-center px-3 py-2 bg-white/[0.04] border border-white/10 rounded-lg">
-                <span className="font-medium flex items-center gap-2">
-                  {u.username} {u.is_admin && <span className="text-accent-300 text-xs"> (host)</span>}
-                  {/* Ready = passed the QuizPermissions gate (fullscreen/
-                      camera/ID checks) on their end, not just "the WebSocket
-                      opened" -- see Participant.ready in
-                      app/live_session_manager.py. */}
+              <div
+                key={u.user_id}
+                className="flex justify-between items-center gap-3 rounded-2xl border border-[var(--border2)] bg-[var(--bg3)]/55 px-4 py-2.5"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span
+                    className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-head font-bold shrink-0"
+                    style={{ background: 'var(--accent-dim)', color: 'var(--accent)' }}
+                  >
+                    {initial}
+                  </span>
+                  <span className="font-semibold text-sm heading-text truncate">{u.username}</span>
+                  {u.is_admin && (
+                    <span
+                      className="inline-flex items-center rounded-full border border-[var(--border2)] bg-[var(--accent-dim)] px-2.5 py-0.5 text-[0.68rem] font-semibold shrink-0"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      Host
+                    </span>
+                  )}
                   {!u.is_admin && (
                     <span
-                      className={`text-[0.65rem] font-semibold ${isReady ? 'text-emerald-300' : 'text-amber-300'}`}
+                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[0.68rem] font-semibold shrink-0 ${
+                        isReady
+                          ? 'border-emerald-500/35 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                          : 'border-amber-500/35 bg-amber-500/12 text-amber-700 dark:text-amber-300'
+                      }`}
                       title={isReady ? 'Passed permissions/ID checks' : 'Still completing fullscreen/camera/ID checks'}
                     >
                       {isReady ? '✓ Ready' : '◌ Verifying…'}
                     </span>
                   )}
-                </span>
+                </div>
                 {!u.is_admin && (
-                  <span className="font-head font-bold text-white/40">{u.score}</span>
+                  <span className="inline-flex items-center rounded-full border border-[var(--border2)] bg-[var(--card)] px-3 py-0.5 font-head font-bold text-xs heading-text shrink-0">
+                    {u.score} <span className="meta-text font-normal ml-1">pts</span>
+                  </span>
                 )}
               </div>
             )
