@@ -595,7 +595,7 @@ async def live_ws(websocket: WebSocket, code: str, token: str = Query(...), link
                 if participant.is_admin:
                     continue
                 event_type = msg.get("event_type", "unknown")
-                if event_type not in ("fullscreen_exited", "tab_switched", "window_blurred"):
+                if event_type not in ("fullscreen_exited", "tab_switched", "window_blurred", "phone_detected", "multiple_faces", "face_not_detected", "unknown_face", "auto_submitted"):
                     continue
                 logger.info(
                     "Live channel %s: proctoring event %r from user_id=%s (%s)",
@@ -629,3 +629,69 @@ async def live_ws(websocket: WebSocket, code: str, token: str = Query(...), link
                 fresh = None
             if fresh is not None:
                 await send_user_list(fresh)
+
+
+import os
+from fastapi import File, UploadFile
+from fastapi.concurrency import run_in_threadpool
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+from app.models.face import FaceEmbedding
+from app.services.proctoring_ingest import analyze_frame, DetectorUnavailable
+
+
+@router.post("/{code}/analyze-frame")
+async def analyze_live_frame(
+    code: str,
+    file: UploadFile = File(...),
+    db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    """Stateless in-memory camera frame check for Live Quiz matching Scheduled Quiz signals."""
+    channel = await store.get(code.strip().upper())
+    if channel is None:
+        raise HTTPException(404, "Live channel not found")
+    cfg = channel.proctoring or {}
+    if not cfg.get("camera"):
+        return {"face_count": 0, "phone_detected": False, "signals": []}
+    if file.content_type not in {"image/jpeg", "image/png", "image/webp"}:
+        raise HTTPException(400, "Frame must be JPEG, PNG, or WEBP")
+    raw = await file.read()
+    if not raw or len(raw) > int(os.getenv("PROCTORING_MAX_FRAME_BYTES", str(2 * 1024 * 1024))):
+        raise HTTPException(413, "Frame is empty or too large")
+    try:
+        analysis = await run_in_threadpool(analyze_frame, raw)
+    except DetectorUnavailable as exc:
+        raise HTTPException(503, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+    face_count = analysis.get("face_count", 0)
+    phone_detected = bool(analysis.get("phone_detected"))
+    signals = []
+    if cfg.get("multi_face", True):
+        if face_count == 0:
+            signals.append("face_not_detected")
+        if face_count > 1:
+            signals.append("multiple_faces")
+    if cfg.get("object_detection", True) and phone_detected:
+        signals.append("phone_detected")
+    if cfg.get("face_identity", True) and face_count == 1:
+        if os.getenv("FACE_IDENTITY_CHECK_ENABLED", "true").strip().lower() not in {"0", "false", "no"}:
+            enrolled = (await db.execute(
+                select(FaceEmbedding.id).where(FaceEmbedding.candidate_id == user.id)
+            )).scalar_one_or_none()
+            if enrolled is not None:
+                try:
+                    from app.services import face_service
+                    embedding, quality = await run_in_threadpool(face_service.extract_embedding, raw)
+                    result = await face_service.verify_candidate(db, user.id, embedding, quality)
+                    if not result["matched"]:
+                        signals.append("unknown_face")
+                except Exception:
+                    pass
+    return {
+        "face_count": face_count,
+        "phone_detected": phone_detected,
+        "signals": signals,
+    }

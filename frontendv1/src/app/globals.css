@@ -493,7 +493,7 @@
      theme variables, so it remains readable in both dark and light modes. */
   .custom-select-trigger { min-height: 2.75rem; }
   .custom-select-menu {
-    max-height: 16rem;
+    max-height: 24rem;
     padding: 0.375rem;
     border: 1px solid var(--border2);
     background: color-mix(in srgb, var(--bg2) 88%, transparent);
@@ -1476,28 +1476,8 @@
 /* Dropdown "scroll for more" hint (Select in Shared.jsx). Sticky + zero
    height so it floats over the bottom of the scrolling menu without
    adding extra space to the list. */
-.custom-select-more {
-  position: sticky;
-  bottom: 0;
-  height: 0;
-  overflow: visible;
-  pointer-events: none;
-}
-.custom-select-more span {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 1.4rem 0 0.4rem;
-  text-align: center;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--accent);
-  background: linear-gradient(to top, color-mix(in srgb, var(--bg2) 97%, transparent) 45%, transparent);
-}
-:root[data-theme="light"] .custom-select-more span {
-  background: linear-gradient(to top, rgba(255, 255, 255, 0.98) 45%, transparent);
-}
+.custom-select-more { display: none !important; }
+
 
 /* Short laptop screens: tighter sidebar so more items fit before scrolling */
 @media (min-width: 768px) and (max-height: 800px) {
@@ -1976,7 +1956,7 @@ body { overflow-x: clip; }
 .qb-option-key { width: 1.5rem; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.5rem; font-size: 0.72rem; font-weight: 700; color: var(--accent); background: var(--accent-dim); }
 
 /* ── Select menu: "more below" cue is a small chevron, never text over options ── */
-.custom-select-more span { display: flex; align-items: center; justify-content: center; padding: 1.1rem 0 0.25rem; font-size: 0; }
+
 .custom-select-more span svg { width: 22px; height: 22px; padding: 4px; border-radius: 9999px; color: var(--accent); background: var(--card); border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12); animation: sidebarBounceUp 1.4s ease-in-out infinite reverse; }
 
 /* ── Native file inputs match the buttons ── */
@@ -2089,3 +2069,22 @@ input[type="checkbox"].switch-input:focus-visible { outline: 2px solid var(--acc
 .practice-list { margin: 0; padding-left: 1.1rem; list-style: disc; font-size: 0.88rem; line-height: 1.6; color: var(--text2); }
 .practice-result { display: flex; flex-direction: column; gap: 0.85rem; }
 @media (max-width: 640px) { .practice-item-head { flex-wrap: wrap; } .practice-item-title { flex-basis: 100%; order: 3; white-space: normal; } .practice-cal { max-width: none; } }
+
+/* Solid opaque calendar popover in both light and dark modes (no bleed-through, no double border) */
+.practice-cal-popover {
+  background: #0f172a;
+  border: 1px solid var(--border2);
+  border-radius: 1rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+:root[data-theme="light"] .practice-cal-popover {
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+}
+.practice-cal-popover > .surface,
+.practice-cal-popover .practice-cal {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}

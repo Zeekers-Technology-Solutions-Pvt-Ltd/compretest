@@ -24,7 +24,7 @@ import { Loading, EmptyState, Spinner, Select, DiffBadge, SubjectTag } from '../
 import QuestionText, { MathText } from '../../../components/QuestionText'
 import SelfQuiz from '../../../components/SelfQuiz'
 import AiQuizHistory from '../../../components/AiQuizHistory'
-import { PracticeCalendar, WrittenPractice, ymd } from '../../../components/PracticeExtras'
+import { PracticeCalendar, WrittenItem, ymd } from '../../../components/PracticeExtras'
 
 const PAGE_SIZE = 20
 const OPTION_LETTERS = ['A', 'B', 'C', 'D']
@@ -95,13 +95,23 @@ function StatRow({ label, accuracy, attempted, correct }) {
 
 const MARKS_BY_DIFF = { easy: 1, medium: 2, hard: 3 }
 
-function CollapsibleQuestion({ q, children }) {
+function CollapsibleQuestion({ q, children, selected, onToggleSelect }) {
   const [open, setOpen] = useState(false)
   const status = !q.attempted ? { label: 'Not attempted', cls: 'result-pill is-na' }
     : q.last_correct ? { label: 'Correct', cls: 'result-pill is-pass' } : { label: 'Wrong', cls: 'result-pill is-fail' }
   return (
     <div className="practice-item surface">
       <button type="button" className="practice-item-head" onClick={() => setOpen(o => !o)} aria-expanded={open}>
+        {onToggleSelect && (
+          <input
+            type="checkbox"
+            checked={!!selected}
+            onClick={e => e.stopPropagation()}
+            onChange={() => onToggleSelect(q)}
+            aria-label="Select question for export"
+            className="shrink-0 cursor-pointer"
+          />
+        )}
         <span className="practice-item-kind">MCQ</span>
         <span className="practice-item-title">{String(q.text).replace(/\s+/g, ' ').slice(0, 110)}</span>
         <span className="practice-item-meta">
@@ -115,7 +125,8 @@ function CollapsibleQuestion({ q, children }) {
   )
 }
 
-function QuestionCard({ q, token, toast, onAnswered, onDeleted, selected, onToggleSelect }) {
+function QuestionCard({ q, token, toast, onAnswered, onDeleted }) {
+  // Border/surface comes from the outer CollapsibleQuestion wrapper
   const [result, setResult] = useState(() =>
     q.revealed
       ? { selected_option: null, correct_option: q.correct_option, explanation: q.explanation, is_correct: q.last_correct, attempted: q.attempted }
@@ -182,12 +193,8 @@ function QuestionCard({ q, token, toast, onAnswered, onDeleted, selected, onTogg
     : null
 
   return (
-    <div className="surface fade-up flex flex-col gap-4 p-4 sm:p-5">
+    <div className="flex flex-col gap-4 p-4 sm:p-5">
       <div className="flex flex-wrap items-center gap-1.5">
-        <label className="flex items-center gap-1.5 text-xs meta-text cursor-pointer mr-1" title="Select for export or a timed quiz">
-          <input type="checkbox" checked={!!selected} onChange={() => onToggleSelect?.(q)} />
-          Select
-        </label>
         <DiffBadge level={q.difficulty} />
         <SubjectTag subject={q.subject} />
         <SubjectTag subject={q.chapter} />
@@ -273,6 +280,37 @@ export default function AiPractice() {
   const [questions, setQuestions] = useState([])
   const today = ymd(new Date())
   const [practiceDate, setPracticeDate] = useState(today)
+  const [calOpen, setCalOpen] = useState(false)
+  const calRef = useRef(null)
+
+  useEffect(() => {
+    if (!calOpen) return
+    const onDown = (e) => {
+      if (calRef.current && !calRef.current.contains(e.target)) setCalOpen(false)
+    }
+    const onKey = (e) => {
+      if (e.key === 'Escape') setCalOpen(false)
+    }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [calOpen])
+  const [genKind, setGenKind] = useState('mcq')
+  const [writtenTopic, setWrittenTopic] = useState('')
+  const [writtenBusy, setWrittenBusy] = useState(false)
+  const [writtenRefreshKey, setWrittenRefreshKey] = useState(0)
+  const [writtenItems, setWrittenItems] = useState([])
+  const [unifiedOrder, setUnifiedOrder] = useState([])
+  const [selectedWritten, setSelectedWritten] = useState(new Map())
+  const toggleWrittenSelect = (item) => setSelectedWritten(prev => {
+    const next = new Map(prev)
+    if (next.has(item.id)) next.delete(item.id)
+    else next.set(item.id, item)
+    return next
+  })
   const [listLoading, setListLoading] = useState(true)
   const [hasMore, setHasMore] = useState(false)
   const [diffFilter, setDiffFilter] = useState('')
@@ -294,11 +332,18 @@ export default function AiPractice() {
     else next.set(q.id, q)
     return next
   })
-  const selectAllShown = () => setSelected(prev => {
-    const next = new Map(prev)
-    questions.forEach(q => next.set(q.id, q))
-    return next
-  })
+  const selectAllShown = () => {
+    setSelected(prev => {
+      const next = new Map(prev)
+      questions.forEach(q => next.set(q.id, q))
+      return next
+    })
+    setSelectedWritten(prev => {
+      const next = new Map(prev)
+      writtenItems.forEach(w => next.set(w.id, w))
+      return next
+    })
+  }
 
   // Downloads the selected questions (or the whole practice set when none
   // are ticked) as a print-ready PDF / Word paper -- same builder the
@@ -307,8 +352,17 @@ export default function AiPractice() {
     if (exporting) return
     setExporting(true)
     try {
-      const ids = [...selected.keys()].sort((a, b) => a - b)
-      const { blob, filename } = await api.exportStudentAiQuestions(token, { ids, format: exportFormat, answers: exportAnswers })
+      const anySelected = selected.size > 0 || selectedWritten.size > 0
+      const ids = unifiedItems
+        .filter(e => e.kind === 'mcq' && (!anySelected || selected.has(e.data.id)))
+        .map(e => e.data.id)
+      const written_ids = unifiedItems
+        .filter(e => e.kind === 'written' && (!anySelected || selectedWritten.has(e.data.id)))
+        .map(e => e.data.id)
+      const unified_order = unifiedItems
+        .filter(e => !anySelected || (e.kind === 'mcq' ? selected.has(e.data.id) : selectedWritten.has(e.data.id)))
+        .map(e => e.key)
+      const { blob, filename } = await api.exportStudentAiQuestions(token, { ids, written_ids, unified_order, format: exportFormat, answers: exportAnswers })
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
@@ -452,6 +506,75 @@ export default function AiPractice() {
     }
   }
 
+  const generateWritten = async () => {
+    const topicText = (practiceMode === 'custom' ? customTopic : (chapter || subject || '')).trim()
+    if (topicText.length < 2) {
+      toast('Enter a topic first', 'error')
+      return
+    }
+    const howMany = Math.max(1, Math.min(Number(count) || 1, 10))
+    setWrittenBusy(true)
+    let created = 0
+    try {
+      for (let i = 0; i < howMany; i++) {
+        await api.studentAiWrittenGenerate(token, {
+          exam,
+          topic: topicText,
+          kind: genKind,
+          difficulty,
+        })
+        created++
+        setWrittenRefreshKey(k => k + 1)
+      }
+      toast(`${created} ${genKind === 'code' ? 'coding' : 'essay'} question${created === 1 ? '' : 's'} ready below.`, 'success')
+    } catch (e) {
+      if (created > 0) setWrittenRefreshKey(k => k + 1)
+      toast(e.message || 'Could not generate all questions', 'error')
+    } finally {
+      setWrittenBusy(false)
+    }
+  }
+
+  useEffect(() => {
+    if (!token) return
+    api.studentAiWrittenList(token, practiceDate)
+      .then(list => setWrittenItems(Array.isArray(list) ? list : []))
+      .catch(() => setWrittenItems([]))
+  }, [token, practiceDate, writtenRefreshKey])
+
+  const unifiedItems = useMemo(() => {
+    const map = new Map()
+    for (const q of questions) map.set(`mcq-${q.id}`, { key: `mcq-${q.id}`, kind: 'mcq', data: q })
+    for (const w of writtenItems) map.set(`w-${w.id}`, { key: `w-${w.id}`, kind: 'written', data: w })
+    const ordered = []
+    for (const k of unifiedOrder) {
+      if (map.has(k)) {
+        ordered.push(map.get(k))
+        map.delete(k)
+      }
+    }
+    for (const item of map.values()) ordered.push(item)
+    return ordered
+  }, [questions, writtenItems, unifiedOrder])
+
+  const moveUnified = (idx, dir) => {
+    const keys = unifiedItems.map(i => i.key)
+    const target = idx + dir
+    if (target < 0 || target >= keys.length) return
+    ;[keys[idx], keys[target]] = [keys[target], keys[idx]]
+    setUnifiedOrder(keys)
+  }
+
+  const moveQuestion = (idx, dir) => {
+    setQuestions(prev => {
+      const next = [...prev]
+      const target = idx + dir
+      if (target < 0 || target >= next.length) return prev
+      ;[next[idx], next[target]] = [next[target], next[idx]]
+      return next
+    })
+  }
+
   const handleDeleted = (id) => {
     setQuestions(prev => prev.filter(q => q.id !== id))
     setSelected(prev => {
@@ -530,7 +653,30 @@ export default function AiPractice() {
 
       {/* Generator */}
       <section className="surface p-5 flex flex-col gap-4 fade-up-1">
-        <h2 className="font-head font-bold text-base heading-text">Generate questions</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-head font-bold text-base heading-text">Generate questions</h2>
+          <div className="flex gap-1.5 rounded-full border border-[var(--border2)] bg-[var(--bg3)]/60 p-1">
+            {[
+              { id: 'mcq', label: 'Multiple Choice' },
+              { id: 'essay', label: 'Essay' },
+              { id: 'code', label: 'Coding' },
+            ].map(t => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setGenKind(t.id)}
+                disabled={generating || writtenBusy}
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                  genKind === t.id
+                    ? 'btn-primary shadow-sm'
+                    : 'text-[var(--text2)] hover:text-[var(--text)] hover:bg-[var(--card)]/70'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
         <div>
           <Select
@@ -611,13 +757,13 @@ export default function AiPractice() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
-          <Select label="How many" value={count} options={countOptions} onChange={setCount} disabled={generating} />
+          <Select label="How many" value={count} options={countOptions} onChange={setCount} disabled={generating || writtenBusy} />
           <label className={`flex items-center gap-2 text-sm body-text ${chapter ? 'opacity-50' : 'cursor-pointer'}`}>
             <input
               type="checkbox"
               checked={focusWeak && !chapter}
               onChange={e => setFocusWeak(e.target.checked)}
-              disabled={!!chapter || generating}
+              disabled={!!chapter || generating || writtenBusy}
             />
             Focus on my weak chapters
           </label>
@@ -626,19 +772,37 @@ export default function AiPractice() {
               type="checkbox"
               checked={avoidRepeats}
               onChange={e => setAvoidRepeats(e.target.checked)}
-              disabled={generating}
+              disabled={generating || writtenBusy}
             />
             Avoid repeated questions
           </label>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <button className="btn btn-primary" onClick={generate} disabled={generating || !subject || overQuota || remaining <= 0}>
-            {generating ? <><Spinner sm /> Generating…</> : 'Generate'}
-          </button>
-          {generating && <span className="text-xs meta-text">Writing and double-checking each question. This can take up to a minute.</span>}
-          {!generating && remaining <= 0 && <span className="text-xs meta-text">Daily limit reached. It frees up gradually over the next 24 hours.</span>}
-          {!generating && remaining > 0 && overQuota && <span className="text-xs meta-text">Only {remaining} question{remaining === 1 ? '' : 's'} left today. Pick a smaller number.</span>}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border)]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border2)] bg-[var(--bg3)]/60 px-3.5 py-1.5 text-xs font-semibold heading-text">
+            <span className="meta-text font-medium">{genKind === 'mcq' ? 'MCQ' : genKind === 'code' ? 'Coding' : 'Essay'} ·</span>
+            <span className="capitalize">{difficulty}</span>
+            <span className="meta-text font-medium">·</span>
+            <span style={{ color: 'var(--accent)' }}>
+              {genKind === 'mcq'
+                ? `${MARKS_BY_DIFF[difficulty] || 1} mark${(MARKS_BY_DIFF[difficulty] || 1) === 1 ? '' : 's'} each`
+                : `${({ easy: 5, medium: 8, hard: 10 })[difficulty]} marks each`}
+            </span>
+          </div>
+          {genKind === 'mcq' ? (
+            <div className="flex flex-wrap items-center gap-3">
+              {generating && <span className="text-xs meta-text">Writing and double-checking…</span>}
+              {!generating && remaining <= 0 && <span className="text-xs meta-text">Daily limit reached.</span>}
+              {!generating && remaining > 0 && overQuota && <span className="text-xs meta-text">Only {remaining} left today.</span>}
+              <button className="btn btn-primary" onClick={generate} disabled={generating || !subject || overQuota || remaining <= 0}>
+                {generating ? <><Spinner sm /> Generating…</> : `Generate ${Number(count) > 1 ? `${count} ` : ''}question${Number(count) > 1 ? 's' : ''}`}
+              </button>
+            </div>
+          ) : (
+            <button className="btn btn-primary" onClick={generateWritten} disabled={writtenBusy}>
+              {writtenBusy ? <><Spinner sm /> Generating…</> : `Generate ${Number(count) > 1 ? `${count} ` : ''}${genKind === 'code' ? 'coding' : 'essay'} question${Number(count) > 1 ? 's' : ''}`}
+            </button>
+          )}
         </div>
 
         {notes.length > 0 && (
@@ -731,25 +895,7 @@ export default function AiPractice() {
               {speedInsight(stats.time) && (
                 <p className="text-sm body-text mt-3">{speedInsight(stats.time)}</p>
               )}
-              {(stats.time.by_difficulty.length > 0 || stats.time.by_subject.length > 0) && (
-                <>
-                <h3 className="text-xs font-semibold uppercase tracking-wider meta-text mt-5 -mb-1">Average time per question</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3">
-                  {stats.time.by_difficulty.map(d => (
-                    <div key={d.level} className="surface p-4 flex justify-between items-center gap-2">
-                      <span className="text-sm font-semibold heading-text capitalize">{d.level}</span>
-                      <span className="text-sm body-text">{fmtSecs(d.avg_seconds)} <span className="text-xs meta-text">avg · {d.attempted} q</span></span>
-                    </div>
-                  ))}
-                  {stats.time.by_subject.filter(s => s.subject !== 'General').map(s => (
-                    <div key={s.subject} className="surface p-4 flex justify-between items-center gap-2">
-                      <span className="text-sm font-semibold heading-text">{s.subject}</span>
-                      <span className="text-sm body-text">{fmtSecs(s.avg_seconds)} <span className="text-xs meta-text">avg · {s.attempted} q</span></span>
-                    </div>
-                  ))}
-                </div>
-                </>
-              )}
+
               {stats.time.slowest_chapters.length > 0 && (
                 <>
                   <h2 className="font-head font-bold text-lg heading-text mt-6 mb-4">Slowest topics</h2>
@@ -832,9 +978,7 @@ export default function AiPractice() {
       {/* Past timed quizzes (also listed on My Results) */}
       <AiQuizHistory refreshKey={sessionsKey} />
 
-      <WrittenPractice token={token} toast={toast} exam={exam} date={practiceDate} today={today} />
 
-      <PracticeCalendar token={token} selected={practiceDate} onSelect={setPracticeDate} />
 
       {/* Question list */}
       <section className="fade-up-2 flex flex-col gap-4">
@@ -843,7 +987,35 @@ export default function AiPractice() {
             <h2 className="font-head font-bold text-lg heading-text">Your questions</h2>
             <p className="text-xs meta-text mt-1">{practiceDate === today ? "Today's questions. A new list starts every day." : `Questions from ${practiceDate}`}</p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap items-center gap-3 relative">
+            <div className="relative" ref={calRef}>
+              <button
+                type="button"
+                className="input !w-auto min-w-[10.5rem] flex items-center justify-between gap-2.5 cursor-pointer"
+                onClick={() => setCalOpen(o => !o)}
+                aria-expanded={calOpen}
+              >
+                <span className="flex items-center gap-2">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 meta-text" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                  <span className="text-sm">{practiceDate === today ? 'Today' : practiceDate}</span>
+                </span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 meta-text transition-transform ${calOpen ? 'rotate-180' : ''}`} aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              {calOpen && (
+                <div className="practice-cal-popover absolute left-0 sm:left-auto sm:right-0 mt-2 z-50 w-[290px] sm:w-[310px]">
+                  <PracticeCalendar
+                    token={token}
+                    selected={practiceDate}
+                    onSelect={d => { setPracticeDate(d); setCalOpen(false) }}
+                  />
+                </div>
+              )}
+            </div>
             <Select value={statusFilter} options={STATUS_FILTERS} onChange={setStatusFilter} className="min-w-[11rem]" />
             <Select value={diffFilter} options={DIFF_FILTERS} onChange={setDiffFilter} className="min-w-[10rem]" />
             <Select value={repeatFilter} options={REPEAT_FILTERS} onChange={setRepeatFilter} className="min-w-[10rem]" />
@@ -852,9 +1024,9 @@ export default function AiPractice() {
 
         {questions.length > 0 && (
           <div className="surface p-3 flex flex-wrap items-center gap-3">
-            <span className="text-sm body-text">{selected.size} selected</span>
+            <span className="text-sm body-text">{selected.size + selectedWritten.size} selected</span>
             <button className="btn btn-ghost btn-sm" onClick={selectAllShown}>Select all shown</button>
-            <button className="btn btn-ghost btn-sm" onClick={() => setSelected(new Map())} disabled={selected.size === 0}>Clear</button>
+            <button className="btn btn-ghost btn-sm" onClick={() => { setSelected(new Map()); setSelectedWritten(new Map()) }} disabled={selected.size + selectedWritten.size === 0}>Clear</button>
             <div className="ml-auto flex flex-wrap items-center gap-3">
               <label className="flex items-center gap-2 text-sm body-text cursor-pointer">
                 <input type="checkbox" checked={exportAnswers} onChange={e => setExportAnswers(e.target.checked)} />
@@ -867,7 +1039,7 @@ export default function AiPractice() {
                 className="min-w-[8.5rem]"
               />
               <button className="btn btn-ghost btn-sm" onClick={exportQuestions} disabled={exporting}>
-                {exporting ? <Spinner sm /> : selected.size ? `Export ${selected.size} selected` : 'Export all'}
+                {exporting ? <Spinner sm /> : (selected.size + selectedWritten.size) ? `Export ${selected.size + selectedWritten.size} selected` : 'Export all'}
               </button>
               <button className="btn btn-primary btn-sm" onClick={() => setQuizOpen(true)} disabled={selected.size === 0}>
                 ⏱ Take as timed quiz
@@ -887,18 +1059,65 @@ export default function AiPractice() {
         ) : (
           <>
             <div className="flex flex-col gap-4">
-              {questions.map(q => (
-                <CollapsibleQuestion key={q.id} q={q}>
-                  <QuestionCard
-                    q={q}
-                    token={token}
-                    toast={toast}
-                    onAnswered={loadStats}
-                    onDeleted={handleDeleted}
-                    selected={selected.has(q.id)}
-                    onToggleSelect={toggleSelect}
-                  />
-                </CollapsibleQuestion>
+              {unifiedItems.map((entry, idx) => (
+                <div key={entry.key} className="flex items-start gap-2">
+                  <div className="flex flex-col gap-1 pt-2 shrink-0">
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm !px-1.5 !py-0.5 text-xs"
+                      onClick={() => moveUnified(idx, -1)}
+                      disabled={idx === 0}
+                      title="Move up"
+                    >
+                      ↑
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm !px-1.5 !py-0.5 text-xs"
+                      onClick={() => moveUnified(idx, 1)}
+                      disabled={idx === unifiedItems.length - 1}
+                      title="Move down"
+                    >
+                      ↓
+                    </button>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    {entry.kind === 'mcq' ? (
+                      <CollapsibleQuestion q={entry.data} selected={selected.has(entry.data.id)} onToggleSelect={toggleSelect}>
+                        <QuestionCard
+                          q={entry.data}
+                          token={token}
+                          toast={toast}
+                          onAnswered={loadStats}
+                          onDeleted={handleDeleted}
+                        />
+                      </CollapsibleQuestion>
+                    ) : (
+                      <WrittenItem
+                        item={entry.data}
+                        token={token}
+                        toast={toast}
+                        selected={selectedWritten.has(entry.data.id)}
+                        onToggleSelect={toggleWrittenSelect}
+                        onChanged={res => {
+                          setWrittenItems(prev => prev.map(p => p.id === res.id ? res : p))
+                          loadStats()
+                        }}
+                        onDeleted={id => {
+                          setWrittenItems(prev => prev.filter(p => p.id !== id))
+                          setSelectedWritten(prev => {
+                            if (!prev.has(id)) return prev
+                            const next = new Map(prev)
+                            next.delete(id)
+                            return next
+                          })
+                          loadStats()
+                          loadStats()
+                        }}
+                      />
+                    )}
+                  </div>
+                </div>
               ))}
             </div>
             {hasMore && (

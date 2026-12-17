@@ -10,7 +10,8 @@ import { shuffleIndices } from '../../../../../utils/shuffle'
 import { QuestionImage } from '../../../../../components/QuestionAnswer'
 import DeviceRestrictedNotice from '../../../../../components/DeviceRestrictedNotice'
 import { isDeviceAllowed } from '../../../../../utils/deviceDetect'
-import { Select } from '../../../../../components/Shared'
+import { Select, Spinner } from '../../../../../components/Shared'
+import LiveCameraMonitor from '../../../../../components/LiveCameraMonitor'
 import QuizPermissions from '../../../../../components/QuizPermissions'
 import {
   QuitDialog,
@@ -923,6 +924,14 @@ export default function LiveQuiz() {
         <TabSwitchOverlay count={tabCount} countdown={tabCountdown} />
       )}
       {proctoringActive && <style>{FULLSCREEN_STYLE_TAG}</style>}
+      {proctoringActive && !!channelProctoring.camera && (
+        <LiveCameraMonitor
+          enabled={proctoringActive && !!channelProctoring.camera}
+          channelCode={channelInfo?.code || ''}
+          token={token}
+          onViolation={(eventType, count) => socket.sendProctoringEvent(eventType, count)}
+        />
+      )}
       {explainQuestion ? (
         <ExplainCard q={explainQuestion} isAdmin={isAdmin} onPrev={explainPrev} onNext={explainNext} order={getOptionOrder(explainQuestion)} />
       ) : quizState === 'finished' ? (

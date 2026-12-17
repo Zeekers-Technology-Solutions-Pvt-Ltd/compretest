@@ -721,16 +721,16 @@ export default function QuizPermissions({
 
               {/* Camera section */}
               {enableFaceEnroll && camOk ? (
-                <div className="rounded-2xl border border-white/10 bg-black/20 p-2 sm:rounded-3xl sm:p-5">
+                <div className="rounded-2xl border border-slate-200 bg-white p-2 shadow-sm dark:border-white/10 dark:bg-black/20 dark:shadow-none sm:rounded-3xl sm:p-5">
 
                   <div className="mb-2 hidden sm:mb-4 sm:block">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm font-semibold text-white/90">
+                        <p className="text-sm font-semibold text-slate-900 dark:text-white/90">
                           Identity verification
                         </p>
 
-                        <p className="mt-1 text-xs text-white/35">
+                        <p className="mt-1 text-xs text-slate-500 dark:text-white/35">
                           Look directly at the camera in good lighting.
                         </p>
                       </div>

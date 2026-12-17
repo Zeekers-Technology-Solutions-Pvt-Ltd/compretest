@@ -42,7 +42,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.security import get_current_user
 from app.database import get_db
 from app.models.quiz import now_ist
-from app.models.student_ai import StudentAIAnswer, StudentAIBatch, StudentAIQuestion, StudentAIQuizSession
+from app.models.student_ai import StudentAIAnswer, StudentAIBatch, StudentAIQuestion, StudentAIQuizSession, StudentAIWritten
 from app.models.user import User, UserRole
 from app.schemas.student_ai import (
     DISCLAIMER,
@@ -100,15 +100,24 @@ async def _quota(db: AsyncSession, user_id: int) -> QuotaOut:
     now = now_ist()
     since = now - timedelta(hours=24)
     fresh = now - timedelta(minutes=GENERATING_HOLD_MINUTES)
-    counted = case(
-        (and_(StudentAIBatch.status == "generating", StudentAIBatch.created_at >= fresh), StudentAIBatch.requested_count),
-        else_=StudentAIBatch.generated_count,
-    )
-    used = (await db.execute(
-        select(func.coalesce(func.sum(counted), 0))
-        .where(StudentAIBatch.user_id == user_id, StudentAIBatch.created_at >= since)
+    pending_mcq = (await db.execute(
+        select(func.coalesce(func.sum(StudentAIBatch.requested_count), 0))
+        .where(
+            StudentAIBatch.user_id == user_id,
+            StudentAIBatch.status == "generating",
+            StudentAIBatch.created_at >= fresh,
+        )
     )).scalar() or 0
-    used = int(used)
+    existing_mcq = (await db.execute(
+        select(func.count(StudentAIQuestion.id))
+        .where(StudentAIQuestion.user_id == user_id, StudentAIQuestion.created_at >= since)
+    )).scalar() or 0
+    used_mcq = int(existing_mcq) + int(pending_mcq)
+    used_written = (await db.execute(
+        select(func.count(StudentAIWritten.id))
+        .where(StudentAIWritten.user_id == user_id, StudentAIWritten.created_at >= since)
+    )).scalar() or 0
+    used = int(used_mcq) + int(used_written)
     return QuotaOut(daily_limit=DAILY_LIMIT, used=used, remaining=max(0, DAILY_LIMIT - used))
 
 
@@ -269,9 +278,25 @@ async def _compute_stats(db: AsyncSession, user_id: int) -> Dict[str, Any]:
     ]
     weak.sort(key=lambda w: w["accuracy"])
 
-    generated = (await db.execute(
+    generated_mcq = (await db.execute(
         select(func.count(StudentAIQuestion.id)).where(StudentAIQuestion.user_id == user_id)
     )).scalar() or 0
+    written_rows = (await db.execute(
+        select(StudentAIWritten).where(StudentAIWritten.user_id == user_id)
+    )).scalars().all()
+    generated = int(generated_mcq) + len(written_rows)
+    for w in written_rows:
+        if w.answered_at is not None:
+            ok = w.verdict == "correct"
+            tally(by_diff, w.difficulty, ok)
+            b = by_chapter.setdefault((w.exam or "General", w.topic or "General"), {"attempted": 0, "correct": 0})
+            b["attempted"] += 1
+            b["correct"] += 1 if ok else 0
+            overall["attempted"] += 1
+            overall["correct"] += 1 if ok else 0
+            if w.seconds is not None and 0 < w.seconds <= TIME_OUTLIER_SECONDS:
+                w_obj = type("WTopic", (), {"subject": w.exam or "General", "chapter": w.topic or "General"})()
+                timed.append((w_obj, ok, float(w.seconds)))
 
     return {
         "generated": int(generated),
@@ -762,6 +787,8 @@ async def export_questions(
     format: str = Query("pdf", pattern="^(pdf|docx)$"),
     answers: bool = Query(False, description="Append an answer key (with explanations) on a new page"),
     ids: Optional[str] = Query(None, description="Comma-separated question ids; omit to export the whole practice set"),
+    written_ids: Optional[str] = Query(None, description="Comma-separated written (essay/coding) question ids"),
+    unified_order: Optional[str] = Query(None, description="Comma-separated keys like mcq-1,w-2 for mixed ordering"),
     title: Optional[str] = Query(None, max_length=200),
     db: AsyncSession = Depends(get_db),
     user: User = Depends(get_student_ai_user),
@@ -786,29 +813,93 @@ async def export_questions(
         stmt = stmt.where(StudentAIQuestion.id.in_(wanted))
 
     rows = (await db.execute(stmt.order_by(StudentAIQuestion.id).limit(MAX_EXPORT_QUESTIONS))).scalars().all()
-    if not rows:
-        raise HTTPException(409, "There are no questions to export yet")
     if order:
         rows = sorted(rows, key=lambda q: order.get(q.id, 0))
 
-    # One section per subject (Physics / Chemistry / Biology...), numbering
-    # continues across sections like a real NEET paper.
-    by_subject: Dict[str, List[StudentAIQuestion]] = {}
-    for q in rows:
-        by_subject.setdefault(q.subject, []).append(q)
+    w_rows: List[StudentAIWritten] = []
+    if written_ids:
+        try:
+            w_wanted = [int(x) for x in written_ids.split(",") if x.strip()]
+        except ValueError:
+            raise HTTPException(400, "written_ids must be comma-separated integers")
+        if w_wanted:
+            w_order = {wid: i for i, wid in enumerate(w_wanted)}
+            w_rows = (await db.execute(
+                select(StudentAIWritten).where(
+                    StudentAIWritten.user_id == user.id,
+                    StudentAIWritten.id.in_(w_wanted),
+                )
+            )).scalars().all()
+            w_rows = sorted(w_rows, key=lambda w: w_order.get(w.id, 0))
+
+    if not rows and not w_rows:
+        raise HTTPException(409, "There are no questions to export yet")
+
+    def _build_mcq(q: StudentAIQuestion, num: int):
+        pq = paper_export.build_paper_question(q, num)
+        pq.marks = float({"easy": 1, "medium": 2, "hard": 3}.get(q.difficulty, 1))
+        pq.negative_marks = pq.marks / 4
+        return pq
+
+    def _build_written(w: StudentAIWritten, num: int):
+        kind_label = "Coding" if w.kind == "code" else "Essay"
+        w_marks = float(w.marks or {"easy": 5, "medium": 8, "hard": 10}.get(w.difficulty, 8))
+        return paper_export.PaperQuestion(
+            number=num,
+            text=f"[{kind_label}] {w.prompt}",
+            qtype="descriptive",
+            options=[],
+            marks=w_marks,
+            negative_marks=0,
+            answer_text=w.model_answer or "",
+            explanation=None,
+        )
 
     number = 0
     sections: List[paper_export.PaperSection] = []
-    for subject, items in by_subject.items():
-        built = []
-        for q in items:
+    if unified_order:
+        mcq_map = {q.id: q for q in rows}
+        w_map = {w.id: w for w in w_rows}
+        mixed_built = []
+        seen = set()
+        for raw_key in unified_order.split(","):
+            key = raw_key.strip()
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            if key.startswith("mcq-"):
+                qid = int(key[4:]) if key[4:].isdigit() else None
+                if qid is not None and qid in mcq_map:
+                    number += 1
+                    mixed_built.append(_build_mcq(mcq_map.pop(qid), number))
+            elif key.startswith("w-"):
+                wid = int(key[2:]) if key[2:].isdigit() else None
+                if wid is not None and wid in w_map:
+                    number += 1
+                    mixed_built.append(_build_written(w_map.pop(wid), number))
+        for q in mcq_map.values():
             number += 1
-            pq = paper_export.build_paper_question(q, number)
-            # Marks follow difficulty: easy 1, medium 2, hard 3 (negative = a quarter).
-            pq.marks = float({"easy": 1, "medium": 2, "hard": 3}.get(q.difficulty, 1))
-            pq.negative_marks = pq.marks / 4
-            built.append(pq)
-        sections.append(paper_export.PaperSection(name=subject, questions=built))
+            mixed_built.append(_build_mcq(q, number))
+        for w in w_map.values():
+            number += 1
+            mixed_built.append(_build_written(w, number))
+        sections.append(paper_export.PaperSection(name="Questions", questions=mixed_built))
+    else:
+        by_subject: Dict[str, List[StudentAIQuestion]] = {}
+        for q in rows:
+            by_subject.setdefault(q.subject, []).append(q)
+        for subject, items in by_subject.items():
+            built = []
+            for q in items:
+                number += 1
+                built.append(_build_mcq(q, number))
+            sections.append(paper_export.PaperSection(name=subject, questions=built))
+        if w_rows:
+            w_built = []
+            for w in w_rows:
+                number += 1
+                w_built.append(_build_written(w, number))
+            sections.append(paper_export.PaperSection(name="Written (Essay & Coding)", questions=w_built))
 
     doc_title = (title or "").strip() or "AI Practice Questions"
     doc = paper_export.PaperDocument(
@@ -816,7 +907,7 @@ async def export_questions(
         subtitle="Self-generated practice set",
         duration_minutes=len(rows),            # 1 minute per question
         instructions=[
-            "Marks are shown against each question (easy 1, medium 2, hard 3). A wrong answer loses a quarter of the marks for that question. Unattempted questions carry no marks.",
+            "MCQ marks: easy 1, medium 2, hard 3 (wrong answer loses 1/4 mark). Essay & Coding marks: easy 5, medium 8, hard 10 (no negative marking).",
             "Choose the single best option for every question.",
             DISCLAIMER,
         ],

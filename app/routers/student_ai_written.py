@@ -110,8 +110,7 @@ async def submit_written(wid: int, data: WrittenSubmit, db: AsyncSession = Depen
     w = await db.get(StudentAIWritten, wid)
     if not w or w.user_id != user.id:
         raise HTTPException(404, "Question not found")
-    if w.answered_at is not None:
-        raise HTTPException(409, "This question has already been answered")
+    # Allow re-attempting (Try again) so students can improve their answer.
 
     what = "code" if w.kind == "code" else "answer"
     prompt = (
@@ -141,6 +140,27 @@ async def submit_written(wid: int, data: WrittenSubmit, db: AsyncSession = Depen
     w.answered_at = now_ist()
     await db.commit()
     return _out(w, reveal=True)
+
+
+@router.post("/written/{wid}/report")
+async def report_written(wid: int, db: AsyncSession = Depends(get_db), user: User = Depends(get_student_ai_user)):
+    w = await db.get(StudentAIWritten, wid)
+    if not w or w.user_id != user.id:
+        raise HTTPException(404, "Question not found")
+    if hasattr(w, "reported"):
+        w.reported = True
+        await db.commit()
+    return {"ok": True, "id": wid, "reported": True}
+
+
+@router.delete("/written/{wid}")
+async def delete_written(wid: int, db: AsyncSession = Depends(get_db), user: User = Depends(get_student_ai_user)):
+    w = await db.get(StudentAIWritten, wid)
+    if not w or w.user_id != user.id:
+        raise HTTPException(404, "Question not found")
+    await db.delete(w)
+    await db.commit()
+    return {"ok": True, "id": wid}
 
 
 @router.get("/written")

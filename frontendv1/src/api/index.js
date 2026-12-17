@@ -632,6 +632,8 @@ export const api = {
   studentAiOptions: (token) => req('GET', '/student/ai/options', null, token),
   generateStudentAi: (token, data) => req('POST', '/student/ai/generate', data, token),
   studentAiWrittenGenerate: (token, body) => req('POST', '/student/ai/written/generate', body, token),
+  studentAiWrittenReport: (token, id) => req('POST', `/student/ai/written/${id}/report`, null, token),
+  studentAiWrittenDelete: (token, id) => req('DELETE', `/student/ai/written/${id}`, null, token),
   studentAiWrittenSubmit: (token, id, body) => req('POST', `/student/ai/written/${id}/submit`, body, token),
   studentAiWrittenList: (token, date) => req('GET', `/student/ai/written?date=${date}`, null, token),
   studentAiCalendar: (token, month) => req('GET', `/student/ai/calendar?month=${month}`, null, token),
@@ -651,9 +653,11 @@ export const api = {
   // array of question ids, omit for the whole set) -- see GET
   // /student/ai/export in app/routers/student_ai.py. Same {blob, filename}
   // shape as exportAiBatchPaper above.
-  exportStudentAiQuestions: async (token, { ids, format = 'pdf', answers = false, title } = {}) => {
+  exportStudentAiQuestions: async (token, { ids, written_ids, unified_order, format = 'pdf', answers = false, title } = {}) => {
     const params = new URLSearchParams({ format, answers: String(!!answers) })
     if (ids && ids.length) params.set('ids', ids.join(','))
+    if (written_ids && written_ids.length) params.set('written_ids', written_ids.join(','))
+    if (unified_order && unified_order.length) params.set('unified_order', unified_order.join(','))
     if (title) params.set('title', title)
     const res = await fetch(BASE + `/student/ai/export?${params}`, {
       headers: { Authorization: `Bearer ${token}` },
