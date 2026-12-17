@@ -24,6 +24,7 @@ import { Loading, EmptyState, Spinner, Select, DiffBadge, SubjectTag } from '../
 import QuestionText, { MathText } from '../../../components/QuestionText'
 import SelfQuiz from '../../../components/SelfQuiz'
 import AiQuizHistory from '../../../components/AiQuizHistory'
+import { PracticeCalendar, WrittenPractice, ymd } from '../../../components/PracticeExtras'
 
 const PAGE_SIZE = 20
 const OPTION_LETTERS = ['A', 'B', 'C', 'D']
@@ -88,6 +89,28 @@ function StatRow({ label, accuracy, attempted, correct }) {
       </div>
       <AccuracyBar value={accuracy} />
       <div className="text-xs meta-text">{correct} of {attempted} correct</div>
+    </div>
+  )
+}
+
+const MARKS_BY_DIFF = { easy: 1, medium: 2, hard: 3 }
+
+function CollapsibleQuestion({ q, children }) {
+  const [open, setOpen] = useState(false)
+  const status = !q.attempted ? { label: 'Not attempted', cls: 'result-pill is-na' }
+    : q.last_correct ? { label: 'Correct', cls: 'result-pill is-pass' } : { label: 'Wrong', cls: 'result-pill is-fail' }
+  return (
+    <div className="practice-item surface">
+      <button type="button" className="practice-item-head" onClick={() => setOpen(o => !o)} aria-expanded={open}>
+        <span className="practice-item-kind">MCQ</span>
+        <span className="practice-item-title">{String(q.text).replace(/\s+/g, ' ').slice(0, 110)}</span>
+        <span className="practice-item-meta">
+          <span className="text-xs meta-text capitalize">{q.difficulty} · {MARKS_BY_DIFF[q.difficulty] || 1} mark{(MARKS_BY_DIFF[q.difficulty] || 1) === 1 ? '' : 's'}</span>
+          <span className={status.cls}>{status.label}</span>
+        </span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`practice-chevron ${open ? 'is-open' : ''}`} aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      {open && <div className="practice-item-body" style={{ padding: 0, borderTop: '1px solid var(--border)' }}>{children}</div>}
     </div>
   )
 }
@@ -248,6 +271,8 @@ export default function AiPractice() {
 
   // History list
   const [questions, setQuestions] = useState([])
+  const today = ymd(new Date())
+  const [practiceDate, setPracticeDate] = useState(today)
   const [listLoading, setListLoading] = useState(true)
   const [hasMore, setHasMore] = useState(false)
   const [diffFilter, setDiffFilter] = useState('')
@@ -325,8 +350,9 @@ export default function AiPractice() {
     const p = new URLSearchParams({ limit: String(PAGE_SIZE), offset: String(offset), status: statusFilter })
     if (diffFilter) p.set('difficulty', diffFilter)
     if (repeatFilter) p.set('repeats', repeatFilter)
+    p.set('date', practiceDate)
     return `?${p}`
-  }, [diffFilter, statusFilter, repeatFilter])
+  }, [diffFilter, statusFilter, repeatFilter, practiceDate])
 
   // (Re)load the first page whenever a filter changes or a generate finishes.
   useEffect(() => {
@@ -633,7 +659,7 @@ export default function AiPractice() {
       {stats?.overall?.attempted > 0 && (
         <>
           <section className="fade-up-2">
-            <h2 className="font-head font-bold text-lg heading-text mb-4">Your accuracy</h2>
+            <h2 className="font-head font-bold text-lg heading-text mb-4">Accuracy by difficulty</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {stats.by_difficulty.map(d => (
                 <StatRow key={d.level} label={d.level} accuracy={d.accuracy} attempted={d.attempted} correct={d.correct} />
@@ -641,19 +667,19 @@ export default function AiPractice() {
             </div>
             {stats.by_exam_likelihood.length > 0 && (
               <>
-                <h3 className="text-xs font-semibold uppercase tracking-wider meta-text mt-5 mb-3">By exam likelihood</h3>
+                <h3 className="text-xs font-semibold uppercase tracking-wider meta-text mt-5 mb-3">Accuracy by exam relevance</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {stats.by_exam_likelihood.map(l => (
-                    <StatRow key={l.label} label={`${l.label} likelihood`} accuracy={l.accuracy} attempted={l.attempted} correct={l.correct} />
+                    <StatRow key={l.label} label={`${l.label} relevance`} accuracy={l.accuracy} attempted={l.attempted} correct={l.correct} />
                   ))}
                 </div>
               </>
             )}
-            {stats.by_subject.length > 0 && (
+            {stats.by_subject.filter(s => s.subject !== 'General').length > 0 && (
               <>
-                <h3 className="text-xs font-semibold uppercase tracking-wider meta-text mt-5 mb-3">By subject</h3>
+                <h3 className="text-xs font-semibold uppercase tracking-wider meta-text mt-5 mb-3">Accuracy by subject or topic</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  {stats.by_subject.map(s => (
+                  {stats.by_subject.filter(s => s.subject !== 'General').map(s => (
                     <StatRow key={s.subject} label={s.subject} accuracy={s.accuracy} attempted={s.attempted} correct={s.correct} />
                   ))}
                 </div>
@@ -663,7 +689,7 @@ export default function AiPractice() {
 
           {stats.time && (
             <section className="fade-up-2">
-              <h2 className="font-head font-bold text-lg heading-text mb-4">Your speed</h2>
+              <h2 className="font-head font-bold text-lg heading-text mb-4">Time spent</h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="surface p-5 flex items-center gap-4">
                   <span className="icon-chip" aria-hidden="true">
@@ -706,14 +732,15 @@ export default function AiPractice() {
                 <p className="text-sm body-text mt-3">{speedInsight(stats.time)}</p>
               )}
               {(stats.time.by_difficulty.length > 0 || stats.time.by_subject.length > 0) && (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+                <h3 className="text-xs font-semibold uppercase tracking-wider meta-text mt-5 -mb-1">Average time per question</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3">
                   {stats.time.by_difficulty.map(d => (
                     <div key={d.level} className="surface p-4 flex justify-between items-center gap-2">
                       <span className="text-sm font-semibold heading-text capitalize">{d.level}</span>
                       <span className="text-sm body-text">{fmtSecs(d.avg_seconds)} <span className="text-xs meta-text">avg · {d.attempted} q</span></span>
                     </div>
                   ))}
-                  {stats.time.by_subject.map(s => (
+                  {stats.time.by_subject.filter(s => s.subject !== 'General').map(s => (
                     <div key={s.subject} className="surface p-4 flex justify-between items-center gap-2">
                       <span className="text-sm font-semibold heading-text">{s.subject}</span>
                       <span className="text-sm body-text">{fmtSecs(s.avg_seconds)} <span className="text-xs meta-text">avg · {s.attempted} q</span></span>
@@ -723,7 +750,7 @@ export default function AiPractice() {
               )}
               {stats.time.slowest_chapters.length > 0 && (
                 <>
-                  <h2 className="font-head font-bold text-lg heading-text mt-6 mb-4">Slowest chapters</h2>
+                  <h2 className="font-head font-bold text-lg heading-text mt-6 mb-4">Slowest topics</h2>
                   <div className="surface p-0 overflow-hidden">
                     <div className="table-wrap">
                     <table>
@@ -803,10 +830,17 @@ export default function AiPractice() {
       {/* Past timed quizzes (also listed on My Results) */}
       <AiQuizHistory refreshKey={sessionsKey} />
 
+      <WrittenPractice token={token} toast={toast} exam={exam} date={practiceDate} today={today} />
+
+      <PracticeCalendar token={token} selected={practiceDate} onSelect={setPracticeDate} />
+
       {/* Question list */}
       <section className="fade-up-2 flex flex-col gap-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="font-head font-bold text-lg heading-text">Your questions</h2>
+          <div>
+            <h2 className="font-head font-bold text-lg heading-text">Your questions</h2>
+            <p className="text-xs meta-text mt-1">{practiceDate === today ? "Today's questions. A new list starts every day." : `Questions from ${practiceDate}`}</p>
+          </div>
           <div className="flex flex-wrap gap-3">
             <Select value={statusFilter} options={STATUS_FILTERS} onChange={setStatusFilter} className="min-w-[11rem]" />
             <Select value={diffFilter} options={DIFF_FILTERS} onChange={setDiffFilter} className="min-w-[10rem]" />
@@ -852,16 +886,17 @@ export default function AiPractice() {
           <>
             <div className="flex flex-col gap-4">
               {questions.map(q => (
-                <QuestionCard
-                  key={q.id}
-                  q={q}
-                  token={token}
-                  toast={toast}
-                  onAnswered={loadStats}
-                  onDeleted={handleDeleted}
-                  selected={selected.has(q.id)}
-                  onToggleSelect={toggleSelect}
-                />
+                <CollapsibleQuestion key={q.id} q={q}>
+                  <QuestionCard
+                    q={q}
+                    token={token}
+                    toast={toast}
+                    onAnswered={loadStats}
+                    onDeleted={handleDeleted}
+                    selected={selected.has(q.id)}
+                    onToggleSelect={toggleSelect}
+                  />
+                </CollapsibleQuestion>
               ))}
             </div>
             {hasMore && (

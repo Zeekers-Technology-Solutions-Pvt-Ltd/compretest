@@ -2060,3 +2060,32 @@ input[type="checkbox"].switch-input:focus-visible { outline: 2px solid var(--acc
 :root[data-theme="light"] .review-pill { background: #ffffff; border-color: #cbd5e1; color: #334155; }
 :root[data-theme="light"] .review-pill:hover { border-color: #94a3b8; color: #0f172a; }
 :root[data-theme="light"] .review-pill.is-active { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
+
+/* ── AI Practice: calendar, collapsible items, written practice ── */
+.practice-cal { padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; max-width: 22rem; }
+.practice-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.practice-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.25rem; }
+.practice-cal-dow { text-align: center; font-size: 0.68rem; font-weight: 700; color: var(--text3); padding: 0.2rem 0; }
+.practice-cal-day { position: relative; aspect-ratio: 1; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.75rem; border: 1px solid transparent; background: transparent; color: var(--text2); font-size: 0.82rem; cursor: pointer; transition: background-color 140ms ease, color 140ms ease; }
+.practice-cal-day:hover { background: var(--accent-dim); }
+.practice-cal-day.is-today { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.practice-cal-day.has-data { font-weight: 700; color: var(--text); }
+.practice-cal-day.has-data i { position: absolute; bottom: 4px; width: 5px; height: 5px; border-radius: 9999px; background: var(--accent); }
+.practice-cal-day.is-selected { background: var(--accent); color: #fff; }
+.practice-cal-day.is-selected i { background: #fff; }
+.practice-cal-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.practice-item { overflow: hidden; }
+.practice-item-head { width: 100%; display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; text-align: left; background: transparent; border: 0; cursor: pointer; color: inherit; }
+.practice-item-head:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.practice-item-kind { flex-shrink: 0; padding: 0.15rem 0.6rem; border-radius: 9999px; font-size: 0.7rem; font-weight: 700; color: var(--accent); background: var(--accent-dim); }
+.practice-item-title { flex: 1; min-width: 0; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.practice-item-meta { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+.practice-chevron { flex-shrink: 0; transition: transform 160ms ease; color: var(--text3); }
+.practice-chevron.is-open { transform: rotate(180deg); }
+.practice-item-body { padding: 0 1rem 1rem; display: flex; flex-direction: column; gap: 0.85rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+.practice-prompt { margin: 0; white-space: pre-wrap; line-height: 1.6; color: var(--text); font-size: 0.92rem; }
+.practice-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); margin-bottom: 0.3rem; }
+.practice-pre { margin: 0; padding: 0.75rem 0.9rem; border-radius: 0.9rem; background: var(--bg3); border: 1px solid var(--border); white-space: pre-wrap; overflow-x: auto; font-size: 0.85rem; line-height: 1.55; color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.practice-list { margin: 0; padding-left: 1.1rem; list-style: disc; font-size: 0.88rem; line-height: 1.6; color: var(--text2); }
+.practice-result { display: flex; flex-direction: column; gap: 0.85rem; }
+@media (max-width: 640px) { .practice-item-head { flex-wrap: wrap; } .practice-item-title { flex-basis: 100%; order: 3; white-space: normal; } .practice-cal { max-width: none; } }

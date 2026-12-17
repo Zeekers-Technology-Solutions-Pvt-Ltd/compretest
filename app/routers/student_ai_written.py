@@ -23,7 +23,7 @@ from app.models.user import User
 from app.routers.student_ai import get_student_ai_user
 from app.services import student_ai_generator as gen
 
-router = APIRouter(prefix="/student-ai", tags=["Student AI Practice"])
+router = APIRouter(prefix="/student/ai", tags=["Student AI Practice"])
 
 MARKS = {"essay": {"easy": 5, "medium": 8, "hard": 10}, "code": {"easy": 5, "medium": 8, "hard": 10}}
 DAILY_LIMIT = 20

@@ -631,6 +631,10 @@ export const api = {
   // until answered or revealed (see answerStudentAiQuestion below).
   studentAiOptions: (token) => req('GET', '/student/ai/options', null, token),
   generateStudentAi: (token, data) => req('POST', '/student/ai/generate', data, token),
+  studentAiWrittenGenerate: (token, body) => req('POST', '/student/ai/written/generate', body, token),
+  studentAiWrittenSubmit: (token, id, body) => req('POST', `/student/ai/written/${id}/submit`, body, token),
+  studentAiWrittenList: (token, date) => req('GET', `/student/ai/written?date=${date}`, null, token),
+  studentAiCalendar: (token, month) => req('GET', `/student/ai/calendar?month=${month}`, null, token),
   studentAiQuestions: (token, params = '') => req('GET', `/student/ai/questions${params}`, null, token),
   answerStudentAiQuestion: (token, id, data) => req('POST', `/student/ai/questions/${id}/answer`, data, token),
   reportStudentAiQuestion: (token, id) => req('POST', `/student/ai/questions/${id}/report`, null, token),
