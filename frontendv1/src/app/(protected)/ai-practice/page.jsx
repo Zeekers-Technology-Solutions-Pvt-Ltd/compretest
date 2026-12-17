@@ -732,6 +732,7 @@ export default function AiPractice() {
                 <p className="text-sm body-text mt-3">{speedInsight(stats.time)}</p>
               )}
               {(stats.time.by_difficulty.length > 0 || stats.time.by_subject.length > 0) && (
+                <>
                 <h3 className="text-xs font-semibold uppercase tracking-wider meta-text mt-5 -mb-1">Average time per question</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3">
                   {stats.time.by_difficulty.map(d => (
@@ -747,6 +748,7 @@ export default function AiPractice() {
                     </div>
                   ))}
                 </div>
+                </>
               )}
               {stats.time.slowest_chapters.length > 0 && (
                 <>
