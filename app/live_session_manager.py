@@ -233,6 +233,9 @@ class LiveChannel:
     explain_index: int = -1
     scores: Dict[int, float] = field(default_factory=dict)
     correct_counts: Dict[int, int] = field(default_factory=dict)
+    # Proctoring events per participant: {user_id: [{"type", "count", "at"}]}.
+    # Kept on the channel so they survive until the attempt row is written.
+    violations: Dict[int, List[dict]] = field(default_factory=dict)
     answered_questions: Dict[int, set] = field(default_factory=dict)
     answer_times: Dict[int, Dict[int, float]] = field(default_factory=dict)
     scoring_mode: str = "fixed"
@@ -403,6 +406,7 @@ def _serialize_channel(c: LiveChannel) -> dict:
         "explain_index": c.explain_index,
         "scores": {str(k): v for k, v in c.scores.items()},
         "correct_counts": {str(k): v for k, v in c.correct_counts.items()},
+        "violations": {str(k): v for k, v in c.violations.items()},
         "answered_questions": {str(k): sorted(v) for k, v in c.answered_questions.items()},
         "answer_times": {str(k): {str(qi): t for qi, t in v.items()} for k, v in c.answer_times.items()},
         "scoring_mode": c.scoring_mode,
@@ -452,6 +456,7 @@ def _deserialize_channel(data: dict) -> LiveChannel:
         explain_index=data.get("explain_index", -1),
         scores={int(k): v for k, v in (data.get("scores") or {}).items()},
         correct_counts={int(k): v for k, v in (data.get("correct_counts") or {}).items()},
+        violations={int(k): v for k, v in (data.get("violations") or {}).items()},
         answered_questions={int(k): set(v) for k, v in (data.get("answered_questions") or {}).items()},
         answer_times={
             int(k): {int(qi): t for qi, t in v.items()} for k, v in (data.get("answer_times") or {}).items()
@@ -802,7 +807,11 @@ async def _run_question_timer(code: str, question_index: int, time_limit: int, o
         await on_timeout()
 
 
-async def persist_live_attempts(channel: LiveChannel) -> List[str]:
+async def persist_live_attempts(
+    channel: LiveChannel,
+    only_user_ids: Optional[set] = None,
+    auto_submitted: bool = False,
+) -> List[str]:
     """Record each (non-host) participant's live round as a normal
     QuizAttempt -- exactly like the self-paced TakeQuiz flow -- so it shows
     up in /user/results and the admin Results page instead of vanishing the
@@ -835,7 +844,19 @@ async def persist_live_attempts(channel: LiveChannel) -> List[str]:
             for uid, p in channel.participants.items():
                 if p.is_admin:
                     continue
+                if only_user_ids is not None and uid not in only_user_ids:
+                    continue
                 try:
+                    # Already saved (e.g. removed earlier for violations)? Don't duplicate.
+                    already = (await db.execute(
+                        select(QuizAttempt.id).where(
+                            QuizAttempt.user_id == uid,
+                            QuizAttempt.quiz_id == channel.quiz_id,
+                            QuizAttempt.started_at == started_at,
+                        )
+                    )).scalar()
+                    if already:
+                        continue
                     answered_idx = channel.participant_answers.get(uid, {})
                     answers_by_qid = {
                         str(channel.questions[idx].id): opt
@@ -861,7 +882,7 @@ async def persist_live_attempts(channel: LiveChannel) -> List[str]:
                         )
                     )).scalar() or 0
 
-                    db.add(QuizAttempt(
+                    attempt = QuizAttempt(
                         user_id=uid,
                         quiz_id=channel.quiz_id,
                         answers=answers_by_qid,
@@ -878,7 +899,7 @@ async def persist_live_attempts(channel: LiveChannel) -> List[str]:
                         time_spent_seconds=max(0, int((finished_at - started_at).total_seconds())),
                         attempt_number=prior + 1,
                         passed=percentage >= passing_percentage,
-                        auto_submitted=False,
+                        auto_submitted=auto_submitted,
                         correct_answers=correct,
                         incorrect_answers=incorrect,
                         partial_answers=0,
@@ -886,7 +907,24 @@ async def persist_live_attempts(channel: LiveChannel) -> List[str]:
                         question_order=question_ids,
                         bookmarks=[],
                         question_times=times_by_qid,
-                    ))
+                    )
+                    db.add(attempt)
+                    await db.flush()
+                    # Proctoring events become the attempt's activity log, so the
+                    # admin sees them on the result just like a scheduled quiz.
+                    from app.models.quiz import AttemptActivity
+                    for ev in channel.violations.get(uid, []):
+                        db.add(AttemptActivity(
+                            attempt_id=attempt.id,
+                            event_type=ev.get("type", "unknown"),
+                            metadata_json={"count": ev.get("count"), "source": "live_quiz"},
+                        ))
+                    if auto_submitted:
+                        db.add(AttemptActivity(
+                            attempt_id=attempt.id,
+                            event_type="auto_submitted",
+                            metadata_json={"reason": "maximum proctoring violations", "source": "live_quiz"},
+                        ))
                     await db.commit()
                 except Exception:
                     await db.rollback()

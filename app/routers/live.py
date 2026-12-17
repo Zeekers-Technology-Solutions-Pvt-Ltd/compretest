@@ -601,6 +601,23 @@ async def live_ws(websocket: WebSocket, code: str, token: str = Query(...), link
                     "Live channel %s: proctoring event %r from user_id=%s (%s)",
                     code, event_type, user.id, user.username,
                 )
+                # Keep the event on the channel so it is written to the attempt.
+                try:
+                    async with channel_lock(code):
+                        fresh = await store.get(code)
+                        if fresh is not None:
+                            fresh.violations.setdefault(user.id, []).append(
+                                {"type": event_type, "count": msg.get("count"), "at": time.time()}
+                            )
+                            await store.save(fresh)
+                            channel = fresh
+                except LockError:
+                    pass
+                if event_type == "auto_submitted":
+                    # Removed for violations: save the result now. The person is
+                    # leaving the channel, so the end-of-round save would miss them.
+                    from app.live_session_manager import persist_live_attempts
+                    await persist_live_attempts(channel, only_user_ids={user.id}, auto_submitted=True)
                 await send_to_user(channel, channel.admin_user_id, {
                     "type": "participant_violation",
                     "user_id": user.id,

@@ -22,7 +22,7 @@ export default function LiveCameraMonitor({ enabled, channelCode, token, onViola
 
     const start = async () => {
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240 }, audio: false })
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false })
         if (stopped) {
           stream.getTracks().forEach(t => t.stop())
           return
@@ -36,8 +36,8 @@ export default function LiveCameraMonitor({ enabled, channelCode, token, onViola
       }
 
       const canvas = document.createElement('canvas')
-      canvas.width = 320
-      canvas.height = 240
+      canvas.width = 480
+      canvas.height = 360
       const ctx = canvas.getContext('2d')
       const base = resolveApiBase()
 
@@ -91,5 +91,16 @@ export default function LiveCameraMonitor({ enabled, channelCode, token, onViola
     }
   }, [enabled, channelCode, token])
 
-  return <video ref={videoRef} muted playsInline className="hidden" aria-hidden="true" />
+  // Not display:none: phone browsers stop decoding a hidden <video>, which is why
+  // faces were never seen on mobile. Keep it rendered, invisible and off to the side.
+  return (
+    <video
+      ref={videoRef}
+      muted
+      playsInline
+      autoPlay
+      aria-hidden="true"
+      style={{ position: 'fixed', right: 0, bottom: 0, width: 160, height: 120, opacity: 0.01, pointerEvents: 'none', zIndex: -1 }}
+    />
+  )
 }

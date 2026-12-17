@@ -725,6 +725,46 @@ export default function LiveQuiz() {
     focusLostRef.current = false
   }
 
+  // Third strike of any kind (tab, window, phone, extra face, no face): the
+  // result is saved by the server and the participant leaves the round.
+  const [violationNotice, setViolationNotice] = useState(null)
+  const removeForViolations = () => {
+    setViolationNotice({ title: 'Maximum violations reached', message: 'Your result is being saved and you are leaving the live quiz.' })
+    setTabOverlay(true)
+    clearInterval(tabTimerRef.current)
+    socket.sendProctoringEvent('auto_submitted', tabCountRef.current)
+    setTimeout(() => {
+      clearStoredChannel(user?.id)
+      clearFaceEnrolled(user?.id, joinedCodeRef.current)
+      try { socket.leave?.() } catch {}
+      window.location.href = '/live'
+    }, 2200)
+  }
+
+  const handleCameraViolation = (eventType) => {
+    if (tabCountRef.current >= 3) return
+    const copy = {
+      phone_detected: ['Phone detected', 'A phone is visible on camera. Put it away.'],
+      multiple_faces: ['More than one person detected', 'Only you may be in front of the camera.'],
+      face_not_detected: ['Face not visible', 'Keep your face clearly visible to the camera.'],
+      unknown_face: ['Different person detected', 'The person on camera does not match your ID photo.'],
+    }[eventType] || ['Proctoring warning', 'Please follow the exam rules.']
+    tabCountRef.current += 1
+    setTabCount(tabCountRef.current)
+    socket.sendProctoringEvent(eventType, tabCountRef.current)
+    if (tabCountRef.current >= 3) { removeForViolations(); return }
+    setViolationNotice({ title: copy[0], message: copy[1] })
+    setTabOverlay(true)
+    setTabCountdown(TAB_COUNTDOWN_SECS)
+    clearInterval(tabTimerRef.current)
+    let remaining = TAB_COUNTDOWN_SECS
+    tabTimerRef.current = setInterval(() => {
+      remaining -= 1
+      setTabCountdown(remaining)
+      if (remaining <= 0) { clearInterval(tabTimerRef.current); setTabOverlay(false); setViolationNotice(null) }
+    }, 1000)
+  }
+
   const handleFocusLoss = (reason) => {
     if (!proctoringActive || !channelProctoring.tab_switch_detect) return
     if (focusLostRef.current) return
@@ -737,20 +777,7 @@ export default function LiveQuiz() {
       tabCountRef.current
     )
 
-    // Third strike: the participant is removed from the live quiz, exactly like
-    // a scheduled quiz auto-submits.
-    if (tabCountRef.current >= 3) {
-      setTabOverlay(true)
-      clearInterval(tabTimerRef.current)
-      socket.sendProctoringEvent('auto_submitted', tabCountRef.current)
-      setTimeout(() => {
-        clearStoredChannel(user?.id)
-        clearFaceEnrolled(user?.id, joinedCodeRef.current)
-        try { socket.leave?.() } catch {}
-        window.location.href = '/live'
-      }, 1800)
-      return
-    }
+    if (tabCountRef.current >= 3) { removeForViolations(); return }
 
     setTabOverlay(true)
     setTabCountdown(TAB_COUNTDOWN_SECS)
@@ -937,7 +964,7 @@ export default function LiveQuiz() {
         <QuitDialog onStay={handleStay} onQuit={handleQuit} />
       )}
       {tabOverlay && (
-        <TabSwitchOverlay count={tabCount} countdown={tabCountdown} />
+        <TabSwitchOverlay count={tabCount} countdown={tabCountdown} {...(violationNotice || {})} />
       )}
       {proctoringActive && <style>{FULLSCREEN_STYLE_TAG}</style>}
       {proctoringActive && !!channelProctoring.camera && (
@@ -945,7 +972,7 @@ export default function LiveQuiz() {
           enabled={proctoringActive && !!channelProctoring.camera}
           channelCode={channelInfo?.code || ''}
           token={token}
-          onViolation={(eventType, count) => socket.sendProctoringEvent(eventType, count)}
+          onViolation={(eventType) => handleCameraViolation(eventType)}
         />
       )}
       {explainQuestion ? (
