@@ -2088,3 +2088,10 @@ input[type="checkbox"].switch-input:focus-visible { outline: 2px solid var(--acc
   border: 0 !important;
   box-shadow: none !important;
 }
+
+/* ── Quiz options (live question + go-through, scheduled quizzes): clear borders ── */
+.option-btn { border: 1.5px solid var(--border2) !important; background: var(--card); border-radius: 1rem; transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease; }
+.option-btn:hover:not(:disabled):not(.cursor-default) { border-color: var(--accent) !important; background: var(--accent-dim); }
+.option-btn.selected { border-color: var(--accent) !important; background: var(--accent-dim); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+.option-btn.correct { border-color: #10b981 !important; background: rgba(16, 185, 129, 0.08); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12); }
+.option-btn.wrong { border-color: #ef4444 !important; background: rgba(239, 68, 68, 0.08); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12); }
