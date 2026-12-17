@@ -1,27 +1,13 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import Script from 'next/script'
 import 'katex/dist/katex.min.css'
 import './globals.css'
 import Providers from './providers'
 
-// Inter: crisp, highly readable UI/body face (font-sans).
-// Plus Jakarta Sans: sharper display face for headings (font-head).
-// next/font self-hosts both at build time -- no CDN round trip, no layout
-// shift. Exposed as CSS variables consumed by tailwind.config.js and
-// --font-head in globals.css.
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-jakarta',
-  display: 'swap',
-})
+// Fonts: Inter (body) and Plus Jakarta Sans (headings) are loaded at runtime
+// from Google Fonts through <link> tags in <head>. This replaces next/font/google,
+// whose build-time download of the font CSS failed inside the Docker build and
+// broke every deploy. The CSS variables are defined in globals.css.
 
 // Lets every page below use relative URLs in openGraph.url /
 // alternates.canonical (as the /exams pages do) without repeating the
@@ -54,7 +40,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`h-full ${inter.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`h-full `} suppressHydrationWarning>
       <head>
         {/* Applies the saved theme before first paint. Without this the page
             renders with the default (dark) variables and then flips once
@@ -70,6 +56,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Swapped dynamically by components/DocumentTitle.jsx when the
             signed-in user's organization has a custom logo -- mirrors the
             same #app-favicon <link> the old index.html shipped with. */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        />
         <link rel="icon" id="app-favicon" type="image/png" href="/logo.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </head>

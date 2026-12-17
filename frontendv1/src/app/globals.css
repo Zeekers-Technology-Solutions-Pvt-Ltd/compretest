@@ -2095,3 +2095,6 @@ input[type="checkbox"].switch-input:focus-visible { outline: 2px solid var(--acc
 .option-btn.selected { border-color: var(--accent) !important; background: var(--accent-dim); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
 .option-btn.correct { border-color: #10b981 !important; background: rgba(16, 185, 129, 0.08); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12); }
 .option-btn.wrong { border-color: #ef4444 !important; background: rgba(239, 68, 68, 0.08); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12); }
+
+/* Font family names for the Google Fonts <link> tags in layout.tsx */
+:root { --font-inter: 'Inter'; --font-jakarta: 'Plus Jakarta Sans'; }
