@@ -499,6 +499,7 @@ async def list_questions(
     subject: Optional[str] = None,
     chapter: Optional[str] = None,
     status: str = Query(default="all", pattern="^(all|unattempted|attempted|correct|wrong)$"),
+    date: Optional[str] = Query(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$", description="Only questions created on this day (YYYY-MM-DD)"),
     repeats: Optional[str] = Query(default=None, pattern="^repeated$", description="'repeated' = only questions the AI wrote more than once (or that are themselves a repeat)"),
     limit: int = Query(default=20, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
@@ -512,6 +513,10 @@ async def list_questions(
         .outerjoin(StudentAIAnswer, StudentAIAnswer.id == latest.c.aid)
         .where(StudentAIQuestion.user_id == user.id)
     )
+    if date:
+        from datetime import datetime as _dt, timedelta as _td
+        _day = _dt.strptime(date, "%Y-%m-%d")
+        stmt = stmt.where(StudentAIQuestion.created_at >= _day, StudentAIQuestion.created_at < _day + _td(days=1))
     if difficulty:
         stmt = stmt.where(StudentAIQuestion.difficulty == difficulty)
     if subject:
@@ -799,8 +804,9 @@ async def export_questions(
         for q in items:
             number += 1
             pq = paper_export.build_paper_question(q, number)
-            pq.marks = NEET_MARKS_CORRECT          # NEET pattern: +4 / -1
-            pq.negative_marks = NEET_MARKS_WRONG
+            # Marks follow difficulty: easy 1, medium 2, hard 3 (negative = a quarter).
+            pq.marks = float({"easy": 1, "medium": 2, "hard": 3}.get(q.difficulty, 1))
+            pq.negative_marks = pq.marks / 4
             built.append(pq)
         sections.append(paper_export.PaperSection(name=subject, questions=built))
 
@@ -810,7 +816,7 @@ async def export_questions(
         subtitle="Self-generated practice set",
         duration_minutes=len(rows),            # 1 minute per question
         instructions=[
-            "Each correct answer carries +4 marks and each wrong answer -1 mark. Unattempted questions carry no marks.",
+            "Marks are shown against each question (easy 1, medium 2, hard 3). A wrong answer loses a quarter of the marks for that question. Unattempted questions carry no marks.",
             "Choose the single best option for every question.",
             DISCLAIMER,
         ],

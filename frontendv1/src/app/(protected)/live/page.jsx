@@ -736,6 +736,19 @@ export default function LiveQuiz() {
       tabCountRef.current
     )
 
+    // Third strike: the participant is removed from the live quiz, exactly like
+    // a scheduled quiz auto-submits.
+    if (tabCountRef.current >= 3) {
+      setTabOverlay(true)
+      clearInterval(tabTimerRef.current)
+      socket.sendProctoringEvent('auto_submitted', tabCountRef.current)
+      setTimeout(() => {
+        try { socket.leave?.() } catch {}
+        window.location.href = '/live'
+      }, 1800)
+      return
+    }
+
     setTabOverlay(true)
     setTabCountdown(TAB_COUNTDOWN_SECS)
     clearInterval(tabTimerRef.current)

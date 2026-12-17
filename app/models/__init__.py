@@ -26,7 +26,7 @@ from app.models.assessment_type import AssessmentType
 from app.models.exam import Exam, ExamSubject, ExamCategoryEnum
 from app.models.paper_source import ExamPaperSource
 from app.models.paper_template import ExamPaperTemplate
-from app.models.student_ai import StudentAIBatch, StudentAIQuestion, StudentAIAnswer
+from app.models.student_ai import StudentAIBatch, StudentAIQuestion, StudentAIAnswer, StudentAIWritten
 
 __all__ = [
     "User",

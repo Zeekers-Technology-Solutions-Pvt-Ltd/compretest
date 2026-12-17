@@ -218,7 +218,7 @@ async def ingest_camera_frame(db: AsyncSession, session: ProctoringSession, raw:
         signals.append("unknown_face")
 
     now = now_ist()
-    window = int(os.getenv("PROCTORING_DETECTION_WINDOW_SECONDS", "30"))
+    window = int(os.getenv("PROCTORING_DETECTION_WINDOW_SECONDS", "8"))
     needed = int(os.getenv("PROCTORING_DETECTION_CONFIRMATIONS", "2"))
     confirmed_events = []
     newly_confirmed_items = []

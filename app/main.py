@@ -30,6 +30,7 @@ from app.routers import (
     paper_templates,
     question_import,
     student_ai,
+    student_ai_written,
     group_chat,
 )
 
@@ -97,6 +98,7 @@ app.include_router(paper_templates.router)
 app.include_router(paper_templates.export_router)
 app.include_router(question_import.router)
 app.include_router(student_ai.router)
+app.include_router(student_ai_written.router)
 app.include_router(group_chat.router)
 
 

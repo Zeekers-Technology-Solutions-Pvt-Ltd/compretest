@@ -138,3 +138,27 @@ class StudentAIQuizSession(Base):
     __table_args__ = (
         Index("ix_student_ai_quiz_sessions_user_created", "user_id", "created_at"),
     )
+
+
+class StudentAIWritten(Base):
+    """An essay / coding practice question and the student's graded attempt.
+    Kept apart from the multiple-choice tables so those stay untouched."""
+    __tablename__ = "student_ai_written"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    exam = Column(String, nullable=False, default="General practice")
+    topic = Column(String, nullable=False)
+    kind = Column(String, nullable=False)            # essay | code
+    difficulty = Column(String, nullable=False)      # easy | medium | hard
+    marks = Column(Integer, nullable=False, default=5)
+    prompt = Column(Text, nullable=False)
+    model_answer = Column(Text, nullable=True)
+    rubric = Column(JSON, nullable=False, default=list)
+    answer_text = Column(Text, nullable=True)
+    verdict = Column(String, nullable=True)          # correct | partial | incorrect
+    score = Column(Float, nullable=True)
+    feedback = Column(Text, nullable=True)
+    seconds = Column(Integer, nullable=True)
+    created_at = Column(DateTime, default=now_ist, nullable=False, index=True)
+    answered_at = Column(DateTime, nullable=True)

@@ -20,7 +20,7 @@ import EmojiIcon from '@/components/EmojiIcon'
 // Same cadence as TakeQuiz.jsx's camera frame capture.
 const PROCTORING_FRAME_INTERVAL_MS = Math.max(
   1000,
-  Number(process.env.NEXT_PUBLIC_PROCTORING_FRAME_INTERVAL_SECONDS || 4) * 1000
+  Number(process.env.NEXT_PUBLIC_PROCTORING_FRAME_INTERVAL_SECONDS || 1.5) * 1000
 )
 const GAZE_SAMPLE_INTERVAL_MS = 700
 
