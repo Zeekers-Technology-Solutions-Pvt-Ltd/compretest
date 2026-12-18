@@ -707,6 +707,27 @@ async def analyze_live_frame(
                         signals.append("unknown_face")
                 except Exception:
                     pass
+    # Keep a few flagged frames per person (3 per signal type) as evidence. They
+    # are attached to the saved result when the round ends or the person is
+    # removed, so the admin sees the photos just like a scheduled quiz.
+    if signals:
+        try:
+            from app.services.evidence_service import save_live_evidence_file
+            async with channel_lock(code.strip().upper()):
+                fresh = await store.get(code.strip().upper())
+                if fresh is not None:
+                    bucket = fresh.violations.setdefault(user.id, [])
+                    changed = False
+                    for sig in signals:
+                        have = sum(1 for e in bucket if e.get("kind") == "evidence" and e.get("type") == sig)
+                        if have < 3:
+                            path = save_live_evidence_file(fresh.code, user.id, raw, sig)
+                            bucket.append({"kind": "evidence", "type": sig, "evidence": path, "at": time.time()})
+                            changed = True
+                    if changed:
+                        await store.save(fresh)
+        except Exception:  # noqa: BLE001 - evidence is best effort, never block the check
+            logger.exception("Could not store live evidence frame")
     return {
         "face_count": face_count,
         "phone_detected": phone_detected,

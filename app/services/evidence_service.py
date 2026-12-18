@@ -37,3 +37,14 @@ def save_evidence_frame(session_id: int, event_id: int | None, raw: bytes, evide
         captured_at=now_ist(),
         metadata_json=metadata or {},
     )
+
+
+def save_live_evidence_file(channel_code: str, user_id: int, raw: bytes, signal: str) -> str:
+    """Store a flagged live-quiz frame on disk and return its path. The Evidence
+    row is created later, when the live result is saved as a quiz attempt."""
+    day_dir = os.path.join(_storage_dir(), datetime.utcnow().strftime("%Y-%m-%d"), "live")
+    os.makedirs(day_dir, exist_ok=True)
+    path = os.path.join(day_dir, f"{channel_code}_{user_id}_{signal}_{uuid.uuid4().hex}.jpg")
+    with open(path, "wb") as fh:
+        fh.write(raw)
+    return path

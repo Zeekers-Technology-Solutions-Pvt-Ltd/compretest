@@ -913,7 +913,41 @@ async def persist_live_attempts(
                     # Proctoring events become the attempt's activity log, so the
                     # admin sees them on the result just like a scheduled quiz.
                     from app.models.quiz import AttemptActivity
-                    for ev in channel.violations.get(uid, []):
+                    user_events = channel.violations.get(uid, [])
+                    ws_events = [e for e in user_events if e.get("kind") != "evidence"]
+                    frames = [e for e in user_events if e.get("kind") == "evidence"]
+                    if channel.proctoring and (ws_events or frames):
+                        from app.models.proctoring import ProctoringSession, ProctoringEvent
+                        from app.models.face import Evidence
+                        from app.services.risk_score import weight_for, severity_for, risk_level
+                        score = 0.0
+                        for ev in ws_events:
+                            score += weight_for(ev.get("type", ""))
+                        session = ProctoringSession(
+                            attempt_id=attempt.id, user_id=uid, consented=True, status="completed",
+                            current_risk_score=score, risk_level=risk_level(score), ended_at=now_ist(),
+                        )
+                        db.add(session)
+                        await db.flush()
+                        unused = list(frames)
+                        for ev in ws_events:
+                            etype = ev.get("type", "")
+                            event = ProctoringEvent(
+                                session_id=session.id, event_type=etype, confidence=1.0,
+                                severity=severity_for(etype), confirmed=True, occurrence_count=1,
+                                metadata_json={"count": ev.get("count"), "source": "live_quiz"},
+                            )
+                            db.add(event)
+                            await db.flush()
+                            match = next((f for f in unused if f.get("type") == etype), None)
+                            if match:
+                                unused.remove(match)
+                                db.add(Evidence(session_id=session.id, event_id=event.id, evidence_type="frame",
+                                                file_path=match["evidence"], metadata_json={"event_type": etype, "source": "live_quiz"}))
+                        for f in unused:  # flagged frames with no matching event still count as evidence
+                            db.add(Evidence(session_id=session.id, event_id=None, evidence_type="frame",
+                                            file_path=f["evidence"], metadata_json={"event_type": f.get("type"), "source": "live_quiz"}))
+                    for ev in ws_events:
                         db.add(AttemptActivity(
                             attempt_id=attempt.id,
                             event_type=ev.get("type", "unknown"),
