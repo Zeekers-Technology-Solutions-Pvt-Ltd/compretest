@@ -60,10 +60,10 @@ function saveFaceEnrolled(userId, quizId) {
 
 const PROCTORING_FRAME_INTERVAL_MS = Math.max(
   1000,
-  Number(process.env.NEXT_PUBLIC_PROCTORING_FRAME_INTERVAL_SECONDS || 1.5) * 1000
+  Number(process.env.NEXT_PUBLIC_PROCTORING_FRAME_INTERVAL_SECONDS || 0.9) * 1000
 )
 
-const GAZE_SAMPLE_INTERVAL_MS = 700
+const GAZE_SAMPLE_INTERVAL_MS = 350
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Main component
@@ -88,6 +88,8 @@ export default function TakeQuiz() {
   const [quiz, setQuiz] = useState(null)
   const [attempt, setAttempt] = useState(null)
   const [answers, setAnswers] = useState({})
+  const answersRef = useRef(answers)
+  answersRef.current = answers
   const [bookmarks, setBookmarks] = useState([])
   const [current, setCurrent] = useState(0)
 
@@ -1173,9 +1175,28 @@ export default function TakeQuiz() {
           metadata,
         }
       ).catch(() => {})
+
+      // Show warning-only overlay (does not increment strike count)
+      setViolationInfo({
+        title: 'Eyes off the screen',
+        message: 'Please keep your eyes on the exam screen.',
+      })
+      setTabOverlay(true)
+      setTabCountdown(3)
+      clearInterval(tabTimerRef.current)
+      let left = 3
+      tabTimerRef.current = setInterval(() => {
+        left -= 1
+        setTabCountdown(left)
+        if (left <= 0) {
+          clearInterval(tabTimerRef.current)
+          setTabOverlay(false)
+        }
+      }, 1000)
     }
 
     createGazeTracker({
+      awayStreakThreshold: 2,
       onGazeAway: ({
         outLeft,
         outRight,
@@ -1349,7 +1370,7 @@ export default function TakeQuiz() {
           await api.submitQuiz(
             token,
             attempt.id,
-            answers,
+            answersRef.current,
             questionTimesRef.current
           )
 

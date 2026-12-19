@@ -916,13 +916,26 @@ async def persist_live_attempts(
                     user_events = channel.violations.get(uid, [])
                     ws_events = [e for e in user_events if e.get("kind") != "evidence"]
                     frames = [e for e in user_events if e.get("kind") == "evidence"]
-                    if channel.proctoring and (ws_events or frames):
+                    # auto_submitted is already logged in AttemptActivity below; skip it
+                    # from proctoring risk scoring/events so unknown keys cannot raise KeyError.
+                    proctor_events = [e for e in ws_events if e.get("type") not in ("", "auto_submitted")]
+                    if channel.proctoring and (proctor_events or frames):
                         from app.models.proctoring import ProctoringSession, ProctoringEvent
                         from app.models.face import Evidence
                         from app.services.risk_score import weight_for, severity_for, risk_level
+                        def _safe_weight(t):
+                            try:
+                                return weight_for(t)
+                            except KeyError:
+                                return 0.0
+                        def _safe_severity(t):
+                            try:
+                                return severity_for(t)
+                            except KeyError:
+                                return "low"
                         score = 0.0
-                        for ev in ws_events:
-                            score += weight_for(ev.get("type", ""))
+                        for ev in proctor_events:
+                            score += _safe_weight(ev.get("type", ""))
                         session = ProctoringSession(
                             attempt_id=attempt.id, user_id=uid, consented=True, status="completed",
                             current_risk_score=score, risk_level=risk_level(score), ended_at=now_ist(),
@@ -930,11 +943,11 @@ async def persist_live_attempts(
                         db.add(session)
                         await db.flush()
                         unused = list(frames)
-                        for ev in ws_events:
+                        for ev in proctor_events:
                             etype = ev.get("type", "")
                             event = ProctoringEvent(
                                 session_id=session.id, event_type=etype, confidence=1.0,
-                                severity=severity_for(etype), confirmed=True, occurrence_count=1,
+                                severity=_safe_severity(etype), confirmed=True, occurrence_count=1,
                                 metadata_json={"count": ev.get("count"), "source": "live_quiz"},
                             )
                             db.add(event)
@@ -942,11 +955,21 @@ async def persist_live_attempts(
                             match = next((f for f in unused if f.get("type") == etype), None)
                             if match:
                                 unused.remove(match)
+                                from datetime import datetime as _dt, timedelta as _td
+                                from app.models.quiz import now_ist as _now_ist
+                                _at = match.get("at")
+                                _cap = (_dt.utcfromtimestamp(_at) + _td(hours=5, minutes=30)) if _at else _now_ist()
                                 db.add(Evidence(session_id=session.id, event_id=event.id, evidence_type="frame",
-                                                file_path=match["evidence"], metadata_json={"event_type": etype, "source": "live_quiz"}))
+                                                file_path=match["evidence"], captured_at=_cap,
+                                                metadata_json={"event_type": etype, "source": "live_quiz"}))
                         for f in unused:  # flagged frames with no matching event still count as evidence
+                            from datetime import datetime as _dt, timedelta as _td
+                            from app.models.quiz import now_ist as _now_ist
+                            _at = f.get("at")
+                            _cap = (_dt.utcfromtimestamp(_at) + _td(hours=5, minutes=30)) if _at else _now_ist()
                             db.add(Evidence(session_id=session.id, event_id=None, evidence_type="frame",
-                                            file_path=f["evidence"], metadata_json={"event_type": f.get("type"), "source": "live_quiz"}))
+                                            file_path=f["evidence"], captured_at=_cap,
+                                            metadata_json={"event_type": f.get("type"), "source": "live_quiz"}))
                     for ev in ws_events:
                         db.add(AttemptActivity(
                             attempt_id=attempt.id,

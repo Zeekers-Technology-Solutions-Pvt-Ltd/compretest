@@ -812,13 +812,13 @@ export default function AdminOrganization() {
       )}
 
       {activeTab === 'email_settings' && (
-        <div data-tutorial-id="org-email-settings">
+        <div data-tutorial-id="org-email-settings" className="w-full max-w-[640px]">
           <OrgEmailSettingsCard token={token} toast={toast} />
         </div>
       )}
 
       {activeTab === 'email_templates' && (
-        <div data-tutorial-id="org-email-templates">
+        <div data-tutorial-id="org-email-templates" className="w-full max-w-[640px]">
           <EmailTemplatesCard token={token} toast={toast} />
         </div>
       )}

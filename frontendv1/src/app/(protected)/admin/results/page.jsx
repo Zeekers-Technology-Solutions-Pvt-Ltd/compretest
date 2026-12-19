@@ -481,7 +481,13 @@ export default function AdminResults() {
               which is why this permanently showed "Unknown student".
               The actual name/username lives on `detail.user`, falling
               back to the guest name for public-link attempts. */}
-          <div className="text-sm text-white/50 mb-6">{detail.user?.name || detail.user?.username || detail.guest_name || 'Unknown student'} · {detail.status}</div>
+          <div className="text-sm text-white/50 mb-6">
+            {detail.user?.name || detail.user?.username || detail.guest_name || 'Unknown student'}
+            {(detail.user?.email || detail.guest_email) && (
+              <span className="text-white/40"> · {detail.user?.email || detail.guest_email}</span>
+            )}
+            {' · '}{detail.status}
+          </div>
           <div className="grid gap-4">
             {(detail.questions || []).length === 0 ? (
               <div className="glass-panel p-4 text-sm text-white/45">
@@ -595,46 +601,61 @@ export default function AdminResults() {
         </div>
         <TourButton steps={resultsTutorialSteps} storageKey="cm_results_tour_seen_v1" />
       </div>
-      <div className="card mb-4 flex flex-wrap gap-3" data-tutorial-id="results-filters">
-        <input className="input" placeholder="Search student or test" value={q.search} onChange={e => setQ(prev => ({ ...prev, search: e.target.value, page: 1 }))} />
-        <Select value={q.quiz_id} onChange={value => setQ(prev => ({ ...prev, quiz_id: value, page: 1 }))} className="min-w-[180px]" placeholder="All quizzes" options={[{ value: '', label: 'All quizzes' }, ...quizzes.map(quiz => ({ value: String(quiz.id), label: quiz.title }))]} />
-        <Select value={q.status} onChange={value => setQ(prev => ({ ...prev, status: value, page: 1 }))} className="min-w-[160px]" options={[{ value: '', label: 'All status' }, { value: 'submitted', label: 'Submitted' }, { value: 'graded', label: 'Graded' }, { value: 'grading_pending', label: 'Grading Pending' }]} />
-        <Select value={q.passed} onChange={value => setQ(prev => ({ ...prev, passed: value, page: 1 }))} className="min-w-[140px]" options={[{ value: '', label: 'Pass/Fail: All' }, { value: 'true', label: 'Pass' }, { value: 'false', label: 'Fail' }]} />
-        <Select value={q.sort_by} onChange={value => setQ(prev => ({ ...prev, sort_by: value }))} className="min-w-[145px]" options={['date', 'name', 'score', 'percentage', 'duration', 'status'].map(value => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
-        <button className="btn btn-ghost" onClick={() => setQ(prev => ({ ...prev, sort_order: prev.sort_order === 'asc' ? 'desc' : 'asc' }))}>Sort {q.sort_order}</button>
+      <div className="card mb-4 space-y-3" data-tutorial-id="results-filters">
+        <input className="input w-full" placeholder="Search student or test" value={q.search} onChange={e => setQ(prev => ({ ...prev, search: e.target.value, page: 1 }))} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <Select value={q.quiz_id} onChange={value => setQ(prev => ({ ...prev, quiz_id: value, page: 1 }))} className="w-full" placeholder="All quizzes" options={[{ value: '', label: 'All quizzes' }, ...quizzes.map(quiz => ({ value: String(quiz.id), label: quiz.title }))]} />
+          <Select value={q.status} onChange={value => setQ(prev => ({ ...prev, status: value, page: 1 }))} className="w-full" options={[{ value: '', label: 'All status' }, { value: 'submitted', label: 'Submitted' }, { value: 'graded', label: 'Graded' }, { value: 'grading_pending', label: 'Grading Pending' }]} />
+          <Select value={q.passed} onChange={value => setQ(prev => ({ ...prev, passed: value, page: 1 }))} className="w-full" options={[{ value: '', label: 'Pass/Fail: All' }, { value: 'true', label: 'Pass' }, { value: 'false', label: 'Fail' }]} />
+          <Select value={q.sort_by} onChange={value => setQ(prev => ({ ...prev, sort_by: value }))} className="w-full" options={['date', 'name', 'score', 'percentage', 'duration', 'status'].map(value => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
+        </div>
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <button className="btn btn-ghost" onClick={() => setQ(prev => ({ ...prev, sort_order: prev.sort_order === 'asc' ? 'desc' : 'asc' }))}>Sort {q.sort_order}</button>
         <button className="btn btn-ghost" onClick={exportCsv}>Export CSV</button>
         <button className="btn btn-ghost" onClick={exportExcel} disabled={exportingExcel}>{exportingExcel ? <Spinner sm /> : 'Export Excel'}</button>
         <button className="btn btn-ghost" onClick={openEmailModal}>Send Email{selected.size > 0 ? ` (${selected.size})` : ''}</button>
         <button className="btn btn-danger" onClick={() => removeResults([...selected])} disabled={selected.size === 0}>Delete{selected.size > 0 ? ` (${selected.size})` : ''}</button>
         <button className="btn btn-ghost" onClick={createAccounts} disabled={creatingAccounts}>{creatingAccounts ? <Spinner sm /> : `Create Accounts${selected.size > 0 ? ` (${selected.size})` : ''}`}</button>
         <button className="btn btn-primary" onClick={load}>{loading ? <Spinner sm /> : 'Refresh'}</button>
+        </div>
       </div>
-      {loading ? <Loading /> : <div className="card p-0 table-wrap" data-tutorial-id="results-table">
-        <table>
+      {loading ? <Loading /> : <div className="card p-0 overflow-hidden" data-tutorial-id="results-table">
+        <div className="table-wrap" style={{ scrollbarWidth: "thin" }}>
+        <table className="w-full text-xs [&_th]:!px-2 [&_th]:!py-2.5 [&_td]:!px-2 [&_td]:!py-2.5 [&_th:first-child]:!pl-4 [&_td:first-child]:!pl-4 [&_th]:align-middle [&_td]:align-middle">
           <thead><tr>
-            <th><input type="checkbox" checked={allSelected} onChange={toggleAll} /></th>
+            <th className="w-12 !pl-4 !pr-2 !text-center"><input type="checkbox" className="block mx-auto" checked={allSelected} onChange={toggleAll} /></th>
             <th className="cursor-pointer select-none" onClick={() => toggleSort('Student')}>Student{sortIndicator('Student')}</th>
-            <th>Test</th>
-            <th>Attempt</th>
-            <th className="cursor-pointer select-none" onClick={() => toggleSort('Score')}>Score{sortIndicator('Score')}</th>
-            <th className="cursor-pointer select-none" onClick={() => toggleSort('%')}>%{sortIndicator('%')}</th>
-            <th>Result</th>
-            <th>Integrity</th>
-            <th className="cursor-pointer select-none" onClick={() => toggleSort('Duration')}>Duration{sortIndicator('Duration')}</th>
+            <th className="max-w-[140px]">Test</th>
+            <th className="!text-center">Att.</th>
+            <th className="!text-center cursor-pointer select-none" onClick={() => toggleSort('Score')}>Score{sortIndicator('Score')}</th>
+            <th className="!text-center cursor-pointer select-none" onClick={() => toggleSort('%')}>%{sortIndicator('%')}</th>
+            <th className="!text-center">Result</th>
+            <th className="!text-center">Integrity</th>
+            <th className="!text-center cursor-pointer select-none" onClick={() => toggleSort('Duration')}>Time{sortIndicator('Duration')}</th>
             <th>Started</th>
             <th className="cursor-pointer select-none" onClick={() => toggleSort('Submitted')}>Submitted{sortIndicator('Submitted')}</th>
-            <th className="cursor-pointer select-none" onClick={() => toggleSort('Status')}>Status{sortIndicator('Status')}</th>
-            <th></th>
+            <th className="!text-center cursor-pointer select-none" onClick={() => toggleSort('Status')}>Status{sortIndicator('Status')}</th>
+            <th className="!text-center">Action</th>
           </tr></thead>
           <tbody>{rows.map(r => (
             <tr key={r.id} className="cursor-pointer" onClick={() => openDetail(r.id)}>
-              <td onClick={e => e.stopPropagation()}><input type="checkbox" checked={selected.has(r.id)} onChange={() => toggleRow(r.id)} /></td>
-              <td>{r.user?.username || r.guest_name || '—'}{!r.user && (r.guest_name || r.guest_email) ? <span className="badge-gray ml-2">Guest</span> : null}</td>
-              <td>{r.quiz_title || '—'}</td><td>{r.attempt_number}</td><td>{fmtPoints(r.obtained_points) ?? r.score}/{fmtPoints(r.max_points) ?? fmtPoints(r.total_points) ?? r.total}</td><td>{Math.round(r.percentage || 0)}%</td><td><span className={`result-pill ${r.passed == null ? 'is-na' : r.passed ? 'is-pass' : 'is-fail'}`}>{r.passed == null ? 'N/A' : r.passed ? 'Pass' : 'Fail'}</span></td><td>{r.risk_level == null ? <span className="risk-pill risk-none">Not proctored</span> : <span className={`risk-pill risk-${r.risk_level}`} title={`Risk score ${Math.round(r.risk_score || 0)}`}>{r.risk_level === 'normal' ? 'Clean' : r.risk_level === 'high' ? 'Malpractice: high' : r.risk_level === 'medium' ? 'Suspicious: medium' : 'Low risk'}</span>}</td><td>{Math.round((r.time_spent_seconds || 0)/60)}m</td><td>{r.started_at ? new Date(r.started_at).toLocaleString() : '—'}</td><td>{r.submitted_at ? new Date(r.submitted_at).toLocaleString() : '—'}</td><td>{r.status}</td>
-              <td onClick={e => e.stopPropagation()}><button className="btn btn-danger btn-sm" onClick={() => removeResults([r.id])}>Delete</button></td>
+              <td className="w-12 !pl-4 !pr-2 text-center" onClick={e => e.stopPropagation()}><input type="checkbox" className="block mx-auto" checked={selected.has(r.id)} onChange={() => toggleRow(r.id)} /></td>
+              <td className="whitespace-nowrap font-medium">{r.user?.username || r.guest_name || '—'}{!r.user && (r.guest_name || r.guest_email) ? <span className="badge-gray ml-1.5">Guest</span> : null}</td>
+              <td className="max-w-[140px] leading-snug">{r.quiz_title || '—'}</td>
+              <td className="text-center whitespace-nowrap">{r.attempt_number}</td>
+              <td className="text-center whitespace-nowrap">{fmtPoints(r.obtained_points) ?? r.score}/{fmtPoints(r.max_points) ?? fmtPoints(r.total_points) ?? r.total}</td>
+              <td className="text-center whitespace-nowrap">{Math.round(r.percentage || 0)}%</td>
+              <td className="text-center whitespace-nowrap"><span className={`result-pill ${r.passed == null ? 'is-na' : r.passed ? 'is-pass' : 'is-fail'}`}>{r.passed == null ? 'N/A' : r.passed ? 'Pass' : 'Fail'}</span></td>
+              <td className="text-center whitespace-nowrap">{r.risk_level == null ? <span className="risk-pill risk-none">Not proctored</span> : <span className={`risk-pill risk-${r.risk_level}`} title={`Risk score ${Math.round(r.risk_score || 0)}`}>{r.risk_level === 'normal' ? 'Clean' : r.risk_level === 'high' ? 'Malpractice: high' : r.risk_level === 'medium' ? 'Suspicious: medium' : 'Low risk'}</span>}</td>
+              <td className="text-center whitespace-nowrap">{Math.round((r.time_spent_seconds || 0)/60)}m</td>
+              <td className="leading-tight whitespace-nowrap text-xs">{r.started_at ? <><div className="font-medium">{new Date(r.started_at).toLocaleDateString()}</div><div className="opacity-60">{new Date(r.started_at).toLocaleTimeString()}</div></> : '—'}</td>
+              <td className="leading-tight whitespace-nowrap text-xs">{r.submitted_at ? <><div className="font-medium">{new Date(r.submitted_at).toLocaleDateString()}</div><div className="opacity-60">{new Date(r.submitted_at).toLocaleTimeString()}</div></> : '—'}</td>
+              <td className="text-center whitespace-nowrap">{r.status}</td>
+              <td className="text-center whitespace-nowrap" onClick={e => e.stopPropagation()}><button className="btn btn-danger btn-sm" onClick={() => removeResults([r.id])}>Delete</button></td>
             </tr>
           ))}</tbody>
         </table>
+        </div>
       </div>}
       {emailModalOpen && (
         <Modal title={`Send result email${selected.size > 1 ? ` to ${selected.size} students` : ''}`} onClose={() => !sending && setEmailModalOpen(false)} size="large">

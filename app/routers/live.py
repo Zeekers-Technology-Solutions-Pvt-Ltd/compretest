@@ -54,6 +54,7 @@ from app.schemas.live import LiveChannelCreate, LiveChannelOut, LiveChannelSumma
 from app.services import question_bank
 
 logger = logging.getLogger(__name__)
+_LIVE_IDENTITY_LAST: dict = {}
 
 router = APIRouter(prefix="/live", tags=["Live Quiz"])
 
@@ -595,7 +596,7 @@ async def live_ws(websocket: WebSocket, code: str, token: str = Query(...), link
                 if participant.is_admin:
                     continue
                 event_type = msg.get("event_type", "unknown")
-                if event_type not in ("fullscreen_exited", "tab_switched", "window_blurred", "phone_detected", "multiple_faces", "face_not_detected", "unknown_face", "auto_submitted"):
+                if event_type not in ("fullscreen_exited", "tab_switched", "window_blurred", "phone_detected", "multiple_faces", "face_not_detected", "unknown_face", "gaze_away", "auto_submitted"):
                     continue
                 logger.info(
                     "Live channel %s: proctoring event %r from user_id=%s (%s)",
@@ -618,6 +619,19 @@ async def live_ws(websocket: WebSocket, code: str, token: str = Query(...), link
                     # leaving the channel, so the end-of-round save would miss them.
                     from app.live_session_manager import persist_live_attempts
                     await persist_live_attempts(channel, only_user_ids={user.id}, auto_submitted=True)
+                    try:
+                        from app.database import AsyncSessionLocal
+                        from app.models.quiz import QuizAttempt
+                        async with AsyncSessionLocal() as _db:
+                            attempt_id = (await _db.execute(
+                                select(QuizAttempt.id).where(
+                                    QuizAttempt.user_id == user.id,
+                                    QuizAttempt.quiz_id == channel.quiz_id,
+                                ).order_by(QuizAttempt.id.desc())
+                            )).scalars().first()
+                        await send_to_user(channel, user.id, {"type": "removed_submitted", "attempt_id": attempt_id})
+                    except Exception:
+                        logger.exception("Could not notify user_id=%s of saved attempt", user.id)
                 await send_to_user(channel, channel.admin_user_id, {
                     "type": "participant_violation",
                     "user_id": user.id,
@@ -649,6 +663,7 @@ async def live_ws(websocket: WebSocket, code: str, token: str = Query(...), link
 
 
 import os
+import base64
 from fastapi import File, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from sqlalchemy import select
@@ -676,6 +691,7 @@ async def analyze_live_frame(
     raw = await file.read()
     if not raw or len(raw) > int(os.getenv("PROCTORING_MAX_FRAME_BYTES", str(2 * 1024 * 1024))):
         raise HTTPException(413, "Frame is empty or too large")
+    _t0 = time.time()
     try:
         analysis = await run_in_threadpool(analyze_frame, raw)
     except DetectorUnavailable as exc:
@@ -683,8 +699,22 @@ async def analyze_live_frame(
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
 
+    _ms = int((time.time() - _t0) * 1000)
     face_count = analysis.get("face_count", 0)
     phone_detected = bool(analysis.get("phone_detected"))
+    # Relay preview frame to host for live invigilation modal (best-effort)
+    try:
+        if channel.admin_user_id and user.id != channel.admin_user_id:
+            await send_to_user(channel, channel.admin_user_id, {
+                "type": "participant_frame",
+                "user_id": user.id,
+                "username": user.username,
+                "frame": "data:image/jpeg;base64," + base64.b64encode(raw).decode("ascii"),
+                "face_count": face_count,
+                "phone_detected": phone_detected,
+            })
+    except Exception:
+        pass
     signals = []
     if cfg.get("multi_face", True):
         if face_count == 0:
@@ -693,7 +723,10 @@ async def analyze_live_frame(
             signals.append("multiple_faces")
     if cfg.get("object_detection", True) and phone_detected:
         signals.append("phone_detected")
-    if cfg.get("face_identity", True) and face_count == 1:
+    _now = time.time()
+    _identity_due = _now - _LIVE_IDENTITY_LAST.get(user.id, 0) >= 5
+    if cfg.get("face_identity", True) and face_count == 1 and _identity_due:
+        _LIVE_IDENTITY_LAST[user.id] = _now
         if os.getenv("FACE_IDENTITY_CHECK_ENABLED", "true").strip().lower() not in {"0", "false", "no"}:
             enrolled = (await db.execute(
                 select(FaceEmbedding.id).where(FaceEmbedding.candidate_id == user.id)

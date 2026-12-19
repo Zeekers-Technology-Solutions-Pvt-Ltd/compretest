@@ -57,6 +57,14 @@ function saveFaceEnrolled(slug, email) {
   }
 }
 
+function clearFaceEnrolled(slug, email) {
+  if (!slug || !email) return
+  try {
+    localStorage.removeItem(faceEnrolledKey(slug, email))
+  } catch {
+  }
+}
+
 // Standalone page — no auth, no sidebar/shell. Anyone with the public link
 // lands here directly (see App.jsx: /public/:slug is outside the auth wall).
 //
@@ -112,6 +120,7 @@ export default function PublicTakeQuiz() {
   const [attempt, setAttempt]     = useState(null)   // PublicAttemptOut (has attempt_token)
   const [questions, setQuestions] = useState([])
   const [answers, setAnswers]     = useState({})
+  const answersRef = useRef({})
   const [bookmarks, setBookmarks] = useState([])
   const [current, setCurrent]     = useState(0)
   const [submitting, setSubmitting] = useState(false)
@@ -123,6 +132,7 @@ export default function PublicTakeQuiz() {
   // tab-switch overlay
   const [tabCount, setTabCount]         = useState(0)
   const [tabOverlay, setTabOverlay]     = useState(false)
+  const [overlayMeta, setOverlayMeta]   = useState({ title: 'Tab switch detected', message: 'Leaving the quiz tab is recorded as a proctoring event.' })
   const [tabCountdown, setTabCountdown] = useState(TAB_COUNTDOWN_SECS)
   const tabCountRef = useRef(0)
   const tabTimerRef = useRef(null)
@@ -228,6 +238,7 @@ export default function PublicTakeQuiz() {
         startRetryRef.current = setTimeout(() => beginAttempt(), 1500)
         return
       }
+      toast(e.message || 'Unable to start quiz.', 'error')
       setStartError(e.message)
     } finally {
       setStarting(false)
@@ -264,7 +275,11 @@ export default function PublicTakeQuiz() {
   }, [current, attempt, questions, flushCurrentQuestionTime])
 
   const select = (q, value) => {
-    setAnswers(prev => ({ ...prev, [q.id]: value }))
+    setAnswers(prev => {
+      const next = { ...prev, [q.id]: value }
+      answersRef.current = next
+      return next
+    })
   }
 
   // Bookmarking has no server-side persistence for guests (there's no
@@ -315,7 +330,7 @@ export default function PublicTakeQuiz() {
       // app/routers/public.py) -- the separate client-side event call that
       // used to sit here awaited was a pure duplicate network round trip
       // on the critical submit path, removed.
-      const r = await api.publicSubmit(attempt.attempt_token, attempt.id, answers, questionTimesRef.current)
+      const r = await api.publicSubmit(attempt.attempt_token, attempt.id, answersRef.current, questionTimesRef.current)
 
       if (proctoringSessionId) {
         api.publicEndProctoring(attempt.attempt_token, attempt.id).catch(() => {})
@@ -323,6 +338,7 @@ export default function PublicTakeQuiz() {
 
       setResult(r)
       setStage('result')
+      clearFaceEnrolled(slug, guestInfo?.email)
       toast('Quiz submitted!', 'success')
     } catch (e) {
       toast(e.message, 'error')
@@ -392,6 +408,42 @@ export default function PublicTakeQuiz() {
     focusLostRef.current = false
   }, [])
 
+  const MAX_VIOLATION_STRIKES = 3
+  const VIOLATION_TITLES = {
+    phone_detected: 'Mobile phone detected',
+    object_detected: 'Prohibited object detected',
+    multiple_faces: 'Multiple faces detected',
+    multi_face: 'Multiple faces detected',
+    no_face: 'Face not detected',
+    face_missing: 'Face not detected',
+    face_mismatch: 'Face mismatch detected',
+    gaze_away: 'Gaze away detected',
+  }
+  const registerViolation = useCallback((message, reason) => {
+    tabCountRef.current += 1
+    setTabCount(tabCountRef.current)
+    const count = tabCountRef.current
+    const title = VIOLATION_TITLES[reason] || 'Proctoring violation detected'
+    if (count >= MAX_VIOLATION_STRIKES) {
+      toast(`${message} (Strike ${count}/${MAX_VIOLATION_STRIKES}) — Quiz auto-submitted.`, 'error')
+      clearInterval(tabTimerRef.current)
+      setTabOverlay(false)
+      submit()
+      return
+    }
+    setOverlayMeta({ title, message })
+    setTabOverlay(true)
+    setTabCountdown(TAB_COUNTDOWN_SECS)
+    clearInterval(tabTimerRef.current)
+    let remaining = TAB_COUNTDOWN_SECS
+    tabTimerRef.current = setInterval(() => {
+      remaining -= 1
+      setTabCountdown(remaining)
+      if (remaining <= 0) dismissTabOverlay()
+    }, 1000)
+    toast(`${message} (Warning ${count}/${MAX_VIOLATION_STRIKES})`, 'warning')
+  }, [toast, submit, dismissTabOverlay])
+
   const handleFocusLoss = useCallback((reason) => {
     if (!ready || !quiz?.proctoring?.tab_switch_detect) return
     if (focusLostRef.current) return
@@ -404,6 +456,15 @@ export default function PublicTakeQuiz() {
         metadata: { count: tabCountRef.current, reason, hidden: document.hidden },
       }).catch(() => {})
     }
+    if (tabCountRef.current >= MAX_VIOLATION_STRIKES) {
+      toast(`Tab switch / focus loss detected (Strike ${tabCountRef.current}/${MAX_VIOLATION_STRIKES}) — Quiz auto-submitted.`, 'error')
+      clearInterval(tabTimerRef.current)
+      setTabOverlay(false)
+      submit()
+      return
+    }
+    toast(`Warning ${tabCountRef.current}/${MAX_VIOLATION_STRIKES}: Do not leave the exam tab.`, 'warning')
+    setOverlayMeta({ title: 'Tab switch detected', message: 'Leaving the quiz tab is recorded as a proctoring event.' })
     setTabOverlay(true)
     setTabCountdown(TAB_COUNTDOWN_SECS)
     clearInterval(tabTimerRef.current)
@@ -413,7 +474,7 @@ export default function PublicTakeQuiz() {
       setTabCountdown(remaining)
       if (remaining <= 0) dismissTabOverlay()
     }, 1000)
-  }, [ready, quiz, dismissTabOverlay, attempt])
+  }, [ready, quiz, dismissTabOverlay, attempt, toast, submit])
 
   // Tab hidden → routed through handleFocusLoss so it both logs the event
   // AND surfaces the overlay + violation counter (mirrors the TakeQuiz fix —
@@ -546,8 +607,23 @@ export default function PublicTakeQuiz() {
       canvas.toBlob((blob) => {
         if (!blob || cancelled || !attempt) return
         api.publicAnalyzeProctoringFrame(attempt.attempt_token, attempt.id, blob)
-          .then(() => {
+          .then((res) => {
             detectorErrorRef.current = false
+            const events = res?.confirmed_events || []
+            for (const ev of events) {
+              const t = typeof ev === 'string' ? ev : (ev?.event_type || '')
+              if (t === 'phone_detected' || t === 'object_detected') {
+                registerViolation('Warning: Mobile phone or prohibited object detected.', t)
+              } else if (t === 'multiple_faces' || t === 'multi_face') {
+                registerViolation('Warning: More than one person detected in frame.', t)
+              } else if (t === 'no_face' || t === 'face_missing') {
+                registerViolation('Warning: Your face is not visible in the camera.', t)
+              } else if (t === 'face_mismatch') {
+                registerViolation('Warning: Face does not match the enrolled candidate.', t)
+              } else if (t) {
+                registerViolation(`Warning: Proctoring alert (${t.replaceAll('_', ' ')}).`, t)
+              }
+            }
           })
           .catch((error) => {
             if (error.status === 503) {
@@ -655,9 +731,20 @@ export default function PublicTakeQuiz() {
       if (!attempt) return
       api.publicRecordEvent(attempt.attempt_token, attempt.id, { event_type: 'gaze_away', metadata }).catch(() => {})
       api.publicRecordProctoringEvent(attempt.attempt_token, attempt.id, { event_type: 'gaze_away', metadata }).catch(() => {})
+      setOverlayMeta({ title: 'Eyes off the screen', message: 'Please keep your eyes on the exam screen.' })
+      setTabOverlay(true)
+      setTabCountdown(3)
+      clearInterval(tabTimerRef.current)
+      let left = 3
+      tabTimerRef.current = setInterval(() => {
+        left -= 1
+        setTabCountdown(left)
+        if (left <= 0) dismissTabOverlay()
+      }, 1000)
     }
 
     createGazeTracker({
+      awayStreakThreshold: 2,
       onGazeAway: ({ outLeft, outRight } = {}) => reportGazeEvent({ outLeft, outRight }),
     })
       .then((t) => {
@@ -668,7 +755,7 @@ export default function PublicTakeQuiz() {
         tracker = t
         intervalId = setInterval(() => {
           tracker?.sample(cameraPreviewRef.current)
-        }, GAZE_SAMPLE_INTERVAL_MS)
+        }, 350)
       })
       .catch((error) => {
         if (error instanceof GazeTrackerUnavailable) {
@@ -822,8 +909,8 @@ export default function PublicTakeQuiz() {
                     </div>
                     <div className="mb-3.5"><QuestionText text={rq.text} /></div>
                     <QuestionImage src={rq.image_url} />
-                    <AnswerReview q={rq} given={chosen} />
-                    {rq.explanation && (
+                    <AnswerReview q={rq} given={chosen} showAnswers={Boolean(result.show_answers)} />
+                    {result.show_answers && rq.explanation && (
                       <div className="mt-3.5 p-3 bg-white/[0.04] rounded-xl text-[0.85rem] text-white/60 border-l-[3px] border-accent-400 leading-relaxed">
                         {rq.explanation}
                       </div>
@@ -954,7 +1041,7 @@ export default function PublicTakeQuiz() {
         <QuitDialog onStay={handleStay} onQuit={handleQuit} submitting={submitting} />
       )}
       {tabOverlay && (
-        <TabSwitchOverlay count={tabCount} countdown={tabCountdown} />
+        <TabSwitchOverlay count={tabCount} countdown={tabCountdown} title={overlayMeta.title} message={overlayMeta.message} maxViolations={MAX_VIOLATION_STRIKES} />
       )}
 
       {/* Invisible camera source -- same as TakeQuiz.jsx, only mounted

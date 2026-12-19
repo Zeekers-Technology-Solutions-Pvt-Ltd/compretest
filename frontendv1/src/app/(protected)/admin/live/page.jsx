@@ -307,6 +307,11 @@ function HostRoom({ socket,link, channel, token,onCopy, toast, onReset }) {
     explainQuestion, startExplain, explainNext, explainPrev,
   } = socket
   const [closing, setClosing] = useState(false)
+  const [showCameraMonitor, setShowCameraMonitor] = useState(false)
+  const [monitorPage, setMonitorPage] = useState(0)
+  const [expandedUserId, setExpandedUserId] = useState(null)
+  const participantFrames = socket?.participantFrames || {}
+  const participantViolations = socket?.participantViolations || {}
   const [qrFullscreen, setQrFullscreen] = useState(false)
   const readyCount = users.filter(u => u.is_admin || u.ready).length
 
@@ -479,16 +484,26 @@ function HostRoom({ socket,link, channel, token,onCopy, toast, onReset }) {
       {question && quizState === 'in_progress' && (
         <div className="glass-panel fade-up-2 p-6">
           <div className="flex justify-between items-center mb-2">
-            <div className="text-xs text-white/40">Current question</div>
+            <div className="text-xs font-medium text-slate-500 dark:text-white/40">Current question</div>
+            <button
+              type="button"
+              onClick={() => { setMonitorPage(0); setExpandedUserId(null); setShowCameraMonitor(true) }}
+              className="btn btn-secondary text-xs py-1 px-2.5"
+            >
+              Monitor cameras ({Object.keys(participantFrames || {}).length})
+            </button>
             {avgAnswerTime != null && (
               <span className="text-xs text-white/40">⏱ Avg {avgAnswerTime}s</span>
             )}
           </div>
           <div className="mb-3"><QuestionText text={question.text} /></div>
           <QuestionImage src={question.image_url} />
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {question.options.map((opt, i) => (
-              <div key={i} className={`px-2.5 py-1.5 rounded-md text-[0.8rem] border flex items-center gap-2 ${correctIndex === i ? 'bg-emerald-400/10 border-emerald-400/30 text-emerald-300' : 'bg-white/[0.04] border-white/10 text-white/60'}`}>
+              <div key={i} className={`px-3 py-2.5 rounded-lg text-[0.85rem] border flex items-center gap-2.5 transition-colors ${correctIndex === i ? 'bg-emerald-50 border-emerald-400 text-emerald-800 dark:bg-emerald-400/10 dark:border-emerald-400/40 dark:text-emerald-300' : 'bg-slate-50/80 border-slate-200 text-slate-700 dark:bg-white/[0.04] dark:border-white/10 dark:text-white/70'}`}>
+                <span className={`w-6 h-6 rounded-md text-xs font-semibold flex items-center justify-center shrink-0 border ${correctIndex === i ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-white border-slate-200 text-slate-500 dark:bg-white/10 dark:border-white/15 dark:text-white/70'}`}>
+                  {String.fromCharCode(65 + i)}
+                </span>
                 {question.option_images?.[i] && (
                   <img src={question.option_images[i]} alt={`Option ${i + 1}`} className="w-8 h-8 object-cover rounded shrink-0" />
                 )}
@@ -511,17 +526,41 @@ function HostRoom({ socket,link, channel, token,onCopy, toast, onReset }) {
 
       {leaderboard.length > 0 && (
         <div className="glass-panel fade-up-3 p-6">
-          <div className="text-xs text-white/40 mb-2">Leaderboard</div>
-          <ol className="flex flex-col gap-1.5 pl-[1.1rem]">
+          <div className="flex items-center justify-between gap-3 mb-3 pb-2.5 border-b border-[var(--border)]">
+            <div className="text-xs font-semibold uppercase tracking-wider meta-text">Leaderboard</div>
+            <span className="text-xs meta-text">{leaderboard.length} participant{leaderboard.length === 1 ? '' : 's'}</span>
+          </div>
+          <ol className="flex flex-col gap-2 pl-0 list-none">
             {leaderboard.map((s, i) => (
-              <li key={s.username} className="flex justify-between">
-                <span>{s.username}</span>
-                <span className="flex items-center gap-2">
+              <li
+                key={s.username}
+                className="flex items-center justify-between gap-4 px-4 py-3 rounded-2xl border transition-colors"
+                style={{
+                  background: i === 0 ? 'rgba(251,191,36,0.10)' : 'var(--bg3)',
+                  borderColor: i === 0 ? 'rgba(251,191,36,0.35)' : 'var(--border)',
+                }}
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span
+                    className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-head font-bold shrink-0 border"
+                    style={
+                      i === 0
+                        ? { background: 'rgba(251,191,36,0.20)', borderColor: 'rgba(251,191,36,0.45)', color: '#b45309' }
+                        : { background: 'var(--card2)', borderColor: 'var(--border)' }
+                    }
+                  >
+                    {i + 1}
+                  </span>
+                  <span className="font-medium truncate heading-text">{s.username}</span>
+                </div>
+                <div className="flex items-center gap-3 shrink-0">
                   {typeof s.correct_answers === 'number' && (
-                    <span className="text-white/40 text-xs">{s.correct_answers} correct</span>
+                    <span className="text-xs meta-text">{s.correct_answers} correct</span>
                   )}
-                  <span className="font-bold">{s.score}</span>
-                </span>
+                  <span className="font-head font-bold text-sm px-2.5 py-0.5 rounded-lg bg-[var(--accent-dim)] text-[var(--accent)]">
+                    {s.score} pts
+                  </span>
+                </div>
               </li>
             ))}
           </ol>
@@ -541,6 +580,136 @@ function HostRoom({ socket,link, channel, token,onCopy, toast, onReset }) {
       <button className="btn btn-ghost" onClick={doReset} disabled={closing}>
         {closing ? <Spinner sm /> : '← Close this channel & start a new one'}
       </button>
+      {showCameraMonitor && (() => {
+        const candidates = users.filter(u => !u.is_admin)
+        const PAGE_SIZE = 6
+        const totalPages = Math.max(1, Math.ceil(candidates.length / PAGE_SIZE))
+        const safePage = Math.min(monitorPage, totalPages - 1)
+        const slice = candidates.slice(safePage * PAGE_SIZE, safePage * PAGE_SIZE + PAGE_SIZE)
+        const expanded = expandedUserId ? candidates.find(u => u.user_id === expandedUserId) : null
+        const expFrame = expanded ? participantFrames?.[expanded.user_id] : null
+        const expViol = expanded ? participantViolations?.[expanded.user_id] : null
+        return (
+          <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-white/10">
+                <div className="flex items-center gap-3">
+                  {expanded && (
+                    <button
+                      type="button"
+                      onClick={() => setExpandedUserId(null)}
+                      className="btn btn-secondary text-xs py-1 px-2.5"
+                    >
+                      ← Back to grid
+                    </button>
+                  )}
+                  <h3 className="text-sm font-semibold tracking-wide text-slate-800 dark:text-white uppercase">
+                    {expanded ? expanded.username : 'CANDIDATE MONITORING'}
+                  </h3>
+                  {!expanded && (
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-white/70">
+                      {candidates.length} participant{candidates.length === 1 ? '' : 's'}
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => { setShowCameraMonitor(false); setExpandedUserId(null) }}
+                  className="btn btn-secondary text-xs py-1 px-2.5"
+                >
+                  Close
+                </button>
+              </div>
+
+              <div className="p-5 overflow-y-auto flex-1">
+                {expanded ? (
+                  <div className="flex flex-col items-center gap-3">
+                    <div className="relative w-full max-w-2xl aspect-[4/3] bg-slate-100 dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 flex items-center justify-center">
+                      {expFrame?.frame ? (
+                        <img src={expFrame.frame} alt={expanded.username} className="w-full h-full object-cover" />
+                      ) : (
+                        <span className="text-sm text-slate-400">Waiting for camera feed…</span>
+                      )}
+                      <div className="absolute top-3 right-3 flex items-center gap-2">
+                        {expFrame?.phone_detected && (
+                          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-500 text-white">Phone detected</span>
+                        )}
+                        {expViol?.event_type && (
+                          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500 text-white">
+                            {expViol.event_type.replaceAll('_', ' ')}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {slice.length === 0 ? (
+                      <div className="col-span-full py-12 text-center text-sm text-slate-400">
+                        No participants connected yet.
+                      </div>
+                    ) : slice.map(u => {
+                      const f = participantFrames?.[u.user_id]
+                      const v = participantViolations?.[u.user_id]
+                      const hasAlert = Boolean(f?.phone_detected || (f && f.face_count !== 1) || v?.event_type)
+                      return (
+                        <button
+                          key={u.user_id}
+                          type="button"
+                          onClick={() => setExpandedUserId(u.user_id)}
+                          className={`group relative aspect-[4/3] rounded-xl overflow-hidden border text-left transition-all ${hasAlert ? 'border-amber-400 ring-2 ring-amber-400/20' : 'border-slate-200 dark:border-white/10 hover:border-indigo-400'}`}
+                        >
+                          {f?.frame ? (
+                            <img src={f.frame} alt={u.username} className="w-full h-full object-cover" />
+                          ) : (
+                            <div className="w-full h-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs text-slate-400">
+                              No camera feed
+                            </div>
+                          )}
+                          <div className="absolute top-2 right-2">
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-semibold uppercase ${f?.phone_detected ? 'bg-red-500 text-white' : hasAlert ? 'bg-amber-500 text-white' : 'bg-emerald-500 text-white'}`}>
+                              {f?.phone_detected ? 'Alert' : hasAlert ? 'Check' : 'Live'}
+                            </span>
+                          </div>
+                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/80 via-slate-900/40 to-transparent px-3 py-2 flex items-center justify-between">
+                            <span className="text-xs font-medium text-white truncate">{u.username}</span>
+                            <span className="text-[10px] text-white/80">Click to expand</span>
+                          </div>
+                        </button>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {!expanded && totalPages > 1 && (
+                <div className="flex items-center justify-between px-5 py-3 border-t border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-slate-900">
+                  <button
+                    type="button"
+                    disabled={safePage === 0}
+                    onClick={() => setMonitorPage(p => Math.max(0, p - 1))}
+                    className="btn btn-secondary text-xs py-1 px-3 disabled:opacity-40"
+                  >
+                    ← Prev slide
+                  </button>
+                  <span className="text-xs text-slate-500 dark:text-white/50">
+                    Slide {safePage + 1} of {totalPages}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={safePage >= totalPages - 1}
+                    onClick={() => setMonitorPage(p => Math.min(totalPages - 1, p + 1))}
+                    className="btn btn-secondary text-xs py-1 px-3 disabled:opacity-40"
+                  >
+                    Next slide →
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        )
+      })()}
+
     </div>
   )
 }
@@ -623,6 +792,7 @@ export default function AdminLive() {
       ) : (
         <HostRoom socket={socket} channel={channel} link={link} token={token} toast={toast} onReset={handleReset} />
       )}
+
     </div>
   )
 }

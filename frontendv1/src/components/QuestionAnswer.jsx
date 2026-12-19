@@ -236,8 +236,8 @@ export function AnswerReview({ q, given, showAnswers = true }) {
     return (
       <div className="flex flex-col gap-2">
         {q.options.map((opt, j) => {
-          const isChosen = given === j
-          const isCorrect = q.correct_option === j
+          const isChosen = given !== null && given !== undefined && Number(given) === j
+          const isCorrect = q.correct_option !== null && q.correct_option !== undefined && Number(q.correct_option) === j
           // .option-btn.correct / .option-btn.wrong (index.css) carry the
           // green/red background + border — previously only the text label
           // below was rendered, so every row stayed the plain default color

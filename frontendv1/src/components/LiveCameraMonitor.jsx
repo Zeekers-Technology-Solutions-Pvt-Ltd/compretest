@@ -2,8 +2,9 @@
 
 import { useEffect, useRef } from 'react'
 import { resolveApiBase } from '../api/base'
+import { createGazeTracker } from '../utils/gazeTracker'
 
-const INTERVAL_MS = 1500
+const INTERVAL_MS = 900
 const CONFIRMATIONS = 2
 
 export default function LiveCameraMonitor({ enabled, channelCode, token, onViolation }) {
@@ -19,6 +20,8 @@ export default function LiveCameraMonitor({ enabled, channelCode, token, onViola
     let stream = null
     let timer = null
     let busy = false
+    let gazeTracker = null
+    let gazeTimer = null
 
     const start = async () => {
       try {
@@ -35,9 +38,21 @@ export default function LiveCameraMonitor({ enabled, channelCode, token, onViola
         return
       }
 
+      try {
+        gazeTracker = await createGazeTracker({
+          awayStreakThreshold: 2,
+          onGazeAway: (meta) => onViolationRef.current?.('gaze_away', meta),
+        })
+        gazeTimer = setInterval(() => {
+          if (!stopped && videoRef.current) gazeTracker?.sample(videoRef.current)
+        }, 350)
+      } catch {
+        // Gaze model unavailable; face and phone checks continue normally
+      }
+
       const canvas = document.createElement('canvas')
-      canvas.width = 480
-      canvas.height = 360
+      canvas.width = 640
+      canvas.height = 480
       const ctx = canvas.getContext('2d')
       const base = resolveApiBase()
 
@@ -62,9 +77,10 @@ export default function LiveCameraMonitor({ enabled, channelCode, token, onViola
               const data = await res.json()
               const active = new Set(data.signals || [])
               for (const key of ['phone_detected', 'multiple_faces', 'face_not_detected', 'unknown_face']) {
+                const needed = key === 'phone_detected' ? 1 : CONFIRMATIONS
                 if (active.has(key)) {
                   countsRef.current[key] = (countsRef.current[key] || 0) + 1
-                  if (countsRef.current[key] === CONFIRMATIONS) {
+                  if (countsRef.current[key] === needed) {
                     totalsRef.current[key] = (totalsRef.current[key] || 0) + 1
                     onViolationRef.current?.(key, totalsRef.current[key])
                   }
@@ -87,6 +103,8 @@ export default function LiveCameraMonitor({ enabled, channelCode, token, onViola
     return () => {
       stopped = true
       if (timer) clearInterval(timer)
+      if (gazeTimer) clearInterval(gazeTimer)
+      try { gazeTracker?.stop() } catch {}
       if (stream) stream.getTracks().forEach(t => t.stop())
     }
   }, [enabled, channelCode, token])

@@ -728,17 +728,16 @@ export default function LiveQuiz() {
   // Third strike of any kind (tab, window, phone, extra face, no face): the
   // result is saved by the server and the participant leaves the round.
   const [violationNotice, setViolationNotice] = useState(null)
+  const [removed, setRemoved] = useState(false)
   const removeForViolations = () => {
     setViolationNotice({ title: 'Maximum violations reached', message: 'Your result is being saved and you are leaving the live quiz.' })
     setTabOverlay(true)
     clearInterval(tabTimerRef.current)
     socket.sendProctoringEvent('auto_submitted', tabCountRef.current)
-    setTimeout(() => {
-      clearStoredChannel(user?.id)
-      clearFaceEnrolled(user?.id, joinedCodeRef.current)
-      try { socket.leave?.() } catch {}
-      window.location.href = '/live'
-    }, 2200)
+    setRemoved(true)
+    clearStoredChannel(user?.id)
+    clearFaceEnrolled(user?.id, joinedCodeRef.current)
+    setTimeout(() => { try { socket.leave?.() } catch {} }, 4000)
   }
 
   const handleCameraViolation = (eventType) => {
@@ -748,7 +747,22 @@ export default function LiveQuiz() {
       multiple_faces: ['More than one person detected', 'Only you may be in front of the camera.'],
       face_not_detected: ['Face not visible', 'Keep your face clearly visible to the camera.'],
       unknown_face: ['Different person detected', 'The person on camera does not match your ID photo.'],
+      gaze_away: ['Eyes off the screen', 'Please keep your eyes on the exam screen.'],
     }[eventType] || ['Proctoring warning', 'Please follow the exam rules.']
+    if (eventType === 'gaze_away') {
+      socket.sendProctoringEvent('gaze_away', tabCountRef.current)
+      setViolationNotice({ title: copy[0], message: copy[1] })
+      setTabOverlay(true)
+      setTabCountdown(3)
+      clearInterval(tabTimerRef.current)
+      let left = 3
+      tabTimerRef.current = setInterval(() => {
+        left -= 1
+        setTabCountdown(left)
+        if (left <= 0) { clearInterval(tabTimerRef.current); setTabOverlay(false); setViolationNotice(null) }
+      }, 1000)
+      return
+    }
     tabCountRef.current += 1
     setTabCount(tabCountRef.current)
     socket.sendProctoringEvent(eventType, tabCountRef.current)
@@ -955,6 +969,25 @@ export default function LiveQuiz() {
       <MultiMonitorGate
         onReady={() => setMonitorOk(true)}
       />
+    )
+  }
+
+  if (removed) {
+    const resultHref = socket.removedAttemptId && socket.removedAttemptId > 0
+      ? `/results/${socket.removedAttemptId}`
+      : '/results'
+    return (
+      <div className="page-wrap">
+        <div className="glass-panel fade-up max-w-[460px] my-12 mx-auto p-6 text-center">
+          <h2 className="text-xl font-semibold mb-2">Test submitted</h2>
+          <p className="text-sm text-white/60 mb-5">
+            Your answers have been recorded.
+          </p>
+          <a className="btn btn-primary w-full inline-block" href={resultHref}>
+            View results
+          </a>
+        </div>
+      </div>
     )
   }
 

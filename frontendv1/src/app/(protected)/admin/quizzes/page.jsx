@@ -2766,10 +2766,10 @@ export default function AdminQuizzes() {
         </div>
       </div>
 
-      <div className="filters-grid fade-up-1" data-tutorial-id="quizzes-filters" style={{ marginBottom: '1.5rem' }}>
-        <Select label="Subject" value={filterSubject} onChange={setFilterSubject} className="min-w-[150px]" options={['All', ...subjects].map(value => ({ value, label: value }))} />
-        <Select label="Difficulty" value={filterDiff} onChange={setFilterDiff} className="min-w-[145px]" options={['All', ...DIFFS].map(value => ({ value, label: value === 'All' ? value : value[0].toUpperCase() + value.slice(1) }))} />
-        <Select label="Type" value={filterType} onChange={setFilterType} className="min-w-[135px]" options={['All', ...QUIZ_TYPES].map(value => ({ value, label: value === 'All' ? value : value[0].toUpperCase() + value.slice(1) }))} />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 fade-up-1" data-tutorial-id="quizzes-filters" style={{ marginBottom: '1.5rem' }}>
+        <Select label="Subject" value={filterSubject} onChange={setFilterSubject} className="w-full" options={['All', ...subjects].map(value => ({ value, label: value }))} />
+        <Select label="Difficulty" value={filterDiff} onChange={setFilterDiff} className="w-full" options={['All', ...DIFFS].map(value => ({ value, label: value === 'All' ? value : value[0].toUpperCase() + value.slice(1) }))} />
+        <Select label="Type" value={filterType} onChange={setFilterType} className="w-full" options={['All', ...QUIZ_TYPES].map(value => ({ value, label: value === 'All' ? value : value[0].toUpperCase() + value.slice(1) }))} />
         {scopeControl}
       </div>
 
@@ -2798,14 +2798,19 @@ export default function AdminQuizzes() {
         </div>
         : <div className="card fade-up-2" style={{ padding: 0 }}>
           <div className="table-wrap">
-            <table>
+            <table className="w-full [&_th]:align-middle [&_td]:align-middle">
               <thead>
                 <tr>
-                  <th style={{ width: 36 }}>
-                    <input type="checkbox" checked={allPageSelected} onChange={toggleSelectPage} aria-label="Select all on this page" />
+                  <th className="w-10 !text-center">
+                    <input type="checkbox" className="block mx-auto" checked={allPageSelected} onChange={toggleSelectPage} aria-label="Select all on this page" />
                   </th>
-                  <th>Title</th><th>Subject / Topic</th><th>Difficulty</th><th>Type</th>
-                  <th>Questions</th><th>Status</th><th style={{ textAlign: 'right' }}>Actions</th>
+                  <th>Title</th>
+                  <th>Subject / Topic</th>
+                  <th className="!text-center">Difficulty</th>
+                  <th className="!text-center">Type</th>
+                  <th className="!text-center">Questions</th>
+                  <th className="!text-center">Status</th>
+                  <th className="!text-right whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -2818,8 +2823,8 @@ export default function AdminQuizzes() {
                   const isEnded = end && now > end
                   return (
                     <tr key={q.id} className="fade-up" style={{ animationDelay: `${i * 0.03}s` }}>
-                      <td>
-                        <input type="checkbox" checked={selectedIds.has(q.id)} onChange={() => toggleSelect(q.id)} aria-label={`Select ${q.title}`} />
+                      <td className="w-10 text-center">
+                        <input type="checkbox" className="block mx-auto" checked={selectedIds.has(q.id)} onChange={() => toggleSelect(q.id)} aria-label={`Select ${q.title}`} />
                       </td>
                       <td>
                         <div style={{ fontWeight: 600, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -2831,27 +2836,29 @@ export default function AdminQuizzes() {
                         <div style={{ fontSize: '0.875rem' }}>{q.subject}</div>
                         {q.topic && <div style={{ fontSize: '0.75rem', color: 'var(--text3)' }}>{q.topic}</div>}
                       </td>
-                      <td><DiffBadge level={q.difficulty} /></td>
-                      <td>
+                      <td className="text-center whitespace-nowrap"><DiffBadge level={q.difficulty} /></td>
+                      <td className="text-center whitespace-nowrap">
                         <span className={`badge ${q.quiz_type === 'live' ? 'badge-blue' : 'badge-gray'}`}>
                           {q.quiz_type === 'live' ? 'Live' : 'Scheduled'}
                         </span>
                       </td>
-                      <td>
+                      <td className="text-center whitespace-nowrap">
                         <span style={{ fontFamily: 'var(--font-head)', fontWeight: 700 }}>{q.question_count ?? 0}</span>
                         <span style={{ color: 'var(--text3)', fontSize: '0.8rem' }}> Qs</span>
                       </td>
-                      <td>
-                        {isUpcoming && <span className="badge badge-blue">Upcoming</span>}
-                        {isLive && !isEnded && (
-                          <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: '0.72rem', color: 'var(--accent)' }}>
-                            <span className="live-dot" />LIVE
-                          </span>
-                        )}
-                        {isEnded && <span className="badge badge-gray">Ended</span>}
-                        {!start && !end && <span style={{ color: 'var(--text3)', fontSize: '0.8rem' }}>Always open</span>}
+                      <td className="text-center whitespace-nowrap">
+                        <div className="flex flex-col items-center gap-0.5">
+                          {isUpcoming && <span className="badge badge-blue">Upcoming</span>}
+                          {isLive && !isEnded && (
+                            <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4, fontSize: '0.72rem', color: 'var(--accent)' }}>
+                              <span className="live-dot" />LIVE
+                            </span>
+                          )}
+                          {isEnded && <span className="badge badge-gray">Ended</span>}
+                          {!start && !end && <span style={{ color: 'var(--text3)', fontSize: '0.78rem' }}>Always open</span>}
+                        </div>
                       </td>
-                      <td data-tutorial-id={i === 0 ? 'quizzes-row-actions' : undefined}>
+                      <td className="text-right whitespace-nowrap" data-tutorial-id={i === 0 ? 'quizzes-row-actions' : undefined}>
                         <RowActions
                           quiz={q}
                           onQuestions={() => getQuetions(q.id)}

@@ -24,6 +24,7 @@ export function useLiveSocket() {
   const [isAdmin, setIsAdmin] = useState(false)
   const [channelInfo, setChannelInfo] = useState(null) // { code, name, quiz_title }
   const [users, setUsers] = useState([])
+  const [removedAttemptId, setRemovedAttemptId] = useState(null)
   const [quizState, setQuizState] = useState('waiting') // waiting | in_progress | finished
   const [question, setQuestion] = useState(null)
   const [correctIndex, setCorrectIndex] = useState(null)
@@ -38,6 +39,7 @@ export function useLiveSocket() {
   // exit / tab switch / window blur), keyed by user_id -- see the
   // 'participant_violation' case above and sendProctoringEvent below.
   const [participantViolations, setParticipantViolations] = useState({})
+  const [participantFrames, setParticipantFrames] = useState({})
   // Non-fatal, host-only heads-up (e.g. a live round's results failed to
   // save to the database even though the round itself finished normally --
   // see persist_warning in app/live_session_manager.py). Deliberately kept
@@ -173,6 +175,9 @@ export function useLiveSocket() {
         case 'user_list':
           setUsers(msg.users)
           break
+        case 'removed_submitted':
+          setRemovedAttemptId(msg.attempt_id || -1)
+          break
         case 'quiz_started':
           setQuizState('in_progress')
           setCorrectIndex(null)
@@ -239,6 +244,19 @@ export function useLiveSocket() {
           // stays open; this just flags that saving the results to the
           // database failed. See useLiveSocket's `warning` state.
           setWarning(msg.message)
+          break
+        case 'participant_frame':
+          setParticipantFrames(prev => ({
+            ...prev,
+            [msg.user_id]: {
+              user_id: msg.user_id,
+              username: msg.username,
+              frame: msg.frame,
+              face_count: msg.face_count,
+              phone_detected: msg.phone_detected,
+              updatedAt: Date.now(),
+            },
+          }))
           break
         case 'participant_violation':
           // Host-only -- a participant's client reported a proctoring
@@ -370,7 +388,7 @@ export function useLiveSocket() {
   return {
     connected, reconnecting, isAdmin, channelInfo, users, quizState, question,
     correctIndex, answerCounts, answerTimes, avgAnswerTime, locked, leaderboard, explainQuestion, error, warning,
-    participantViolations,
+    participantViolations, participantFrames, removedAttemptId,
     join, startQuiz, submitAnswer, leave, startExplain, explainNext, explainPrev, sendProctoringEvent, sendProctoringReady,
   }
 }
