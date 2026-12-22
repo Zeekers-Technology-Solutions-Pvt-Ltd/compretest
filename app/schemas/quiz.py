@@ -579,6 +579,8 @@ class GradableAnswerOut(BaseModel):
     given_answer: Optional[str] = None
     current_points: Optional[float] = None
     current_feedback: Optional[str] = None
+    grade_source: Optional[str] = None   # "ai" or "teacher"
+    model_answer: Optional[str] = None   # reference answer for written questions
     # How long the student spent on this question, if recorded — see
     # QuizAttempt.question_times. None for older attempts taken before this
     # was tracked.

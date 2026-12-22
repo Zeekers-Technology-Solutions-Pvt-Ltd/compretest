@@ -19,6 +19,10 @@ from app.models.quiz import Question
 
 # ── Validation (used on create/update) ──────────────────────────────────────
 
+# Types answered in free text and marked by a teacher / the AI, never automatically.
+WRITTEN_TYPES = ("essay", "coding")
+
+
 def _require_options(data, min_count: int = 2):
     if len(data.options) < min_count:
         raise HTTPException(400, f"At least {min_count} options are required")
@@ -59,6 +63,11 @@ def validate_essay(data):
     return
 
 
+def validate_coding(data):
+    # Free-text / code response, marked by a teacher or the AI. Nothing to validate.
+    return
+
+
 def validate_matching(data):
     left = (data.matching_data or {}).get("left") or []
     right = (data.matching_data or {}).get("right") or []
@@ -82,6 +91,7 @@ VALIDATORS = {
     "multiple_select": validate_multiple_select,
     "short_answer": validate_short_answer,
     "essay": validate_essay,
+    "coding": validate_coding,
     "matching": validate_matching,
 }
 
@@ -163,6 +173,11 @@ def grade_essay(question: Question, given: Any) -> Tuple[bool, float, bool]:
     return False, 0.0, False
 
 
+def grade_coding(question: Question, given: Any) -> Tuple[bool, float, bool]:
+    # Written like an essay: never part of the automatic score.
+    return False, 0.0, False
+
+
 def grade_matching(question: Question, given: Any) -> Tuple[bool, float, bool]:
 
     print(question,given)
@@ -182,6 +197,7 @@ GRADERS = {
     "multiple_select": grade_multiple_select,
     "short_answer": grade_short_answer,
     "essay": grade_essay,
+    "coding": grade_coding,
     "matching": grade_matching,
 }
 
@@ -222,7 +238,7 @@ def compute_answer_status(questions, answers: Dict[int, Any], ignore_negative: b
     status: Dict[str, str] = {}
     for q in questions:
         given = answers.get(q.id)
-        if q.question_type == "essay":
+        if q.question_type in WRITTEN_TYPES:
             status[str(q.id)] = "pending" if given not in (None, "") else "skipped"
             continue
         if given in (None, "", []):

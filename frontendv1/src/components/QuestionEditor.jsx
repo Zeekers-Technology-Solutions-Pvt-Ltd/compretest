@@ -57,6 +57,7 @@ export const QUESTION_TYPES = [
   { value: 'true_false', label: 'True / False', icon: '⊤⊥' },
   { value: 'short_answer', label: 'Short Answer', icon: '✎' },
   { value: 'essay', label: 'Essay', icon: '📝' },
+  { value: 'coding', label: 'Coding', icon: '🖥️' },
   { value: 'matching', label: 'Matching', icon: '⇄' },
 ]
 
@@ -91,6 +92,7 @@ function emptyForm(type = 'multiple_choice') {
     correct_options: [],
     partial_scoring: false,
     expected_answers: [''],
+    rubric_text: '',
     case_sensitive: false,
     matching_data: { left: ['', ''], right: ['', ''], correct_mapping: {} },
     explanation: '',
@@ -123,6 +125,7 @@ export function fromExisting(q) {
     correct_options: q.correct_options?.length ? [...q.correct_options] : [],
     partial_scoring: !!q.partial_scoring,
     expected_answers: q.expected_answers?.length ? [...q.expected_answers] : [''],
+    rubric_text: ['essay', 'coding'].includes(q.question_type) ? (q.expected_answers || []).join('\n') : '',
     case_sensitive: !!q.case_sensitive,
     matching_data: q.matching_data?.left?.length ? {
       left: [...q.matching_data.left],
@@ -169,6 +172,7 @@ function validate(form) {
       if (!form.expected_answers.some(a => a.trim())) return 'Add at least one accepted answer'
       return null
     case 'essay':
+    case 'coding':
       return null
     case 'matching': {
       const { left, right, correct_mapping } = form.matching_data
@@ -203,7 +207,12 @@ export function toPayload(form) {
     correct_option: correctOption,
     correct_options: correctOptions,
     partial_scoring: form.question_type === 'multiple_select' ? form.partial_scoring : false,
-    expected_answers: form.question_type === 'short_answer' ? form.expected_answers.filter(a => a.trim()) : [],
+    // Essay / coding: expected_answers carries the grading rubric (one point per line).
+    expected_answers: form.question_type === 'short_answer'
+      ? form.expected_answers.filter(a => a.trim())
+      : ['essay', 'coding'].includes(form.question_type)
+        ? form.rubric_text.split('\n').map(s => s.trim()).filter(Boolean)
+        : [],
     case_sensitive: form.question_type === 'short_answer' ? form.case_sensitive : false,
     matching_data: form.question_type === 'matching' ? form.matching_data : {},
     explanation: form.explanation.trim() || null,
@@ -463,12 +472,36 @@ export default function QuestionEditor({ initial, onSubmit, onCancel, toast, cat
         </div>
       )}
 
-        {form.question_type === 'essay' && (
-        <div className="p-3 bg-white/[0.04] rounded-xl text-[0.85rem] text-white/60 border-l-[3px] border-accent-400 leading-relaxed">
-          Essay questions collect a free-text response and are always graded manually. They're excluded
-          from the automatic score.
-        </div>
-      )}
+        {(form.question_type === 'essay' || form.question_type === 'coding') && (
+          <div className="written-key">
+            <div className="written-key-note">
+              {form.question_type === 'coding'
+                ? 'Students write code in any language. It is marked by the AI straight after submit, then reviewed by you before the student sees a score.'
+                : 'Students write a free-text answer. It is marked by the AI straight after submit, then reviewed by you before the student sees a score.'}
+            </div>
+            <div className="input-group">
+              <label className="input-label">{form.question_type === 'coding' ? 'Model solution and explanation' : 'Model answer'} (grading key)</label>
+              <textarea
+                className={`input ${form.question_type === 'coding' ? 'font-mono' : ''}`}
+                rows={form.question_type === 'coding' ? 8 : 5}
+                value={form.explanation}
+                onChange={e => set('explanation', e.target.value)}
+                placeholder={form.question_type === 'coding' ? 'Paste a correct reference solution and say what a correct approach must do.' : 'Write the answer you expect. The AI and graders compare student answers with it.'}
+              />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Rubric points (optional, one per line)</label>
+              <textarea
+                className="input"
+                rows={4}
+                value={form.rubric_text}
+                onChange={e => set('rubric_text', e.target.value)}
+                placeholder={'Handles empty input\nUses an O(n log n) approach\nExplains the idea clearly'}
+              />
+            </div>
+            <p className="written-key-hint">Without a model answer the AI has little to compare with, so add one for fair marks.</p>
+          </div>
+        )}
 
         {form.question_type === 'matching' && (
         <MatchingEditor

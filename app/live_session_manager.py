@@ -165,7 +165,7 @@ def grade_live_answer(question: "LiveQuestion", given) -> Tuple[bool, float]:
             if candidate == target:
                 return True, question.points
         return False, -float(question.negative_marks or 0)
-    if qtype == "essay":
+    if qtype in ("essay", "coding"):
         # Always manually reviewed — never auto-graded, never contributes
         # to the live score. Answering still counts as "answered" though.
         return False, 0.0
@@ -910,6 +910,15 @@ async def persist_live_attempts(
                     )
                     db.add(attempt)
                     await db.flush()
+                    # Written (essay / coding) answers are not scored live: hand them to
+                    # the same AI-then-teacher grading as a scheduled quiz.
+                    if any(q.question_type in ("essay", "coding") and str(q.id) in answers_by_qid for q in channel.questions):
+                        attempt.status = "grading_pending"
+                        attempt.passed = None
+                        from app.services.auto_grading import auto_ai_grade_attempt
+                        asyncio.get_running_loop().call_later(
+                            5, lambda aid=attempt.id: asyncio.ensure_future(auto_ai_grade_attempt(aid))
+                        )
                     # Proctoring events become the attempt's activity log, so the
                     # admin sees them on the result just like a scheduled quiz.
                     from app.models.quiz import AttemptActivity

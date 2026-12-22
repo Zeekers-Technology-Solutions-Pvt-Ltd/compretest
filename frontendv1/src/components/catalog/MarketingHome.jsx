@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { api } from '../../api'
-import { EXAM_CATEGORIES } from '../../lib/examCatalog'
+import { EXAM_CATEGORIES, visibleCategories } from '../../lib/examCatalog'
 import EmojiIcon from '@/components/EmojiIcon'
 
 // Sarthaks-style guest homepage hero + exam grid. Rendered from
@@ -61,7 +61,7 @@ export default function MarketingHome() {
           <p className="text-white/40 text-sm">Choose your exam to get started. No sign-up needed to browse.</p>
         </div>
 
-        {EXAM_CATEGORIES.map((cat) => {
+        {(exams === null ? EXAM_CATEGORIES.slice(0, 2) : visibleCategories(exams)).map((cat) => {
           const list = (exams || []).filter(e => e.category === cat.slug)
           if (exams !== null && list.length === 0) return null
           return (

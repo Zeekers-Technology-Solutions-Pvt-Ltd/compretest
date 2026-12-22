@@ -12,6 +12,7 @@ import NativeSelect from '@/components/NativeSelect'
 const CATEGORIES = [
   { value: 'education', label: 'Education (JEE, NEET, CUET, GATE…)' },
   { value: 'government', label: 'Government (TNPSC, UPSC, SSC, IBPS…)' },
+  { value: 'interview', label: 'Interview preparation (aptitude, placements, HR)' },
   { value: 'school', label: 'School (boards, olympiads, unit tests)' },
   { value: 'college', label: 'College / University (semester and internal exams)' },
   { value: 'professional', label: 'Professional (certifications, corporate tests)' },
@@ -583,7 +584,7 @@ export default function PlatformExams() {
           action={<button className="btn btn-primary" onClick={() => setShowNew(true)}>+ New Exam</button>}
         />
       ) : (
-        <div className="grid gap-5 md:grid-cols-[320px_minmax(0,1fr)]">
+        <div className="grid gap-5 xl:grid-cols-[320px_minmax(0,1fr)]">
           <div className="surface p-3 fade-up-1 flex flex-col gap-2" style={{ alignSelf: 'start', maxHeight: '72vh', overflowY: 'auto' }}>
             <div className="px-2 pt-1 pb-1.5 text-[11px] font-semibold uppercase tracking-wider meta-text border-b border-[var(--border)]">
               Exams ({visible.length})

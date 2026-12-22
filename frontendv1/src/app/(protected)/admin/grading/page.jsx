@@ -62,13 +62,13 @@ function GradeAttempt({ attemptId, token, toast, onBack, onGraded }) {
     const total = data.items.reduce((sum, item) => sum + Number(item.points || 0), 0)
     return {
       total,
-      editable: data.items.filter(item => item.question_type === 'essay').length,
-      auto: data.items.filter(item => item.question_type !== 'essay').length,
+      editable: data.items.filter(item => ['essay', 'coding'].includes(item.question_type)).length,
+      auto: data.items.filter(item => !['essay', 'coding'].includes(item.question_type)).length,
     }
   }, [data])
 
   const submit = async () => {
-    const items = data.items.filter(item => item.question_type === 'essay')
+    const items = data.items.filter(item => ['essay', 'coding'].includes(item.question_type))
     const gradesToSave = []
     for (const item of items) {
       const raw = grades[item.question_id]
@@ -172,7 +172,7 @@ function GradeAttempt({ attemptId, token, toast, onBack, onGraded }) {
                 <div>
                   <div style={{ fontSize: '0.72rem', color: 'var(--text3)', marginBottom: '0.3rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Student answer</div>
                   <div style={{ padding: '0.8rem 1rem', background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 8, whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>
-                    {item.question_type === 'essay'
+                    {['essay', 'coding'].includes(item.question_type)
                       ? formatAnswer(item.student_answer)
                       : <MathText text={formatAnswer(item.student_answer)} />}
                   </div>
@@ -182,7 +182,7 @@ function GradeAttempt({ attemptId, token, toast, onBack, onGraded }) {
                   <div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--text3)', marginBottom: '0.3rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Correct answer</div>
                     <div style={{ padding: '0.8rem 1rem', background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 8, whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>
-                      {item.correct_answer === null || item.correct_answer === undefined || item.question_type === 'essay'
+                      {item.correct_answer === null || item.correct_answer === undefined || ['essay', 'coding'].includes(item.question_type)
                         ? 'Teacher review required'
                         : <MathText text={formatAnswer(item.correct_answer)} />}
                     </div>
@@ -196,12 +196,12 @@ function GradeAttempt({ attemptId, token, toast, onBack, onGraded }) {
                       min={0}
                       max={item.points}
                       step="0.5"
-                      disabled={item.question_type !== 'essay'}
+                      disabled={!['essay', 'coding'].includes(item.question_type)}
                       value={grades[item.question_id]}
                       onChange={e => setGrades(prev => ({ ...prev, [item.question_id]: e.target.value }))}
-                      placeholder={item.question_type === 'essay' ? `0 - ${item.points}` : 'Auto-calculated'}
+                      placeholder={['essay', 'coding'].includes(item.question_type) ? `0 - ${item.points}` : 'Auto-calculated'}
                     />
-                    {item.question_type === 'essay' && (
+                    {['essay', 'coding'].includes(item.question_type) && (
                       <div style={{ marginTop: '0.35rem', fontSize: '0.72rem', color: 'var(--text3)' }}>
                         Enter any value from 0 to {item.points}.
                       </div>

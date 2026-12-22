@@ -17,7 +17,7 @@ export default function BottomNav() {
   return (
     <nav
       id="bottom-nav"
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 glass border-t border-white/10 flex items-stretch transform-gpu"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-40 glass border-t border-white/10 flex items-stretch transform-gpu"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       {userNavMobile.map(item => {

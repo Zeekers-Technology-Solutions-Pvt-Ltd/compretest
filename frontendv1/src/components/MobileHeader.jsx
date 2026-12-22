@@ -68,7 +68,7 @@ export default function MobileHeader() {
 
   return (
     <>
-    <header className={`md:hidden sticky top-0 z-40 mobile-topbar flex items-center justify-between gap-3 px-5 h-14 glass border-b border-white/10 transform-gpu`}>
+    <header className={`lg:hidden sticky top-0 z-40 mobile-topbar flex items-center justify-between gap-3 px-5 h-14 glass border-b border-white/10 transform-gpu`}>
       <Link href={user?.is_admin ? '/admin' : '/dashboard'} className="flex items-center gap-2 min-w-0">
         <img src="/logo-icon.png" alt="" width="30" height="30" style={{ display: 'block' }} />
         <span className="font-head font-extrabold text-base tracking-tight text-white whitespace-nowrap">
@@ -98,14 +98,14 @@ export default function MobileHeader() {
           <div
             role="presentation"
             onClick={() => setDrawerOpen(false)}
-            className={`md:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity duration-200 ${
+            className={`lg:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity duration-200 ${
               drawerOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
             }`}
           />
 
           {/* Slide-in drawer with the same adminNav the desktop Sidebar uses */}
           <aside
-            className={`md:hidden fixed left-0 top-0 bottom-0 z-50 w-72 max-w-[80vw] mobile-drawer flex flex-col glass rounded-r-3xl shadow-glass-lg p-4 pt-5 border-r border-white/10 transition-transform duration-300 ease-out ${
+            className={`lg:hidden fixed left-0 top-0 bottom-0 z-50 w-72 max-w-[80vw] mobile-drawer flex flex-col glass rounded-r-3xl shadow-glass-lg p-4 pt-5 border-r border-white/10 transition-transform duration-300 ease-out ${
               drawerOpen ? 'translate-x-0' : '-translate-x-full'
             }`}
             aria-hidden={!drawerOpen}

@@ -240,7 +240,7 @@ function QuestionSummary({ q }) {
   }
 
   // Essay
-  if (type === 'essay') {
+  if ((type === 'essay' || type === 'coding')) {
     return (
       <div
         style={{

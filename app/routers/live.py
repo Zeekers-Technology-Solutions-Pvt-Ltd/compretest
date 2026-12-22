@@ -59,6 +59,18 @@ _LIVE_IDENTITY_LAST: dict = {}
 router = APIRouter(prefix="/live", tags=["Live Quiz"])
 
 
+# Written answers need far more time than a multiple-choice tap, so the host's
+# per-question default is only a floor for them (a question's own time limit wins).
+WRITTEN_MIN_SECONDS = {"essay": 300, "coding": 600}
+
+
+def _question_time(q, base: int) -> int:
+    own = getattr(q, "time_limit_seconds", None)
+    if own:
+        return int(own)
+    return max(int(base), WRITTEN_MIN_SECONDS.get(q.question_type or "", 0))
+
+
 @router.post("/channels", response_model=LiveChannelOut, status_code=201)
 async def create_channel(
     data: LiveChannelCreate,
@@ -82,7 +94,7 @@ async def create_channel(
             text=q.text,
             options=q.options,
             correct_option=q.correct_option,
-            time_limit=data.time_per_question,
+            time_limit=_question_time(q, data.time_per_question),
             explanation=q.explanation,
             points=q.points,
             negative_marks=q.negative_marks,
@@ -198,7 +210,7 @@ def _validate_live_answer(question: "LiveQuestion", answer) -> bool:
             if not (isinstance(v, int) and 0 <= v < len(right)):
                 return False
         return True
-    if qtype in ("short_answer", "essay"):
+    if qtype in ("short_answer", "essay", "coding"):
         return isinstance(answer, str) and answer.strip() != ""
     return False
 

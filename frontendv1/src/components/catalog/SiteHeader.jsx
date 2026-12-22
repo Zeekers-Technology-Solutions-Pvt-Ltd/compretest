@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { api } from '../../api'
-import { EXAM_CATEGORIES } from '../../lib/examCatalog'
+import { EXAM_CATEGORIES, visibleCategories } from '../../lib/examCatalog'
 import { useTheme } from '../../context/ThemeContext'
 
 const THEME_META = {
@@ -70,7 +70,10 @@ export default function SiteHeader() {
 
             {examsOpen && (
               <div className="site-menu fixed sm:absolute left-3 right-3 sm:right-auto sm:left-0 top-[4.25rem] sm:top-full sm:mt-2 sm:w-[min(90vw,640px)] rounded-3xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-6 shadow-glass-lg backdrop-blur-2xl" style={{ background: 'var(--bg2)', border: '1px solid var(--border2)' }}>
-                {EXAM_CATEGORIES.map((cat) => {
+                {exams !== null && visibleCategories(exams).length === 0 && (
+                  <div className="text-sm meta-text sm:col-span-2">Exams are coming soon. Please check back shortly.</div>
+                )}
+                {(exams === null ? EXAM_CATEGORIES.slice(0, 2) : visibleCategories(exams)).map((cat) => {
                   const list = (exams || []).filter(e => e.category === cat.slug)
                   return (
                     <div key={cat.slug}>

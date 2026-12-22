@@ -193,6 +193,75 @@ function EvidenceGallery({ token, evidence }) {
   )
 }
 
+const ATTEMPT_STATUS_LABEL = {
+  grading_pending: ['Needs grading', 'is-warn'],
+  ai_graded: ['AI graded, review', 'is-info'],
+  graded: ['Graded', 'is-pass'],
+  submitted: ['Submitted', 'is-na'],
+  auto_submitted: ['Auto-submitted', 'is-warn'],
+}
+function StatusPill({ status }) {
+  const [label, cls] = ATTEMPT_STATUS_LABEL[status] || [status, 'is-na']
+  return <span className={`status-pill ${cls}`}>{label}</span>
+}
+
+/* Inline marks + feedback for one essay / coding answer. Saving always records a
+   teacher decision; once every written answer is covered the student can see it. */
+function WrittenGrader({ item, token, attemptId, onSaved, toast }) {
+  const [points, setPoints] = useState(item.current_points ?? '')
+  const [feedback, setFeedback] = useState(item.current_feedback || '')
+  const [busy, setBusy] = useState(false)
+  const isAi = item.grade_source === 'ai'
+  const isTeacher = item.grade_source === 'teacher'
+
+  const suggest = async () => {
+    setBusy(true)
+    try {
+      const res = await api.aiGradeAttempt(token, attemptId, 'strict')
+      const s = (res.items || []).find(x => x.question_id === item.question_id)
+      if (s) { setPoints(s.points); setFeedback(s.reasoning || '') } else toast('No AI suggestion for this answer', 'error')
+    } catch (e) { toast(e.message, 'error') } finally { setBusy(false) }
+  }
+  const save = async () => {
+    const value = Number(points)
+    if (points === '' || Number.isNaN(value) || value < 0 || value > item.points) { toast(`Marks must be between 0 and ${item.points}`, 'error'); return }
+    setBusy(true)
+    try {
+      await api.gradeAttempt(token, attemptId, [{ question_id: item.question_id, points: value, feedback: feedback.trim() || null }])
+      toast('Marks saved', 'success')
+      await onSaved()
+    } catch (e) { toast(e.message, 'error') } finally { setBusy(false) }
+  }
+
+  return (
+    <div className="written-grader">
+      <div className="written-grader-head">
+        <span className="written-grader-title">Marks for this answer</span>
+        {isTeacher && <span className="status-pill is-pass">Reviewed by teacher</span>}
+        {isAi && <span className="status-pill is-info">AI mark, needs review</span>}
+        {!item.grade_source && <span className="status-pill is-warn">Not marked yet</span>}
+      </div>
+      {item.model_answer && (
+        <details className="written-grader-key"><summary>Model answer / grading key</summary><pre>{item.model_answer}</pre></details>
+      )}
+      <div className="written-grader-row">
+        <div className="input-group" style={{ maxWidth: 140 }}>
+          <label className="input-label">Marks (max {item.points})</label>
+          <input className="input" type="number" min="0" max={item.points} step="0.5" value={points} onChange={e => setPoints(e.target.value)} />
+        </div>
+        <div className="input-group" style={{ flex: 1, minWidth: 220 }}>
+          <label className="input-label">Feedback to student</label>
+          <input className="input" value={feedback} onChange={e => setFeedback(e.target.value)} placeholder="Optional" />
+        </div>
+      </div>
+      <div className="flex gap-2 flex-wrap">
+        <button className="btn btn-primary btn-sm" onClick={save} disabled={busy}>{isAi ? 'Approve and save' : 'Save marks'}</button>
+        {!item.grade_source && <button className="btn btn-ghost btn-sm" onClick={suggest} disabled={busy}>Suggest with AI</button>}
+      </div>
+    </div>
+  )
+}
+
 export default function AdminResults() {
   const { token } = useAuth()
   const toast = useToast()
@@ -200,6 +269,7 @@ export default function AdminResults() {
   const [quizzes, setQuizzes] = useState([])
   const [loading, setLoading] = useState(true)
   const [detail, setDetail] = useState(null)
+  const [grading, setGrading] = useState({})
   const [activity, setActivity] = useState([])
   const [activityLoading, setActivityLoading] = useState(false)
   const [integrity, setIntegrity] = useState(null)
@@ -364,6 +434,7 @@ export default function AdminResults() {
     try {
       window.history.pushState({ resultDetail: id }, '')
       setDetail(await api.adminAttemptResult(token, id))
+      api.gradableAnswers(token, id).then(g => setGrading(Object.fromEntries((g.items || []).map(i => [i.question_id, i])))).catch(() => setGrading({}))
       setActivityLoading(true)
       const [attemptActivity, integrityResult, integrityEventResult, evidenceResult] = await Promise.all([
         api.adminAttemptActivity(token, id),
@@ -486,7 +557,7 @@ export default function AdminResults() {
             {(detail.user?.email || detail.guest_email) && (
               <span className="text-white/40"> · {detail.user?.email || detail.guest_email}</span>
             )}
-            {' · '}{detail.status}
+            {' · '}<StatusPill status={detail.status} />
           </div>
           <div className="grid gap-4">
             {(detail.questions || []).length === 0 ? (
@@ -517,6 +588,9 @@ export default function AdminResults() {
                       is both simpler and safe for a skipped/undefined
                       answer. */}
                   <div className="mt-3"><AnswerReview q={question} given={detail.answers?.[question.id] ?? detail.answers?.[String(question.id)]} /></div>
+                  {['essay', 'coding'].includes(question.question_type) && grading[question.id] && (detail.answers?.[question.id] ?? detail.answers?.[String(question.id)]) && (
+                    <WrittenGrader item={grading[question.id]} token={token} attemptId={detail.id} toast={toast} onSaved={async () => { await openDetail(detail.id); await load() }} />
+                  )}
                 </div>
               )
             })}
@@ -605,7 +679,7 @@ export default function AdminResults() {
         <input className="input w-full" placeholder="Search student or test" value={q.search} onChange={e => setQ(prev => ({ ...prev, search: e.target.value, page: 1 }))} />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <Select value={q.quiz_id} onChange={value => setQ(prev => ({ ...prev, quiz_id: value, page: 1 }))} className="w-full" placeholder="All quizzes" options={[{ value: '', label: 'All quizzes' }, ...quizzes.map(quiz => ({ value: String(quiz.id), label: quiz.title }))]} />
-          <Select value={q.status} onChange={value => setQ(prev => ({ ...prev, status: value, page: 1 }))} className="w-full" options={[{ value: '', label: 'All status' }, { value: 'submitted', label: 'Submitted' }, { value: 'graded', label: 'Graded' }, { value: 'grading_pending', label: 'Grading Pending' }]} />
+          <Select value={q.status} onChange={value => setQ(prev => ({ ...prev, status: value, page: 1 }))} className="w-full" options={[{ value: '', label: 'All status' }, { value: 'submitted', label: 'Submitted' }, { value: 'graded', label: 'Graded' }, { value: 'ai_graded', label: 'AI graded, review' }, { value: 'grading_pending', label: 'Needs grading' }]} />
           <Select value={q.passed} onChange={value => setQ(prev => ({ ...prev, passed: value, page: 1 }))} className="w-full" options={[{ value: '', label: 'Pass/Fail: All' }, { value: 'true', label: 'Pass' }, { value: 'false', label: 'Fail' }]} />
           <Select value={q.sort_by} onChange={value => setQ(prev => ({ ...prev, sort_by: value }))} className="w-full" options={['date', 'name', 'score', 'percentage', 'duration', 'status'].map(value => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
         </div>
@@ -650,7 +724,7 @@ export default function AdminResults() {
               <td className="text-center whitespace-nowrap">{Math.round((r.time_spent_seconds || 0)/60)}m</td>
               <td className="leading-tight whitespace-nowrap text-xs">{r.started_at ? <><div className="font-medium">{new Date(r.started_at).toLocaleDateString()}</div><div className="opacity-60">{new Date(r.started_at).toLocaleTimeString()}</div></> : '—'}</td>
               <td className="leading-tight whitespace-nowrap text-xs">{r.submitted_at ? <><div className="font-medium">{new Date(r.submitted_at).toLocaleDateString()}</div><div className="opacity-60">{new Date(r.submitted_at).toLocaleTimeString()}</div></> : '—'}</td>
-              <td className="text-center whitespace-nowrap">{r.status}</td>
+              <td className="text-center whitespace-nowrap"><StatusPill status={r.status} /></td>
               <td className="text-center whitespace-nowrap" onClick={e => e.stopPropagation()}><button className="btn btn-danger btn-sm" onClick={() => removeResults([r.id])}>Delete</button></td>
             </tr>
           ))}</tbody>

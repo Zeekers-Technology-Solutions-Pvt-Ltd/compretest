@@ -1696,12 +1696,6 @@ img, video { height: auto; }
 .page-wrap .tabs-scroll { margin-bottom: 0; }
 .page-wrap > .mb-6, .page-wrap > .mb-8 { margin-bottom: 0 !important; }
 
-/* Tablet shell (768-1023): slimmer sidebar so content keeps room */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .app-sidebar { width: 15.5rem; }
-  .app-main { padding-left: 17.25rem !important; }
-  .stats-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)) !important; }
-}
 
 /* Horizontal scroll cues: only on mobile/tablet where tables/tabs actually scroll */
 .scroll-x, [role="tablist"], .table-wrap {
@@ -2170,3 +2164,75 @@ input[type="checkbox"].switch-input:focus-visible { outline: 2px solid var(--acc
 
 /* Font family names for the Google Fonts <link> tags in layout.tsx */
 :root { --font-inter: 'Inter'; --font-jakarta: 'Plus Jakarta Sans'; }
+
+/* ── Written question (essay / coding) answer key ── */
+.written-key { display: flex; flex-direction: column; gap: 1rem; padding: 1rem; border-radius: 1.1rem; background: var(--bg3); border: 1px solid var(--border); }
+.written-key-note { font-size: 0.82rem; line-height: 1.5; color: var(--text2); padding-left: 0.75rem; border-left: 3px solid var(--accent); }
+.written-key-hint { margin: 0; font-size: 0.76rem; color: var(--text3); }
+.written-key .input { background: var(--card); }
+
+/* ── Status pills and inline written-answer grading ── */
+.status-pill { display: inline-block; padding: 0.15rem 0.65rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; border: 1px solid transparent; }
+.status-pill.is-pass { color: #047857; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); }
+.status-pill.is-warn { color: #b45309; background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); }
+.status-pill.is-info { color: #4f46e5; background: var(--accent-dim); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.status-pill.is-na { color: var(--text3); background: var(--bg3); border-color: var(--border); }
+:root:not([data-theme="light"]) .status-pill.is-pass { color: #6ee7b7; }
+:root:not([data-theme="light"]) .status-pill.is-warn { color: #fcd34d; }
+:root:not([data-theme="light"]) .status-pill.is-info { color: #a5b4fc; }
+.written-grader { margin-top: 0.85rem; padding: 1rem; border-radius: 1.1rem; background: var(--bg3); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.85rem; }
+.written-grader-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.written-grader-title { font-family: var(--font-head); font-weight: 700; font-size: 0.9rem; color: var(--text); }
+.written-grader-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.written-grader-key summary { cursor: pointer; font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+.written-grader-key pre { margin: 0.5rem 0 0; padding: 0.7rem 0.9rem; border-radius: 0.8rem; background: var(--card); border: 1px solid var(--border); white-space: pre-wrap; font-size: 0.82rem; line-height: 1.5; color: var(--text); }
+.written-grader .input { background: var(--card); }
+
+/* ── Status pills and inline written-answer grading ── */
+.status-pill { display: inline-block; padding: 0.15rem 0.65rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; border: 1px solid transparent; }
+.status-pill.is-pass { color: #047857; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); }
+.status-pill.is-warn { color: #b45309; background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); }
+.status-pill.is-info { color: #4f46e5; background: var(--accent-dim); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.status-pill.is-na { color: var(--text3); background: var(--bg3); border-color: var(--border); }
+:root:not([data-theme="light"]) .status-pill.is-pass { color: #6ee7b7; }
+:root:not([data-theme="light"]) .status-pill.is-warn { color: #fcd34d; }
+:root:not([data-theme="light"]) .status-pill.is-info { color: #a5b4fc; }
+.written-grader { margin-top: 0.85rem; padding: 1rem; border-radius: 1.1rem; background: var(--bg3); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.85rem; }
+.written-grader-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.written-grader-title { font-family: var(--font-head); font-weight: 700; font-size: 0.9rem; color: var(--text); }
+.written-grader-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.written-grader-key summary { cursor: pointer; font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+.written-grader-key pre { margin: 0.5rem 0 0; padding: 0.7rem 0.9rem; border-radius: 0.8rem; background: var(--card); border: 1px solid var(--border); white-space: pre-wrap; font-size: 0.82rem; line-height: 1.5; color: var(--text); }
+.written-grader .input { background: var(--card); }
+
+/* ═══ Responsive foundation (sidebar from 1024px; top bar + drawer below) ═══ */
+html, body { max-width: 100%; overflow-x: clip; }
+img, video, svg, canvas { max-width: 100%; }
+.app-main, .page-wrap { min-width: 0; }
+.app-main :where(h1, h2, h3, p, td, th, .page-sub, .badge) { overflow-wrap: anywhere; }
+.app-main :where(pre, code) { max-width: 100%; overflow-x: auto; }
+/* Wide grids relax gracefully instead of squeezing */
+@media (max-width: 1023px) {
+  .app-main { padding-bottom: 6rem; }
+  .stats-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)) !important; }
+  .page-header-actions > * { flex: 0 0 auto; }
+}
+@media (max-width: 640px) {
+  .app-main .btn { min-height: 2.5rem; }
+  .app-main table { font-size: 0.85rem; }
+  .modal-sheet, .sheet-panel { max-width: 100vw; }
+}
+
+/* ── Exam Paper Builder: step order ── */
+.builder-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+.builder-step { display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.8rem 0.9rem; border-radius: 1rem; background: var(--card); border: 1px solid var(--border); opacity: 0.75; }
+.builder-step.is-done { opacity: 1; border-color: color-mix(in srgb, #10b981 45%, transparent); }
+.builder-step.is-current { opacity: 1; border-color: var(--accent); background: var(--accent-dim); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+.builder-step-dot { flex-shrink: 0; width: 1.6rem; height: 1.6rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; color: var(--text2); background: var(--bg3); border: 1px solid var(--border2); }
+.builder-step.is-done .builder-step-dot { color: #fff; background: #10b981; border-color: #10b981; }
+.builder-step.is-current .builder-step-dot { color: #fff; background: var(--accent); border-color: var(--accent); }
+.builder-step-text { display: flex; flex-direction: column; min-width: 0; }
+.builder-step-text strong { font-size: 0.85rem; color: var(--text); }
+.builder-step-text small { font-size: 0.72rem; line-height: 1.35; color: var(--text3); }
+@media (max-width: 900px) { .builder-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .builder-steps { grid-template-columns: 1fr; } }

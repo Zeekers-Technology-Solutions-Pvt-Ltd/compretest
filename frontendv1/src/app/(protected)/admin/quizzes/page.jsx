@@ -251,7 +251,7 @@ function QuestionSummary({ q }) {
     )
   }
 
-  if (type === 'essay') {
+  if ((type === 'essay' || type === 'coding')) {
     return (
       <div style={{ fontSize: '0.8rem', color: 'var(--text3)', fontStyle: 'italic' }}>
         Free-text response. Graded manually.

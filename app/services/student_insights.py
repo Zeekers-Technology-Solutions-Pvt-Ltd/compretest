@@ -394,7 +394,7 @@ async def load_records(db, user_id: int, exam, subjects) -> Tuple[List[QRecord],
         quiz_subject = subj_by_id.get(quiz.exam_subject_id) if quiz.exam_subject_id else None
         for qid in quiz_qids[(attempt.id, "ids")]:  # type: ignore[index]
             q = questions.get(qid)
-            if q is None or q.question_type == "essay":
+            if q is None or q.question_type in ("essay", "coding"):
                 continue
             given = answers.get(str(qid))
             is_correct, points, _ = grade_question(q, given)
@@ -512,7 +512,7 @@ async def load_all_records(db, user_id: int) -> Tuple[List[QRecord], List[Dict[s
         quiz_subject = quiz_subject or quiz.subject
         for qid in quiz_qids[(attempt.id, "ids")]:
             q = questions.get(qid)
-            if q is None or q.question_type == "essay":
+            if q is None or q.question_type in ("essay", "coding"):
                 continue
             given = answers.get(str(qid))
             is_correct, points, _ = grade_question(q, given)

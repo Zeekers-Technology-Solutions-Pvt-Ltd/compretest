@@ -59,6 +59,7 @@ class QuestionType(str, enum.Enum):
     multiple_select = "multiple_select"
     short_answer = "short_answer"
     essay = "essay"
+    coding = "coding"
     matching = "matching"
 
 

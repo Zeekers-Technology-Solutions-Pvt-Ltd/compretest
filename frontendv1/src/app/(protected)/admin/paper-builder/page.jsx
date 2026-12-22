@@ -1089,6 +1089,28 @@ function BatchHistory({ token, toast, batches, onChanged, onEdit }) {
 // TEMPLATE DETAIL
 // ============================================================
 
+const BUILDER_STEPS = [
+  { key: 'upload', title: 'Upload', text: 'Add a model paper or describe the pattern' },
+  { key: 'review', title: 'Review structure', text: 'Check sections, marks and question counts' },
+  { key: 'generate', title: 'Generate', text: 'Create a brand-new paper in the same pattern' },
+  { key: 'download', title: 'Download', text: 'Get a print-ready Word or PDF file' },
+]
+
+function BuilderSteps({ template, batchCount }) {
+  // 0 upload done -> 1 review -> 2 generate -> 3 download
+  const current = batchCount > 0 ? 3 : template?.status === 'ready' ? 2 : 1
+  return (
+    <ol className="builder-steps" aria-label="Paper builder steps">
+      {BUILDER_STEPS.map((s, i) => (
+        <li key={s.key} className={`builder-step ${i < current ? 'is-done' : i === current ? 'is-current' : ''}`}>
+          <span className="builder-step-dot">{i < current ? '✓' : i + 1}</span>
+          <span className="builder-step-text"><strong>{s.title}</strong><small>{s.text}</small></span>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
 function TemplateDetail({ template, token, toast, exams, batches, onTemplateChanged, onDeleted, onBatchesChanged, onEditBatch }) {
   const [downloadingFile, setDownloadingFile] = useState(false)
   const [deleting, setDeleting] = useState(false)
@@ -1147,6 +1169,8 @@ function TemplateDetail({ template, token, toast, exams, batches, onTemplateChan
           </button>
         </div>
       </div>
+
+      <BuilderSteps template={template} batchCount={templateBatches.length} />
 
       <div className="card" style={{ padding: '1.25rem' }}>
         <h3 className="font-head font-bold text-sm mb-3">Paper structure</h3>
@@ -1295,7 +1319,7 @@ export default function AdminPaperBuilder() {
           action={<button className="btn btn-primary" onClick={() => setShowNew(true)}>+ New Exam Pattern</button>}
         />
       ) : (
-        <div className="grid gap-5 md:grid-cols-[320px_minmax(0,1fr)]">
+        <div className="grid gap-5 xl:grid-cols-[320px_minmax(0,1fr)]">
           <div className="surface p-3 fade-up-1 flex flex-col gap-2" style={{ alignSelf: 'start', maxHeight: '75vh', overflowY: 'auto' }}>
             <div className="px-2 pt-1 pb-1.5 text-[11px] font-semibold uppercase tracking-wider meta-text border-b border-[var(--border)]">
               Exam Patterns ({visible.length})

@@ -177,6 +177,8 @@ def enrich_attempt(attempt: QuizAttempt, quiz: Optional[Quiz], user: Optional[Us
     # Percentile is only meaningful once results are actually visible to
     # the student -- same gate as score/percentage elsewhere in this file.
     show_results = bool(quiz.show_results) if quiz else True
+    # AI-marked attempts stay hidden from students until a teacher reviews them.
+    ai_hold = attempt.status == "ai_graded"
     return {
         "id": attempt.id,
         "quiz_id": attempt.quiz_id,
@@ -189,14 +191,14 @@ def enrich_attempt(attempt: QuizAttempt, quiz: Optional[Quiz], user: Optional[Us
         "quiz_title": quiz.title if quiz else None,
         "difficulty": quiz.difficulty.value if quiz else None,
         "username": user.username if user else None,
-        "status": attempt.status,
+        "status": "grading_pending" if ai_hold else attempt.status,
         "max_points": getattr(attempt, "max_points", 0) or 0,
         "obtained_points": getattr(attempt, "obtained_points", 0) or 0,
         "percentage": attempt.percentage,
         "total_points": attempt.total_points,
         "time_spent_seconds": attempt.time_spent_seconds,
         "attempt_number": attempt.attempt_number,
-        "passed": attempt.passed,
+        "passed": None if ai_hold else attempt.passed,
         "auto_submitted": attempt.auto_submitted,
         "correct_answers": getattr(attempt, "correct_answers", 0) or 0,
         "incorrect_answers": getattr(attempt, "incorrect_answers", 0) or 0,
@@ -769,6 +771,11 @@ async def submit_quiz(
     status_if_clean = "auto_submitted" if late else "submitted"
     essay_pending = _finalize_attempt(attempt, quiz, questions, status_if_clean, finalized_at)
     attempt.auto_submitted = status_if_clean == "auto_submitted"
+    if essay_pending:
+        # AI marks the written answers in the background; the student keeps seeing
+        # "awaiting grading" until a teacher reviews them.
+        from app.services.auto_grading import auto_ai_grade_attempt
+        background_tasks.add_task(auto_ai_grade_attempt, attempt.id)
     await _record_attempt_event(
         db,
         attempt.id,
@@ -779,7 +786,7 @@ async def submit_quiz(
     await db.commit()
     await db.refresh(attempt)
 
-    if attempt.status != "grading_pending":
+    if attempt.status not in ("grading_pending", "ai_graded"):
         # Essay-containing attempts don't have a final score yet -- their
         # result email goes out later, from the admin grading endpoint
         # (see app/routers/admin.py:grade_attempt) once status hits "graded".
@@ -804,7 +811,7 @@ async def submit_quiz(
     })
 
     percentile = None
-    if attempt.status != "grading_pending":
+    if attempt.status not in ("grading_pending", "ai_graded"):
         percentile = (await compute_quiz_percentiles(db, attempt.quiz_id)).get(attempt.id)
 
     return AttemptResult(
@@ -845,7 +852,7 @@ async def my_results(
     for attempt in attempts:
         quiz = quizzes_by_id.get(attempt.quiz_id)
         percentile = None
-        if attempt.status != "grading_pending":
+        if attempt.status not in ("grading_pending", "ai_graded"):
             if attempt.quiz_id not in percentile_cache:
                 percentile_cache[attempt.quiz_id] = await compute_quiz_percentiles(db, attempt.quiz_id)
             percentile = percentile_cache[attempt.quiz_id].get(attempt.id)
@@ -881,7 +888,7 @@ async def result_detail(
     answers = {str(k): v for k, v in raw_answers.items()} if show_results else {}
     essay_pending = sum(
         1 for q in questions
-        if q.question_type == "essay"
+        if q.question_type in ("essay", "coding")
         and str(q.id) in (attempt.manual_grades or {})
         and (attempt.answers or {}).get(str(q.id)) not in (None, "")
     )
@@ -917,7 +924,7 @@ async def result_detail(
                 q.matching_data = {}
 
     percentile = None
-    if attempt.status != "grading_pending":
+    if attempt.status not in ("grading_pending", "ai_graded"):
         percentile = (await compute_quiz_percentiles(db, attempt.quiz_id)).get(attempt.id)
 
     return AttemptResult(

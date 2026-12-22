@@ -33,7 +33,7 @@ export function isAnswered(q, value) {
     const leftCount = q.matching_data?.left?.length || 0
     return !!value && typeof value === 'object' && Object.keys(value).length === leftCount && leftCount > 0
   }
-  if (type === 'short_answer' || type === 'essay') return typeof value === 'string' && value.trim().length > 0
+  if (type === 'short_answer' || (type === 'essay' || type === 'coding')) return typeof value === 'string' && value.trim().length > 0
   return value !== undefined && value !== null
 }
 
@@ -101,7 +101,7 @@ export function AnswerInput({ q, value, onChange }) {
     )
   }
 
-  if (type === 'essay') {
+  if ((type === 'essay' || type === 'coding')) {
     return (
       <textarea
         className="input"
@@ -141,7 +141,7 @@ export function AnswerInput({ q, value, onChange }) {
 export function gradeStatus(q, given) {
   const type = q.question_type || 'multiple_choice'
 
-  if (type === 'essay') {
+  if ((type === 'essay' || type === 'coding')) {
     return isAnswered(q, given) ? 'pending' : 'skipped'
   }
   if (!isAnswered(q, given)) return 'skipped'
@@ -199,7 +199,7 @@ function HiddenAnswerReview({ q, given, type, skipped }) {
     )
   }
 
-  if (type === 'short_answer' || type === 'essay') {
+  if (type === 'short_answer' || (type === 'essay' || type === 'coding')) {
     return (
       <div className="flex flex-col gap-2">
         <div className="option-btn cursor-default" style={{ alignItems: 'flex-start' }}>
@@ -297,7 +297,7 @@ export function AnswerReview({ q, given, showAnswers = true }) {
     )
   }
 
-  if (type === 'essay') {
+  if ((type === 'essay' || type === 'coding')) {
     return (
       <div className="option-btn cursor-default" style={{ alignItems: 'flex-start' }}>
         <span className="flex-1 leading-relaxed whitespace-pre-wrap">

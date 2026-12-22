@@ -47,9 +47,10 @@ from app.schemas.exam import (
     ExamSubjectOut, ExamSubjectCreate, ExamSubjectUpdate,
 )
 from app.core.security import get_admin_user, get_super_admin_user, hash_password
-from app.services.question_types import validate_question_data, score_attempt, grade_question, compute_answer_status
+from app.services.question_types import WRITTEN_TYPES, validate_question_data, score_attempt, grade_question, compute_answer_status
 from app.services.quiz_lifecycle import validate_quiz_configuration
 from app.services import question_bank
+from app.services.auto_grading import recompute_attempt
 from app.services.ai_grading import grade_essay_answers_with_ai
 from app.services.percentile import compute_quiz_percentiles, FINAL_STATUSES
 from app.services.rbac import scope_owned, scope_students, PlatformScope
@@ -364,9 +365,9 @@ def _row_error(row_num: int, message: str):
 
 def _build_question_from_row(row: dict) -> QuestionCreate:
     qtype = str(row.get("question_type", "")).strip()
-    if qtype not in {"multiple_choice", "true_false", "multiple_select", "short_answer", "essay", "matching"}:
+    if qtype not in {"multiple_choice", "true_false", "multiple_select", "short_answer", "essay", "coding", "matching"}:
         raise ValueError(f"Unknown question_type '{qtype}' -- must be one of multiple_choice, true_false, multiple_select, short_answer, essay, matching")
-    if qtype not in {"essay", "matching"} and not str(row.get("correct_answer", "")).strip():
+    if qtype not in {"essay", "coding", "matching"} and not str(row.get("correct_answer", "")).strip():
         raise ValueError("Missing required field: correct_answer")
     if qtype == "matching" and not str(row.get("match_pairs", "")).strip():
         raise ValueError("Missing required field: match_pairs")
@@ -2560,7 +2561,7 @@ async def grading_queue(
         scope_owned(
             select(QuizAttempt)
             .join(Quiz, Quiz.id == QuizAttempt.quiz_id)
-            .where(QuizAttempt.status == "grading_pending")
+            .where(QuizAttempt.status.in_(["grading_pending", "ai_graded"]))
             .order_by(QuizAttempt.submitted_at.asc()),
             Quiz,
             current_user,
@@ -2607,7 +2608,7 @@ async def get_gradable_answers(attempt_id: int, db: AsyncSession = Depends(get_d
     for q in questions:
         given = answers.get(str(q.id))
         existing = grades.get(str(q.id)) or {}
-        auto_grader = q.question_type != "essay"
+        auto_grader = q.question_type not in WRITTEN_TYPES
         correct_answer = None
         if q.question_type in ("multiple_choice", "true_false"):
             correct_answer = q.correct_option
@@ -2625,9 +2626,11 @@ async def get_gradable_answers(attempt_id: int, db: AsyncSession = Depends(get_d
             student_answer=given,
             correct_answer=correct_answer,
             is_auto_graded=auto_grader,
-            given_answer=given if q.question_type == "essay" else None,
+            given_answer=given if q.question_type in WRITTEN_TYPES else None,
             current_points=existing.get("points"),
             current_feedback=existing.get("feedback"),
+            grade_source=existing.get("source"),
+            model_answer=q.explanation if q.question_type in WRITTEN_TYPES else None,
             time_seconds=times.get(str(q.id)),
         ))
 
@@ -2666,7 +2669,7 @@ async def ai_grade_attempt(
     if not quiz:
         raise HTTPException(404, "Attempt not found")
     questions = await question_bank.list_quiz_questions(db, attempt.quiz_id)
-    essay_questions = [q for q in questions if q.question_type == "essay"]
+    essay_questions = [q for q in questions if q.question_type in WRITTEN_TYPES]
     if not essay_questions:
         raise HTTPException(400, "This attempt has no essay questions to grade")
 
@@ -2683,7 +2686,7 @@ async def ai_grade_attempt(
             # `explanation` -- see _raw_to_question_create in
             # app/services/ai_question_generator.py, which stamps the
             # generator's "model_answer" field there for exactly this type.
-            "model_answer": q.explanation,
+            "model_answer": ((q.explanation or "") + (("\nRubric points:\n- " + "\n- ".join(str(r) for r in q.expected_answers)) if q.expected_answers else "")).strip(),
             "student_answer": given,
             "max_points": q.points,
         })
@@ -2809,7 +2812,7 @@ async def quiz_analytics(
             if t is not None:
                 stat["time_total"] += float(t)
                 stat["time_count"] += 1
-            if q.question_type == "essay":
+            if q.question_type in ("essay", "coding"):
                 if given in (None, ""):
                     stat["unanswered"] += 1
                 else:
@@ -2961,51 +2964,23 @@ async def grade_attempt(
     if not quiz:
         raise HTTPException(404, "Attempt not found")
     questions = await question_bank.list_quiz_questions(db, attempt.quiz_id)
-    essay_by_id = {q.id: q for q in questions if q.question_type == "essay"}
+    essay_by_id = {q.id: q for q in questions if q.question_type in WRITTEN_TYPES}
 
     manual_grades = dict(attempt.manual_grades or {})
     for g in data.grades:
         q = essay_by_id.get(g.question_id)
         if not q:
-            raise HTTPException(400, f"Question {g.question_id} is not an essay question on this test")
+            raise HTTPException(400, f"Question {g.question_id} is not a written (essay / coding) question on this test")
         if g.points < 0 or g.points > q.points:
             raise HTTPException(400, f"points for question {g.question_id} must be between 0 and {q.points}")
-        manual_grades[str(g.question_id)] = {"points": g.points, "feedback": g.feedback}
+        # Anything saved here is a teacher decision, so it replaces an AI mark and
+        # releases the result to the student once every written answer is covered.
+        manual_grades[str(g.question_id)] = {"points": g.points, "feedback": g.feedback, "source": "teacher"}
     attempt.manual_grades = manual_grades
 
-    # Recompute the whole attempt: autograded points from score_attempt()
-    # plus every essay's manual points (only counting essays that have
-    # actually been graded so far — an attempt can be partially graded
-    # across multiple visits to the queue).
-    answers = {int(k): v for k, v in (attempt.answers or {}).items()}
-    summary = score_attempt(questions, answers)
-    essay_total_points = sum(q.points for q in essay_by_id.values())
-    essay_earned = sum(
-        (manual_grades.get(str(qid)) or {}).get("points", 0) for qid in essay_by_id
-    )
-    graded_essay_count = sum(1 for qid in essay_by_id if str(qid) in manual_grades)
-    still_pending = sum(
-        1 for qid, q in essay_by_id.items()
-        if str(qid) not in manual_grades and (attempt.answers or {}).get(str(qid)) not in (None, "")
-    )
-
-    total_points = summary["max_points"] + essay_total_points
-    attempt.score = summary["correct_answers"] + graded_essay_count
-    attempt.max_points = total_points
-    attempt.obtained_points = summary["earned_points"] + essay_earned
-    attempt.total_points = total_points
-    attempt.percentage = round(((summary["earned_points"] + essay_earned) / total_points * 100) if total_points else 0, 2)
-
-    if still_pending:
-        attempt.status = "grading_pending"
-        attempt.passed = None
-    else:
-        attempt.status = "graded"
-        attempt.passed = attempt.percentage >= (quiz.passing_percentage if quiz else 0)
-    attempt.correct_answers = summary["correct_answers"]
-    attempt.incorrect_answers = summary["incorrect_answers"]
-    attempt.partial_answers = summary["partial_answers"]
-    attempt.unanswered_questions = summary["unanswered_questions"]
+    # Recompute the whole attempt (auto-graded + written together), so re-grading is
+    # always safe to repeat.
+    recompute_attempt(attempt, quiz, questions)
 
     await db.commit()
     await db.refresh(attempt)

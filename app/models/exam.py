@@ -31,6 +31,7 @@ from app.models.quiz import now_ist
 class ExamCategoryEnum(str, enum.Enum):
     education = "education"    # JEE, NEET, CUET, GATE, CAT, CLAT, TANCET...
     government = "government"  # TNPSC, UPSC, SSC, IBPS, SBI, RRB, TET/TRB...
+    interview = "interview"    # interview preparation, aptitude, placement tests
     school = "school"          # school boards, olympiads, unit tests
     college = "college"        # university semester / internal exams
     professional = "professional"  # certifications, corporate assessments

@@ -1,6 +1,6 @@
 
 import Link from 'next/link'
-import { listExamsWithCounts, EXAM_CATEGORIES, appUrl } from '../../lib/examCatalog'
+import { listExamsWithCounts, visibleCategories, appUrl } from '../../lib/examCatalog'
 import EmojiIcon from '@/components/EmojiIcon'
 
 export const metadata = {
@@ -26,7 +26,7 @@ export default async function ExamsIndexPage() {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Exam Categories',
-    itemListElement: EXAM_CATEGORIES.map((cat, i) => ({
+    itemListElement: visibleCategories(exams).map((cat, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       url: appUrl(`/exams#${cat.slug}`),
@@ -80,7 +80,7 @@ export default async function ExamsIndexPage() {
         </section>
 
         <div className="space-y-12">
-          {EXAM_CATEGORIES.map((cat, categoryIndex) => {
+          {visibleCategories(exams).map((cat, categoryIndex) => {
             const catExams = exams.filter((exam) => exam.category === cat.slug)
             if (catExams.length === 0) return null
 

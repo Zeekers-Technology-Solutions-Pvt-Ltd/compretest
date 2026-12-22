@@ -251,7 +251,7 @@ function LiveQuestionCard({ question, locked, onAnswer, order }) {
   // participant (see the "answer" handler in app/routers/live.py) — sending
   // one message per checkbox toggle would lock in whatever was selected
   // first.
-  const emptyValue = type === 'multiple_select' ? [] : type === 'matching' ? {} : type === 'short_answer' || type === 'essay' ? '' : null
+  const emptyValue = type === 'multiple_select' ? [] : type === 'matching' ? {} : type === 'short_answer' || (type === 'essay' || type === 'coding') ? '' : null
   const [selected, setSelected] = useState(emptyValue)
   const [submitted, setSubmitted] = useState(false)
   const [timeLeft, setTimeLeft] = useState(question.time_limit)
@@ -391,9 +391,9 @@ function LiveQuestionCard({ question, locked, onAnswer, order }) {
         </>
       )}
 
-      {(type === 'short_answer' || type === 'essay') && (
+      {(type === 'short_answer' || (type === 'essay' || type === 'coding')) && (
         <>
-          {type === 'essay' ? (
+          {(type === 'essay' || type === 'coding') ? (
             <textarea
               className="input"
               rows={6}
@@ -519,12 +519,12 @@ function ExplainCard({ q, isAdmin, onPrev, onNext, order }) {
         )
       })()}
 
-      {(type === 'short_answer' || type === 'essay') && (
+      {(type === 'short_answer' || (type === 'essay' || type === 'coding')) && (
         <div style={{ fontSize: '0.85rem', color: 'var(--text2)' }}>
           {type === 'short_answer' && (q.expected_answers?.length > 0) && (
             <div style={{ lineHeight: 1.7 }}>Accepted answers: <MathText text={q.expected_answers.join(', ')} /></div>
           )}
-          {type === 'essay' && <div>Manually reviewed. Not auto-scored.</div>}
+          {(type === 'essay' || type === 'coding') && <div>Manually reviewed. Not auto-scored.</div>}
         </div>
       )}
 

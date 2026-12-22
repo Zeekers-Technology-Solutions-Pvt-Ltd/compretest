@@ -31,7 +31,24 @@ async function catalogFetch(path) {
 export const EXAM_CATEGORIES = [
   { slug: 'education', label: 'Education Entrance Exams', blurb: 'College & university entrance tests · JEE, NEET, CUET, GATE and more.' },
   { slug: 'government', label: 'Government Recruitment Exams', blurb: 'Central & state government job exams · TNPSC, UPSC, SSC, IBPS and more.' },
+  { slug: 'interview', label: 'Interview Preparation', blurb: 'Aptitude, reasoning, technical and HR practice for placements and interviews.' },
+  { slug: 'school', label: 'School Exams', blurb: 'Board exams, olympiads and unit tests for school students.' },
+  { slug: 'college', label: 'College & University Exams', blurb: 'Semester, internal and subject-wise practice for college students.' },
+  { slug: 'professional', label: 'Professional & Certification', blurb: 'Certifications and corporate assessments.' },
+  { slug: 'other', label: 'Other Exams', blurb: 'More practice tests.' },
 ]
+
+// Categories that actually have exams, in the order above; a category the
+// backend adds later that is not listed above still appears with a generic label.
+// Empty categories are hidden so visitors never see "coming soon" rows.
+export function visibleCategories(exams) {
+  const present = new Set((exams || []).map(e => e.category).filter(Boolean))
+  const known = EXAM_CATEGORIES.filter(c => present.has(c.slug))
+  const extra = [...present]
+    .filter(slug => !EXAM_CATEGORIES.some(c => c.slug === slug))
+    .map(slug => ({ slug, label: `${slug.charAt(0).toUpperCase()}${slug.slice(1).replace(/[-_]+/g, ' ')} Exams`, blurb: '' }))
+  return [...known, ...extra]
+}
 
 // GET /exams — every active exam, summary shape. Used by the /exams
 // category page and by sitemap.ts.
