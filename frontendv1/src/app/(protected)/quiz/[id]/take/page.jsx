@@ -1532,7 +1532,31 @@ export default function TakeQuiz() {
   // Answer selection
   // ───────────────────────────────────────────────────────────────────────────
 
-  const select = (
+  // Typing in an essay / coding / short-answer box must stay instant: the text goes into
+  // state at once, while the draft backup, "answer changed" event and server save are
+  // batched into one call after the student pauses for a moment.
+  answersRef.current = answers
+  const textTimerRef = useRef(null)
+  const savedTextRef = useRef({})
+  const select = (q, value) => {
+    if (!['essay', 'coding', 'short_answer'].includes(q.question_type)) { selectNow(q, value); return }
+    const next = { ...answersRef.current, [q.id]: value }
+    answersRef.current = next
+    setAnswers(next)
+    clearTimeout(textTimerRef.current)
+    textTimerRef.current = setTimeout(() => {
+      const before = savedTextRef.current[q.id]
+      savedTextRef.current[q.id] = value
+      persistDraft(next, bookmarks, current)
+      if (before && before !== value) {
+        api.recordAttemptEvent(token, attempt.id, { event_type: 'answer_changed', metadata: { question_id: q.id, question_type: q.question_type } }).catch(() => {})
+      }
+      api.saveAttemptProgress(token, attempt.id, { answers: next, bookmarks, question_times: snapshotQuestionTimes() })
+        .catch((error) => { if (!handleExpired(error)) persistDraft(next, bookmarks, current) })
+    }, 900)
+  }
+
+  const selectNow = (
     q,
     value
   ) => {

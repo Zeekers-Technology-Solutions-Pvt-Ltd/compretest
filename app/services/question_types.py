@@ -10,7 +10,7 @@ Nothing in routers/admin.py, routers/user.py, or routers/public.py needs to
 change to support a new type — they all go through validate_question_data()
 and score_attempt() in this file.
 """
-from typing import Any, Dict, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 from fastapi import HTTPException
 
@@ -218,7 +218,7 @@ def grade_question(question: Question, given: Any, ignore_negative: bool = False
     return is_correct, points, autograded
 
 
-def compute_answer_status(questions, answers: Dict[int, Any], ignore_negative: bool = False) -> Dict[str, str]:
+def compute_answer_status(questions, answers: Dict[int, Any], ignore_negative: bool = False, manual_grades: Optional[Dict[str, Any]] = None) -> Dict[str, str]:
     """Per-question review status -- "correct" / "partial" / "wrong" /
     "skipped" / "pending" -- keyed by question id (string, matching how
     answers/question_times are already serialized elsewhere).
@@ -239,7 +239,12 @@ def compute_answer_status(questions, answers: Dict[int, Any], ignore_negative: b
     for q in questions:
         given = answers.get(q.id)
         if q.question_type in WRITTEN_TYPES:
-            status[str(q.id)] = "pending" if given not in (None, "") else "skipped"
+            grade = (manual_grades or {}).get(str(q.id))
+            if grade is None:
+                status[str(q.id)] = "pending"
+            else:
+                earned, top = float(grade.get("points", 0)), float(q.points or 0)
+                status[str(q.id)] = "correct" if top and earned >= top else ("partial" if earned > 0 else "wrong") if given not in (None, "") else "skipped"
             continue
         if given in (None, "", []):
             status[str(q.id)] = "skipped"

@@ -458,6 +458,8 @@ class AttemptResult(AttemptOut):
     answers: Dict[str, Any]   # JSON always serialises dict keys as strings
     questions: List[QuestionOutWithAnswer] = Field(default_factory=list)
     essay_pending: int = 0
+    # Teacher-reviewed marks for essay / coding answers: {question_id: {points, feedback}}
+    written_grades: Dict[str, Any] = Field(default_factory=dict)
     # Per-question "correct"/"partial"/"wrong"/"skipped"/"pending" status
     # for THIS attempt's own answers -- computed server-side from the real
     # (never-stripped) question data, so it stays accurate even when

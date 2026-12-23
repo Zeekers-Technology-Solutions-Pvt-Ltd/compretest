@@ -197,7 +197,7 @@ const ATTEMPT_STATUS_LABEL = {
   grading_pending: ['Needs grading', 'is-warn'],
   ai_graded: ['AI graded, review', 'is-info'],
   graded: ['Graded', 'is-pass'],
-  submitted: ['Submitted', 'is-na'],
+  submitted: ['Graded (auto)', 'is-pass'],
   auto_submitted: ['Auto-submitted', 'is-warn'],
 }
 function StatusPill({ status }) {

@@ -47,6 +47,7 @@ def recompute_attempt(attempt: QuizAttempt, quiz: Quiz | None, questions) -> Non
 
     total_points = summary["max_points"] + written_total
     attempt.score = summary["correct_answers"] + graded_count
+    attempt.total = len(questions)
     attempt.max_points = total_points
     attempt.total_points = total_points
     attempt.obtained_points = summary["earned_points"] + written_earned

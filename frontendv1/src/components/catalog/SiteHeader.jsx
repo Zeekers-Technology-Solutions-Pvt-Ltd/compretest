@@ -70,10 +70,7 @@ export default function SiteHeader() {
 
             {examsOpen && (
               <div className="site-menu fixed sm:absolute left-3 right-3 sm:right-auto sm:left-0 top-[4.25rem] sm:top-full sm:mt-2 sm:w-[min(90vw,640px)] rounded-3xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-6 shadow-glass-lg backdrop-blur-2xl" style={{ background: 'var(--bg2)', border: '1px solid var(--border2)' }}>
-                {exams !== null && visibleCategories(exams).length === 0 && (
-                  <div className="text-sm meta-text sm:col-span-2">Exams are coming soon. Please check back shortly.</div>
-                )}
-                {(exams === null ? EXAM_CATEGORIES.slice(0, 2) : visibleCategories(exams)).map((cat) => {
+                {EXAM_CATEGORIES.map((cat) => {
                   const list = (exams || []).filter(e => e.category === cat.slug)
                   return (
                     <div key={cat.slug}>
@@ -81,17 +78,18 @@ export default function SiteHeader() {
                       {exams === null ? (
                         <div className="text-sm meta-text">Loading…</div>
                       ) : list.length === 0 ? (
-                        <div className="text-sm meta-text">Coming soon</div>
+                        <div className="site-menu-soon">Coming soon</div>
                       ) : (
                         <div className="flex flex-col gap-0.5">
                           {list.map(exam => (
                             <Link
                               key={exam.slug}
                               href={`/exams/${exam.slug}`}
-                              className="rounded-xl px-2.5 py-1.5 text-sm body-text hover:bg-[var(--bg3)] hover:text-[var(--text)]"
+                              className="site-menu-item"
                               onClick={() => setExamsOpen(false)}
                             >
-                              {exam.name}
+                              <span className="site-menu-item-name">{exam.full_name || exam.name}</span>
+                              {exam.full_name && exam.full_name !== exam.name && <span className="site-menu-item-sub">{exam.name}</span>}
                             </Link>
                           ))}
                         </div>

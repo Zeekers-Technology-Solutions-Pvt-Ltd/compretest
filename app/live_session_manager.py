@@ -840,6 +840,8 @@ async def persist_live_attempts(
                 )
                 return [p.username for uid, p in channel.participants.items() if not p.is_admin]
             passing_percentage = quiz.passing_percentage
+            from app.services import question_bank as _qb
+            db_questions = await _qb.list_quiz_questions(db, channel.quiz_id)
 
             for uid, p in channel.participants.items():
                 if p.is_admin:
@@ -910,17 +912,18 @@ async def persist_live_attempts(
                     )
                     db.add(attempt)
                     await db.flush()
-                    # Written (essay / coding) answers are not scored live: hand them to
-                    # the same AI-then-teacher grading as a scheduled quiz.
-                    if any(q.question_type in ("essay", "coding") and str(q.id) in answers_by_qid for q in channel.questions):
-                        attempt.status = "grading_pending"
-                        attempt.passed = None
+                    # Real marks, not live-leaderboard points (which carry speed bonuses and can
+                    # exceed 100%): score the saved answers exactly like a scheduled quiz.
+                    from app.services.auto_grading import recompute_attempt
+                    recompute_attempt(attempt, quiz, db_questions)
+                    written_ids = {str(q.id) for q in db_questions if q.question_type in ("essay", "coding")}
+                    if any(qid in answers_by_qid for qid in written_ids):
                         from app.services.auto_grading import auto_ai_grade_attempt
                         asyncio.get_running_loop().call_later(
                             5, lambda aid=attempt.id: asyncio.ensure_future(auto_ai_grade_attempt(aid))
                         )
-                    # Proctoring events become the attempt's activity log, so the
-                    # admin sees them on the result just like a scheduled quiz.
+                    else:
+                        attempt.status = "submitted"   # fully auto-marked, same label as a scheduled quiz
                     from app.models.quiz import AttemptActivity
                     user_events = channel.violations.get(uid, [])
                     ws_events = [e for e in user_events if e.get("kind") != "evidence"]

@@ -76,9 +76,10 @@ export default function MarketingHome() {
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                   {list.map((exam) => (
-                    <Link key={exam.slug} href={`/exams/${exam.slug}`} className="glass-panel glass-hover p-5 flex flex-col gap-1">
-                      <span className="font-head font-bold text-lg">{exam.name}</span>
-                      {exam.full_name && <span className="text-xs text-white/40 line-clamp-2">{exam.full_name}</span>}
+                    <Link key={exam.slug} href={`/exams/${exam.slug}`} className="exam-card">
+                      <span className="exam-card-name">{exam.full_name || exam.name}</span>
+                      {exam.full_name && exam.full_name !== exam.name && <span className="exam-card-sub">{exam.name}</span>}
+                      <span className="exam-card-cta">Start practicing <span aria-hidden="true">→</span></span>
                     </Link>
                   ))}
                 </div>

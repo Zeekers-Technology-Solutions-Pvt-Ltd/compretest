@@ -691,7 +691,7 @@ export default function AiPractice() {
         <div className="flex flex-col gap-3 rounded-2xl border border-[var(--border2)] bg-[var(--bg3)]/40 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold uppercase tracking-wide meta-text">What do you want to practice?</span>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => setPracticeMode('custom')}

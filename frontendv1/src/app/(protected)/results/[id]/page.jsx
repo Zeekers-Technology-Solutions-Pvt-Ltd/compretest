@@ -114,7 +114,7 @@ export default function Result() {
     </div>
   )
 
-  const pct = data.total > 0 ? Math.round((data.score / data.total) * 100) : 0
+  const pct = data.percentage != null ? Math.round(data.percentage) : data.total > 0 ? Math.round((data.score / data.total) * 100) : 0
   const grade = pct >= 80 ? { label: 'Excellent', color: '#059669',  emoji: '🏆' }
     : pct >= 60          ? { label: 'Good',   color: '#4f46e5',    emoji: '👍' }
     : pct >= 40          ? { label: 'Satisfactory',  color: '#d97706', emoji: '🎯' }
@@ -153,7 +153,7 @@ export default function Result() {
           </div>
         </div>
         <div className="body-text text-base font-medium">
-          You scored <b className="heading-text">{data.score}</b> out of <b className="heading-text">{data.total}</b> questions
+          You scored <b className="heading-text">{Math.round((data.obtained_points ?? 0) * 100) / 100}</b> out of <b className="heading-text">{Math.round((data.max_points ?? 0) * 100) / 100}</b> marks
         </div>
         {data.show_results && data.max_points > 0 && (
           <div className="mt-1.5 text-sm body-text">
@@ -168,7 +168,7 @@ export default function Result() {
           </div>
         )}
         <div className="mt-2.5 text-xs meta-text">
-          Submitted: {new Date(data.submitted_at).toLocaleString()}
+          Submitted: {new Date(data.submitted_at).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true })}
         </div>
 
         <div className="mt-6 flex flex-col sm:flex-row gap-2 justify-center">
@@ -259,6 +259,12 @@ export default function Result() {
                 <QuestionImage src={q.image_url} />
 
                 <AnswerReview q={q} given={chosen} showAnswers={!!data.show_answers} />
+                {data.written_grades?.[String(q.id)] && (
+                  <div className="written-result">
+                    <div className="written-result-marks">Marks: {data.written_grades[String(q.id)].points} / {q.points}</div>
+                    {data.written_grades[String(q.id)].feedback && <p>{data.written_grades[String(q.id)].feedback}</p>}
+                  </div>
+                )}
 
                 {q.explanation && (
                   <div className="mt-3.5 p-3 bg-white/[0.04] rounded-xl text-[0.85rem] text-white/60 border-l-[3px] border-accent-400 leading-relaxed">

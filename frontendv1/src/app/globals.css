@@ -2209,7 +2209,9 @@ input[type="checkbox"].switch-input:focus-visible { outline: 2px solid var(--acc
 html, body { max-width: 100%; overflow-x: clip; }
 img, video, svg, canvas { max-width: 100%; }
 .app-main, .page-wrap { min-width: 0; }
-.app-main :where(h1, h2, h3, p, td, th, .page-sub, .badge) { overflow-wrap: anywhere; }
+.app-main :where(h1, h2, h3, p, .page-sub, .badge) { overflow-wrap: break-word; }
+.app-main :where(td, th) { overflow-wrap: normal; word-break: normal; hyphens: none; }
+.app-main :where(td, th):not(:has(input[type="checkbox"])):not(:last-child) { min-width: 6.5rem; }
 .app-main :where(pre, code) { max-width: 100%; overflow-x: auto; }
 /* Wide grids relax gracefully instead of squeezing */
 @media (max-width: 1023px) {
@@ -2236,3 +2238,20 @@ img, video, svg, canvas { max-width: 100%; }
 .builder-step-text small { font-size: 0.72rem; line-height: 1.35; color: var(--text3); }
 @media (max-width: 900px) { .builder-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .builder-steps { grid-template-columns: 1fr; } }
+
+/* ── Public exam menu and cards ── */
+.site-menu-item { display: flex; flex-direction: column; gap: 0.05rem; padding: 0.5rem 0.65rem; border-radius: 0.8rem; text-decoration: none; border: 1px solid transparent; transition: background-color 140ms ease, border-color 140ms ease; }
+.site-menu-item:hover { background: var(--bg3); border-color: var(--border); }
+.site-menu-item-name { font-size: 0.88rem; font-weight: 600; line-height: 1.3; color: var(--text); overflow-wrap: break-word; }
+.site-menu-item-sub { font-size: 0.72rem; color: var(--text3); }
+.site-menu-soon { display: inline-block; padding: 0.15rem 0.65rem; border-radius: 9999px; font-size: 0.74rem; font-weight: 600; color: var(--text3); background: var(--bg3); border: 1px dashed var(--border2); }
+.exam-card { display: flex; flex-direction: column; gap: 0.3rem; padding: 1.1rem 1.15rem; border-radius: 1.25rem; text-decoration: none; background: var(--card); border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease; min-width: 0; }
+.exam-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: 0 12px 28px rgba(79, 70, 229, 0.14); }
+.exam-card-name { font-family: var(--font-head); font-weight: 800; font-size: 1.02rem; line-height: 1.3; color: var(--text); overflow-wrap: break-word; }
+.exam-card-sub { font-size: 0.78rem; color: var(--text3); }
+.exam-card-cta { margin-top: 0.5rem; font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+
+/* ── Student result: teacher marks and feedback on written answers ── */
+.written-result { margin-top: 0.75rem; padding: 0.75rem 0.95rem; border-radius: 0.9rem; background: var(--accent-dim); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.written-result p { margin: 0.3rem 0 0; font-size: 0.86rem; line-height: 1.5; color: var(--text2); }
+.written-result-marks { font-weight: 700; font-size: 0.86rem; color: var(--accent); }

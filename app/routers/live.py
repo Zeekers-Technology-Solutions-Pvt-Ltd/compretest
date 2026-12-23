@@ -59,16 +59,10 @@ _LIVE_IDENTITY_LAST: dict = {}
 router = APIRouter(prefix="/live", tags=["Live Quiz"])
 
 
-# Written answers need far more time than a multiple-choice tap, so the host's
-# per-question default is only a floor for them (a question's own time limit wins).
-WRITTEN_MIN_SECONDS = {"essay": 300, "coding": 600}
-
-
 def _question_time(q, base: int) -> int:
+    """A question's own time limit wins; otherwise the host's chosen default."""
     own = getattr(q, "time_limit_seconds", None)
-    if own:
-        return int(own)
-    return max(int(base), WRITTEN_MIN_SECONDS.get(q.question_type or "", 0))
+    return int(own) if own else int(base)
 
 
 @router.post("/channels", response_model=LiveChannelOut, status_code=201)
@@ -87,6 +81,14 @@ async def create_channel(
     questions = await question_bank.list_quiz_questions(db, quiz.id)
     if not questions:
         raise HTTPException(400, "This quiz has no questions yet")
+
+    # Written answers take minutes, not seconds: no hidden default is applied, so the
+    # question itself must carry a time limit before it can be hosted live.
+    missing = [str(i + 1) for i, q in enumerate(questions)
+               if q.question_type in ("essay", "coding") and not q.time_limit_seconds]
+    if missing:
+        raise HTTPException(400, "Set a time limit on essay / coding question(s) " + ", ".join(missing)
+                            + " (edit the question, 'Time limit') before starting this live quiz.")
 
     live_questions = [
         LiveQuestion(

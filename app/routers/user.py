@@ -886,18 +886,23 @@ async def result_detail(
     allow_review = bool(quiz.allow_question_review if quiz else True)
     raw_answers = {int(k): v for k, v in (attempt.answers or {}).items()}
     answers = {str(k): v for k, v in raw_answers.items()} if show_results else {}
+    # Only a teacher's saved marks count as reviewed; AI marks stay hidden from the student.
+    teacher_grades = {
+        k: v for k, v in (attempt.manual_grades or {}).items()
+        if (v or {}).get("source", "teacher") == "teacher"
+    }
     essay_pending = sum(
         1 for q in questions
         if q.question_type in ("essay", "coding")
-        and str(q.id) in (attempt.manual_grades or {})
         and (attempt.answers or {}).get(str(q.id)) not in (None, "")
+        and str(q.id) not in teacher_grades
     )
 
     # Per-question correctness, computed from the real (never-redacted)
     # question data -- see compute_answer_status()'s docstring. Must happen
     # before the show_answers redaction below, and against `questions`
     # (the live rows), not any redacted copy.
-    answer_status = compute_answer_status(questions, raw_answers) if show_results else {}
+    answer_status = compute_answer_status(questions, raw_answers, manual_grades=teacher_grades) if show_results else {}
 
     # Build detached response copies instead of mutating the live,
     # session-tracked Question rows below. Question here is the actual
@@ -914,6 +919,10 @@ async def result_detail(
     )
     if not show_answers and show_results:
         for q in questions_out:
+            if q.question_type in ("essay", "coding"):
+                # The model answer / rubric live in explanation + expected_answers.
+                q.explanation = None
+                q.expected_answers = []
             if q.question_type in ("multiple_choice", "true_false"):
                 q.correct_option = None
             if q.question_type == "multiple_select":
@@ -932,6 +941,7 @@ async def result_detail(
         answers=answers,
         questions=questions_out,
         essay_pending=essay_pending,
+        written_grades=teacher_grades if (show_results and attempt.status == "graded") else {},
         answer_status=answer_status,
         show_answers=show_answers,
     )

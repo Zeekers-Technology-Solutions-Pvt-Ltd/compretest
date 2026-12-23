@@ -2722,7 +2722,7 @@ async def admin_attempt_result(
     # option-level markers were the only signal (nothing for skipped
     # questions, which show neither marker).
     raw_answers = {int(k): v for k, v in (attempt.answers or {}).items()}
-    answer_status = compute_answer_status(questions, raw_answers)
+    answer_status = compute_answer_status(questions, raw_answers, manual_grades=attempt.manual_grades or {})
     return AttemptResult(
         **AttemptOut(
             id=attempt.id, quiz_id=attempt.quiz_id, user_id=attempt.user_id,
