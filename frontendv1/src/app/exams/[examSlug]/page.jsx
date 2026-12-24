@@ -5,6 +5,10 @@ import TestTabs from '../../../components/catalog/TestTabs'
 import YearFilteredQuizzes from '../../../components/catalog/YearFilteredQuizzes'
 import PaginatedQuizGrid from '../../../components/catalog/PaginatedQuizGrid'
 
+// Always read the catalog when the page is requested. A copy baked at build time (the
+// API is not running during `docker build`) showed "Exams are coming soon" for every visitor.
+export const dynamic = 'force-dynamic'
+
 // Next 16: dynamic-route params are async -- see caching-without-cache-
 // components.md / page.md in node_modules/next/dist/docs.
 export async function generateMetadata({ params }) {

@@ -267,6 +267,20 @@ function LiveQuestionCard({ question, locked, onAnswer, order }) {
 
   const disabled = locked || submitted
 
+  // Whatever the student has typed or ticked is sent one second before the clock
+  // runs out, so a half-finished answer is never lost when the next question starts.
+  const liveRef = useRef({})
+  liveRef.current = { selected, submitted, locked, type, index: question.index, onAnswer }
+  const hasContent = (v) => (Array.isArray(v) ? v.length > 0 : v && typeof v === 'object' ? Object.keys(v).length > 0 : typeof v === 'string' ? v.trim() !== '' : false)
+  useEffect(() => {
+    if (timeLeft > 1) return
+    const r = liveRef.current
+    if (r.submitted || r.locked || r.type === 'multiple_choice' || r.type === 'true_false' || !hasContent(r.selected)) return
+    setSubmitted(true)
+    r.onAnswer(r.index, r.selected)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timeLeft])
+
   // `displayIdx` is the on-screen (shuffled) position. `order[displayIdx]` is
   // the ORIGINAL option index, which is what we report to the server so
   // scoring/leaderboard stay correct regardless of this client's shuffle.
@@ -543,7 +557,7 @@ function ExplainCard({ q, isAdmin, onPrev, onNext, order }) {
   )
 }
 
-function LeaderboardCard({ scores, finished }) {
+function LeaderboardCard({ scores, finished, showCorrect = false }) {
   return (
     <div className="surface fade-up w-full max-w-2xl mx-auto p-6 my-4">
       <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-[var(--border)]">
@@ -572,7 +586,7 @@ function LeaderboardCard({ scores, finished }) {
               <span className="font-medium truncate heading-text">{s.username}</span>
             </div>
             <div className="flex items-center gap-4 shrink-0">
-              {typeof s.correct_answers === 'number' && (
+              {showCorrect && typeof s.correct_answers === 'number' && (
                 <span className="text-xs meta-text">{s.correct_answers} correct</span>
               )}
               <span className="font-head font-bold text-base px-2.5 py-0.5 rounded-lg bg-[var(--accent-dim)] text-[var(--accent)]">
@@ -1011,7 +1025,7 @@ export default function LiveQuiz() {
       {explainQuestion ? (
         <ExplainCard q={explainQuestion} isAdmin={isAdmin} onPrev={explainPrev} onNext={explainNext} order={getOptionOrder(explainQuestion)} />
       ) : quizState === 'finished' ? (
-        <LeaderboardCard scores={leaderboard} finished />
+        <LeaderboardCard scores={leaderboard} finished showCorrect={isAdmin} />
       ) : quizState === 'waiting' || !question ? (
         channelInfo && (
           <WaitingRoom
@@ -1024,7 +1038,7 @@ export default function LiveQuiz() {
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           <LiveQuestionCard question={question} locked={locked} onAnswer={submitAnswer} order={getOptionOrder(question)} />
-          {leaderboard.length > 0 && <LeaderboardCard scores={leaderboard} />}
+          {leaderboard.length > 0 && <LeaderboardCard scores={leaderboard} showCorrect={isAdmin} />}
         </div>
       )}
     </div>

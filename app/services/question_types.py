@@ -239,12 +239,15 @@ def compute_answer_status(questions, answers: Dict[int, Any], ignore_negative: b
     for q in questions:
         given = answers.get(q.id)
         if q.question_type in WRITTEN_TYPES:
-            grade = (manual_grades or {}).get(str(q.id))
-            if grade is None:
-                status[str(q.id)] = "pending"
+            if given in (None, ""):
+                status[str(q.id)] = "skipped"      # left blank: nothing to mark
             else:
-                earned, top = float(grade.get("points", 0)), float(q.points or 0)
-                status[str(q.id)] = "correct" if top and earned >= top else ("partial" if earned > 0 else "wrong") if given not in (None, "") else "skipped"
+                grade = (manual_grades or {}).get(str(q.id))
+                if grade is None:
+                    status[str(q.id)] = "pending"
+                else:
+                    earned, top = float(grade.get("points", 0)), float(q.points or 0)
+                    status[str(q.id)] = "correct" if top and earned >= top else ("partial" if earned > 0 else "wrong")
             continue
         if given in (None, "", []):
             status[str(q.id)] = "skipped"

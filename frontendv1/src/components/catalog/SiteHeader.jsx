@@ -69,12 +69,12 @@ export default function SiteHeader() {
             </button>
 
             {examsOpen && (
-              <div className="site-menu fixed sm:absolute left-3 right-3 sm:right-auto sm:left-0 top-[4.25rem] sm:top-full sm:mt-2 sm:w-[min(90vw,640px)] rounded-3xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-6 shadow-glass-lg backdrop-blur-2xl" style={{ background: 'var(--bg2)', border: '1px solid var(--border2)' }}>
+              <div className="site-menu fixed sm:absolute left-3 right-3 sm:right-auto sm:left-0 top-[4.25rem] sm:top-full sm:mt-2 sm:w-[min(90vw,640px)] rounded-3xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 shadow-glass-lg backdrop-blur-2xl" style={{ background: 'var(--bg2)', border: '1px solid var(--border2)' }}>
                 {EXAM_CATEGORIES.map((cat) => {
                   const list = (exams || []).filter(e => e.category === cat.slug)
                   return (
-                    <div key={cat.slug}>
-                      <div className="text-xs font-semibold uppercase tracking-wide meta-text mb-2">{cat.label}</div>
+                    <div key={cat.slug} className="site-menu-cat">
+                      <div className="site-menu-cat-title">{cat.label}</div>
                       {exams === null ? (
                         <div className="text-sm meta-text">Loading…</div>
                       ) : list.length === 0 ? (
@@ -89,7 +89,6 @@ export default function SiteHeader() {
                               onClick={() => setExamsOpen(false)}
                             >
                               <span className="site-menu-item-name">{exam.full_name || exam.name}</span>
-                              {exam.full_name && exam.full_name !== exam.name && <span className="site-menu-item-sub">{exam.name}</span>}
                             </Link>
                           ))}
                         </div>

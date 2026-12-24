@@ -3,6 +3,10 @@ import { notFound } from 'next/navigation'
 import { getExam, getExamQuizzes, appUrl } from '../../../../lib/examCatalog'
 import PaginatedQuizGrid from '../../../../components/catalog/PaginatedQuizGrid'
 
+// Always read the catalog when the page is requested. A copy baked at build time (the
+// API is not running during `docker build`) showed "Exams are coming soon" for every visitor.
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata({ params }) {
   const { examSlug, subjectSlug } = await params
   const exam = await getExam(examSlug)

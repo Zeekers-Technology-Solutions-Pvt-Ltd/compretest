@@ -1849,10 +1849,20 @@ async def delete_quiz(quiz_id: int, db: AsyncSession = Depends(get_db), current_
         else:
             await db.delete(question)
     await db.flush()
-    # quiz_questions rows for this quiz are removed automatically (ON
-    # DELETE CASCADE on quiz_id) once the quiz itself is deleted.
-    await db.delete(quiz)
-    await db.commit()
+    # Attempts (with their answers and proctoring data) belong to the quiz. Delete them
+    # explicitly in SQL: the ORM would otherwise try to null out quiz_id, which is
+    # NOT NULL, and the request ended in a 500.
+    from sqlalchemy import delete as _sa_delete
+    from sqlalchemy.exc import IntegrityError
+    try:
+        await db.execute(_sa_delete(QuizAttempt).where(QuizAttempt.quiz_id == quiz_id))
+        # quiz_questions rows for this quiz are removed automatically (ON
+        # DELETE CASCADE on quiz_id) once the quiz itself is deleted.
+        await db.execute(_sa_delete(Quiz).where(Quiz.id == quiz_id))
+        await db.commit()
+    except IntegrityError:
+        await db.rollback()
+        raise HTTPException(409, "This quiz is still linked to other data (groups, assignments or exams) and could not be deleted. Remove those links first.")
 
 
 # ── Public link ───────────────────────────────────────────

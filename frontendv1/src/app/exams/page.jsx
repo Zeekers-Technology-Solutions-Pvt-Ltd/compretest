@@ -3,6 +3,10 @@ import Link from 'next/link'
 import { listExamsWithCounts, visibleCategories, appUrl } from '../../lib/examCatalog'
 import EmojiIcon from '@/components/EmojiIcon'
 
+// Always read the catalog when the page is requested. A copy baked at build time (the
+// API is not running during `docker build`) showed "Exams are coming soon" for every visitor.
+export const dynamic = 'force-dynamic'
+
 export const metadata = {
   title: 'Free Online Mock Tests & Practice Exams',
   description:

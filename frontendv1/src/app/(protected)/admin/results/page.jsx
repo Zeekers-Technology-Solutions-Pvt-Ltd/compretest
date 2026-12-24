@@ -211,6 +211,10 @@ function WrittenGrader({ item, token, attemptId, onSaved, toast }) {
   const [points, setPoints] = useState(item.current_points ?? '')
   const [feedback, setFeedback] = useState(item.current_feedback || '')
   const [busy, setBusy] = useState(false)
+  useEffect(() => {
+    setPoints(item.current_points ?? '')
+    setFeedback(item.current_feedback || '')
+  }, [item.current_points, item.current_feedback, item.grade_source])
   const isAi = item.grade_source === 'ai'
   const isTeacher = item.grade_source === 'teacher'
 
@@ -425,6 +429,15 @@ export default function AdminResults() {
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
 
+  // After saving marks: refresh the open result in place (no reset, no new history entry),
+  // so the page stays exactly where the teacher is working.
+  const refreshDetail = async (id) => {
+    const [fresh, g] = await Promise.all([api.adminAttemptResult(token, id), api.gradableAnswers(token, id)])
+    setDetail(fresh)
+    setGrading(Object.fromEntries((g.items || []).map(i => [i.question_id, i])))
+    load()
+  }
+
   const openDetail = async (id) => {
     setDetail(null)
     setActivity([])
@@ -589,7 +602,7 @@ export default function AdminResults() {
                       answer. */}
                   <div className="mt-3"><AnswerReview q={question} given={detail.answers?.[question.id] ?? detail.answers?.[String(question.id)]} /></div>
                   {['essay', 'coding'].includes(question.question_type) && grading[question.id] && (detail.answers?.[question.id] ?? detail.answers?.[String(question.id)]) && (
-                    <WrittenGrader item={grading[question.id]} token={token} attemptId={detail.id} toast={toast} onSaved={async () => { await openDetail(detail.id); await load() }} />
+                    <WrittenGrader item={grading[question.id]} token={token} attemptId={detail.id} toast={toast} onSaved={() => refreshDetail(detail.id)} />
                   )}
                 </div>
               )

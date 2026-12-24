@@ -78,7 +78,6 @@ export default function MarketingHome() {
                   {list.map((exam) => (
                     <Link key={exam.slug} href={`/exams/${exam.slug}`} className="exam-card">
                       <span className="exam-card-name">{exam.full_name || exam.name}</span>
-                      {exam.full_name && exam.full_name !== exam.name && <span className="exam-card-sub">{exam.name}</span>}
                       <span className="exam-card-cta">Start practicing <span aria-hidden="true">→</span></span>
                     </Link>
                   ))}
